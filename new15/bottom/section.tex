@@ -1,0 +1,85 @@
+\subsection{Exhausting the partners at the lower end}
+\begin{thm}\label{bt15:cut}
+Under the hypotheses of Corollary~\ref{sv14:final},
+Propositions~\ref{sv14:project} and~\ref{sv14:refined}, and
+the finite checks below, every surviving $(2,4,7)$ pair
+satisfies $C\ge2^{81}$, without reflection.
+\end{thm}
+\begin{proof}
+Use the earlier list of Corollary~\ref{sv14:final} so that
+this check is independent of the last projection. Let
+$C<2^{81}$ have a nonzero flag for $J=A+sC$ with $s=\pm1$.
+Write $A=Wx^4$, where $W$ carries the complete powers of
+order at least five. Thus $x$ is odd and squarefree,
+$(x,W)=(W,C)=1$, $W+sC\equiv0\bmod4$. In type 1 set $W=1$.
+Put $u=a-c>4$, $t=2^{-u}$. By the direct comparison in
+Proposition~\ref{sv14:refined} before charging $W$ and by
+\eqref{r6rev:coupled} with the convention for seven in
+Proposition~\ref{sv14:project}, we may use
+\begin{align*}
+ .036509a+P(W)&<2.12610+6\log_2 H_1(t),\\
+ .08582a+.04114\log_2 W&<3.199+\Psi(t)
+       +(.42359/7)\log_2(C/w).
+\end{align*}
+Here $P$ is additive on the distinct prime powers in $W$.
+Use the direct excesses of Section~\ref{oc13:sec} for the
+two signs, dropping all optional savings. At three for
+$e=5,\ldots,11,\ge12$ these are respectively
+\[
+ 1.400,\ 2.521,\ 2.378,\ 2.701,\ 3.383,\ 3.294,\ 3.588,\ 4.
+\]
+At $p\ge5$ use $e\log_2 p$ times $.15656$ if $p\mid e$,
+and otherwise the coefficient in the direct table for
+$e=5,6,7,8,9,\ge10$.
+
+By the first test at $a=85$, $u=4$ the total allowance
+is at most $2.980913$. Each prime costs at least
+$.31565\log_2 p$, so primes below $1024$ suffice. Recurse in
+strictly increasing prime order. For $e\ge12$ use the
+constant at three and the increasing lower bound
+$.12985e\log_2 p$ elsewhere to stop the loop. With the
+rounding below there are $232$ products including $1$.
+
+Let $i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor+1$.
+Use $i/8$ and $(i-j)/8$ as lower bounds on $a,u$. Use
+$L(z)=\lfloor1024\log_2 z\rfloor$ from integer powers,
+rounding down for the costs and using
+$(L(C)-L(w)+1)/1024$ for the last logarithm. The script
+\texttt{build.py} rounds the linear terms and costs down in
+millionths, the right sides up. The tests become weaker as
+$i$ decreases. Discard a row failing at $680$. Otherwise
+find the first failing integer $B$ by bisection, checking
+failure at $816$. Search the exact half-open interval
+\[
+ \left[\left\lceil(2^{85}/W)^{1/4}\right\rceil,
+       \left\lceil(2^{B/8}/W)^{1/4}\right\rceil\right)
+\]
+by comparing $(Wx^4)^8$ with integer powers of two.
+
+The program \texttt{bottom.cpp} first marks odd squarefree
+$x$ in blocks of $64$. For an odd prime $p\le31$ dividing
+$WC$ discard multiples of $p$. Otherwise discard exactly
+the residues with $p\Vert Wx^4+sC$. Construct the mask
+by lifting each root modulo $p$ through its $p$ lifts,
+retaining the roots modulo $p^2$. The block masks repeat
+after $p^2$ words. Coprimality is checked again at a hit.
+Every row has $J<2^{99}$ by its upper endpoint. After
+removing the full power of two the odd part is below
+$2^{98}$. Apply the smaller-factor test of
+Theorem~\ref{sv14:even} with $90557$ possible smaller
+factors coprime to the primes through $127$. Character
+lookups are packed in words, with exact divisibility and
+integer root tests for the matching buckets. The code
+compares the packed and separate tests on $10000$ controls.
+\[
+\begin{array}{c|rrr|rr}
+ J&\text{rows}&\text{length}&\text{tested}&\text{powerful}&\text{primitive}\\\hline
+ A-C&51166&8586676307&1306375768&0&0\\
+ A+C&51179&8676423719&1312526633&0&0
+\end{array}
+\]
+The lengths count all integers in the intervals before the
+sieve. The $34$ pairs of bit length and sign partition
+the $102345$ nonempty rows. The logs and reconciliation
+script are in \texttt{new15/bottom}.
+\end{proof}

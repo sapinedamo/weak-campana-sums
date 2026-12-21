@@ -1,0 +1,8 @@
+{
+  "carry_subintervals": 29110,
+  "level_entry_checks": 104520,
+  "pivot_identities": 512,
+  "side_tests": 336,
+  "substitution_matrices": 240,
+  "unit_prescriptions": 72
+}

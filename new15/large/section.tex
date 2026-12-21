@@ -1,0 +1,247 @@
+\section{Three simultaneous profiles at the top of the fifth-order range}
+\label{lg15:sec}
+
+Retain the notation of Sections~\ref{lg13:section}
+and~\ref{lg14:section}, including $A>C$, $h=\log_2 A$,
+$d=\log_2(A/C)$ and the denominator factor
+\[
+ C_5=\prod_{p^5\Vert C,\ p\ne5}p^5,\qquad
+ Y=C/C_5,\qquad y_C=\log_2 Y.
+\]
+Use the hypotheses of Theorem~\ref{lg14:main}, with the
+rational comparison and local rules of \eqref{dh:ash} also
+for the three profiles and weights below. Only the signed
+conclusions require the extra reflected term of that theorem.
+
+\begin{thm}\label{lg15:main}
+For either sign $h<149.296$ without $S$, and $h<149.223$
+with $S$. If $5\mid J$, then $h<148.389$ without $S$.
+For $h\ge144.06$ the following additional restrictions apply.
+The final column counts all integers $Y$ passing the indicated
+size and order conditions.
+\[
+\begin{array}{cc|r|r|r|r}
+ &&d<&\log_2 C_5>&y_C<&\#Y\\\hline
+ \text{without }S&2\mid C&51.312&91.445&39.232&227\\
+ &2\mid A&46.008&96.749&33.928&109\\
+ \text{with }S&2\mid C&51.312&92.358&35.907&143\\
+ &2\mid A&46.008&97.662&30.603&66
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+It suffices to consider $h\ge144.06$. For the height limits
+double $n$ to $32768$ in the four forward rows of
+Theorem~\ref{lg14:main}, keeping $G=128$, $M=40$ and the
+same real intervals. The two negative half-intervals and their
+positive counterparts give
+\[
+\begin{array}{c|rr|c}
+ s&D_{\rm real}^-&D_{\rm real}^+&B_f<\\\hline
+ 16&84674682542&84674909695&11.430092\\
+ 19&91089515505&91089559393&11.417146
+\end{array}
+\]
+Substitute in the same height split. When $5\mid J$ we
+have $5^4\Vert J^2$ since $J$ is the square of a squarefree
+integer. Use $X=4096$. Below the split the reverse bound
+with $B=11.688679$ is less than $148$. Above it take
+$B_f=11.439846$ from Section~\ref{integrated:general}.
+The charge at five in Theorem~\ref{lg14:main} increases by
+\[
+ (14s_{7/3}-10\lambda-4s_4)/2-5(s_2-\lambda)>.073352.
+\]
+Subtracting $.073352\log_2 5$ in the numerator of the
+forward ceiling gives $h<148.389$.
+
+\smallskip\noindent\emph{Changing the pole charge.}
+For the dihedral fibre \eqref{dh:fibre}, retain the order
+one on $[1,L)$ raised to two on $[\alpha,\beta)$, now
+with $L=4.9999$. Profiles II and III shorten the double
+interval, reducing the charge on fifth orders of $C$.
+For $i=1,2,3$ we obtain
+\begin{equation}\label{lg15:budget}
+ \sigma_i h+E_i+u_i y_C
+ < V_i+u_i(h-d)+F(2^{-d}),
+\end{equation}
+where $F$ is the real majorant of Proposition~\ref{lg14:count}.
+The two last columns give $V_i$ for even $C$ and even $A$,
+respectively.
+\[
+\begin{array}{c|cc|rrrr}
+ &\alpha&\beta&10^6\sigma_i&10^6u_i&10^6V_{i,C}&10^6V_{i,A}\\\hline
+ {\rm I}&1.438&3.568&90861&136657&906881&671659\\
+ {\rm II}&1.364&2.400&95127&113384&1091154&489771\\
+ {\rm III}&1.430&2.540&89661&110565&907953&440685
+\end{array}
+\]
+Here $E_i$ is the extra contribution on $A$ detailed below.
+Write $R,\lambda,\Phi,S_0,S_1$ for the constants of each
+profile as in Section~\ref{lg13:section}. For $3\nmid A$
+the ternary comparison has saving $Q_3$ per row, with
+\[
+ RQ_3=\tfrac16+\tfrac1{6\alpha}-\tfrac1L+
+             (\tfrac16-\tfrac1{2\beta})_+,\qquad
+ B_3=6\lambda-12Q_3 .
+\]
+In fact the orders in the two slots are $12,11,21$ cut at
+$\max(1,\beta/3),\alpha$ inside $[1,L/3)$. Their respective
+savings in upper units are $1,1/2,1$ by
+Lemma~\ref{prior17:pivot}. At $3^5\Vert C$ charge the
+extra $2\lambda$ to $C_5$.
+
+For even $C$ use the dyadic pole estimate of
+Proposition~\ref{dh:prop} with depth loss $3/2$. The
+first two orders at $v,2v$, $1\le v<2$, are double
+when $v\ge\alpha$ and $v<\beta/2$, respectively.
+Thus the savings $1,2,1,0$ for $12,22,21,11$ give
+\[
+ RQ_2=\frac{1-1/\min(\alpha,\beta/2)}2
+ +\Big(\frac1\alpha-\frac2\beta\Big)_+
+ +\frac{1/\max(\alpha,\beta/2)-1/2}2+\frac{1-4/L}4 .
+\]
+Indeed the last term credits the third first reading
+when $v<L/4$. The two preceding first kernels give this
+unit saving by the final congruence of
+Lemma~\ref{prior17:pivot}, including the pattern $111$.
+After charging $2\lambda$ to $C_5$ the loss is
+$B_2=16\lambda-12Q_2-2$.
+
+For even $A$ use the exact pair of contact and derivative
+valuations $(5/2,1/2)$ of Section~\ref{lg13:section}.
+Use short and long absolute weights, respectively,
+\[
+ (.67774,.26520),\quad(.69006,.31873),\quad(.69334,.31519).
+\]
+Integrate the joint bound of Lemma~\ref{r6f:positive}
+on $[1,2)$ cut at $L/4,\alpha,\beta/2$ in increasing order.
+For $111$ take $P_{11}(x)+N_1(4x;Z,D(T'))/2$, with $Z,T'$
+computed for $i=j=1$. Indeed after the first two kernels
+the bounds on the first input are $v_1(x),v_1(2x)$.
+Lemma~\ref{d18:digits} applies to those bounds and the one-step
+transfer applies to both inputs, exactly as for $121$.
+Write $B_2$ in this parity for $5s_5$ minus six times the
+sum of the two normalized scores, each with its flag charge.
+In both parities the table rounds up
+$12\Phi/\log2+(3+B_3)\log_2 3+B_2$ and $2\lambda/5$.
+
+\smallskip\noindent\emph{The numerator charges.}
+For odd $p^e\Vert A$ use the weights of the next table
+in units of $10^{-5}$. Each pair is normalized by the
+respective contacts. The left pair uses depth $e/2$ for
+$p\ge5$, and the right pair depths $r=(e-3)/2,r+1$
+for three. Column entries are ordered by profile.
+\[
+\begin{array}{c|r|rr|rr}
+ & e & w_0&w_1&w'_0&w'_1\\\hline
+ {\rm I}&5&39286&25228&26421&23030\\
+ &6&40413&26593&26421&25228\\
+ &7&41078&27527&32779&26593\\
+ &8&41503&28387&39286&27527\\
+ &9&41793&29438&40413&28387\\\hline
+ {\rm II}&5&37150&28228&31375&25768\\
+ &6&39160&29755&31375&28228\\
+ &7&40534&30799&33913&29755\\
+ &8&41535&31560&37150&30799\\
+ &9&42938&31873&39160&31560\\\hline
+ {\rm III}&5&36197&27504&31227&25108\\
+ &6&38155&28992&31227&27504\\
+ &7&39619&30009&33043&28992\\
+ &8&41600&30750&36197&30009\\
+ &9&43141&31315&38155&30750
+\end{array}
+\]
+As in Proposition~\ref{lg14:count}, put
+$s_e=3\sum_{k=0}^1g_k(w_k,e/2)$ and check $s_5>1+\sigma_i$.
+Use the integer part in millionths of each of
+\[
+ s_e-s_5,\qquad
+ \frac{6r g_0(w'_0,r)+6(r+1)g_1(w'_1,r+1)+3+B_3-e s_5}{e}
+\]
+as the two respective extra rates per bit. At order five the
+rates are nonnegative. Beyond order nine retain the
+weights at nine. The ordinary rate cannot decrease, and the
+total ternary surplus cannot decrease either, since
+$3(g_0(w'_0,3)+g_1(w'_1,4))>s_5$ at that row.
+All entries beyond nine may therefore retain the total
+extra gain of any one of rows six to nine. Take $E_i$
+to be the sum of the resulting lower bounds for the extra
+gains over the odd prime powers of $A$. This proves
+\eqref{lg15:budget} by the assembly of \eqref{lg13:mass}.
+
+\smallskip\noindent\emph{The two parts of the smaller entry.}
+Use profile II. The term $\sigma_i h$ is bounded below by
+$\sigma_i\cdot144.06$, and $F(2^{-d})\le F(2^{-\delta})$
+with $\delta$ of Theorem~\ref{lg14:main}. This gives the
+lower bounds for $\log_2 C_5$. For $d\ge40$ the real term
+is below $2.001$. Dropping $E_i$ and $u_i y_C$ gives the
+upper bounds on $d$ by taking $h=149.298$ on the right
+after collecting the coefficient $u_i-\sigma_i>0$.
+
+For the remaining bounds put $h_0=144.06$ and
+\[
+ D^\flat\le D,\qquad
+ d_*(h)=\delta+.224(h-h_0)+.887(D^\flat-D_0).
+\]
+Replace $d$ by $d_*(h)$ and use
+\[
+ F(z)\le F^*(z)=6\log_2\big((2+z/2)^{1/3}+(z/2)^{1/3}\big).
+\]
+The function $h\mapsto F^*(2^{-d_*(h)})$ is convex.
+Indeed the logarithm of a sum of exponentials is convex
+and increasing in each argument, and each logarithm inside
+the outer sum is convex by the same rule. Thus an upper
+bound on $E_i+u_i y_C$ is the larger of the two bounds
+at $h_0$ and $149.298$. Take $D^\flat=D_0$, drop $E_i$
+and divide by $u_i$ to obtain the stated limits for $y_C$.
+Finally $Y$ is odd because $v_2(AC)=5$. At five its positive
+order is at least five and at every other prime at least six.
+Enumerating these powers in increasing prime order starting
+at one, with $Y^{1000}<2^{1000 y_{\rm lim}}$ for the
+displayed limit, gives the four counts.
+\end{proof}
+
+\begin{prop}\label{lg15:count}
+For $h\ge144.06$, intersecting the tests of
+Proposition~\ref{lg14:count} with \eqref{lg15:budget}
+leaves the following relaxed lists of ordered coefficient pairs.
+The last two columns count the distinct values of $a_C$
+and give the largest product $a_Aa_C$, respectively.
+\[
+\begin{array}{cc|rrr|rrr}
+ &&a_A=1&a_C=1&a_A,a_C>1&\text{total}&\#a_C&\max a_Aa_C\\\hline
+ \text{without }S&2\mid C&118&41423&7465&49006&119&707281\\
+ &2\mid A&61&11388&1480&12929&62&142805\\
+ \text{with }S&2\mid C&80&17181&2969&20230&81&279841\\
+ &2\mid A&38&4833&576&5447&39&83521
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+For the two odd coefficients use $D'$ and $\ell(p)$ of
+Proposition~\ref{lg14:count}. Let $D^\flat$ be the last threshold
+in its table up to $\max(D_0,D')$. For $p^r\Vert a_A$ charge
+the corresponding extra rate for $5+r$ times $(5+r)\ell(p)$.
+For $p^r\Vert a_C$ charge $u_i(5+r)\ell(p)$. The orders in
+the original entries are at least $5+r$ and increasing by five
+cannot invalidate these lower charges by the order-nine check.
+Require the sum in each profile to be strictly smaller than
+its two-endpoint bound from the preceding proof. At each endpoint
+round $d_*$ down to a hundredth, bound $2^{-d_*}$ and the
+two cube roots in $F^*$ upwards on the mesh $10^{-10}$ by
+integer powering and round the final budget upwards to a
+millionth. The logarithms use the rational enclosures of
+Lemma~\ref{dg9:scalar}. Independent traversals by separate
+and simultaneous prime lists give the same sets of pairs.
+
+In the supplement directory \texttt{large}, the command
+\texttt{python3 verify.py -{}-real} checks the four height
+integers, the rate tables, the two traversals and the
+two compressed lists. Omitting the option uses the recorded
+height integers. The list of $Y$ values is a separate
+size test. For any fixed $Y$ it remains to determine a
+squarefree $b$ coprime to $5Y$ with $C=Yb^5$, and a
+matching $A=a_A x^5$ with $A\pm C$ the square of an odd
+squarefree integer.
+\end{proof}

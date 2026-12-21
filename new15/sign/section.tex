@@ -1,0 +1,578 @@
+\section{A fixed field for the mixed reflection rule}
+\label{sg15:sec}
+
+We now deduce the averaged rule of Section~\ref{sharp8:sec}
+from the filtered volume theorem of \cite{ASH9}, with its
+local and null-profile lemmas. In particular, the volume
+estimate for our finite lists is an application of
+\cite[Theorem~8.4]{ASH9}. It need not be imposed separately
+on an enlarged class of presentations. We use one auxiliary
+prime and the exact ordered lists of Lemma~\ref{gr14:exact}.
+Neither the assertion for composite conductors in
+Lemma~\ref{tr13:composite} nor a per-embedding signed
+inequality enters the deduction. We give the finite hypotheses
+and limit argument explicitly. The cited volume theorem remains
+an external input.
+
+\subsection{Rational data and a finite presentation}
+
+Use the rational flags of \cite[Section~2.1]{ASH9} over a
+finite Galois field $F$. Thus at a finite place $v$ the flag
+is given by the rows $\alpha_v,\beta_v$ of a matrix in
+$\operatorname{GL}_2(\Z)$ and a nonnegative weight $w_v$,
+with only finitely many positive weights. Use a single
+$L_0\in\operatorname{SL}_2(\R)$ for the metric. Let $a$ be
+a nonnegative integer step function compactly supported in
+$(0,\infty)$ and $P(u)$ a line in $\mathbb P^1(F)$ on the
+marked pieces, constant on each piece of a finite partition.
+Write $B_0(a)=\int a\,dB$, $R_0(a)=\int a\,dR$ over frequency
+alone. In this section $B,R$ without a subscript also sum
+over the automorphisms of the working field.
+
+For each $\tau:F\hookrightarrow\C$ let
+$c_\tau=\tau^{-1}\circ\overline{\phantom{x}}\circ\tau$.
+Define
+\begin{align}
+ p(u,v)&=[F:\Q]^{-1}\#\{\tau:c_\tau P(u)=P(v)\},
+ \label{sg15:prob}\\
+ D_{\rm av}(a)&=\frac14\iint
+  \frac{a(u)a(v)(1-2p(u,v))}{u+v}\,dB(u)\,dB(v).
+ \label{sg15:D}
+\end{align}
+The integral runs over the full marked square. The probability
+is symmetric since each $c_\tau$ is an involution. Both formulas
+are invariant under Galois enlargement by restriction of
+embeddings. We retain $C_P$ from \cite[(2.3)]{ASH9} and
+$G_v$ from \cite[(2.2)]{ASH9}.
+
+Enlarge $F$ first to be totally imaginary, if necessary.
+Choose once and for all an odd prime $p_0$ unramified there.
+Use $E=F(\zeta_{p_0})$, $e=[E:\Q]$ for all subsequent choices
+of approximation parameters. Pull finite flags and weights up
+by restriction of places. A frequency $u$ gives at the slot
+$(g,u)$ the line $g^{-1}P(u)$ before evaluation. For every
+line $V$ over $E$, assume for the moment that
+\begin{equation}\label{sg15:stable}
+ \sum_{v:[\alpha_v]=V}n_vw_v+
+ \frac1e\sum_{g\in\operatorname{Gal}(E/\Q)}
+ \int_{\{u:g^{-1}P(u)=V\}} a\,dR
+ \ \le\ \frac12\left(\sum_v n_vw_v+R_0(a)\right).
+\end{equation}
+This is precisely stability over the original field. A new line
+has zero mass, each conjugate of a mark occurs equally often,
+and the weights of the places above a given place add to its
+weight. The heights and rational gains descend under the same
+restriction.
+
+Fix a nonempty marked partition with $t$ intervals, refined
+for the lines, and $D\ge\max(1,\|a\|_\infty)$. For even
+$n\ge2$ use
+\[
+ r=n+1,\qquad J=n(n+1)(n+2)/6,\qquad
+ Z=2^\nu-1,\quad N=Z^{2t},
+\]
+where $\nu$ is least with $Z\ge 2Dn$. Thus $Z=O_D(n)$.
+Work with the one-prime form of the scalar constructions
+in Lemma~\ref{lo15:cyclo}. Use the means $B_\sigma$ of
+Lemma~\ref{gr14:exact} and the common addition $U$ at
+a finite truncation $X$, and write $b_\sigma=B_\sigma+U$.
+The desired orders, including the common addition, are
+\begin{equation}\label{sg15:orders}
+ q_{\sigma,i}=b_\sigma+(i-n/2)a,\qquad 0\le i\le n .
+\end{equation}
+Choose one representative $\lambda$ of each mark and a
+complement $\mu$ of determinant one. Pull both back by
+$g^{-1}$ at the slot and use the standard pair off the marked
+region.
+
+\begin{lem}[Finite admissibility]\label{sg15:finite}
+For every sufficiently large finite $X$, with the auxiliary
+choices in Lemma~\ref{lo15:cyclo}, one can realize
+\eqref{sg15:orders} on $N$ admissible symmetric blocks and
+only scalar blocks besides them. The realization satisfies
+\cite[Definitions~8.1 and~8.3]{ASH9} with the orthogonal sum
+of the prescribed symmetric metrics and unit scalar metrics.
+The inequality \cite[(8.3)]{ASH9} therefore holds at each such
+finite stage.
+\end{lem}
+\begin{proof}
+\emph{Rows and shares.}
+Take one independent coordinate for each initial packet,
+including every fresh packet needed in a source, comparison or
+sink. At fixed $X$ the support is compact away from zero.
+The floors have finitely many jumps and all operations use a
+common finite refinement. Each initial order after adding $U$
+is a sum of binary carries with nonnegative integral
+multiplicities, possibly with $Z$ copies of one extra indicator.
+Use $Z$ shares $1/(Z+1)$ for that indicator, setting it to
+zero when absent. Choose $2^j$ to be the least power of two at least the maximum number
+of other summands on any packet, including the common
+addition after cancellation of negative multiplicities.
+Give each remaining leaf share $1/(2^j(Z+1))$, padding by
+zero indicators. All shares are common, strictly dyadic and
+sum to one. There are at least two. Neither $j$ nor the number
+of partition pieces is required to stay fixed as $X$ tends
+to infinity.
+
+\emph{The common flag.}
+For scalar comparisons use the diagonal subspace followed
+by its quotient. At each positive level the former takes the
+minimum and the latter the maximum. The coordinate change
+$(x,y)\mapsto(x,y-x)$ is invertible over $E$. In each
+cluster group the marked pieces by equality of $g^{-1}P(u)$.
+All pieces in such a class have the same flag of monomials,
+since each prefix consists of the forms divisible by a
+prescribed power of the same linear form. The class indicator
+is constant at a fixed automorphism on each marked interval.
+Thus Lemma~\ref{gr14:exact} supplies both the initial uniform
+rows and all four lists in the exchange table of
+Theorem~\ref{s13:sign}. Its widths are $sd$ at profile
+value $s$, with $0\le d\le n$, so $2sd\le Z$.
+
+Identify each initial set of equal scalar rows with the
+symmetric space in a basis over $E$ approaching an orthonormal
+basis at the embeddings, as in the metric argument below.
+At an increase take the selected coordinates
+$W$ with their inclusion $\iota$ in a basis adapted to the
+current class. In the symmetric space $V$ use the change
+\[
+ V\oplus W\longrightarrow W\oplus V,\qquad
+             (v,w)\longmapsto(w,v+\iota w).
+\]
+The first step is the kernel of the second projection.
+The new orders on $V$ are the larger ones in the chosen
+class. At an outside slot with $W$ active the entire $V$
+is present at that level by the lower bound in the table.
+For a decrease use the projection $\pi$ in the adapted
+basis and the change
+\[
+ V\oplus W\longrightarrow V\oplus W,\qquad
+             (v,w)\longmapsto(v,w-\pi v).
+\]
+The first step is the graph of $\pi$. The new orders on
+$V$ are now the smaller ones in the class. At an outside
+slot with $V$ active the whole of $W$ is present by the
+upper bound there. Consequently these operations retain
+every other flag. The displaced coordinates form filtered
+direct sums, so each can be sent to its own sink.
+Lemma~\ref{sr14:cut} applies at each exchange, in copy order
+and then in coordinate order on the displaced rows. In
+particular the changes are fixed over $E$, independent of
+the slot to be evaluated.
+
+At the last step take the sum of the cluster copies for
+each $\sigma$, retaining the first $m_0-1$ cluster coordinates
+as kernel coordinates if there are $m_0$ clusters. Express
+these in bases over $E$ approximating orthonormal bases
+for the symmetric metric at all embeddings before assigning
+unit metrics to the kernel coordinates. Through
+level $U$ the whole direct sum is active. Higher levels meet
+at most one cluster, on which the sum is injective. Hence
+the kernel has just the uniform order $U$ on all its
+coordinates and is split into scalar blocks. This accounts
+for every coordinate, including those whose final orders
+are zero.
+
+\emph{Triangularization.}
+The product of the fixed coordinate changes, splittings and
+permutations is an isomorphism on the entire packet space.
+Its rows $L_i$ therefore form a basis, so any active subset
+is independent. For the resulting common flag $F_j$ and
+the slot level $V_b$, the level in quotient $j$ is
+$(V_b\cap F_j)/(V_b\cap F_{j-1})$.
+Choose the required monomials or scalar unit rows in each
+quotient. For every row of positive order $b$ lift it once
+to $V_b\cap F_j$. At every level $c$ the lifts with $b\ge c$
+project to bases of all successive quotients of $V_c$.
+They therefore form a basis of that level and vanish on
+all blocks after their assigned block. This proves both
+conditions of \cite[Definition~8.1]{ASH9}, including the
+use of a single lift at all levels up to $b$.
+
+\emph{Admissibility.}
+In block $\sigma$ put $\widetilde b=b_\sigma-na/2$.
+This is a nonnegative integer profile by the trace majorant
+and $U\ge0$. In decreasing order of $i=n-j$ the rows have
+orders $\widetilde b+a(n-j)$ exactly as required in
+\cite[Definition~8.3(ii)]{ASH9}. Use the corresponding
+monomials of the integral unimodular flag basis with weights
+$w_v(n/2-j)$. The symmetric power of its inverse is integral
+too. The weights are nonincreasing, have sum zero and vanish
+away from finitely many places. The remaining test on this
+block is \eqref{sg15:stable}, independently of $\widetilde b$.
+Use weight zero and basis $1$ on scalar blocks. Finally the
+orthogonal sum gives the specified quotient metrics and is
+compatible with conjugation, since $L_0$ is real. This proves
+the claim by \cite[Theorem~8.4]{ASH9}. The restriction on
+classes in \cite[Definition~9.13]{ASH9} belongs to one
+construction of presentations and is absent from the
+hypotheses just checked.
+\end{proof}
+
+
+\subsection{An error bound over the fixed field}
+
+Write $q_i^{\rm pkt}$ for packet orders, $f_j$ for final
+scalar orders, and $k$ for the number of packets. Use the
+dispersion $\epsilon_{\rm disp}$ of
+\cite[Definition~9.4]{ASH9}, and put
+\begin{align*}
+ \epsilon_{\rm res}&=\sum_j W(f_j),\\
+ \epsilon_\Gamma&=\sum_i A_\Gamma(q_i^{\rm pkt})
+ -\sum_j A_\Gamma(f_j)
+ -r\sum_\sigma A_\Gamma(b_\sigma)
+ -\frac{NeJ}{2}\bigl(C_P(a)+D_{\rm av}(a)\bigr).
+\end{align*}
+Let $L_\infty$ denote the sum of the integrated log volumes of
+the final leading rows, as in \cite[Section~9.1]{ASH9}.
+With $R_i=R(q_i^{\rm pkt})$, use the original metric term
+\[
+ \epsilon_{\rm met}=\int\operatorname{avg}\log|D_{\rm mult}|\,dR
+  -L_\infty+
+  \sum_{i:R_i>0}R_i\operatorname{avg}\log(\sqrt{k}\|L_i\|).
+\]
+
+\begin{lem}[Normalized remainder]\label{sg15:vanishing}
+For every $\xi>0$ there is a finite presentation as in
+Lemma~\ref{sg15:finite} for which
+\begin{equation}\label{sg15:err}
+ \frac{r\sum_\sigma W(b_\sigma)+\epsilon_{\rm disp}
+ +\epsilon_{\rm res}+\epsilon_\Gamma+\epsilon_{\rm met}}
+      {NeJ}<\xi .
+\end{equation}
+\end{lem}
+\begin{proof}
+We detail the estimates, since cancellation of the large common
+addition must occur before its truncation is removed. Take $J_0$
+clipping rounds and a trace tolerance $\eta$. Denote by
+$\mathcal T$ the parameters through the resulting trace cutoff
+$H$, including the core partition. Use exterior tolerance
+$\varepsilon$ in Lemma~\ref{lo15:cyclo} and then $K$ lowering
+steps per stage. Keep these choices fixed for the estimates
+in $n$.
+
+\emph{Centred target and clipping.}
+At each $g$ the same-line pairing uses equal indices and
+the other pairing uses reversed indices. Applied to
+\eqref{sg15:orders}, a pair of slots $s,z$ has dot product
+\[
+ r b_\sigma(s)b_\sigma(z)\ \pm\ (J/2)a(s)a(z)
+\]
+since $\sum_i(i-n/2)^2=J/2$. For a pair at $g,c_\tau g$
+the plus sign applies precisely when
+$g^{-1}P(u)=(c_\tau g)^{-1}P(v)$, equivalently
+$c_\tau P(u)=P(v)$. The corresponding archimedean coefficient
+is negative. There are $e/2$ unordered edges per embedding,
+each with kernel $1/(2(u+v))$ on the whole square.
+After averaging, their centred contribution is
+$eJD_{\rm av}/2$ per copy. Pairs at the same automorphism
+and the diagonal give $eJC_P/2$ per copy by
+\cite[(2.3) and~(9.11)]{ASH9}. No sign choice depends on
+the order of the global coordinate changes.
+
+During a round each operation preserves the sum of entries
+at every slot. Common offsets at the two slots therefore
+cancel from the change of a dot product. For distinct classes
+and a round from $h$ to $h'=h+\Delta$, an increase has zero
+increment, since its opposite partner still has the outside
+lower order. During a decrease at index distance $x>h$, write
+$y=\min(x,h')$. The increment at one end of a pair is
+$a(s)a(z)(y-h)(h'-y)$. Summing over both ends and over
+the indices gives
+\[
+ 2a(s)a(z)\sum_{j=1}^{\Delta-1}j(\Delta-j)
+ =a(s)a(z)(\Delta^3-\Delta)/3
+\]
+for $\Delta>0$, and zero for an empty round. Pairs within
+a class have no increment. Between different classes at the
+same automorphism the original intervals are distinct, so
+even adjoining intervals have finite pair integrals. The sum
+of the relevant kernel coefficients times $a(s)a(z)$ is
+$O(e)$, independently of all subdivisions, by additivity on
+the fixed marked partition. With $\sum\Delta=n/2$ and
+$\max\Delta\le 1+n/(2J_0)$ the total clipping error is
+$O(Ne n(1+n/(2J_0))^2)$.
+
+\emph{Scalar operations.}
+There are $O(eJ_0 r)$ source or sink lists including the
+initial rows. The number of classes in a cluster is bounded
+using the original marked partition and $F$. By
+Lemma~\ref{gr14:exact}, in its one-prime form, each list
+uses $O_{t}(N)$ elementary operations. Each comparison in
+the matching argument changes a single side on a single
+marked interval. Its opposite side has zero gap, and at any
+one automorphism all the gaps have one weak sign. Hence
+there is no additional cost there. Restoring the trace
+correction costs $O(\eta n^2)$ per copy per list, since
+$d\le n$ in the width $sd$. Its constant uses just the
+fixed field, marked region, orders and partition before
+choosing $\eta$. The cost of each elementary scalar operation
+is $O_{\mathcal T}(\varepsilon n^2)$, uniformly in $K$.
+All intermediate terms cancel, as each output used again
+occurs once with each sign. The final summation costs zero
+since distinct clusters do not interact and a common addition
+preserves every cost. Altogether
+\[
+ \epsilon_\Gamma\ \le\
+ O\bigl(Ne n(1+n/(2J_0))^2\bigr)
+ +O(NeJ_0 r\eta n^2)
+ +O_{\mathcal T}(NeJ_0 r\varepsilon n^2).
+\]
+
+At fixed $n$ take the common truncation limit of the energy
+estimates in Lemma~\ref{lo15:cyclo}. Then
+$W(b_\sigma)\to W(B_\sigma)$, with
+$|W(B_\sigma)|\le e n^2\eta$. The extra kernel orders $U$
+have vanishing energy. In upper limit the remaining dispersion
+and residue are bounded, respectively, by
+\[
+ O_{\mathcal T,\varepsilon,K}(NeJ_0rn),\qquad
+ O_{\mathcal T,\varepsilon}(NeJ_0r K(1+n/K)^2).
+\]
+These limits apply to finitely many packets at each $n$.
+The number of leaves can depend on $X$ as accounted for
+in the null-profile estimate.
+
+\emph{Metrics.}
+For every fixed finite choice including $X$, choose adapted
+bases approaching orthonormality simultaneously at the
+embeddings. Indeed $E$ is dense in $E\otimes_\Q\R$ by
+approximating in a rational basis. Triangular changes in
+the prescribed flag order give Gram--Schmidt orthonormal
+bases in the limit and preserve all flags exactly before
+the limit. At scalar splits the product of the level volumes
+is preserved. For exchanges inside the class this is the
+same two-line calculation in the limiting orthonormal basis.
+Outside the class the whole lower or upper space is present
+when needed, so the active level map is triangular with
+unit determinant or isometric on the sole active part.
+At the final summation the map at a full level has determinant
+of modulus one, and the higher levels embed isometrically.
+By Lemma~\ref{sr14:cut} the product of these volume ratios
+is the ratio of the determinant of a lifted packet basis
+to the product of its leading volumes. At the finite set of
+levels, pieces and embeddings, choose the approximations
+so that the absolute integrated log discrepancy is at most
+one.
+
+The limiting norms at an exchange are at most two, and at
+summation at most $1+\sqrt{m_0}$. Keep all stage norms
+within twice their limiting bounds by the same approximations.
+Parallel sums take the largest norm. Interleaving permutes
+coordinates and the matching splits use logarithmic depth.
+For fixed earlier parameters the norm $\Lambda$ of the entire
+map therefore satisfies $\log\max(1,\Lambda)=O(1+\log Z)$.
+Moreover $k=O(Nn)$ and $\sum_iR_i=O(Nn^2)$ uniformly in
+$X$, since the integral of the dyadic tails is bounded
+by a geometric sum and every elementary operation has
+a bounded packet count. Thus
+\[
+ \epsilon_{\rm met}
+ \le 1+\bigl(\tfrac12\log k+\log\max(1,\Lambda)\bigr)\sum_iR_i
+ =O\bigl(1+Nn^2(1+\log n)\bigr).
+\]
+Here $\log N=2t\log Z$ and $t$ is fixed.
+
+\emph{Choice of finite data.}
+After these metric choices take the upper limit first in
+$X$ and then in even $n$. Since $rn^2/J\le6$, the resulting
+upper bound for the left side of \eqref{sg15:err} is
+\[
+ 6\eta+O(J_0^{-2}+J_0\eta)
+ +O_{\mathcal T}(J_0\varepsilon)
+ +O_{\mathcal T,\varepsilon}(J_0/K).
+\]
+Choose $J_0$ large, then $\eta$ small and the trace parameters
+accordingly, then $\varepsilon$ small, finally $K$ large.
+Make the bound less than $\xi/2$. The two successive upper
+limits give first a finite even $n$, then a finite $X$ and
+the indicated approximations satisfying \eqref{sg15:err}.
+No limit of the packet spaces or of their flags is required.
+\end{proof}
+
+
+\subsection{The signed comparison}
+
+\begin{thm}[Averaged reflection from the filtered volume theorem]
+\label{sg15:rule}
+Use the rational data above. With the filtered volume theorem
+\cite[Theorem~8.4]{ASH9}, the local results
+\cite[(6.3), Lemmas~6.18 and~9.2]{ASH9} and the
+prime-modulus null-profile estimates \cite[Lemma~9.6]{ASH9}
+as external results, stable data satisfy
+\begin{equation}\label{sg15:ineq}
+ \sum_v n_v\bigl(G_v-w_vh(\alpha_v)\bigr)
+ \le \int a(u)h(P(u))\,dR(u)
+       +\tfrac12\bigl(C_P(a)+D_{\rm av}(a)\bigr).
+\end{equation}
+If every marked line is nonrational, then for arbitrary
+nonnegative weights of finite support one may use
+\eqref{sg15:ineq} with $h(\alpha_v)$ on the left replaced by
+$\max\{h(\alpha_v),-B_0(a)/2\}$, using also
+\cite[Lemma~3.2]{ASH9}. In particular, for a constant
+nonrational mark $P$ the reflected coefficient in the
+unrestricted-weight estimate is
+\[
+ D_{\rm av}(a)=
+ \left(1-2\frac{r_1(\Q(P))}{[\Q(P):\Q]}\right)D_+(a).
+\]
+Here $r_1$ counts real embeddings. The result uses a common
+order profile at all automorphisms.
+\end{thm}
+\begin{proof}
+Take stable data first. For a nonempty marked partition apply
+\cite[(8.3)]{ASH9} to the finite presentation of
+Lemma~\ref{sg15:finite}. We record the calculation before
+removing any truncation.
+
+For packet $i$ the energy identity of
+\cite[Section~8.1]{ASH9} rewrites its contribution as
+$A_\Gamma(q_i^{\rm pkt})+D_E R((q_i^{\rm pkt})^2)/2$
+plus its dispersion. At each slot the dimensions of the levels
+determine the multiset of all positive orders, so their
+squared sum can be computed in the final blocks. Each unit
+scalar block then leaves
+\[
+ A_\Gamma(f_j)+D_E R(f_j^2)/2+B(f_j)R(f_j)/e-C(f_j)
+ =W(f_j),
+\]
+since its local volume is scalar contact.
+For a symmetric block $\sigma$ one has
+\[
+ \sum_{i=0}^n q_{\sigma,i}^2=r b_\sigma^2+Ja^2/2,\qquad
+ \Delta_\sigma=R(b_\sigma)/e,\qquad
+ B_{\rm block}=rB(b_\sigma).
+\]
+By Lemmas~\ref{lo15:sym} and~\ref{lo15:common}, its local
+volume equals
+\[
+ eJG_v+JU_v+\frac{J\delta_v}{4}R(a^2)+r C_v(b_\sigma),
+\]
+with $U_v$ the representative correction of
+Section~\ref{lo15:sec}. Since $\sum_v n_v\delta_v=D_E$,
+the centred part of the discriminant cancels exactly. The
+remaining mean contribution, including the block product,
+is $rW(b_\sigma)$.
+
+For completeness, the successive log lengths in the order
+$i=n,\ldots,0$ are
+\[
+ (2i-n)\log\|\lambda\|-\tfrac12\log\binom ni.
+\]
+Indeed orthogonalizing the second vector against the first
+preserves each prefix and gives a second length reciprocal
+to the first, and the symmetric tensor quotient gives the
+binomial norm in \cite[(9.9)]{ASH9}. Each length occurs in
+$q_{\sigma,i}$ levels. The binomial part of $L_\infty$ on
+this block is $R(b_\sigma)G_{\rm sym}$ by symmetry, cancelling
+$e\Delta_\sigma G_{\rm sym}$. The other part has coefficient
+$Ja$ on the first log length in rank two. Pullback by $g^{-1}$
+permutes the embeddings in the average for the common real
+metric. After subtracting $J\sum_v n_v U_v$, this part is
+$eJ\int a(u)h(P(u))\,dR(u)$. With the finite flag weights in
+place of the orders the binomial terms sum to zero and the
+flag contribution per block is $eJ\sum_v n_v w_v h(\alpha_v)$.
+
+Divide by $NeJ$. The result is \eqref{sg15:ineq} with the left
+side of \eqref{sg15:err} added to its right side. The mean,
+contact and discriminant cancellations have all taken place
+for the actual finite $X$. In particular there is no need to
+bound $B(U)$ uniformly in $X$. Lemma~\ref{sg15:vanishing}
+and arbitrariness of $\xi$ give the stable result. When the
+marked partition is empty the stable assertion follows from
+the determinant inequality $h(\alpha)+h(\beta)\ge0$ on
+distinct rational lines. Indeed at most one height is negative,
+and its weight is at most half the total. For the unrestricted
+version with empty partition every charge is nonnegative.
+
+Suppose now that the marks are nonrational and stability
+fails. A nonrational line has no flag mass and receives at
+most $R_0(a)/2$ from the conjugate distributions. Thus the
+excess line $\alpha$ is rational and differs from every mark.
+Let $W_1$ be its flag mass and $W_2$ that of all other flags,
+and put $b=B_0(a)$, $r_0=R_0(a)$,
+$\gamma=W_1-W_2-r_0>0$. We have
+\[
+ C^0-br_0 \le C_{\rm const}(a)-D_+(a)
+             \le C_P(a)+D_{\rm av}(a),
+ \qquad C^0=\sum_{\ell\ {\rm prime}}C_\ell^0(a).
+\]
+For the first inequality apply the stable case to the constant
+coordinate mark $[1:0]$ and the flag $[0:1]$ of total weight
+$r_0$ in the identity metric. The gain is the scalar
+half-contact less $w_v b/2$ by the single column calculation
+in \cite[(3.10)]{ASH9}. The second inequality follows from
+the signs of both kernels. Use \cite[(3.7)]{ASH9} with this
+line $\alpha$. Its determinant term is at most
+$\int a(u)h(P(u))\,dR(u)+r_0h(\alpha)$ by the product
+formula and the determinant bound. Its contact and weight
+terms are $(C^0-br_0-b\gamma)/2$. Writing $S_0=h(\alpha)$,
+the total flag charge in the unrestricted version is at least
+\[
+ W_1\max(S_0,-b/2)-W_2S_0
+ \ \ge\ r_0 S_0-\gamma b/2,
+\]
+since every other rational flag has height at least $-S_0$.
+This proves the estimate. Finally, for one mark the
+conjugation fixes it exactly when the embedding of $\Q(P)$
+is real. Each such embedding has the same number of extensions
+to $F$, proving the formula.
+\end{proof}
+
+\begin{cor}[The two fibre counts]\label{sg15:apply}
+In the rational, single-mark applications of
+Proposition~\ref{sharp8:transfer}, Theorem~\ref{od11:sum},
+Theorem~\ref{integrated:short12:theorem} and
+Theorem~\ref{lg14:main}, the additional averaged input $S$
+follows from Theorem~\ref{sg15:rule}. The other arithmetic
+hypotheses of those results are retained.
+\end{cor}
+\begin{proof}
+Each application sums comparisons of constant nonrational
+marks in a common field with one profile for the list.
+The reciprocal parameters at six and seven are the two
+irrational parameters of Theorem~\ref{sig7:height} in the
+sum case. The nonrationality of the lines and the count of
+twelve real lines among twenty-four are established there
+and in Proposition~\ref{sharp8:transfer}. For the reverse
+fibre at five the eight real lines among twenty-four and
+nonrationality are checked in Section~\ref{integrated:short12:sec}
+for differences and in Theorem~\ref{lg14:main} for the sums
+in its range.
+
+For a list of marks $P_j$ with exactly $t_0$ real lines at
+each embedding, double counting gives
+\[
+ \sum_j\frac{r_1(\Q(P_j))}{[\Q(P_j):\Q]}=t_0.
+\]
+The factor two from the sign change cancels the outer
+factor $1/2$ in \eqref{sg15:ineq}. Thus the amount
+subtracted from the positive-sign sum in bits is
+$t_0D_+(a)/(R_0(a)\log 2)$, with $t_0=12$ or $8$,
+respectively. All finite-place terms and all flag charges
+are unchanged. Only the averaged comparison is used here.
+\end{proof}
+
+The scope of this deduction is relative to the specified
+results of \cite{ASH9} and the M\"obius estimate of
+\cite{dav13} used for the scalar construction. In particular
+the arithmetic estimates and searches for the remaining
+intervals are separate questions. The deduction and its
+external inputs remain subject to independent review.
+
+
+\begin{rem}[Finite checks on exchanges and edge counts]
+\label{sg15:checks}
+The integer calculation in \texttt{sign/check.py} uses
+even symmetric degrees from two through twenty and orders
+from zero through three. It takes every possible start and
+end of a clipping round, including zero width, with independent
+class orders in the two phases for distinct classes. With
+unequal means it checks the aggregate product change in
+$20\,805$ cases comprising $300\,300$ coordinate exchanges.
+It also enumerates $30\,012$ unordered edges in ten permutation
+actions, checking all $149$ entries of the resulting directed
+pair counts against the conjugation formula. The tests concern
+the finite table and the counting conventions. They do not
+verify the analytic estimates.
+\end{rem}

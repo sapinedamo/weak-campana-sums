@@ -1,0 +1,103 @@
+\subsection{A simultaneous upper cut in twenty-six bands}
+\begin{thm}\label{cn15:main}
+Under the assumptions of Theorem~\ref{sv14:corner} and the
+finite checks below, both signs at $(2,4,7)$ require
+$85\le a<128$. For $A+C$ using $S$ the upper bound is $119$.
+\end{thm}
+\begin{proof}
+Put $s=-1,+1$ for the difference and sum respectively,
+$\epsilon=(1+s)/2$, $u=a-c$, and let $g(b)$ be the largest
+real root of $g^3-3g=2\sqrt b$. Put $D=65536$. Use the
+constants of Proposition~\ref{sv14:odd}, profile I for
+the first two cases and II for the reflected sum. Write
+\begin{align*}
+ X(v)&=v+\frac{M+6\log_2(2g(4\cdot 2^v+2\epsilon)/4.5366)}{\rho_r},\\
+ Y(v)&=\frac{V+6\log_2 H_\epsilon(2^{-v})}{\rho_f}.
+\end{align*}
+Then $a<X(u)$ and $a<Y(u)$. The functions $X(v)-v$
+and $-Y(v)$ are increasing. With $3\mid C$ we may decrease
+$M$ by $.55<.35\log_2 3$.
+
+Partition $[128,129.125)$ into nine equal intervals for
+each sign, and $[119,121)$ into eight for the reflected sum.
+For each interval $[T,U)$ choose $i$ so $Y(i/D)<T$ and
+split the reverse inequality at $j/D$. This gives
+\[
+ T-i/D<c<\max(U,X(j/D))-j/D.
+\]
+Indeed, $u<i/D$ by the forward bound. For $u\ge j/D$
+subtract $j/D$ from $U$, and otherwise use $X(u)-u$.
+Round the ends outwards to thousandths $l,b$, repeating the
+upper calculation with a separate $j_3$ for $3\mid C$.
+For $v_0=\lfloor D(T-b)\rfloor/D$ one has in every band
+\[
+ \rho_f(Y(v_0)-T)\le .132356<.189 .
+\]
+The cost at three thus forces $3\nmid A$. The script
+\texttt{bounds.py} checks this with upper enclosures for
+both functions. The file \texttt{cuts.txt} gives the case,
+$T,U,l,b$ in thousandths, $i,j,Dv_0$, the upper cost in
+millionths, $j_3$ and the specialized upper endpoint in
+thousandths for each band.
+
+The lower limits exceed $116$ for the ordinary rows and
+$100$ for the reflected row. Above these thresholds all
+retained entries in Corollary~\ref{sv14:final} have type 1
+and $w=1$, as checked by \texttt{recount.py}. Hence we may
+enumerate $A=x^4$, $C=y^7$ with squarefree bases,
+$(x,6)=(y,14)=1$, $y\equiv-s\bmod4$.
+If $-sy\equiv1\bmod3$ then $3\mid J$ and powerfulness
+requires $x^4\equiv-sy\bmod9$ since $y^7\equiv y\bmod9$ for
+units. Partition $y$ into this set with its three possible
+residues and the unrestricted complement. This partitions
+the work without rejecting any primitive solution.
+
+Use the divided expression for $J/4$ and the test of
+Theorem~\ref{sv14:corner}. The same size bounds hold here.
+The two positive controls recover all $32$ diagonal pairs
+per sign. For the main runs a separate host sieve, with
+a M\"obius count of the fourth-power bases, matches the
+input digests of all $104$ jobs. The device processes the
+positions remaining after the congruence test and the host
+tests all returned pairs exactly.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|r|rr|rr}
+ J&\text{bands}&\text{before}&\text{after}&\text{returned}&\text{powerful}\\\hline
+ A-C&9&237964892702&162136324238&44380&0\\
+ A+C&9&246201808114&168159017648&46440&0\\
+ A+C\text{ with }S&8&92651429386&67000256695&18408&0
+\end{array}
+\]}
+All three intervals are excluded. The supplement under
+\texttt{new15/corner} records the device code, log, separate
+enumeration and verification. Counts measure positions and
+need not count distinct values of $J$.
+\end{proof}
+
+\begin{cor}\label{cn15:list}
+Assume the preceding tests, Proposition~\ref{sv15:project}
+and Theorem~\ref{bt15:cut}. The smaller input has $c\ge81$.
+The three projections satisfy the following bounds. The
+column headed $c_3$ applies when $3\mid C$.
+\[
+\begin{array}{c|rr|rrr}
+ J&c<&c_3<&\text{total}&\text{type 1}&\text{type 2}\\\hline
+ A-C&118.825&118.345&55325&24683&30642\\
+ A+C&118.826&118.346&56789&24538&32251\\
+ A+C\text{ with }S&107.059&106.595&10603&6707&3896
+\end{array}
+\]
+The union of the first two lists has $77318$ values and
+$428$ distinct $w$. Their intersection has $34796$ values.
+\end{cor}
+\begin{proof}
+Use the preceding upper cut for $c$ with $U=128,128,119$
+respectively and $(j,j_3)$ equal to
+$(601339,632767)$, $(601274,632720)$ and $(782606,813031)$.
+The program \texttt{final.py} intersects the three lists with
+these cuts by integer thousandth roots and removes $C<2^{81}$.
+The last list is contained in the second. A type 1 entry
+requires $A=x^4$ with $x$ squarefree. Type 2 leaves higher
+orders possible. Neither type asserts existence of a partner.
+\end{proof}

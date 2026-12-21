@@ -1,0 +1,208 @@
+\section{Dyadic orders ten and eleven on the larger fourth-full input}
+\label{sx15:sec}
+
+\begin{thm}\label{sx15:cut}
+Take the coprime inputs $A>C>0$ of Theorem~\ref{ba14:cut}
+with $A$ fourth-full, $C$ six-full and $J=A\pm C$ powerful.
+Assume the same comparisons and local estimates, allowing the
+profiles and weights below, and the indicated finite checks.
+Then
+\[
+ m=v_2(A)\in\{0,4,5,6,7,8,9\},\qquad n=v_2(C)\in\{0,7\},\qquad
+ mn=0 .
+\]
+This restriction does not use the mixed reflection rule $S$.
+\end{thm}
+\begin{proof}
+It suffices by Theorem~\ref{ba14:cut} to exclude $m=10,11$,
+so $C$ is odd. Write $a=\log_2 A$, $c=\log_2 C$ and
+$u=a-c$. Take $\epsilon=0$ for $A-C$ and $\epsilon=1$ for
+$A+C$. Use $F_\epsilon,L_\epsilon$ from the proof of that
+theorem.
+
+\smallskip\noindent\textit{Narrowing the double interval.}
+Use the forward calculation of Theorem~\ref{ba13:finalm}
+with $L=5$, $H=m/2$ and the following parameters. The final
+two columns give multipliers for absolute weights $H w_i'$ at
+two.
+\[
+\begin{array}{r|rrrrrr}
+m&\alpha&\beta&w_0&w_1&w'_0&w'_1\\\hline
+10&1.122&2.2441&.3621&.2751&.4864&.2034\\
+11&1.1176&2.2353&.3626&.2756&.435&.2121
+\end{array}
+\]
+Both rows have $\beta/2-\alpha=.00005$, so the $221$ interval
+has positive length. The dyadic patterns remain $121,221,211,21$
+and the ternary pairs remain $11,21$. Integrating the same
+affine pieces gives, in the notation of that theorem,
+\[
+\begin{array}{r|rrrr}
+ m&s-1>&T_f<&J'_m>&T_f+ms-J'_m<\\\hline
+ 10&.033123&1.316515&14.20895&-2.56119\\
+ 11&.033479&1.328493&14.86549&-2.16872
+\end{array}
+\]
+Denote the bounds in the first and last numerical columns by
+$\rho_m,V_m$. Thus
+\[
+ \rho_m a+P<V_m+F_\epsilon(u)
+\]
+with the following lower charges in $P$ for odd prime powers
+on $A$. At three the four rows for $B_j$ in the proof of
+Theorem~\ref{ba13:finalm} give $.178,.87,1.92,2.45$ bits
+at orders $4,5,6,\ge7$ respectively. At $p\ge5$ of order
+$e\ge5$ use multipliers $(.40,.30)$ at five and $(.42,.31)$
+from six on. At $p=e=5$ use $(.51,.32)$ with $k=10^6$
+as in Section~\ref{oc13:sec}, since the logarithmic coefficient
+of the measured parameter is then integral. The excess
+rates over $s$ exceed $.07789,.11597,.21258$ respectively,
+each applied to $e\log_2 p$.
+
+We have $a\ge83$ and $F_\epsilon(u)<6.36832$. The available
+budgets for $P$ are therefore less than $1.058$ and $1.421$
+bits respectively. Thus the order at three is at most five,
+as are all other odd orders, and order five at five is impossible.
+An order five at $7,11,13$ costs respectively more than
+$1.09,1.34,1.421$ bits. Two orders five cannot occur together.
+Consequently
+\[
+ A=2^m q x^4,\qquad x\ {\rm odd\ and\ squarefree},\qquad q\mid x,
+ \qquad
+ \begin{array}{c|l}
+ m&q\\\hline
+ 10&1,3\\
+ 11&1,3,7,11
+ \end{array}
+\]
+where the cost of $q=3$ is $.87$. At $q=1$ keep the
+cost $.178$ if $3\mid x$. At $q=7,11$ keep only the
+costs $1.09,1.34$ even when $3\mid x$.
+
+\smallskip\noindent\textit{The sixth-power constraints.}
+Use row I from the proof of Theorem~\ref{integrated:uo12:sum}
+in the orientation of Theorem~\ref{ba13:finalm}. It gives
+\[
+ .18119504c+E<16.250632+L_\epsilon(u).
+\]
+Charge $1.087$ if $3\mid C$. For $p\ge5$ with $p^e\Vert C$,
+charge $.048e\log_2p$ if $e=7$ and $.079e\log_2p$ if $e\ge8$.
+Indeed with multipliers $.4078,.2973$ and derivative fraction
+$1-2/k$ at $k=7,8$, respectively, the gains over the original
+slope exceed $.04808,.07979$. A larger order permits the
+same derivative fraction. Letting $r=k/65536$ below, use the
+reverse bound for $u\le r$ and the forward bound for $u\ge r$,
+as in Theorem~\ref{ba13:cut}. Dropping the two charges gives
+\[
+\begin{array}{rr|rr}
+m&\epsilon&k&a<\\\hline
+10&0&44341&90.69\\
+10&1&63680&92.86\\
+11&0&76436&92.64\\
+11&1&92971&94.49
+\end{array}
+\qquad c<93.1 .
+\]
+For the latter assertion subtract $r$ from each bound for $a$.
+
+\smallskip\noindent\textit{Integer search.}
+Use indices $i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor$.
+In each row for $m,\epsilon,i,q$ and retained charge $P_0$,
+find an integer $l$ with
+\[
+ F_\epsilon(\log_2(1000/l))<\rho_m i/8-V_m+P_0.
+\]
+Discard the row when this holds at $l=1000$.
+The remaining rows have $l\ge244$ and require $1000C>lA$,
+hence $c>80$. The reverse test requires
+\[
+ E<16.250632+L_\epsilon((i+1-j)/8)-.18119504 j/8.
+\]
+Round this upper bound strictly upwards in thousandths.
+For each prime charge on $C$ replace $\log_2p$ by
+$\lfloor128\log_2p\rfloor/128$ and round the charge down
+in thousandths. All comparisons of logarithms and real
+roots used for the grid are made by rational enclosures.
+
+Take $664\le i<760$ and $640\le j\le i$.
+Enumerate $C$ by increasing odd primes below $50000$, with
+arbitrary orders at least six. This suffices since
+$50000^{60}>2^{931}$. Before the cost and ratio tests this
+gives $218203$ values in $[2^{80},2^{95})$ with this prime
+cutoff. For sums only, omit $C=y^6$ with $y$ squarefree,
+$(y,6)=1$, $86\le c<91$ whenever the entire $A$ interval
+lies below $37\cdot2^{85}$. This is covered by job 12
+of Section~\ref{integrated:grid}. Take all odd squarefree
+multiples $x$ of $q$ in the indicated $A$ interval with the
+prescribed condition at three. Test every remaining pair
+satisfying $lA<1000C<1000A$.
+
+For $J<2^{96}$ the host character test of
+Theorem~\ref{ba13:finalm} applies with smaller factor
+below $2^{20}$. After stripping primes through $127$, the
+two lists use $119684$ possible factors, including one.
+Test actual divisibility and the complementary perfect
+power by integer arithmetic. The control on odd integers
+below $5000$ agrees with trial division, recovering all
+$51$ powerful integers. The following counts retain
+nonprimitive pairs through the powerfulness test.
+\[
+\begin{array}{rc|rrr}
+m&J&\text{positions}&\text{powerful}&\text{primitive}\\\hline
+10&A-C&224852387&0&0\\
+10&A+C&424592806&0&0\\
+11&A-C&499045246&0&0\\
+11&A+C&822391929&0&0\\
+\end{array}
+\]
+A separate enumeration via $C=d y^6$ with every positive
+prime order in $d$ between seven and eleven agrees with all
+$1054$ input counts and all $1054$ counts of ordered positions.
+Indeed, reducing each exponent modulo six and taking zero
+or the representative between seven and eleven gives this
+unique decomposition. There are no primitive outputs.
+The files in \texttt{new15/six} record the analytical bounds,
+the input grid, the CPU test and the independent counts.
+This excludes both orders in both signs.
+\end{proof}
+
+\begin{prop}\label{sx15:reflection}
+For $A>C$ and the sum $J=A+C$, assume $n=0$ and the hypotheses
+of Theorem~\ref{hi11:bounds}, including $S$. Allow the reciprocal
+comparison at profile III of Section~\ref{oc13:sec}. Then
+\[
+             a<128,\qquad c<118.18 .
+\]
+\end{prop}
+\begin{proof}
+Even $A$ has $a<96.78$ by the even rows in the proof of
+Theorem~\ref{hi11:bounds}. Suppose $A$ is odd. If $v_3(A)\ge5$
+or some prime $p\ge5$ occurs in $A$ to order at least five,
+use the rows with cut numerators $498811,469490$ of that
+proof. They give $a<122.61$ and $c<115$. Hence it suffices to
+handle $A=x^4$. Since $4\mid J$, we have $C\equiv3\bmod4$.
+
+Use reciprocal profile III of Section~\ref{oc13:sec}, with
+the zero-weight dyadic saving in the proof of
+Theorem~\ref{integrated:uo12:sum}. The local bounds at two,
+three and larger primes use the same orders when $A>C$.
+The real factor is now bounded using
+$(\sqrt{2^u}+\sqrt{1+2^u})^2\le4\cdot 2^u+2$.
+The twelve real lines contributing to $S$ give the deduction
+$12D_+/(R\log 2)>5.404795$ at this profile, by the formula in
+Theorem~\ref{hi11:bounds}. Some prime $p\equiv3\bmod4$ has odd
+order $e\ge7$ in $C$. By Section~\ref{oc13:sec} the cost at
+three is at least $2.26$. At seven of order seven the
+divisible-order rate is at least $.19052$, and any odd order
+from nine on at $p\ge5$ has rate at least $.10435$.
+Thus the smallest required deduction is at least
+$.04864\cdot7\log_2 11>1.177867$.
+The two inequalities become
+\[
+ .17982055c<14.170557+L_1(u),\qquad
+ .036509a<2.12610+F_1(u).
+\]
+Intersection at $u=643627/65536$ gives the stated bounds.
+The script \texttt{reflect.py} in \texttt{new15/six} checks
+all three cuts and the reflection integral.
+\end{proof}

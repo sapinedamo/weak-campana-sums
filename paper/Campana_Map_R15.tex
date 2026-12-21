@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[paperwidth=152mm,paperheight=220mm,left=4mm,right=4mm,top=6mm,bottom=4mm,noheadfoot]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,
+ urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en}]{hyperref}
+\hypersetup{pdfauthor={Santiago Pineda Montoya},
+pdftitle={Campana signatures. Revision 15}}
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}
+\centering
+\definecolor{cydeep}{RGB}{0,51,119}
+\definecolor{asbright}{RGB}{32,111,177}
+\definecolor{relative}{RGB}{110,65,154}
+\definecolor{amberh}{RGB}{249,212,129}
+\definecolor{slateq}{RGB}{225,231,240}
+\begin{tikzpicture}[x=.99cm,y=.86cm,font=\sffamily\small,
+  rseventile/.style={rounded corners=2.2pt,minimum width=8.8mm,minimum height=7.56mm,
+  text=white,font=\sffamily\bfseries,inner sep=0pt},
+  rsevenlegend/.style={rounded corners=1.6pt,minimum width=4.9mm,minimum height=4.3mm,
+  text=white,font=\sffamily\scriptsize\bfseries,inner sep=0pt}]
+\path[use as bounding box] (-1.1,-10.31) rectangle (12.73,2.24);
+\node[anchor=west,font=\sffamily\bfseries\large,text=cydeep,inner sep=0pt] at (-1,1.90) {Campana signatures $(2,k,\ell)$};
+\node[anchor=east,text=cydeep,font=\sffamily\footnotesize,inner sep=0pt] at (12.48,1.90) {R15\quad / \quad $k\le\ell$};
+\draw[cydeep!35] (-1,1.45)--(12.48,1.45);
+\node[text=cydeep] at (-.82,.91) {$k\,\backslash\,\ell$};
+\foreach \j in {3,...,15}{\node[text=cydeep] at (\j-3,.91) {\j};}
+\foreach \i in {3,...,10}{\node[text=cydeep,font=\sffamily\bfseries] at (-.82,3-\i) {\i};}
+\node[rseventile,fill=urlgreen] at (0,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (1,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (2,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (3,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (4,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (5,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (6,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (7,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (8,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (9,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (10,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (11,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (12,0) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (1,-1) {$\checkmark$};
+\node[rseventile,fill=urlgreen] at (2,-1) {$\checkmark$};
+\node[rseventile,fill=amberh,text=cydeep] at (3,-1) {H};
+\node[rseventile,fill=amberh,text=cydeep] at (4,-1) {H};
+\node[rseventile,fill=asbright] at (5,-1) {$\bigstar$};
+\node[rseventile,fill=asbright] at (6,-1) {$\times$};
+\node[rseventile,fill=asbright] at (7,-1) {$\times$};
+\node[rseventile,fill=asbright] at (8,-1) {$\times$};
+\node[rseventile,fill=asbright] at (9,-1) {$\times$};
+\node[rseventile,fill=asbright] at (10,-1) {$\times$};
+\node[rseventile,fill=asbright] at (11,-1) {$\times$};
+\node[rseventile,fill=asbright] at (12,-1) {$\times$};
+\node[rseventile,fill=amberh,text=cydeep] at (2,-2) {H};
+\node[rseventile,fill=relative] at (3,-2) {$\bigstar$};
+\node[rseventile,fill=relative] at (4,-2) {$\times$};
+\node[rseventile,fill=asbright] at (5,-2) {$\bigstar$};
+\node[rseventile,fill=asbright] at (6,-2) {$\times$};
+\node[rseventile,fill=asbright] at (7,-2) {$\times$};
+\node[rseventile,fill=asbright] at (8,-2) {$\times$};
+\node[rseventile,fill=asbright] at (9,-2) {$\times$};
+\node[rseventile,fill=asbright] at (10,-2) {$\times$};
+\node[rseventile,fill=asbright] at (11,-2) {$\times$};
+\node[rseventile,fill=asbright] at (12,-2) {$\times$};
+\node[rseventile,fill=asbright] at (3,-3) {$\bigstar$};
+\node[rseventile,fill=asbright] at (4,-3) {$\times$};
+\node[rseventile,fill=asbright] at (5,-3) {$\times$};
+\node[rseventile,fill=asbright] at (6,-3) {$\times$};
+\node[rseventile,fill=asbright] at (7,-3) {$\times$};
+\node[rseventile,fill=cydeep] at (8,-3) {$\bigstar$};
+\node[rseventile,fill=cydeep] at (9,-3) {$\times$};
+\node[rseventile,fill=cydeep] at (10,-3) {$\times$};
+\node[rseventile,fill=cydeep] at (11,-3) {$\times$};
+\node[rseventile,fill=cydeep] at (12,-3) {$\times$};
+\node[rseventile,fill=cydeep] at (4,-4) {$\bigstar$};
+\node[rseventile,fill=cydeep] at (5,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (6,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (7,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (8,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (9,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (10,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (11,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (12,-4) {$\times$};
+\node[rseventile,fill=cydeep] at (5,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (6,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (7,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (8,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (9,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (10,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (11,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (12,-5) {$\times$};
+\node[rseventile,fill=cydeep] at (6,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (7,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (8,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (9,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (10,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (11,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (12,-6) {$\times$};
+\node[rseventile,fill=cydeep] at (7,-7) {$\times$};
+\node[rseventile,fill=cydeep] at (8,-7) {$\times$};
+\node[rseventile,fill=cydeep] at (9,-7) {$\times$};
+\node[rseventile,fill=cydeep] at (10,-7) {$\times$};
+\node[rseventile,fill=cydeep] at (11,-7) {$\times$};
+\node[rseventile,fill=cydeep] at (12,-7) {$\times$};
+\begin{scope}[font=\sffamily\footnotesize]
+\node[anchor=west,align=left,text=cydeep] at (-.23,-6.10) {$\bigstar$\enspace First exclusion for\\each comparison.\\[5pt]Raising the orders\\preserves exclusion.};
+\draw[cydeep!35] (-1,-7.71)--(12.48,-7.71);
+\node[rsevenlegend,fill=cydeep] at (-0.74,-8.27) {$\times$};
+\node[anchor=west,text=cydeep] at (-0.40,-8.27) {Cyclic exclusion};
+\node[rsevenlegend,fill=asbright] at (-0.74,-9.05) {$\times$};
+\node[anchor=west,text=cydeep] at (-0.40,-9.05) {Rational exclusion};
+\node[rsevenlegend,fill=relative] at (-0.74,-9.83) {$\times$};
+\node[anchor=west,text=cydeep] at (-0.40,-9.83) {Relative exclusion};
+\node[rsevenlegend,fill=urlgreen] at (5.88,-8.27) {$\checkmark$};
+\node[anchor=west,text=cydeep] at (6.21,-8.27) {Known example};
+\node[rsevenlegend,fill=amberh,text=cydeep] at (5.88,-9.05) {H};
+\node[anchor=west,text=cydeep] at (6.21,-9.05) {Global height bound};
+\node[rsevenlegend,fill=amberh,text=cydeep] at (5.88,-9.83) {$\ast$};
+\node[anchor=west,text=cydeep] at (6.21,-9.83) {Bounds for $A>C$};
+\end{scope}
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{13.38cm}
+\sffamily\small\color{black!85}
+Blue and violet exclusions use the stated comparisons. Green records at least one example. Inputs equal to $1$ are allowed.
+
+\end{minipage}
+\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,text=cydeep]
+\path[use as bounding box] (0,0) rectangle (13.45,4.15);
+\node[anchor=west,font=\sffamily\small\bfseries,inner sep=0pt] at (.04,3.84) {Three open signatures};
+\node[anchor=east,inner sep=0pt] at (13.37,3.84) {$h=\log_2\max(A,C)$};
+\draw[cydeep!40] (0,3.49)--(13.4,3.49);
+\fill[cydeep!5] (0,1.02) rectangle (13.4,1.79);
+\node[font=\sffamily\bfseries\footnotesize] at (0.87,3.15) {Signature};
+\node[font=\sffamily\bfseries\footnotesize] at (3.15,3.15) {Direct cut};
+\node[font=\sffamily\bfseries\footnotesize] at (5.97,3.15) {Gain};
+\node[font=\sffamily\bfseries\footnotesize] at (9.03,3.15) {Sum};
+\node[font=\sffamily\bfseries\footnotesize] at (11.87,3.15) {Difference};
+\draw[cydeep!20] (0,2.79)--(13.4,2.79);
+\draw[cydeep!20] (7.61,3.46)--(7.61,.22);
+\draw[cydeep!40] (0,.20)--(13.4,.20);
+
+\node at (.87,2.25) {$(2,4,6)$};
+\node at (3.15,2.25) {\textcolor{cydeep!75}{82}\enspace$\longrightarrow$\enspace\textcolor{citeblue}{\textbf{83}}};
+\fill[cydeep!13,rounded corners=1.5pt] (4.56,2.16) rectangle (6.17,2.34);
+\fill[asbright,rounded corners=1.5pt] (4.56,2.16) rectangle (5.097,2.34);
+\node[anchor=west,inner sep=0pt,text=citeblue,font=\sffamily\bfseries\footnotesize] at (6.38,2.25) {+1};
+\node at (9.03,2.25) {$h<141.22^{*}$};
+\node at (11.87,2.25) {$h<144.35^{*}$};
+\node at (.87,1.41) {$(2,4,7)$};
+\node at (3.15,1.41) {\textcolor{cydeep!75}{82}\enspace$\longrightarrow$\enspace\textcolor{citeblue}{\textbf{85}}};
+\fill[cydeep!13,rounded corners=1.5pt] (4.56,1.32) rectangle (6.17,1.50);
+\fill[asbright,rounded corners=1.5pt] (4.56,1.32) rectangle (6.17,1.50);
+\node[anchor=west,inner sep=0pt,text=citeblue,font=\sffamily\bfseries\footnotesize] at (6.38,1.41) {+3};
+\node at (9.03,1.41) {$h<128$};
+\node at (11.87,1.41) {$h<128$};
+\node at (.87,0.57) {$(2,5,5)$};
+\node at (3.15,0.57) {\textcolor{cydeep!75}{86}\enspace$\longrightarrow$\enspace\textcolor{citeblue}{\textbf{87}}};
+\fill[cydeep!13,rounded corners=1.5pt] (4.56,0.48) rectangle (6.17,0.66);
+\fill[asbright,rounded corners=1.5pt] (4.56,0.48) rectangle (5.097,0.66);
+\node[anchor=west,inner sep=0pt,text=citeblue,font=\sffamily\bfseries\footnotesize] at (6.38,0.57) {+1};
+\node at (9.03,0.57) {$h<149.296$};
+\node at (11.87,0.57) {$h<149.296$};
+\end{tikzpicture}
+
+\par\smallskip
+\begin{minipage}{13.38cm}\sffamily\footnotesize\color{black!85}
+Arrows track the direct searches from R10 to R11, still in force in R15.
+Both upper bounds use the stated comparisons and local hypotheses without $S$.
+\par\smallskip
+$^{*}$ For $(2,4,6)$ with $C>A$, the sum has $h<115.290$ and the difference has $h<109.50$. At $(2,4,7)$ only $A>C$ with both inputs odd remains.
+\par\smallskip
+Page 2 gives the bounds by sign and order. Page 3 compares the intervals on a common scale and tracks the smaller inputs at seven.
+\end{minipage}\par\medskip
+{\sffamily\scriptsize\color{cydeep} S. Pineda Montoya \enspace $\cdot$ \enspace 21 December 2026 \enspace $\cdot$ \enspace Private draft \enspace $\cdot$ \enspace 1 / 3}
+\clearpage\thispagestyle{empty}
+\begin{minipage}{13.5cm}
+\sffamily\color{cydeep}\raggedright
+{\bfseries\large Remaining height intervals}\hfill{\footnotesize R15\quad / \quad 2 of 3}
+\par\smallskip\hrule\medskip
+\small\color{black!85}
+$A$ is $k$-full and $C$ is $\ell$-full. They are coprime and
+their sum or positive difference $J$ is powerful. In a sum
+the larger input comes first. For $k=\ell$ take $A>C$.
+\par\medskip
+$m=v_2(A)$,\quad $n=v_2(C)$,\quad $r=\#\{p:v_p(AC)\ge6\}$,\quad $h=\log_2\max(A,C)$.
+\par\medskip
+{\bfseries\color{cydeep}Necessary bounds in bits}
+\par\smallskip
+\begingroup\footnotesize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\textbf{Signature}&\textbf{Case}&\textbf{Without $S$}&\textbf{With $S$}\\
+\midrule
+$(2,4,6)$&$C-A,\ m=0$&$[86,109.50)$&$=$\\
+&$C+A,\ m=0$&$[86,115.290)$&$\varnothing$\\
+&$C+A,\ m=5$&$[86,98.125)$&$\varnothing$\\
+&$A+C,\ n=0$&$[83,141.22)$&$[83,128)$\\
+&$A-C,\ n=0$&$[83,144.35)$&$=$\\
+&$A+C,\ n=7$&$[83,121.65)$&$[83,109.12)$\\
+&$A-C,\ n=7$&$[83,121.54)$&$=$\\\midrule
+$(2,4,7)$&$A+C$&$[85,128)$&$[85,119)$\\
+&$A-C$&$[85,128)$&$=$\\\midrule
+$(2,5,5)$&$A-C,\ r=1$&$[90,106)$&$\varnothing$\\
+&$A-C,\ r=2$&$[90,105)$&$\varnothing$\\
+&$A-C,\ r=3$&$[90,103)$&$\varnothing$\\
+&$A-C,\ r=4$&$\varnothing$&$\varnothing$\\
+&Other cases, including sums&$[87,149.296)$&$[87,149.223)$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\par\smallskip
+\footnotesize $=$ repeats the previous column and $\varnothing$ means
+excluded under the hypotheses of that column. Rows indexed by
+$r$ require $A\le6C$. The last row covers every sum and the
+differences with $A>6C$.
+\par\bigskip
+{\small\bfseries\color{cydeep}What changed since R14}
+\par\medskip
+\textbf{\color{cydeep}Rule $S$.} A fixed auxiliary prime and a common filtration
+give the averaged comparison for rational flags with one real metric.
+The proof uses the cited volume, local and cancellation estimates.
+It gives one global inequality. Independent review remains open.
+\par\medskip
+\textbf{\color{cydeep}Four and six.} For $A>C$ the bound $m\le11$ falls to $m\le9$,
+with $n\in\{0,7\}$ and $mn=0$. For $n=0$ the sum with $S$ now
+requires $h<128$. For $C>A$ the input $C$ is odd.
+\par\medskip
+\textbf{\color{cydeep}Four and seven.} The upper bound falls from $129.125$ to $128$
+bits and from $121$ to $119$ for the sum with $S$. Both inputs are
+odd with $4\mid J$. The lower cut $C\ge2^{81}$ concerns the smaller input.
+\par\medskip
+\textbf{\color{cydeep}Five and five.} The short difference with $r=4$ is excluded
+without $S$. At $h\ge144.06$ the output is an odd square.
+For $5\mid J$ the bound improves to $h<148.389$.
+\par\medskip
+\textbf{\color{cydeep}Next check.} The first remaining band
+$2^{81}\le C<2^{82}$ contains $685$ distinct inputs at seven.
+Of these, $553$ occur under both signs. The two lists require
+separate tests of the fourth-full partner.
+\par\bigskip\color{cydeep}\hrule\smallskip
+\scriptsize Private research draft \hfill 21 December 2026
+\end{minipage}
+\clearpage\thispagestyle{empty}
+\definecolor{inkeleven}{RGB}{0,46,101}
+\definecolor{goldel}{RGB}{207,137,24}
+\definecolor{paleel}{RGB}{202,218,236}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,text=inkeleven]
+\node[anchor=west,inner sep=0pt,font=\sffamily\small\bfseries] at (0,12.10) {Remaining intervals in R15};
+\node[anchor=east,inner sep=0pt] at (13.34,12.10) {$h=\log_2\max(A,C)$};
+\draw[inkeleven!40](0,11.75)--(13.34,11.75);
+\foreach \t in {80,90,100,110,120,130,140,150}{
+ \pgfmathsetmacro\xx{4.24+(\t-80)*.103}
+ \draw[inkeleven!13](\xx,1.72)--(\xx,11.10);
+ \node at (\xx,11.38) {\t};}
+\node[anchor=west,inner sep=0pt] at (0,11.38) {Inputs and sign};
+\node[anchor=east,inner sep=0pt] at (13.34,11.38) {Limit};
+\foreach \y/\desc/\start/\now/\signed in {
+10.70/{(4,6)\ \ C-A,\ m=0}/86/109.50/0,
+10.02/{(4,6)\ \ C+A,\ m=0}/86/115.290/1,
+9.34/{(4,6)\ \ C+A,\ m=5}/86/98.125/1,
+8.66/{(4,6)\ \ A+C,\ n=0}/83/141.22/128,
+7.98/{(4,6)\ \ A-C,\ n=0}/83/144.35/0,
+7.30/{(4,6)\ \ A+C,\ n=7}/83/121.65/109.12,
+6.62/{(4,6)\ \ A-C,\ n=7}/83/121.54/0,
+5.78/{(4,7)\ \ A+C}/85/128/119,
+5.10/{(4,7)\ \ A-C}/85/128/0,
+4.26/{(5,5)\ \ A-C,\ r=1}/90/106/1,
+3.58/{(5,5)\ \ A-C,\ r=2}/90/105/1,
+2.90/{(5,5)\ \ A-C,\ r=3}/90/103/1,
+2.22/{(5,5)\ \ \text{other cases}}/87/149.296/149.223}{
+ \pgfmathsetmacro\lx{4.24+(\start-80)*.103}
+ \pgfmathsetmacro\rx{4.24+(\now-80)*.103}
+ \node[anchor=west,inner sep=0pt] at (0,\y) {$\desc$};
+ \fill[paleel](\lx,\y-.104) rectangle (\rx,\y+.104);
+ \ifdim\signed pt=0pt \let\mx\rx
+ \else\ifdim\signed pt=1pt \let\mx\lx
+ \else\pgfmathsetmacro\mx{4.24+(\signed-80)*.103}
+ \node[anchor=south,inner sep=1pt,font=\sffamily\tiny] at (\mx,\y+.10) {\signed};
+ \fi\fi
+ \fill[goldel!85](\lx,\y-.104) rectangle (\mx,\y+.104);
+ \draw[inkeleven,line width=.7pt](\rx,\y-.155)--(\rx,\y+.155);
+ \fill[inkeleven](\lx,\y) circle (1.15pt);
+ \node[anchor=east,font=\sffamily\footnotesize\bfseries,inner sep=0pt] at (13.34,\y) {\now};}
+\draw[inkeleven!40](0,1.58)--(13.4,1.58);
+\fill[goldel!85](0,1.02) rectangle ++(.4,.18);
+\node[anchor=west,inner sep=0pt] at (.55,1.11) {Remains with $S$};
+\fill[paleel](6.5,1.02) rectangle ++(.4,.18);
+\node[anchor=west,inner sep=0pt] at (7.05,1.11) {Removed by $S$};
+\fill[inkeleven](.18,.57) circle (1.15pt);
+\node[anchor=west,inner sep=0pt] at (.55,.57) {Lower endpoint included};
+\draw[inkeleven,line width=.7pt](6.70,.45)--(6.70,.69);
+\node[anchor=west,inner sep=0pt] at (7.05,.57) {Upper endpoint excluded};
+\end{tikzpicture}
+
+\par\bigskip
+\begin{minipage}{13.4cm}
+\sffamily\footnotesize\color{black!85}
+The bars give intervals before the finer arithmetic restrictions.
+The three rows with $r$ concern $A-C$ with $A\le6C$. The fourth
+such row in R14 is now excluded in both columns.
+\par\bigskip
+{\color{cydeep}\bfseries\small Smaller inputs at $(2,4,7)$}\hfill{\color{cydeep}R15\quad / \quad 3 of 3}
+\par\smallskip\color{cydeep}\hrule\medskip\color{black!85}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Case & R14 & R15 & Forced $A=x^4$ & Other\\\midrule
+$A-C$ & $75\,985$ & $55\,325$ & $24\,683$ & $30\,642$\\
+$A+C$ & $76\,346$ & $56\,789$ & $24\,538$ & $32\,251$\\
+$A+C$ with $S$ & $15\,835$ & $10\,603$ & $6\,707$ & $3\,896$\\
+\midrule
+Union of both signs & $103\,728$ & $77\,318$ & \multicolumn{2}{r@{}}{$34\,796$ shared}\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+The last two columns partition each R15 list. The sum with $S$ is
+a subset of the ordinary sum. The $77\,318$ remaining values of $C$
+use $428$ distinct multipliers $w$ in $C=wy^7$. Every surviving
+entry still needs a fourth-full partner.
+\par\medskip
+\textbf{\color{cydeep}The two height scales.} The bars use $h=\log_2 A$ for this signature.
+The smaller input satisfies $81\le\log_2 C<118.825$ for the difference,
+$<118.826$ for the sum and $<107.059$ for the sum with $S$.
+\end{minipage}
+\end{document}

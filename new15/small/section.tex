@@ -1,0 +1,257 @@
+\section{Counting the higher orders in a short difference}
+\label{sf15:section}
+
+Use the notation of Theorem~\ref{sf14:main}. Thus $A>C$ are
+coprime five-full integers, $J=A-C$ is powerful, $A\le6C$,
+$h=\log_2 A$ and $r$ counts the primes of order at least six
+in $AC$. This section uses the unsigned hypotheses and finite
+checks of Corollary~\ref{sf14:bands}. The mixed reflection rule
+is not used.
+
+\begin{thm}\label{sf15:four}
+With the additional finite check below, the complete list of
+remaining height intervals is
+\[
+\begin{array}{c|ccc}
+ r&1&2&3\\ \hline
+ h&[90,106)&[90,105)&[90,103).
+\end{array}
+\]
+Both entries are odd. If $5\nmid AC$, the class of $A/C$
+modulo $25$ avoids $6,11,12,16,21,23,24$. It also avoids $1$
+when $A\ge3\cdot2^{104}$.
+\end{thm}
+
+\begin{proof}
+First consider the residue restriction. Extend
+Corollary~\ref{sh11:mod} to the full interval by using
+$B=13.466$ as in Section~\ref{integrated:short12:sec}.
+Indeed, for $A/C\equiv24,23,12\bmod25$ the reverse calculation
+of Theorem~\ref{fu11:main} again gives $d_5=6$. Since $5\nmid AC$,
+this preserves all corrections $D$ on the numerator. Thus
+\[
+ .126446215\log_2(AC)+D(A)+D(C)
+ <27.114362-4\cdot.416524523\log_2 5<23.246 .
+\]
+In particular $h<94$. Choose a non-fifth power as the first input
+in job 1 of Section~\ref{integrated:short12:sec}. The individual
+lower scores are below $23.246$, so even the addition of $.30$
+on the second list keeps both scores below $24.437$. This job
+excludes the pair. The remaining assertions about residues follow
+from Theorem~\ref{sf14:main}.
+
+By Corollary~\ref{sf14:bands} it remains to exclude $r=4$ for
+$90\le h<100$. We strengthen the local corrections before forming
+the lists. For odd $u$ put
+\[
+ D'(u)=\sum_{p^e\Vert u} d'(p,e)e\log_2 p,\quad
+\begin{array}{c|rrrrrr}
+ p\nmid e,\quad e&5&6&7&8&9&\ge10\\ \hline
+ 10^5d'(p,e)&0&2254&3600&4468&5060&5483 .
+\end{array}
+\]
+When $p\mid e$ take $10^5d'(p,e)=7274$, including $p=e=5$.
+By Proposition~\ref{r8:propagate} and Lemma~\ref{bud9:five}
+the four measured contacts of depth $e$ are on simple
+unramified branches. If $p\mid e$ the logarithmic coefficients
+are integral, by factoring off $p^e$ and using the integrality
+of $p\mathcal L(p)$. Use the derivative fraction $1-1/10^5$
+in this case and $1-1/\min(e,10)$ otherwise. The charges follow
+from the slope identity of Theorem~\ref{sf14:main}, with the
+same finite logarithm series. The full loss on the other twenty
+rows at five is retained.
+
+For $t=A/C$ the score $.12644\log_2(AC)+D'(A)+D'(C)$
+is strictly below the last row whenever the indicated upper
+bound holds.
+\[
+ \begin{array}{c|rrrr}
+ t\le &6&5.82&2.5&1.1\\\hline
+ B&13.466&13.42926&12.751&12.072\\
+ \text{cutoff}&27.11437&27.07763&26.39937&25.72037
+ \end{array}
+\]
+Indeed the last three columns have $R_*\le1,1/4,1/256$,
+respectively. Apply Section~\ref{integrated:short12:sec}
+and Proposition~\ref{dg9:arch}, replacing $13.466$ by $B$.
+
+In \texttt{four.cpp} form five lists of odd five-full integers
+$u$ in $(2^{90}/6,2^{100})$, indexed by the number $n$ of
+higher orders. Use the prime recursion and lower logarithms of
+Corollary~\ref{sf14:bands}, with $H=90$, $K=4$ and $D'$.
+In particular a partial correction plus $.12644\cdot177$ must
+be below $27.11437$. For a completed entry require room for
+the partner's lower logarithm and $4-n$ more corrections.
+Use the $4-n$ cheapest lower prices among the first sixteen odd
+primes, omitting divisors of $u$ among the first eleven. The
+prices are $.03599\cdot7\log_2 3$ at three and
+$.02254\cdot6\log_2 p$ elsewhere, rounded down. There are
+at least five available prices, with every omitted larger
+prime at least as expensive as the fourth cheapest.
+
+Write $F(u)$ for the integer lower approximation to
+$64\log_2 u$ obtained by six binary squarings with $32$
+fractional bits rounded down. It is nondecreasing, since each
+binary choice separates two ordered intervals and the
+normalized square is nondecreasing within each. For $A$ in list
+$n$, $A\ge2^{90}$, search list $4-n$ by equal residue modulo
+four, compatible divisibility at $3,5,7,11$, and levels
+$\lfloor F(u)/16\rfloor$ from that of $\lfloor A/6\rfloor$
+through that of $A$. Each group is ordered by individual lower
+score, with denominator $64\cdot10^5$. Stop at the first
+combined score reaching $27.11437$. Apply $A/6<C<A$, the
+remaining cutoffs, and the common-divisor test through $131$.
+Before the power test reject order one at three in $J$ and
+orders other than zero or two at five.
+
+For clarity, $4\mid J$ reduces the power test to an odd number
+below $2^{98}$. Strip the odd primes through $127$, rejecting
+any order one. A powerful remainder $z=X^2Y^3$ has
+$\min(X,Y)^5\le z$. There are $90557$ possible small factors
+$u$ with $u^5<2^{98}$ and no prime divisor through $127$.
+Index $Y$ by square classes at the first $21$ odd primes and
+$X^2$ by cube classes at the first $12$ primes congruent to
+one modulo three. In each matching class test divisibility
+by $Y^3$ or $X^2$ and take the corresponding exact square or
+cube root of the quotient. These two searches are exhaustive.
+
+The implementation packs both class indices for units into
+one word. For a group of primes with product $m\le12317$
+use $(l+(2^{50}\bmod m)j)\bmod m$ for $z=l+2^{50}j$,
+$0\le l<2^{50}$. Here $j<2^{48}$, so the reduction fits in
+$64$ bits. A zero residue at any prime invokes the separate
+division and class tests. All products in the input recursion
+are below $2^{100}2^{22}$.
+\[
+\begin{array}{c|r|r|r|r}
+ n&\text{list size}&\text{power tests}&\text{powerful}&
+ \text{coprime powerful}\\\hline
+ 0&333794&209061594&0&0\\
+ 1&757112&921205748&1&0\\
+ 2&592015&1389547322&1&0\\
+ 3&218398&922661419&0&0\\
+ 4&36052&212423250&0&0\\
+\end{array}
+\]
+The last column uses the Euclidean algorithm on each pair
+with a powerful difference. The 3654899333 tests leave no primitive solution
+in the indicated splits.
+\end{proof}
+
+\subsection{Ratio bounds and the top interval}
+
+For the following refinement assume the same unsigned rational
+comparison and local rules also for the profile
+\[
+ (L,a,b)=(2.99999,1.1785,2.7701).
+\]
+This extra choice is
+independent of the exclusion in Theorem~\ref{sf15:four}.
+
+\begin{cor}\label{sf15:ratio}
+The following strict upper bounds hold for $h$ whenever
+$A/C\le t$. In each column one may also use
+Theorem~\ref{sf15:four}.
+\[
+\begin{array}{c|rrr}
+ t&r=1&r=2&r=3\\\hline
+ 1.5&101.342&99.858&98.293\\
+ 2&102.444&100.960&99.396\\
+ 3&104.090&102.605&101.041\\
+ 4&105.320&103.836&102.272\\
+ 4.5&105.839&104.354&102.790\\
+ 5&106&104.825&103
+\end{array}
+\]
+When $h\ge105$ the two inputs, in some order, are
+$p^{e-5}x^5,y^5$ for odd squarefree $x,y$ with $p\mid x$ and
+$p\nmid y$. The table gives necessary alternatives from the new
+upper estimate. In the first column of primes take every odd
+prime in the interval.
+\[
+\begin{array}{c|ccc|r}
+ h\ge &e=6&e=7&e=8&\#(p,e)\\\hline
+ 105&[3,79]&3,5&3,5&25\\
+ 105.5&[3,41]&3,5&3&15\\
+ 105.585&[3,37]&3,5&3&14\\
+ 105.75&[5,29]&3,5&3&11\\
+ 105.9&[5,23]&3,5&3&10\\
+ 105.99&[5,19]&3,5&3&9
+\end{array}
+\]
+For $h\ge105.585$ and $p\ne5$, in either fixed orientation
+at most three residue classes of $A/C$ modulo $25$ remain.
+\end{cor}
+
+\begin{proof}
+Use Lemma~\ref{dg9:scalar} with the new endpoints,
+$R=1-1/L+1/a-1/b$, $\lambda=(1/a-1/b)/R$ and
+$Q_2=(1/2+1/(2a)-1/b-1/L)/R$. The dyadic patterns are unchanged
+since $1<a<b/2<L/2<1.5$. Lemma~\ref{ff10:local} gives the
+dyadic cost $24(\lambda-Q_2)-10$. Including the full cost at
+five gives
+\[
+ 24(1+\Phi/\log 2)+24(\lambda-Q_2)-10
+       +10\lambda\log_2 5<13.797008.
+\]
+Put $s=.127236571$. The weights and lower increments $\rho_k$
+below have been multiplied by $10^6$.
+\[
+\begin{array}{c|rrr}
+ k&10^6w_0&10^6w_1&10^6\rho_k\\\hline
+ 5&553859&465738&0\\
+ 6&557374&468694&22422\\
+ 7&559482&470467&35874\\
+ 8&560847&471614&44577\\
+ 9&561780&472399&50532\\
+ 10&562447&472959&54786\\
+ 11&562940&473374&57930\\
+ 100000&565280&475342&72863
+\end{array}
+\]
+For each row, $2\sum_{i=0}^1G(w_i,i(\log2)/2,1-1/k)>1+s+\rho_k$,
+by the rational intervals of Lemma~\ref{dg9:scalar}. These
+local weights may be chosen separately at each prime on the
+same profile. Take $k=100000$ when $p\mid e$ and
+$k=\min(e,11)$ otherwise. Thus, with $c(p,e)=\rho_k e\log_2 p$,
+the reverse comparison gives
+\[
+ s\log_2(AC)+\sum_{p^e\Vert AC} c(p,e)<13.797008+B.
+\]
+
+Use $Q_0+wP_{\rm pol}$ of Section~\ref{integrated:short12:sec}
+with $0\le2^{16}w\le u$, where
+$u=\lceil2^{16}(t-1)^2/(4t)\rceil$. The real calculation uses
+$n=8192$, $G=64$, $M=40$ and the outward integer recurrence of
+Section~\ref{lg13:section}. Here $B$ exceeds
+$D_{\rm real}/(512Gn)-28+12000/(693(2n-1))$.
+\[
+\begin{array}{c|r|r|r}
+ t&u&D_{\rm real}&B\\\hline
+ 1.5&2731&10798753812&12.229550\\
+ 2&8192&10859869296&12.457223\\
+ 3&21846&10952306868&12.801580\\
+ 4&36864&11022186475&13.061902\\
+ 4.5&44601&11051797705&13.172212\\
+ 5&52429&11078753375&13.272630\\
+ 6&68267&11126436115&13.450262
+\end{array}
+\]
+The three cheapest higher orders are $(5,6),(7,6),(3,7)$.
+Indeed the general lower bound $.022422\cdot6\log_2 p$
+increases with $p$, and at three order six incurs the larger
+rate for $p\mid e$. Compare the first $r$ costs with
+$13.797008+B-s(2h-\log_2 t)$ to obtain the height bounds.
+
+For $h\ge105$ there is just one higher order, indivisible by
+five by the fifth-power exclusion. Use $t=6$. The available
+cost is below $.856492$, less than the lower bounds for
+$p\ge139$ or $e\ge11$. Testing the remaining $c(p,e)$ gives
+the second table. For $p\ne5$, Theorem~\ref{sf14:main}
+excludes $5^5\Vert AC$ in this range. The residue of
+$p^{e-5}x^5/y^5$ belongs to
+$p^{e-5}\{1,7,18,24\}\bmod25$. When $h\ge105.585$ we have
+$A\ge3\cdot2^{104}$. Each of the five unit cosets has two
+or three elements left after Theorem~\ref{sf15:four}, and
+the exclusions are invariant under inversion.
+\end{proof}

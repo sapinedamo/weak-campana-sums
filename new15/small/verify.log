@@ -1,0 +1,18 @@
+fixed profile 6 2254
+fixed profile 7 3600
+fixed profile 8 4468
+fixed profile 9 5060
+fixed profile 10 5483
+fixed profile 100000 7274
+pack and factor checks pass
+threshold 105 num 25
+threshold 105.5 num 15
+threshold 105.585 num 14
+threshold 105.75 num 11
+threshold 105.9 num 10
+threshold 105.99 num 9
+all inequalities checked
+hit 1 [(3, 10), (71, 5), (479, 5)] [(5, 8), (7, 6), (479, 6)] [(2, 4), (31, 2), (479, 5), (74143, 2)]
+hit 2 [(3, 7), (13, 7), (2141, 5)] [(11, 7), (2141, 6)] [(2, 11), (2141, 5), (6829, 2)]
+primary totals [1937371, 1937371, 8040586337, 4015999793, 3654899333, 2]
+all logs verified

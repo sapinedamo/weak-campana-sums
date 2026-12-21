@@ -1,0 +1,391 @@
+\section{Symmetric local volumes and a construction with one auxiliary prime}
+\label{lo15:sec}
+
+There are two distinct issues in the comparison with a reflected
+term. The finite places have to accommodate different trace orders
+at different automorphisms. At infinity the scalar operations need
+two extensions with opposite exterior signs. We give a calculation
+of the first kind for every positive symmetric degree. For the
+second we work over a single fixed cyclotomic enlargement. Thus the
+argument below uses neither a formula for primitive characters of
+composite conductor nor a limit over cyclotomic extensions.
+
+\subsection{The local calculation in an arbitrary degree}
+
+We use the coefficient ring $S$, the slot parameters
+$\xi_\tau$ and the evaluation maps $\theta_\tau$ of
+\cite[Section~6.2]{ASH9}. In this subsection the rational prime
+under $v$ is denoted by $\ell$. The inputs are the regular
+evaluation parameters and their contacts \cite[(6.3)]{ASH9},
+the pivot, scaling and continuity rules of
+\cite[Definition~6.17 and Lemma~6.18]{ASH9}, and the normalization
+\cite[(10.2)]{ASH9}. Write $e=[E:\Q]$,
+$r=n+1$, $J=n(n+1)(n+2)/6$, and let $R$ count all slots.
+The letter $a$ may here stand for a separate order at each slot.
+For a representative $\lambda_g(u)$ of the line before evaluation
+put
+\[
+ U_v=\sum_g\int a_g(u)d_v(g\lambda_g(u))\,dR(u).
+\]
+The notation $d_v$ means the minimum valuation of the two entries.
+
+\begin{lem}[Offsets of any integral size]\label{lo15:sym}
+Let $a,b$ be nonnegative integer step profiles of compact
+support and put $m=b+na/2$, where $n\ge1$ need not be even.
+At every slot complete $\lambda$ to a determinant-one pair
+$(\lambda,\mu)$ and give $\lambda^i\mu^{n-i}$ order $b+ia$,
+$0\le i\le n$. Use the symmetric power of the rank-two flag
+with weights $w_v(i-n/2)$. Then its volume is
+\[
+ D_v^{(n)}
+   =J\bigl(V_v^E+U_v-C_v(a)/2\bigr)+rC_v(m)
+   =eJ G_v^E+JU_v+\frac{J\delta_v}{4}R(a^2)+rC_v(m).
+\]
+Here $V_v^E$ uses a primitive representative at the slot.
+In particular \eqref{sr14:local} holds with independent integer
+offsets, including a common addition that varies over automorphisms.
+\end{lem}
+
+\begin{proof}
+We compute at one base frequency with shifts in the value group.
+Use the monomial substitution matrix $\rho_n$ in the ordinary
+monomials, ordered by decreasing $i$. It satisfies
+$\rho_n(BC)=\rho_n(B)\rho_n(C)$ and
+$\det\rho_n(B)=(\det B)^{n(n+1)/2}$ by polynomial identity.
+Thus integral changes of coordinates on the rank-two kernel
+induce integral changes in degree $n$ with integral inverses.
+There is no division by binomial coefficients.
+
+We first impose only the orders $ia$. Write $B$ for a current
+rank-two kernel basis including the original shifts. Initially
+the corresponding basis in degree $n$ is $\rho_n(B)$, since
+the two initial shifts are opposite. Choose brackets
+$T_d,T_d^{-1}$ for the two shifts and $T_d^{2i-n}$ for the
+induced shifts, using bracket independence in
+\cite[Lemma~6.18]{ASH9}. We show that the same
+relation persists after each rank-two layer. Work at a slot
+$\tau=(g,s)$ where $j$ layers have already been obtained, put
+$\xi=\xi_\tau$, and make an integral change of basis clearing
+the second entry of the next evaluated row. Use the thickening
+$D=S[1/\ell]/(\xi^n)$ and form
+\[
+ T=\begin{pmatrix}\lambda B/\xi^j\\ \mu B\end{pmatrix},
+ \qquad
+ \theta_\tau(T)=\begin{pmatrix}X&0\\ *&Y\end{pmatrix}.
+\]
+For the division one may start modulo $\xi^{n(j+1)}$.
+Inverse brackets are units after evaluation and hence in the
+thickening. The initial determinant is a unit at every slot,
+and each rank-two layer inserts its parameter in the determinant.
+If $j_\omega$ is the current depth at $\omega$,
+\[
+ x=\nu_v(X),\qquad
+ z=\nu_v(XY)=\sum_{\omega\ne\tau}
+            j_\omega\,\nu_v(\theta_\tau(\xi_\omega)).
+\]
+In particular $T$ is invertible over $D$.
+
+For $0\le t\le n$ define the submodule
+\[
+ L_t=\bigoplus_{i=0}^n \xi^{\min(i,t)}D\,e_i\subset D^r .
+\]
+Both $T$ and $T^{-1}$ have upper right entry in $(\xi)$. For
+either matrix the $(i,k)$ entry of its symmetric substitution
+is divisible by $\xi^{\max(i-k,0)}$, by counting the factors
+from the first row. Since
+\[
+ \min(k,t)+\max(i-k,0)\ \ge\ \min(i,t),
+\]
+we have $\rho_n(T)L_t=L_t$ for every $t$. After the previously
+attained factors $\xi^{ij}$ have been removed, the new row map
+is $\rho_n(T)$. Hence the kernel of the first $\min(i,t)$
+additional conditions on all rows is precisely the indicated
+column divisibility. This conclusion holds for the integral
+input coordinates too. Indeed $S/(\xi^q)$ is $\ell$-torsion
+free for $q\ge1$, by its successive layers
+$S/(\xi)\simeq\mathcal O_{\C_\ell}$.
+
+For the transition $L_t\to L_{t+1}$ only indices $i>t$
+are active. After division by $\xi^t$ the map on these
+coordinates is triangular with diagonal $X^iY^{n-i}$.
+The inputs range over independent copies of $\mathcal O_{\C_\ell}$.
+The sum of the pivot valuations is the valuation of this
+determinant. Impose the rows in decreasing index order and
+each nonzero diagonal entry forces the corresponding evaluated
+input to vanish before the next row. At $t=n$ the kernel
+update multiplies column $i$ by $\xi^i$, exactly
+$\rho_n(\operatorname{diag}(\xi,1))$. This proves the
+induction. The total contribution before the discount is
+\[
+ \sum_{i=0}^n i\bigl(ix+(n-i)(z-x)\bigr)
+       =J(x-z/2)+r(n/2)^2z .
+\]
+Each later rank-two layer counts one contact with each earlier
+layer at a different slot. Multiplication by $\ell^{-s}$ turns
+the term $\nu_v(\theta_\tau(\xi_\omega))$ into the symmetric
+contact of \cite[(6.3)]{ASH9}. Integrating therefore gives
+$J(V_v^E+U_v-C_v(a)/2)+rC_v(na/2)$, using the scaling rule for
+the chosen representative.
+
+Now insert one extra layer on all $r$ rows at an arbitrary
+slot. If the current means are $m_\omega$, the kernel
+determinant is a unit times
+$\prod_\omega\xi_\omega^{rm_\omega}$. All exponents are
+integers even for odd $n$. The row matrix has determinant
+one. Dividing out its attained row orders cancels the entire
+factor $\xi_\tau^{rm_\tau}$. The evaluated map for the new
+list is invertible and its determinant valuation equals
+\[
+ r\sum_{\omega\ne\tau}m_\omega
+                        \nu_v(\theta_\tau(\xi_\omega)).
+\]
+The pivot sum on this list equals this value by triangular
+elimination over the valuation ring, taking a least-valuation
+entry of each successive row as pivot. The new kernel multiplies
+every column by $\xi_\tau$. After discounting this is exactly
+the increment of $r$ times the contact sum on the current
+means, because that sum has no diagonal. Iteration replaces
+$na/2$ by $m$. Continuity in the original shifts and the
+definition of $G_v^E$ give the result.
+\end{proof}
+
+\begin{lem}[Common evaluated line]\label{lo15:common}
+Suppose the rank-two flag is rational with integral unimodular
+basis, $a$ depends only on frequency and $g\lambda_g(u)$ is
+a common representative at that frequency. Under the
+change of coefficients \cite[(9.2) and~(9.3)]{ASH9},
+$G_v^E$ is the rational gain. This identification puts no
+condition on the offsets in Lemma~\ref{lo15:sym}.
+\end{lem}
+\begin{proof}
+Apply the change of coefficients to the primitive rank-two
+calculation at $v$ and to the scalar profile $a$ alone.
+Primitivity may be arranged by scaling the common evaluated
+representative and pulling that choice back at each $g$.
+After division by $e$, the first change contributes
+$\delta_v R_0(a^2)/2$, where $R_0$ integrates over frequency
+alone. Subtracting half the scalar contact removes
+$\delta_v R_0(a^2)/4$. The different in \cite[(10.2)]{ASH9}
+removes the remaining quarter. This proves the assertion
+without applying a common-order formula to the whole block.
+\end{proof}
+\subsection{A null majorant on the same cyclotomic field}
+
+Fix an odd prime $p$ unramified in the initial Galois field $F$,
+put $E=F(\zeta_p)$, and use clusters above the pairs
+$h,-h$ in $H_p=(\Z/p\Z)^\times$. In this subsection a carry
+means one of the binary profiles of \cite[(9.14)]{ASH9} at
+modulus $p$, including the unshifted case. We use the two
+truncation estimates of \cite[Lemma~9.6]{ASH9} at this prime
+only. We will also use the M\"obius sum estimate of
+\cite{dav13} in fixed residue classes, as in
+Lemma~\ref{tr13:trace}.
+
+\begin{lem}[Dyadic domination]\label{lo15:majorant}
+Fix a side $h_0\in H_p$, $0<l<r$ and an integer $Y>r/l$.
+There is a finite signed integer combination $f$ of carries
+agreeing with
+$\mathbf1_{h=h_0}\mathbf1_{[l,r)}$ for $u<Yl$.
+There is also a nonnegative locally finite sum $G$ of
+unshifted carries, vanishing below $Yl$, such that
+$|f_h|\le G$ on $[Yl,\infty)$ for every $h$. For each fixed
+$A>0$,
+\[
+ \int_{Yl}^\infty G(u)\,\frac{du}{u^2}
+       \ll_{p,l,r,A}(1+\log Y)^{-A}.
+\]
+For fixed $Y$ the number of summands of $G$ needed below $X$
+is $O_{p,l,r,Y}(1+\log X)$, counting multiplicities for $X\ge2$.
+\end{lem}
+\begin{proof}
+Use the following version of the trace construction. Put
+\[
+ \begin{aligned}
+ \theta_{d,h}&=\{-h(dh_0)^{-1}/p\},\qquad
+ s=\frac{l^{-1}-r^{-1}}p\sum_{\substack{d\le Y\\p\nmid d}}
+                                  \frac{\mu(d)}d,\\
+ D_0&=\max(1,\lceil Yl|s|\rceil),\\
+ f_h(u)&=
+ \sum_{\substack{d\le Y\\p\nmid d}}\mu(d)
+ \left(\left\lfloor\frac{u}{pdl}+\theta_{d,h}\right\rfloor
+      -\left\lfloor\frac{u}{pdr}+\theta_{d,h}\right\rfloor\right)
+ -\operatorname{sgn}(s)D_0\lfloor |s|u/D_0\rfloor .
+ \end{aligned}
+\]
+The inverse in $\theta$ is taken modulo $p$. Below $Yl$,
+a jump at $kl$ or $kr$ requires $k\equiv h/h_0\bmod p$
+and $d\mid k$. Its coefficient before choosing the
+endpoint sign is $\sum_{d\mid k}\mu(d)$, so only $k=1$
+contributes. The last floor vanishes there. Complete each
+difference by its unshifted third floor to obtain the shifted
+carries. The residual positive and negative unshifted slopes
+have equal total. Merging two slopes at a time on each side
+expresses their difference as signed unshifted carries.
+
+Here are the uniform estimates needed for domination. The
+sum of $\mu(d)$ up to $x$ on any residue class modulo $p$
+is $O_{p,B}(x/(1+\log x)^B)$ for each $B>0$, by additive
+orthogonality and \cite{dav13}. Partial summation gives
+$s=O_{p,l,r,B}((1+\log Y)^{-B})$ for every $B$, using
+the limit zero at one of
+$1/(\zeta(z)(1-p^{-z}))$ as in Lemma~\ref{tr13:trace}.
+Subtract the linear part from each difference of floors
+and also from the last correction. The individual errors
+are bounded by two and the final one by $D_0$. Thus
+$\sup_{h,u}|f_h(u)|=O_{p,l,r}(Y)$.
+
+Let $W=(1+\log Y)^A$. On $Yl\le u\le 2WYl$, terms
+$d\le Y/W$ after linear subtraction contribute $O(Y/W)$.
+For larger $d$ in a fixed residue class the shift is fixed.
+Each floor changes at most $O_{p,l,r}(W^2)$ times as $d$
+increases, since $u/d\le 2lW^2$. The sum of $\mu$ on any
+subinterval in that class is $O_{p,A}(Y/W^3)$, uniformly
+by the preceding estimate. Thus the sum of the two floors
+against $\mu$ on this range is $O_{p,l,r,A}(Y/W)$.
+By partial summation the subtracted linear terms cost
+$O_{p,l,r,A}(u/W^2)=O_{p,l,r,A}(Y/W)$ as well.
+Since $D_0=O_{p,l,r,A}(Y/W)$ this proves the improved
+uniform bound on the indicated range.
+
+For $T_j=2^jYl$ let $b_j$ be the maximum of $|f_h|$ over
+all sides on $[T_j,2T_j)$. This is a nonnegative integer.
+Take
+\[
+ G(u)=\sum_{j\ge0} b_j
+ \left(\left\lfloor\frac{u}{T_j}\right\rfloor
+         -2\left\lfloor\frac{u}{2T_j}\right\rfloor\right).
+\]
+The $j$th carry is binary, equals one on the specified
+interval and vanishes below it. Its integral is at most
+$1/T_j$. For $2^j\le W$ use $b_j\ll Y/W$, and for the
+remaining terms use $b_j\ll Y$. Both geometric sums are
+$O_{p,l,r,A}(1/W)$. The assertion about the number of
+summands follows from the global bound on $b_j$.
+\end{proof}
+
+\begin{lem}[One fixed auxiliary prime]\label{lo15:cyclo}
+Use $E=F(\zeta_p)$ throughout. The trace construction of
+Lemma~\ref{tr13:trace} is available on this field, including
+the separate interval version in Lemma~\ref{gr14:exact}.
+Fix the resulting trace parameters, core $[u_-,H)$, its
+finite partition and the order bounds, collectively $\mathcal T$.
+For each $\epsilon>0$ one can realize the scalar operations of
+Lemma~\ref{tr13:scalar} with archimedean cost
+$O_{\mathcal T}(\epsilon n^2)$ per operation, uniformly in
+$K$. In the common truncation limit the dispersion and
+residue per operation are respectively
+\[
+ O_{\mathcal T,\epsilon,K}(n),\qquad
+ O_{\mathcal T,\epsilon}\bigl(K(1+n/K)^2\bigr).
+\]
+The bounds on row count, mass and depth of that lemma hold
+with the fixed auxiliary parameters $\mathcal T,\epsilon,K$.
+Consequently Lemmas~\ref{s13:tiles}, \ref{gr14:grid}
+and~\ref{gr14:exact} apply on the same field with their
+stated additional costs. No estimate at a composite modulus
+is needed.
+\end{lem}
+
+\begin{proof}
+The trace construction through its finite truncation at $H$
+uses only carries on $H_p$ and unshifted carries. Its tail
+bounds also follow from Lemma~\ref{lo15:majorant}.
+There is no field change after this truncation.
+
+For the scalar operations choose a new integer $Y$, independently
+of the trace cutoff. For every unit prescription on a core
+interval $[l,r)$ of a single side use
+Lemma~\ref{lo15:majorant}, with $Yu_->2H$ and $Y$ so large
+that $\int G\,dR\le\epsilon$ for each prescription.
+Use $f+G$ and $f-G$ for the two extensions of that unit.
+They are exact on the entire core, including zero on the
+other sides. Outside that core the former is nonnegative
+and the latter nonpositive, and both vanish up to $Yu_-$
+there. Extend additively to a nonnegative profile $b$
+supported on the selected cluster, and truncate at $X>H$.
+Write the results as $D^+b,D^-b$. The first extension is
+monotone in $b$. At each automorphism the integral of the
+absolute exterior value of either extension is
+$O_{\mathcal T}(\epsilon n)$ for $b=O_{\mathcal T}(n)$.
+The constant is independent of the new $Y$, since each
+unit contributes at most $2\int G\,dR$.
+
+\smallskip
+\noindent\emph{Nonnegative packets.}
+Some positive extensions now also have negative coefficients
+in their carry representations. Include both signs of extension
+when forming the common addition $U$. More precisely, for each
+carry type add its largest negative multiplicity in absolute
+value over all the individual lines to be supplied as packets.
+The bound on the prescriptions is independent of $K$ and of
+the number of copies. One may take the maximum over all
+prescriptions within that bound. This adds $O_{\mathcal T,\epsilon}(n)$
+copies for each fixed signed term and for each dyadic band
+of each unit prescription. The geometric integral bound gives
+$R(U)=O_{\mathcal T,\epsilon}(n)$ uniformly in $X$.
+Actual packet inputs are now sums of nonnegative binary
+carries and possibly $Z\mathbf1_S$. Addition of $U$ commutes
+with minimum and maximum and preserves the comparison gaps.
+
+At fixed $n$ the number of terms with multiplicities per line
+is $O_{\mathcal T,\epsilon,n}(1+\log X)$, with all slopes bounded.
+Reserve $Z$ leaves of share $1/(Z+1)$ for the binary increment,
+using zero when absent. Split the remaining share equally
+over the least power of two sufficient for every carry list.
+The inverse shares are then $O_{\mathcal T,\epsilon,n}(1+\log X)$.
+By \cite[Lemma~9.6]{ASH9} the pairing of two truncated carries
+is $O_p((1+\log X)^3/X)$ with the fixed slope bound. Their
+pairings with any fixed core profile are
+$O(\exp(-c_p\sqrt{\log X}))$ for some $c_p>0$.
+Both estimates absorb any fixed power of $1+\log X$.
+Thus in this limit the dispersion of a packet with increment
+$Z\mathbf1_S$ is just
+$(Z(Z+1)-Z^2)W(\mathbf1_S)$, and without the increment it
+vanishes. The same estimates leave only the energy of the
+fixed core discrepancy on every scalar remainder and give
+$W(U+B_{\mathbf i})\to W(B_{\mathbf i})$.
+
+\smallskip
+\noindent\emph{Exterior cost.}
+The lowering, lifting and localization operations of
+Lemma~\ref{tr13:scalar} require only the signs just proved
+and monotonicity of $D^+$. In the lowering operation the
+continuing exterior stays $D^+b$ because each new prescription
+$b'$ satisfies $b'\ge b$. At every step the exterior gaps
+therefore have one sign. Only positive core gaps can contribute
+to the cost. Their sum at a fixed core slot is the total decrease,
+at most $O_{\mathcal T}(n)$. The bound
+$O_{\mathcal T}(\epsilon n)$ for the absolute exterior integral
+is uniform over all these steps. Since $u<H$ and $v\ge Yu_->2H$,
+both kernels are bounded by $2/v$, changing the exterior measure
+$dB(v)$ to at most $2\,dR(v)$. This proves the claimed bound
+for the whole lowering sequence. Its $2K$ discrepancies on
+the fixed core have size $O_{\mathcal T}(1+n/K)$, giving the
+residue estimate by quadraticity.
+
+For each lift with $D^-b$ the exterior gaps again have one
+sign. The minimum used as the remainder is $D^-b$ before
+the common addition, so its limiting energy is zero. The
+same integral estimate applies to the bounded number of
+lifts and the other localization comparisons. The total
+$R$-mass per packet is $O_{\mathcal T,\epsilon}(n)$ by the
+core and exterior bounds and the estimate for $U$.
+The number of rows and the comparison depth are unchanged
+at fixed parameters. This proves the assertion.
+\end{proof}
+
+\begin{rem}[Finite controls]\label{lo15:checks}
+The file \texttt{local/check.py} checks $240$ substitution
+matrices, including inverse matrices, in
+$\mathbb F_\ell[z]/(z^n)$ for $\ell=2,3,5,7$ and $1\le n\le10$.
+There are $104\,520$ divisibility tests for entries at the
+different levels and $512$ arithmetic checks of the pivot
+sum through $n=128$. A second test constructs the signed
+carry lists for $72$ unit prescriptions at $p=3,5,7$ and
+$Y=8,13$. It checks their exact core values and both
+exterior signs on $29\,110$ subintervals up to $16Yl$.
+These are tests of finite algebra and finite initial intervals.
+The evaluation rings in the volume argument and the uniform
+tail bound require the preceding proofs.
+\end{rem}
+
