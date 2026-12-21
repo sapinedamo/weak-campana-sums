@@ -1,0 +1,7 @@
+difference x half-open 5219447668 5370837776 y half-open 139510 142582 coherent csv matched 410
+difference nx 46017103 ny 410 positions 18867012230 sha256 27d8d30a77e5a124b30ba2e34bb9d69e90b139a74f318a5d2961b98b3f50f4dc
+sum x half-open 5219447668 5398831335 y half-open 139510 143006 coherent csv matched 465
+sum nx 54526151 ny 465 positions 25354660215 sha256 eacfb3d83dec0b8a02832a09c4728bba2bf8b33c5aa67d7ba2683d463ba5b3be
+sum_with_S x half-open 1276901417 1349707834 y half-open 45885 48357 coherent csv matched 331
+sum_with_S nx 22130512 ny 331 positions 7325199472 sha256 d51a26846f90a0cccb3c838351e985ea71acac4766456292a8d4e6424575cbfa
+Mobius counts agree. Total signed positions 51546871917

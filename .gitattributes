@@ -1,0 +1,7 @@
+*.log -text
+*.csv -text
+*.py text eol=lf
+*.sh text eol=lf
+*.gz binary
+*.pdf binary
+*.tex text eol=lf

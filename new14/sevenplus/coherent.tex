@@ -1,0 +1,64 @@
+\subsection{Requiring the same prime in the two inequalities}
+\begin{prop}\label{sv14:coherent}
+Under the assumptions of Proposition~\ref{sv14:refined}, retaining
+also the reverse corrections of Theorem~\ref{seven13:result},
+the following counts suffice before solving for the base of $A$.
+\[
+\begin{array}{c|rrr|r}
+ J&\text{total}&\text{forced fourth power}&\text{other}&\#w\\\hline
+ A-C&76210&32070&44140&716\\
+ A+C&76628&32120&44508&776\\
+ A+C\ \text{with }S&15997&9150&6847&76
+\end{array}
+\]
+The first two lists have $48603$ common entries and $104235$
+in their union, with $850$ distinct multipliers $w$.
+\end{prop}
+
+\begin{proof}
+Keep the preceding discretization, replacing the lower left
+side of the reverse test by $.232274 i/128+E$ with each term
+rounded down separately in millionths. For $E$ use the prime
+costs in Theorem~\ref{seven13:result}, with each $\log_2p$
+rounded down to a multiple of $1/1024$. The nonzero costs come
+from $w$ and, when $3\mid y$, from the exact seventh order at
+three. This may increase the first admissible $j$. We retain
+the earlier independent height restrictions.
+
+For $W>1$ the separate minima used before may come from
+different primes. Let $(P,Q)$ be the simultaneous direct and
+Gaussian costs on $W$. Test a list of lower bounds for this pair.
+If two distinct primes divide $W$, one may use
+$(1.7718,.20570\log_2 15)$ by the preceding proof. If $W=p^e$,
+then $p\nmid C$ and $p^e\equiv A\bmod4$. This residue is $C$
+for the difference and $-C$ for the sum. Use the following pairs
+of lower bounds, with $Q=.04114 k\log_2 p$ in each row.
+\[
+\begin{array}{c|c|r|l}
+p&e&k&P\\\hline
+3&\text{odd}&5&1.400\\
+3&\text{even}&6&2.521\\
+5&5&5&.78280\log_2 5\\
+5&\ge6&6&.54654\log_2 5\\
+7,11,13&\text{odd}&5&.31565\log_2p\\
+7,11,13&\text{even}&6&.54654\log_2p
+\end{array}
+\]
+Here $k$ is a lower bound on $e$. Retain only rows consistent
+with the residue, allowing both rows at five for residue one.
+The table follows from the direct local estimates in
+Section~\ref{oc13:sec}. For $p\ge17$ use the odd-order cost
+in the penultimate row with $p$ replaced by $17$ if the
+required residue is one, and $19$ if it is three. These
+are lower bounds also at higher order. For each row round
+logarithms down as above and costs down to millionths.
+
+Type 2 must pass both inequalities for at least one and the
+same pair. A failed type 2 test still allows type 1 when the
+residue is one and the new tests pass with $P=Q=0$.
+For the retained type 2 entries it remains possible that a
+fourth power could also work. The computation is in
+\texttt{sevenplus/coherent.py}. The file \texttt{coherent.csv.gz}
+uses the two inputs $C,w$ followed by the three types in table
+order. Its entries are necessary candidates only.
+\end{proof}

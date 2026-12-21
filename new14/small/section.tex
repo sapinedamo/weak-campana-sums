@@ -1,0 +1,313 @@
+\section{A common cutoff for small differences at five}
+\label{sf14:section}
+
+Take coprime five-full integers $A>C$ having powerful
+$J=A-C$ and $A\le6C$. Write
+\[
+ h=\log_2 A,\qquad R_*=\frac{J^2}{4AC},\qquad
+ r=\#\{p:v_p(AC)\ge6\}.
+\]
+We retain the unsigned hypotheses and finite checks of
+Theorems~\ref{tw13:odd}, \ref{tw13:even} and
+Corollary~\ref{tw13:edge}, including the original local rules
+and the fifth-power exclusion. No mixed reflection is required.
+
+\begin{thm}\label{sf14:main}
+With the additional finite checks below, both inputs are odd and
+\[
+ 90\le h<106,\qquad 1\le r\le4 .
+\]
+When $5^5\Vert AC$ the following strict bounds apply.
+\[
+\begin{array}{c|rrrr}
+ r&1&2&3&4\\\hline
+ h<&103.669&102.090&100.240&98.260
+\end{array}
+\]
+If $5\mid J$ then $v_5(J)=2$ and $A<3\cdot2^{104}$.
+\end{thm}
+
+\begin{proof}
+Equality $A=6C$ would force $(A,C)=(6,1)$, violating five-fullness. By
+Corollary~\ref{tw13:edge}, $J$ is even and $90\le h<107$.
+The two-fifth-power exclusion applies and some order above
+five is indivisible by five. Using the same cost $D$ and
+$s=.126446215$ as in Theorem~\ref{tw13:odd}, we have
+\[
+ D(A)+D(C)<27.114362-s\log_2(AC)
+              <B(h):=27.114362-s(2h-2.585).
+\]
+For $R_*\le1$ the first two assertions follow from
+Theorem~\ref{tw13:even}. For $R_*>1$ it suffices to cover the
+slightly larger open interval $5.82<A/C<6$, since
+$5.82<3+2\sqrt2$.
+
+\smallskip\noindent
+\textit{The outer interval.}
+For $h\ge106$ the budget is below $.634628$, less than the
+sum of the two cheapest charges at distinct primes.
+Removing orders divisible by five, the possible pairs are
+\[
+\begin{array}{c|l}
+ e&p\\\hline
+ 6&5,7,11,13,17,19,23\\
+ 7&3,5\\
+ 8,9,11&3
+\end{array}
+\]
+Thus the two inputs are $p^{e-5}x^5$ and $y^5$, with $x,y$
+odd and squarefree, $p\mid x$, $p\nmid y$. The program
+\texttt{edge.cpp} takes both orientations, restricts each input
+to $(2^{106}/6,2^{107})$ and, for each $A\ge2^{106}$,
+uses $A/6<C<100A/582$. The score
+\[
+   .12644\log_2(AC)+D(A)+D(C)<27.11437
+\]
+is tested with separate downward roundings as in
+Theorem~\ref{tw13:even}. At fixed multiplier it is nondecreasing
+along the smaller list.
+
+For $r\ge5$ the sum of the costs at $5,7,3,11,13$, each
+taken at its least expensive higher order, exceeds $B(101)$.
+Generate odd five-full integers $u$ in $(2^{90}/6,2^{101})$
+by adjoining prime powers in increasing prime order. There
+are at most five higher orders on each side, since
+$(3\cdot5\cdot7\cdot11\cdot13\cdot17)^6>2^{101}$.
+For each split $n+m=r$ with $5\ge n\ge m\ge0$ use the
+partner bound $2^{90}$ if $u<2^{90}$ and $\lfloor u/6\rfloor$
+otherwise, and the partner prices of Theorem~\ref{tw13:even}.
+The partial pruning uses $\log_2(AC)>177$.
+The program \texttt{many.cpp} sorts by value and finds the
+second member by binary search in
+\[
+ \left(u/6,100u/582\right)\ \cup\
+ \left(582u/100,6u\right).
+\]
+The larger input must be at least $2^{90}$. For equal splits
+one orientation suffices.
+
+Both tests require $4\mid J$, skip pairs with a common divisor
+among the first 32 primes and use the exact power test of
+Theorem~\ref{tw13:even}. The lists of possible small factors
+cover $J<2^{107}$ in both runs. The 24 fixed-multiplier rows
+reach $279106646$ difference tests and the twelve splits reach
+$28338392$. Neither run finds a powerful difference.
+
+\smallskip\noindent
+\textit{An extra charge at a fifth power.}
+Suppose $5^5\Vert AC$. The four measured contacts on the simple
+branch of Lemma~\ref{bud9:five} have depth five in unramified
+charts. After removing $5^5$ their coordinates are unramified
+units, so their logarithmic coefficients are integral modulo
+integral errors. Indeed $5\mathcal L(5)$ is integral.
+Thus every derivative fraction $1-1/k$, $k\ge5$, is
+permitted there. Keep the entire loss $10\lambda$ on the
+other twenty rows.
+
+The slope difference admits a short formula. Use the profile
+of Theorem~\ref{ff10:main}, with $(w_0,w_1)=(.553,.465)$
+and $R=1-1/2.9999+1/1.193-1/2.760$. Then
+\[
+ s_k-s_5=\frac{2(w_0+w_1)}{R}
+        \log\!\left(\frac{1-k^{-2}}{1-5^{-2}}\right).
+\]
+Indeed only the order-two plateau changes. Both intervals
+$[1.193w_i,2.760w_i]$ contain $[.8,1.2]$. In the variable
+$x=w_i z$ the integrand is $\min(x,1-1/k,2-x)$ against
+$w_i\,dx/x^2$. Increasing the plateau from $1-u$ to $1$
+gains
+\[
+ w_i\int_{-u}^u\frac{u-|t|}{(1+t)^2}\,dt
+       =-w_i\log(1-u^2).
+\]
+Subtract the gains for $u=1/5$ and $u=1/k$.
+In particular the limits and the two first increases satisfy
+\[
+ s_\infty-s_5>.072743,\qquad
+ s_6-s_5>.022543,\qquad s_7-s_5>.036 .
+\]
+Here $s_\infty$ is the limit of the numerical slopes.
+One may select a finite $k$ sufficiently large for the first
+strict inequality. This charges $5\cdot.072743\log_2 5$
+at five. At the remaining higher orders take the least costs
+in succession at $7,3,11,13$, using the new lower bounds for
+orders six and seven, the old $.068$ at $3^6$ and monotonicity
+above seven. Comparing their cumulative sum plus the cost
+at five with $B(h)$ proves the four stated ceilings.
+
+\smallskip\noindent
+\textit{A fifth-power residue test.}
+If $5\mid J$, powerfulness gives $25\mid J$. If $125\mid J$
+then $v_5(J^2/4)\ge6$, so Theorem~\ref{ff10:main} reduces
+the coefficient $d_5$ from ten to four. With the same real
+bound this subtracts more than
+$6\cdot.416524523\log_2 5$ from $27.114362$, already
+inconsistent with $h\ge90$.
+
+Suppose $A\ge3\cdot2^{104}$, so $h>105.58$.
+Since $5\nmid AC$ and $B(105.58)<.740843$,
+even the two cheapest distinct
+higher orders away from five would exceed budget. Thus $r=1$.
+Write $p,e$ for the unique prime and order. As $25\mid A-C$,
+the class of $p^{e-5}$ is a fifth power modulo $25$.
+Raising to the fourth power and using $5\nmid e$ gives
+$p^4\equiv1\bmod25$, because the group of units modulo $25$
+has order twenty. For $p\ge47$ even order six costs too much.
+Among odd primes below $47$ only seven and $43$ satisfy the
+congruence. At $43$ all orders above six cost too much.
+At seven this is immediate from order eight on, while
+order seven gives integral logarithmic coefficients on the
+four measured unramified contacts, since seven divides the
+order. Its charge is at least $7\cdot.068\log_2 7>B(105.58)$.
+
+It remains to test $px^5,y^5$ with $p\in\{7,43\}$, where
+$x,y$ are odd squarefree bases prime to five, $p\mid x$ and
+$p\nmid y$. In \texttt{twist.cpp} and \texttt{twist43.cpp}
+the larger input lies in $[3\cdot2^{104},2^{106})$ and the
+smaller one in $(A/6,A)$. Keep the same rounded score.
+Group the smaller list by residue of the input modulo $100$
+and use only the group containing the larger input's residue,
+since both four and $25$ divide $J$. Omit differences divisible
+by $125$ as shown above. The two orientations together give
+$134837430$ and $24252$ exact tests for $p=7,43$, respectively,
+with no powerful difference.
+\end{proof}
+
+\begin{cor}\label{sf14:lower}
+When $r=1$ the following lower bounds supplement
+Theorem~\ref{sf14:main}, with $(p,e)$ denoting the single
+higher order. They use the finite tests in
+Section~\ref{integrated:short12:sec}.
+\[
+\begin{array}{c|ccccc}
+ (p,e)&(5,6)&(7,6)&(3,7)&(11,6)&(3,8)\\\hline
+ h&\ge101&>96.425&>96.348&>96.077&>96.122
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+For $(5,6)$ apply job 7. For each other column let $d$ be the
+cost at the indicated prime and $h_0$ the stated lower endpoint.
+Suppose $h\le h_0$. In job 1 the sum of the two logarithms
+used for either individual lower score is at most
+$\max(180,2h_0-\log_2 6)$. Give the higher order to the
+first list and the pure fifth power to the second.
+Since $d>.30$, both score conditions follow from
+\[
+ .12644\max(180,2h_0-\log_2 6)+d<24.437.
+\]
+Each input exceeds $2^{90}/6$ and is below $2^{97}$.
+That job therefore excludes the pair.
+\end{proof}
+
+The checks in \texttt{small/verify.py} use lower logarithms
+$\lfloor 2^{16}\log_2 p\rfloor/2^{16}$ obtained by integer
+bit length, adding one unit of the grid for upper bounds.
+For the slope differences the lower logarithm
+$-\log(1-t)>\sum_{j=1}^6 t^j/j$ is used with
+$t=1-(24/25)/(1-k^{-2})$.
+
+\begin{cor}\label{sf14:bands}
+Under the hypotheses of Theorem~\ref{sf14:main} and the
+additional finite test below, the following strict bounds
+hold throughout $A\le6C$.
+\[
+ \begin{array}{c|rrrr}
+ r & 1 & 2 & 3 & 4 \\\hline
+ h< &106&105&103&100
+ \end{array}
+\]
+\end{cor}
+\begin{proof}
+The first bound is Theorem~\ref{sf14:main}.
+For $r=2,3,4$ write $H=105,103,100$ for the respective
+lower endpoints to be tested.
+In \texttt{bands.cpp} generate all odd five-full $u$ in
+$(2^H/6,2^{106})$ by the preceding recursion. Retain the
+splits $n+m=r$ with $n\ge m$, where the two lists have
+respectively $n$ and $m$ higher orders. For each $u$ the partner
+is at least $2^H$ when $u<2^H$ and at least
+$\lfloor u/6\rfloor$ otherwise. Retain the same partner prices,
+and prune partial branches only on exceeding the required
+order count or when their assigned cost plus
+$.12644(2H-3)$ reaches $27.11437$. This is safe since
+$\log_2(AC)>2H-3$. Both lists are sorted by individual
+rounded score. Stop a scan only when the combined score
+reaches the cutoff. Test the ratio, height, common small
+divisors and divisibility by four as above, retaining both
+orientations for unequal splits. Use the same character
+tables and exact roots. The largest product in adjoining one
+prime is below $2^{106}2^{22}=2^{128}$.
+
+The counts of difference tests are as follows. None produces
+a powerful value.
+\[
+ \begin{array}{c|c|r}
+ H & n+m & \text{tests}\\\hline
+ 105 & 1+1 & 178646409 \\
+     & 2+0 & 178475160 \\
+ 103 & 2+1 & 95868143 \\
+     & 3+0 & 32049196 \\
+ 100 & 2+2 & 42303746 \\
+     & 3+1 & 56504884 \\
+     & 4+0 & 13769130
+ \end{array}
+\]
+\end{proof}
+
+\subsection{A lower bound on the two multipliers}
+For $Z=A,C$ put $q_Z=Z/\operatorname{rad}(Z)^5$ and
+$\delta_Z=\mathbf1_{3^6\Vert Z}$. Here the fifth powers in
+the denominator use the radical, so a prime of order ten
+contributes to $q_Z$. This convention is needed for the
+following lower bound.
+
+\begin{cor}\label{sf14:bottom}
+Take the hypotheses of Theorem~\ref{sf14:main} and the finite
+tests used in Corollary~\ref{sf14:lower}. For $h<97$ we have
+\[
+ \begin{gathered}
+ .13524\log_2(q_A q_C)+.27276(\delta_A+\delta_C)\log_2 3 \ge T,\\
+ T=24.437-.12644\max(180,2h-\log_2 6).
+ \end{gathered}
+\]
+In particular $h\le91.29$ forces $q_Aq_C\ge597$ and, if
+$v_3(AC)\ne6$, it forces $q_Aq_C\ge5429$.
+In this same height range, either one of the two individual
+multipliers reaches the first threshold in its row, or each
+one reaches the second threshold in its own row.
+\[
+\begin{array}{c|rr}
+ &\text{first}&\text{second}\\\hline
+ \delta_Z=0 &5429&1167\\
+ \delta_Z=1 &597&129
+\end{array}
+\]
+\end{cor}
+
+\begin{proof}
+For any ordering $X,Y$ of the two entries with $X$ not a
+fifth power, job 1 forces $D(X)\ge T$ or $D(Y)\ge T-.30$.
+Indeed, if both strict reverse inequalities hold, the two
+lists contain $X,Y$ by the same partner estimates as in
+Corollary~\ref{sf14:lower}. Since $D(X)>.30$ this gives
+$D(A)+D(C)\ge T$. For $e\ge7$ the ratio
+$.03599e/(e-5)$ is below $.13524$. For $e=6$ one has
+$6\cdot.02254=.13524$ and $6\cdot.068=.13524+.27276$.
+Consequently
+\[
+ D(Z)\le .13524\log_2 q_Z+.27276\delta_Z\log_2 3 .
+\]
+The product bound follows, using coprimality to ensure at
+most one exceptional three.
+
+For $h\le91.29$ we have $T=1.6778$. Apply the last bound to
+$D(Z)\ge T$ or $D(Z)\ge T-.30$ to get the respective columns,
+using oddness and divisibility by three in the second row.
+The same rounding applies to the product. If neither input
+is a fifth power, use the two orderings to obtain the
+alternative in the statement. If $Y$ is a fifth power then
+every contributing order is at least ten, so
+$D(Y)\le.07198\log_2 q_Y$. Thus $D(Y)\ge T-.30$ already
+forces $q_Y\ge5429$, as required.
+\end{proof}

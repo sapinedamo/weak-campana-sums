@@ -1,0 +1,103 @@
+\subsection{Testing the upper bands after division by four}
+\begin{thm}\label{sv14:corner}
+Under the hypotheses of Propositions~\ref{sv14:odd}
+and~\ref{sv14:coherent} and the finite tests below, both
+signs at $(2,4,7)$ require $85\le a<129.125$. With $S$
+the sum requires $85\le a<121$.
+\end{thm}
+
+\begin{proof}
+Let $T$ be the claimed upper limit and assume $a\ge T$.
+Use the forward profile I for the first two rows and II for
+the last. If $u\ge i/65536$ the forward inequality gives the
+third numerical column as a strict upper bound for $a$.
+This contradicts $a\ge T$. Thus $c>T-i/65536$.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{@{}c|rrrr|cc@{}}
+J&T&i&a<&i_0&\text{band for }c&\text{band for }a\\\hline
+ A-C&129.125&622200&129.075&605000&[119.63,119.85)&[129.125,129.29)\\
+ A+C&129.125&622200&129.123&605000&[119.63,119.88)&[129.125,129.32)\\
+ A+C\text{ with }S&121&825000&120.948&791000&[108.40,108.93)&[121,121.32)
+\end{array}
+\]}
+In each row $u>i_0/65536$ follows from $a\ge T$ and the
+previous upper bound on $c$. The forward cost available at
+three is therefore at most
+\[
+ V+6\log_2 H_\epsilon(2^{-i_0/65536})-\rho_f T <.040.
+\]
+This excludes $3\mid A$ by the savings of
+Proposition~\ref{sv14:odd}. All these numerical inequalities
+are checked by \texttt{corner/bounds.py}.
+
+In the three bands for $c$ the lists of
+Proposition~\ref{sv14:coherent} have $410,465,331$ entries
+respectively, all of type 1 with $w=1$ and $3\nmid C$.
+Thus $A=x^4$, $C=y^7$, with both bases squarefree,
+$(x,6)=(y,42)=1$ and $y\equiv1,-1,-1\bmod4$, respectively.
+Enumerate the two bases independently by integer roots and a
+sieve by prime squares. The counts are reproduced by M\"obius
+inversion, and the list of $y^7$ is compared directly with
+the retained entries. The products include pairs with a
+common divisor.
+
+The first two rows have $x>2^{32}$. Set $b=(x^2-1)/2$
+and calculate on the device
+\[
+ \frac{x^4\pm y^7}{4}=b^2+b+\frac{1\pm y^7}{4}.
+\]
+The value $b=\lfloor x/2\rfloor(x+1)$ fits in an unsigned
+word since $x\le5398831334$. The right side is positive
+and below $2^{128}$ by the interval endpoints. Two-word
+arithmetic modulo $2^{128}$ thus gives the exact integer
+even for the negative offset. Remove its entire two-part
+without rejecting order one, since the original order is at
+least two. At odd primes use the test of
+Theorem~\ref{sv14:even} with $5789596$ possible smaller
+factors below $2^{128/5}$ coprime to the primes through $127$.
+The host checks the returned pairs by exact division and roots.
+
+For a control take the $32$ odd $x$ from $5300000001$
+through $5300000063$. For each sign use a second list
+$C=2z^2\pm1$ for the same $32$ values of $z$. The diagonal
+outputs are $(x^2\pm1)^2$. These controls exercise the arithmetic
+without the seventh-power restriction. Each sign gives exactly
+$32$ matches on the device and by the host test. In the main
+runs the SHA-256 digests of the input arrays agree with the
+independent host construction in \texttt{corner/recount.py}.
+\[
+\begin{array}{c|rr|rrr}
+ J &\#y&\#x&\text{positions}&\text{returned}&\text{powerful}\\\hline
+ A-C&410&46017103&18867012230&3435&0\\
+ A+C&465&54526151&25354660215&4618&0\\
+ A+C\text{ with }S&331&22130512&7325199472&1296&0
+\end{array}
+\]
+The three upper bands are therefore excluded.
+\end{proof}
+
+\begin{cor}\label{sv14:final}
+The remaining smaller inputs are covered by the following
+lists. The first two have $103728$ entries in their union
+and $48603$ in their intersection.
+\[
+\begin{array}{c|rr|rrr}
+ J&i&c<&\text{total}&\text{forced fourth power}&\text{other}\\\hline
+ A-C&616349&119.73&75985&31845&44140\\
+ A+C&616293&119.73&76346&31838&44508\\
+ A+C\text{ with }S&808209&108.67&15835&8988&6847
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+At $u\ge i/65536$ use $c<T-i/65536$. At smaller $u$
+use the reverse estimate at the cut from
+Proposition~\ref{sv14:odd} with profile I, or II for the last
+row. The maximum is less than the displayed bound.
+The script \texttt{corner/final.py} checks these cuts and
+applies the resulting necessary conditions to
+Proposition~\ref{sv14:coherent} by comparing $C^{100}$ to an
+integer power of two. The file \texttt{final.csv.gz} preserves
+the three type columns and $850$ distinct multipliers.
+\end{proof}

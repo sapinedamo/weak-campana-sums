@@ -1,0 +1,100 @@
+\subsection{Eliminating the even seven-full input for the sum}
+\begin{cor}\label{sv14:both}
+Under the unsigned hypotheses of Theorem~\ref{sv14:even} and
+the additional finite verification below, any remaining pair has
+$A>C$ with both entries odd, for either sign at $(2,4,7)$. In particular all
+remaining outputs are divisible by four.
+\end{cor}
+\begin{proof}
+By Theorems~\ref{seven13:result} and~\ref{sv14:even} it
+suffices to treat $J=A+C$ at $(m,n)=(0,7)$. Return to the
+unsigned values $V=1.460$ and $M=16.7469$, retaining the
+odd-prime costs. The two real factors use $H_1(2^{-u})$ and
+$G(4\cdot2^u+2)$ as in Proposition~\ref{integrated:seven12result}.
+In particular $85\le a<110.85$ and $7\le c<101.35$.
+This comparison covers the unsigned interval without using the
+previous calculation for a sum under mixed reflection.
+
+Recompute the two right sides at the same endpoints of the
+eighth-bit intervals as for the difference. The maximum rounded
+allowance for $P$ is now $2.421071$ bits. The lists have
+$66329$ seven-full inputs before the cuts and $113$ multipliers.
+Again $15000$ suffices for both prime lists, since
+$.315\log_2(15000)>2.421071$. Use the same positive control,
+with the addition sign, obtaining $43$ powerful outputs of
+which $26$ are primitive, as confirmed by trial division.
+Use $2^{112}$ as a strict bound for $A+C$. The corresponding
+list of possible smaller factors contains $631995$ integers
+through $5534413$. The largest rectangular launch still has
+$3275050632$ positions.
+\[
+\begin{array}{c|rrr}
+ a&\text{Positions}&\text{Returned}&\text{Powerful}\\\hline
+{}[85,89)&8\,497\,546\,483&27\,561&33\\
+{}[89,93)&21\,739\,831\,556&27\,858&25\\
+{}[93,97)&47\,969\,293\,423&32\,721&22\\
+{}[97,101)&67\,903\,428\,413&33\,612&18\\
+{}[101,105)&72\,355\,363\,940&24\,258&10\\
+{}[105,109)&42\,892\,501\,327&10\,368&3\\
+{}[109,111)&6\,479\,627\,869&1\,296&0\\
+\hline\text{Total}&267\,837\,593\,011&157\,674&111\\
+\end{array}
+\]
+All powerful sums in the table fail coprimality. This excludes
+the last even input for either sign. The output is even and
+powerful, which gives the divisibility assertion.
+The files in \texttt{new14/sevenplus} contain the program
+\texttt{sum7.py}, the new interval cutoffs and an independent
+CPU run of the input generator.
+\end{proof}
+
+\subsection{Projecting the search to a list of smaller inputs}
+\begin{prop}\label{sv14:project}
+Assume the unsigned hypotheses of Corollary~\ref{sv14:both}
+and Proposition~\ref{sv14:odd}, and the comparisons and local
+rules of Theorems~\ref{r6rev:forward} and~\ref{r6:eight}.
+Then $C\ge569^7>2^{64}$. Each sign is covered by the same list of
+105843 possible values of $C$. Writing
+\[
+ y=\prod_{\substack{p^7\Vert C\\p\ne7}}p,\qquad C=w y^7,
+\]
+the list contains 875 distinct $w$.
+\end{prop}
+\begin{proof}
+The product here omits seven. At an exact seventh order at
+seven, the pole is free of loss by the logarithmic multiplier
+calculation following \eqref{sev7:a}. Thus \eqref{r6rev:coupled}
+with $q=.42359/7$ implies
+\[
+ (.08582-q)c+.08582u+q\log_2 w
+ <3.199+\Psi(2^{-u}).
+\]
+At $u\ge30$ this contradicts
+$(.08582-q)85+30q>3.199+\Psi(2^{-30})$.
+Consequently $55<c<120$ by Proposition~\ref{sv14:odd}.
+
+Use $i=\lfloor8c\rfloor$, $j=\lfloor8u\rfloor$.
+Generate odd seven-full integers below $2^{120}$ with
+primes through $150000$ in increasing order. In the forward
+and reverse comparisons of Section~\ref{seven13:section}
+take the right sides for the sum at $j/8$ and $(j+1)/8$,
+respectively, with $V=2.12610$ and $M=21.12578$.
+Use $.036509(i+j)/8$ and $.232274i/8+E$ on the left,
+retaining the odd-prime costs in $E$. In the displayed
+Gaussian inequality replace $u,c$ by $j/8,i/8$.
+Use lower logarithms of primes rounded down on the grid
+$1/1024$ as in Section~\ref{seven13:section}. In the three
+tests first transfer the linear cost in $j$ to the right,
+round that side up in millionths, then round the left down. In the reverse test round the height term and the excess separately.
+
+The first admissible $j$ for the reverse comparison with
+$i+j\ge679$ is the most favourable for the other two tests.
+Discard $j\ge240$. This covers $105844$ values with smallest
+$C=569^7=19310159666381286089$. Among them no $y=1$ has
+exact seventh order at seven, so every such $C$ is eight-full,
+excluded by Theorem~\ref{r6:eight}. Removing them
+gives the claimed counts. The script \texttt{project.py}
+checks this projection and writes the list in
+\texttt{projection.csv.gz}. The list is a necessary restriction
+only on the smaller input.
+\end{proof}

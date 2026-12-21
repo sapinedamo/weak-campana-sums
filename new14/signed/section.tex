@@ -1,0 +1,359 @@
+\section{The common filtration and the averaged reflection coefficient}
+\label{sr14:sec}
+
+We give a separate reduction of the signed comparison to a
+volume inequality for a particular family of finite flags.
+The reduction specifies how to interleave several exchanges
+and how much distortion in the metrics is permissible. It
+also gives a version for algebraic flag directions. As in
+Section~\ref{tr13:sec}, the analytic inputs are hypotheses.
+Throughout this section $a$ is one common nonnegative integer
+step profile of compact support in $(0,\infty)$, taking values
+at most two unless stated otherwise.
+
+\subsection{Which blocks can be combined}
+
+A common increasing flag in a packet space $U$ and a decreasing
+filtration $U_s[b]$ at each slot $s$ induce at a step
+$F_{j-1}\subset F_j$ the levels
+\[
+ (F_j/F_{j-1})_s[b]=
+ (U_s[b]\cap F_j)/(U_s[b]\cap F_{j-1}).
+\]
+Two such steps from the same flag cannot in general be
+identified with their direct sum inside a later construction.
+This issue arises because splitting one scalar order can
+produce requests for several different copies of a symmetric
+power.
+
+\begin{lem}[Compatible cuts]\label{sr14:cut}
+Take independent filtered spaces $U_i$ with finite common flags
+$F^i_\bullet$. Label the steps in each flag by strictly increasing
+integers. Labels belonging to different spaces may coincide.
+One may apply any further common flag on the direct sum of all
+steps of a given label, independently for every label. The resulting
+list is the list of successive quotients of one common flag. Its
+slot levels use the direct sum filtrations at each label. At every
+slot and level, the determinant map is the composite of the
+individual determinant maps up to sign.
+\end{lem}
+\begin{proof}
+Set $q_i(t)$ equal to the number of labels of $i$ at most $t$.
+At cut $t$ take $F_t=\bigoplus_i F^i_{q_i(t)}$. Intersecting
+with $\bigoplus_i(U_i)_s[b]$ commutes with the direct sum.
+Since $q_i(t)-q_i(t-1)$ is zero or one, the successive level
+quotient is exactly the specified direct sum. Lift the flag at
+each label by inverse image under $F_t\to F_t/F_{t-1}$.
+For an inserted space $F_{t-1}\subset W\subset F_t$, a level
+vector in the target subspace $W/F_{t-1}$ lifts from the level in
+$F_t$ into $W$ automatically. This verifies the asserted levels
+under refinement. Wedge adapted bases in order along the resulting
+chain. Reordering the wedges by summands gives the second
+description of the determinant up to a permutation sign.
+\end{proof}
+
+In particular a finite number of independent ordered lists can
+be combined at selected positions if each list meets those
+positions in the same order, at most once per position.
+Intermediate unused steps get distinct labels between successive
+positions. This operation may be iterated, keeping the entire
+resulting flag as a single input at the next iteration.
+
+Here is the order check in the application of
+Lemma~\ref{s13:tiles}. At an exchange use the current flag as one
+input, with the continuing symmetric blocks selected in copy
+order. Each changing coordinate gets a fresh, independent
+source flag, selected in that same order. Merge these flags
+at the selected positions. Refine each such position by the
+exchange, and split the displaced coordinate sum in coordinate
+order. This yields one flag with the displaced rows in copy
+order and, within each copy, in coordinate order. To absorb
+these rows give them all distinct labels in their present order.
+For each coordinate supply its independent companion flag in
+copy order, matching only its own labels. Lemma~\ref{sr14:cut}
+now applies to the entire current flag and these fresh flags.
+It leaves the continuing symmetric blocks in copy order, even
+though other steps can separate them. The same argument combines
+the independent cluster flags at the last summation. None of
+these operations requires combining two successive quotients
+of one flag at the same label.
+
+\subsection{A finite volume test}
+
+Use the notation of \cite[Definitions~8.1, 8.3 and~10.1]{ASH9}.
+Let $F/\Q$ be totally imaginary and Galois, $f=[F:\Q]$ and
+$G_F=\operatorname{Gal}(F/\Q)$. For each $g\in G_F$ choose a
+line $\Lambda_g$ over $F$, constant over the support of $a$,
+before evaluation. At an embedding $\tau$ let
+$c_\tau=\tau^{-1}\circ\overline{\phantom{x}}\circ\tau$.
+Put
+\[
+ \rho_F(\Lambda)=
+ \frac{1}{f^2}\sum_{\tau:F\hookrightarrow\C}
+       \sum_{g\in G_F}\mathbf1_{\Lambda_g=\Lambda_{c_\tau g}},
+ \qquad
+ \mathcal A_F=C_{\rm const}(a)+(1-2\rho_F(\Lambda))D_+(a),
+\]
+where $C_{\rm const}$ denotes \cite[(2.3)]{ASH9} with one fixed
+mark. Write $R_0(a)=\int a(u)\,du/u^2$ for the integral over
+frequency alone. Use conjugation-compatible determinant-one
+metrics in dimension two, and assume the masses
+\[
+ \sum_{v:\alpha_v=L}n_v w_v+
+ \frac{R_0(a)}{f}\#\{g:\Lambda_g=L\}
+\]
+are at most half their total, for each line $L$. The gain
+$G_v^F$ is the gain with the different subtracted in
+\cite[(10.2)]{ASH9}. Weights are nonnegative with finite support.
+
+\begin{prop}[Algebraic flags with constant lines at each automorphism]
+\label{sr14:alg}
+Assume the scalar constructions of
+Lemmas~\ref{tr13:composite}--\ref{s13:tiles}, the local volume and
+change of field identities of \cite[Lemmas~6.18, 9.3 and~10.3]{ASH9}
+and the clipping estimate of \cite[Lemma~9.15]{ASH9}.
+For the volume input it suffices to assume \cite[(8.3)]{ASH9}
+on the finite presentations below with their orthogonal sum
+metrics. Then
+\begin{equation}\label{sr14:comparison}
+ \sum_v n_v\bigl(G_v^F-w_v h(\alpha_v)\bigr)
+ \le \frac{R_0(a)}{f}\sum_{g\in G_F}h(\Lambda_g)
+       +\frac12\mathcal A_F .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+\emph{Field changes.}
+On enlarging $F$ pull back lines by restriction of automorphisms,
+place data by restriction of places and metrics by restriction of
+embeddings. Both counts in the double average multiply by the
+relative degree, so $\rho_F$ is unchanged. Stability and heights
+are unchanged. The evaluated lines $g\Lambda_g$ and orders
+depend only on the original restriction, as required for
+\cite[Lemma~10.3]{ASH9}, hence the gains are unchanged.
+As in \cite[Section~10.3]{ASH9}, first extend to make the
+finitely many positive-weight flags integrally unimodular.
+Indeed a power of each coordinate ideal is principal, so
+adjoining a root of the generator principalizes that ideal by
+torsion freeness of the ideal group. Divide the coordinates by
+its generator and complete the resulting row by B\'ezout.
+Take a common Galois closure before choosing the auxiliary
+primes. Denote the field after the two cyclotomic adjunctions
+by $E$ and its degree by $e$.
+
+\emph{Local calculation.}
+Use the $N=Z^2$ blocks of symmetric degree $n$ with
+$r=n+1$, $J=n(n+1)(n+2)/6$. Denote the actual means,
+including the common addition $U$, by $b_\sigma$. Complete a
+representative $\lambda_g$ of each line to a determinant-one
+pair. The orders in block $\sigma$ are
+$q_{\sigma,i}=b_\sigma+(i-n/2)a$, $0\le i\le n$.
+On the unmarked pieces use the standard pair. Write
+\[
+ U_v=\sum_{g\in\operatorname{Gal}(E/\Q)}\int
+           a(u)d_v(g\lambda_g)\,dR(u),\qquad
+ R(a^2)=eR_0(a^2),
+\]
+where $d_v$ is the minimum valuation of the coordinates.
+Then, with $C_v$ denoting scalar contact on slots,
+\begin{equation}\label{sr14:local}
+ D_v(\sigma)=eJ G_v^E+J U_v+
+                  \frac{J\delta_v}{4}R(a^2)+rC_v(b_\sigma).
+\end{equation}
+Indeed \cite[Lemma~9.3]{ASH9} in the coefficient ring
+gives $J(V_v^E+U_v-C_v(a)/2)+rC_v(b_\sigma)$.
+For the integer means used here, start with mean $na/2$ in
+the proof of that lemma. Adding a full list at one slot
+$\xi$ increases the contact part before discounting by
+$r\sum_{\xi'\ne\xi}b(\xi')\nu_v(\theta_\xi(\pi_{\xi'}))$,
+where $\pi_{\xi'}$ generates the evaluation kernel there and
+$b$ is the current mean. This is the determinant calculation
+after \cite[(9.7)]{ASH9}. It uses only integrality of the
+additional number of full lists, allowing means not divisible
+by $n$. Substitution of \cite[(10.2)]{ASH9} gives
+\eqref{sr14:local}.
+
+\emph{Cancellation.}
+In the discriminant term of the volume inequality the block
+contributes
+\[
+ \frac{D_E}{2}\sum_i R(q_{\sigma,i}^2)
+ =\frac{rD_E}{2}R(b_\sigma^2)+\frac{JD_E}{4}R(a^2).
+\]
+The second term cancels the weighted different term of
+\eqref{sr14:local}. At infinity the binomial terms in
+\cite[(9.9)]{ASH9} give $R(b_\sigma)G_{\rm sym}$, cancelled
+by $e\Delta_\sigma G_{\rm sym}$. The coefficient of the log
+length of $\lambda_g$ is $Ja$, independent of $b_\sigma$.
+Combining it with $-J\sum_v n_v U_v$ gives the height term
+in \eqref{sr14:comparison} after division by $eJ$, since $g$
+permutes the finite places with their weights. This step leaves
+the archimedean metrics at their original embeddings. The
+primitive flag rows give $Jw_vh(\alpha_v)$ per block before
+the factor $e$ of \cite[(8.3)]{ASH9}. The remaining mean
+terms from the target, discriminant, block product and local
+contact are exactly
+\[
+ r\left(A_\Gamma(b_\sigma)+\tfrac12D_E R(b_\sigma^2)
+ + B(b_\sigma)R(b_\sigma)/e-C(b_\sigma)\right)=rW(b_\sigma).
+\]
+
+\emph{Pairings.}
+Within each cluster take one class per distinct $\Lambda_g$
+on the marked support. Each selected class has a binary label
+at each automorphism fixed throughout this support. Its
+monomial filtration depends only on the line. Thus the
+requests in the exchange table of
+Theorem~\ref{s13:sign} use exactly the same scalar constructions,
+regardless of the evaluated lines. Lemma~\ref{sr14:cut}
+gives one common flag with these orders. At the same
+automorphism every marked pair matches indices. At a
+conjugation edge, the centred product is $Ja(u)a(v)/2$
+for equal lines and its negative for distinct lines. Each
+unordered edge occurs twice in the sum defining $\rho_F$.
+The negative kernel $-1/(2(u+v))$ and $e/2$ edges per
+embedding give the centred target $eJ\mathcal A_F/2$
+including the same-automorphism terms. Only the average
+of the resulting coefficients is used.
+
+\emph{Metric and limits.}
+One can use the original volume estimate directly.
+Let $k$ be the number of packet rows and $\mathcal R$ the
+sum of their $R$-masses. For fixed auxiliary choices, including
+the number of clipping rounds and the number of lowering
+steps, $k=O(Nn)$ and $\mathcal R=O(Nn^2)$ uniformly in the
+last common truncation $X$. The number of leaves per row can
+grow with $X$. It does not enter $k$. With a bound $\Lambda$
+for the operator norm of the packet map at all embeddings,
+the last norm term of \cite[(8.3)]{ASH9} is at most
+\[
+ \left(\tfrac12\log k+\log\Lambda\right)\mathcal R.
+\]
+At any fixed finite truncation choose all auxiliary adapted
+bases over $E$ by triangular approximation in the archimedean
+coordinates, respecting conjugation. Every relevant level
+has the same dimension under these changes. The determinant
+of the level map tends in modulus to one by the two-line
+calculation and the exchange sequences in
+\cite[Sections~9.3 and~9.5]{ASH9}. For the last summation
+quotient the levels through $U$ are full and the coordinate
+change has determinant of modulus one in the isometric
+limit. Above $U$ there is only one active cluster.
+Lemma~\ref{sr14:cut} composes all these determinant identities.
+There are finitely many level maps at this truncation, so
+choose the approximation to give integrated determinant error
+at most one in absolute value and to keep each parallel stage
+within a factor two of its limiting norm bound. Each stage
+has bounded limiting norm, independently of $n,X$ with the
+auxiliary parameters fixed. The ordered cuts permute coordinates
+and the binary splits have depth $O(1+\log Z)$. Thus
+$\log\Lambda=O(1+\log Z)$. After division by $NeJ$, the
+whole metric error is $O((1+\log n)/n)$.
+
+All other costs use only the orders and the binary class labels.
+The class count per cluster stays bounded by the degree before
+the cyclotomic adjunctions. Passing first to the upper limit
+as $X\to\infty$ at each fixed $n$ gives
+$W(b_\sigma)\to W(B_\sigma)$ by the common null addition,
+with the dispersion and residue bounds of
+Lemma~\ref{tr13:scalar}. The clipping estimate is unchanged
+since adding means does not alter the increments of the
+paired products. Dividing by $NeJ$ and then letting even
+$n$ tend to infinity gives the last error bound in the proof
+of Theorem~\ref{s13:sign}. In particular the scalar term with
+factor $J_0/\sqrt m$ has a constant independent of $K$.
+Choosing $J_0$, then $L,\eta$, then $Y,H$, then $M$ and
+finally $K$ as there makes the upper bound arbitrarily
+small. All normalized terms in \eqref{sr14:comparison}
+were invariant under the field changes, completing the proof.
+\end{proof}
+
+
+\subsection{The rational specialization and its scope}
+
+\begin{cor}[Counting real embeddings]\label{sr14:real}
+Take one constant evaluated line $P$, rational flags and the
+common real metric of \cite[Theorem~2.1]{ASH9}. Let $K=\Q(P)$
+be the field of its projective coordinate. Write $d=[K:\Q]$
+and let $r_1$ count real embeddings of $K$. Under the scalar
+and volume hypotheses of Proposition~\ref{sr14:alg}, using
+\cite[Lemmas~9.2 and~9.3]{ASH9} for the finite-place calculation,
+the stable rational comparison has reflected contribution
+\[
+ (1-2r_1/d)D_+(a).
+\]
+In this specialization one may omit the relative field-change
+lemma for algebraic flags. For $P$ nonrational the same
+coefficient works with the unrestricted-weight charge of
+\cite[(3.8)]{ASH9}, assuming the determinant estimate
+\cite[(3.7)]{ASH9}.
+\end{cor}
+\begin{proof}
+Set $\Lambda_g=g^{-1}P$. Every rational flag has an integral
+unimodular completion already over $\Q$. Start directly over
+the final field. In the gain of \cite[(10.2)]{ASH9} use
+\cite[(9.2) and~(9.3)]{ASH9} for the rank-two volume and
+scalar contact, respectively. After division by $e$ the
+coefficient of $\delta_v R_0(a^2)$ is
+$1/2-1/4-1/4=0$, giving the rational gain. All flag weights
+can be pulled up by place restriction and all mark heights
+agree for the common real metric.
+
+For a fixed embedding $\tau$ the equality
+$g^{-1}P=(c_\tau g)^{-1}P$ is equivalent to $P=c_\tau P$,
+independently of $g$. It holds precisely when $\tau|_K$ is a
+real embedding. Each embedding of $K$ has the same number of
+extensions, giving the asserted fraction. The determinant
+argument for excess mass in the proof of
+Theorem~\ref{s13:sign} applies because the coefficient is
+at least $-1$. Its lower comparison
+$C^0-BR_0\le C_{\rm const}-D_+$ follows by the two rational
+coordinate lines as in \cite[(3.10)]{ASH9}.
+\end{proof}
+
+For a full orbit of $d$ lines, the total improvement over
+the positive sign in the right hand sides is exactly
+$r_1 D_+(a)$, counting the factor $1/2$ in
+\eqref{sr14:comparison}. Equivalently a fixed list with $t$
+real lines at every embedding gives $tD_+(a)$ by double
+counting, even if the list is a union of orbits of different
+sizes. This is the averaged statement required for the twelve
+lines in Proposition~\ref{sharp8:transfer}. It requires no
+choice of a single subset of twelve lines fixed by every
+conjugation.
+
+\begin{rem}[Changing the bound on the order]\label{sr14:bounded}
+For a fixed integer $D\ge1$ the same reduction works with
+$0\le a\le D$, using Lemma~\ref{gr14:grid} with
+$L\ge\max(4,D)$ in place of the two-order grid. The centred
+determinant and height calculations use only integrality
+and compact support. A clipped entry at distance $x$ from
+the middle index still changes at $x>h$, independently of
+the positive value of $a$. Hence the four auxiliary profiles
+in the exchange table remain of the same form and the
+clipping contribution in a round of width $\Delta$ is
+$a_s a_z(\Delta^3-\Delta)/3$ per pair in distinct classes
+before multiplying by $\kappa_{sz}$, by
+\cite[Lemma~9.15]{ASH9}. All implied constants may depend on
+$D$ and the fixed partition. This observation extends the
+conditional comparison when its volume and local hypotheses
+hold at these orders. It provides no finite-place estimate
+for a newly introduced higher layer.
+\end{rem}
+
+\begin{rem}[Small tests of the common flag]\label{sr14:check}
+The script \texttt{signed/check.py} takes seven independent
+pairs of packet rows. The first cuts give two ordered copies,
+each with three continuing rows, one increase, one decrease and
+two sink companions. It forms the complete coordinate map
+over $\Q$ and eliminates the active rows from the last coordinate
+backwards. The predicted graded dimensions and unit absolute
+determinant agree for all $16\,384$ level masks in the chosen
+basis and all $3\,296$ admissible masks for a different basis
+related by a rational orthogonal reflection. The latter masks
+respect the outside lower and upper bounds. The script also
+checks the double average for the standard permutation actions
+of degrees two through six and all fourteen possible numbers
+of transposed pairs across those degrees. These are small tests
+of the linear algebra and counting only.
+\end{rem}

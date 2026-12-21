@@ -1,0 +1,192 @@
+\subsection{Exact matching with an offset for each marked interval}
+\label{gr14:piecewise}
+
+A larger array of copies removes the short segments altogether.
+It also allows a different label on every marked interval of each
+automorphism. We first give the requisite permutation of the
+endpoints.
+
+\begin{lem}[Matching the terminal segments]\label{gr14:match}
+Fix one side of a cluster and one interval in the core. On this
+set write $[x,y]$ for the profile taking values $x,y$ according
+to the two labels of its automorphisms, with $x\le y$. A reversed
+interval uses the opposite labels. Given integers $w,Z$ with $0\le 2w\le Z$, $Z>0$, we can
+produce in order all
+\[
+ [i,i+w],\qquad 0\le i<Z,
+\]
+from fixed values and intervals of length $Z$, ordinary or
+reversed. All other outputs are fixed on the chosen set.
+In this assertion all inputs and outputs are identical to each
+other on the other slots. The comparisons have zero cost, use
+$O(Z)$ operations at depth $O(1+\log Z)$, and respect the
+component flags. A common nonnegative integer baseline, uniform on
+the side but allowed to vary with frequency, can be added.
+\end{lem}
+
+\begin{proof}
+The case $w=0$ uses fixed values. Otherwise for each $0\le r<w$
+let $t_r$ be the unique integer in $[Z-w,Z)$ congruent to $r$
+modulo $w$. In particular $t_r\ge w$. Take the following three
+intervals of length $Z$ per residue. Each row lists its ordered
+vertices, including both endpoints.
+\[
+\begin{array}{c|l|l}
+ \text{row}&\text{vertices}&\text{labels}\\ \hline
+ P_r&r,\ r+w,\ldots,t_r,\ Z,\ Z+r&\text{ordinary}\\
+ Q_r&w,\ t_r,\ t_r+w,\ Z+w&\text{ordinary}\\
+ H_r&w,\ t_r,\ Z,\ t_r+w,\ Z+w&\text{reversed}
+\end{array}
+\]
+Retain zero segments at repeated vertices. Split each row at
+the indicated vertices by balanced successive comparisons with
+fixed values. The endpoints of $H_r$ are in the stated order
+since $t_r+w\ge Z$. First take the steps of size $w$ in the
+initial progressions of $P_r$, ordered by left endpoint. They
+are precisely the requests for $0\le i<Z-w$.
+
+The next three stages consume the first three segments of each
+$H_r$. Pair its first segment with the first of $Q_r$ on
+$[w,t_r]$, and its second with the penultimate one of $P_r$ on
+$[t_r,Z]$. For the third, put $s_r=t_r+w-Z$. Then
+$s_r\in[0,w)$ and $s_r\equiv r-Z\bmod w$. In particular
+$r\mapsto s_r$ is a permutation. Pair the third segment of
+$H_r$ with the last of $P_{s_r}$, both on $[Z,Z+s_r]$.
+These comparisons give fixed values at both outputs because
+the labels are opposite.
+
+Next take the middle segments of the $Q_r$ in order of $t_r$.
+They give the remaining $w$ requests. Pair the last segments
+of $Q_r$ and $H_r$ on $[t_r+w,Z+w]$. This consumes every
+segment in its own row order. The schedule is a simultaneous
+interleaving of the independent lists with a common step for
+each pair. No two steps separated by a split in the same list
+are joined. The comparisons change orders only on the chosen
+side and interval. Thus every gap at a fixed automorphism has
+one weak sign and the opposite side has zero gap. All costs
+vanish by \cite[(9.23)]{ASH9}. There are $Z$ requested segments
+and $4w$ pairs, so the count and depth follow from balanced
+splitting and the simultaneous comparisons.
+\end{proof}
+
+\begin{lem}[Exact product of the ordered lists]\label{gr14:exact}
+Partition the marked region into a fixed finite number of
+intervals of constant order $1\le a\le D$. Use one coordinate
+for each interval on each side, say $b$ coordinates in total.
+Take $L\ge2D$, $Z=2^\nu-1$ least with $Z\ge Ln$, and
+$N=Z^b$. Use the same orientation in all clusters, pulled
+back from $H_p$. For every copy $\mathbf i\in\{0,\ldots,Z-1\}^b$
+there are trace means of Lemma~\ref{tr13:trace} with
+\[
+ B_{\mathbf i}=T+i_j\quad\text{on coordinate }j,\qquad
+ B_{\mathbf i}=T+E_{\mathbf i}\quad\text{elsewhere on the core},
+\]
+with the same energy and tail bounds. Let $\epsilon_{g,j}$ be
+any binary label on the automorphisms of coordinate $j$. For
+$-n/2\le l\le l+d\le n/2$ the localized orders
+\[
+ B_{\mathbf i} + a(l+d\epsilon_{g,j})
+ \quad\text{on coordinate }j,\qquad
+ B_{\mathbf i}\quad\text{on the unmarked core}
+\]
+can be supplied or absorbed in lexicographic order. They use
+$O_b(N)$ elementary scalar operations and comparisons at
+$O_b(1+\log Z)$ stages. Beyond the costs of
+Lemma~\ref{tr13:scalar} the only additional cost per copy
+is $O_D(d\eta n)$ for restoring the trace correction, with
+the dependence on the original region and field as before.
+\end{lem}
+
+\begin{proof}
+For the means use the functions of Lemma~\ref{tr13:trace}
+separately on the finitely many pairs consisting of one
+interval and one side over $H_p$. The multiplier for each
+such function is now $i_j$, with $i_j/n\le2L+1$.
+The orientation determines $j$ from the interval and the
+side in $H_p$. The same choice of a common majorant, followed
+by the truncation, gives the stated bounds simultaneously.
+In particular the correction at each frequency is uniform
+on each side of the cluster.
+
+Omit the correction for the moment. Fix $0\le k\le b$.
+We prove simultaneously that we can supply and absorb ordered
+lists indexed by the first $k$ coordinates. On coordinate
+$j\le k$ the prescription is
+\[
+ c_j+i_j+w_j\epsilon_{g,j},\qquad 0\le 2w_j\le Z .
+\]
+On each remaining coordinate allow either a fixed order or
+$c_j+Z\epsilon_{g,j}$, independent of all the indices. The
+baselines $c_j$ are arbitrary nonnegative integer step profiles
+of size $O(n)$, side-uniform on each piece of a common finite
+refinement. Translation by such a profile preserves all the
+comparisons and widths. The unmarked core has any fixed side-uniform
+order of that size. We claim cost zero for all comparisons
+outside the elementary scalar operations.
+
+For $k=0$ a single localized packet as in
+Lemma~\ref{tr13:scalar} suffices as a source. For a sink
+compare the line with a fresh such packet reversing its
+labels on just one variable coordinate. The two outputs
+are fixed there and identical to the inputs elsewhere.
+Repeat on each output for the other variable coordinates.
+At most $2^b$ side-uniform sinks remain. Each comparison
+changes just one side on one interval, giving zero cost.
+
+Suppose the assertion for $k$ and consider coordinate $k+1$.
+Use Lemma~\ref{gr14:match} of width $w_{k+1}$ on that coordinate.
+For each input, including every fixed splitting value, take an
+independent source list over the first $k$ coordinates.
+The induction hypothesis applies since the new coordinate
+in each input is fixed or has width $Z$. Interleave these
+lists by their common prefix $(i_1,\ldots,i_k)$. Within
+each prefix carry out the matching construction. All other
+slots are identical in each comparison. Each specified role
+of a fixed output gives one line per prefix, in prefix order,
+and hence can be absorbed by the induction hypothesis.
+The requested outputs have prefix order and within each
+prefix increasing $i_{k+1}$, as required.
+
+To absorb a list at stage $k+1$, supply one with the last
+active label reversed. Compare corresponding entries.
+The outputs are fixed on coordinate $k+1$ and agree elsewhere.
+For each value of $i_{k+1}$ and each of the two outputs, the
+subsequence is a list of the preceding stage in prefix order.
+Absorb it by induction. To perform all these absorptions,
+interleave the incoming flag with independent auxiliary flags,
+one for each subsequence. Within a subsequence preserve its
+order, inserting the requisite fresh steps between its
+successive entries. Equivalently, merge all auxiliary lists
+in the order of their selected entries in the incoming flag,
+placing each intervening group of unused steps immediately
+before its next selected entry, and all terminal unused steps
+last. This realizes the direct sums at the selected entries
+by \cite[(9.20)]{ASH9}. No exchange of previously separated
+blocks is needed. The same argument applies to the fixed
+outputs during supply.
+
+Each stage uses $O(Z)$ independent lists for inputs and
+$O(Z)$ lists for absorption of the fixed outputs, as well
+as $O(Z)$ comparisons per prefix. These lists are constructed
+in parallel within each phase. Induction gives $O_b(Z^k)$
+operations and $O_b(1+\log Z)$ stages for both constructions
+at level $k$. Now take $k=b$, $c_j=T+al$ on the marked
+coordinates and $w_j=ad\le Dn\le Z/2$. The majorant ensures
+$c_j\ge0$. For the two comparisons restoring $E_{\mathbf i}$
+use respectively the low and high marked profiles as in
+Lemma~\ref{s13:tiles}. The marked gaps have a single weak
+sign across all coordinates in each comparison, even when
+the labels vary with the interval. Their size is at most
+$Dd$. This gives the stated cost.
+\end{proof}
+
+\begin{rem}[Size and finite controls]\label{gr14:exactcontrol}
+Lemma~\ref{gr14:grid} uses fewer copies when several intervals
+have common labels. The exact construction trades that smaller
+array for independent choices of labels. The script
+\texttt{grid/exact.py} checks every $2\le Z\le128$ and
+$1\le w\le\lfloor Z/2\rfloor$. Its $4\,096$ cases emit
+$351\,584$ ordered segments and check $357\,760$ cancellations.
+It also checks the index and subsequence order on $584$
+three-coordinate arrays with $1\,750\,168$ entries in total.
+\end{rem}

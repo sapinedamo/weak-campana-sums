@@ -1,0 +1,21 @@
+grid
+initial rectangle 97.748914132 97.748991893
+c > 69
+cuda b'NVIDIA GeForce RTX 3050 6GB Laptop GPU' 13000 5404360704 fallback=false 08adab068c0a403c5fde4453afb54fbc1d26ba0d80db9dab8e66a7bcd59b154e 1.86
+rough 119684 1048573
+records 2458 90a1f14ac6d350d300680386206005b56b78bb4922f4a995060979f9c8858ae7 107 70 [(3, 2, 0), (5, 4, 0), (5, 4, 1)] 4.247
+G Q lim 63505 34 1885636
+a range, positions, returned, powerful
+[83, 86] 1323746291 3691 27
+[86, 89] 2430629275 3925 16
+[89, 92] 2795177879 2791 3
+[92, 95] 2438777606 1866 0
+[95, 98] 1279449676 819 0
+total 10267780727 13092 46
+120 domains regenerated. Ledger matches. No GPU computation in this check.
+other.log 8232 107 70
+grid.log 8232 107 70
+sizes C Y 159699 15447
+total m {12: [979051827, 831, 0], 13: [2014905396, 1618, 0]}
+total 2993957223 2449 0
+224 domains regenerated. Ledger matches. No GPU computation in this check.

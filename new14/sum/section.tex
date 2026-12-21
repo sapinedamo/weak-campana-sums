@@ -1,0 +1,196 @@
+\section{The larger odd six-full summand at dyadic order five}
+\label{su14:sec}
+
+Throughout this section $C>A>0$ are coprime, $C$ is odd and
+six-full, $A$ is fourth-full, $m=v_2(A)=5$ and $J=C+A$ is
+powerful. Write $c=\log_2 C$ and $t=A/C$. We retain the
+comparison and local hypotheses of Section~\ref{oc13:sec}
+and the measured dyadic comparison of Proposition~\ref{hi11:extra}.
+The argument uses the upper sign for the reflected integral at
+every mark. It does not require rule $S$.
+
+\begin{lem}\label{su14:direct}
+Let $P$ be the sum of the direct costs at the odd prime powers
+of $A$ in Section~\ref{oc13:sec}, omitting the optional residue
+correction. Then
+\[
+ .036509c+1.036509\log_2t+P
+ < .053+6\log_2 G(1+t)<6.43 ,
+\]
+where $G(b)\ge2$ solves $G^3-3G=2\sqrt b$.
+\end{lem}
+\begin{proof}
+Use \eqref{dh:fibre} at $Y=-A$. Then $T+1/T=2+4t>2$, so
+the two roots are positive and reciprocal with neither of
+modulus one. Conjugation of the marked row corresponds to
+$U\mapsto1/\overline U$. Thus all twelve lines are nonreal,
+in particular nonrational. Put $r=\sqrt{1+t}+\sqrt t$.
+The two roots are $r^2,r^{-2}$. The archimedean term of
+\eqref{dh:ash} in binary units is therefore
+$c+6\log_2(r^{1/3}+r^{-1/3})$. Cubing identifies the latter
+argument with $G(1+t)$.
+
+Only the expression for the archimedean term is taken from
+\eqref{dh:ash}. For the comparison and the local readings
+use the direct profile $(L,\alpha,b)=(5,1.134,2)$ of
+Proposition~\ref{hh10:forward}.
+As in Lemma~\ref{od11:cross}, positive orders on $C,J$
+meet the pole and output conditions at primes from five on,
+and the measured branches have depth $v_p(A)/2$.
+The argument at three in Section~\ref{oc13:sec} uses just the
+positive order of the measured parameter or the passive cost
+at order zero. At two, $-A/C$ has order five. The contact is
+$5/2$ and the derivative valuation at least $1/2$.
+The absolute weights $.831,0$ of Proposition~\ref{hi11:extra}
+give $V<.053$ with either sign at this order.
+The direct comparison thus gives
+$1.036509\log_2 A+P<c+.053+6\log_2 G(1+t)$.
+Substitute $\log_2 A=c+\log_2t$ and use
+$6\log_2 G(2)<6.36832$.
+\end{proof}
+
+\begin{thm}\label{su14:cut}
+Under the stated assumptions and the finite checks below one
+has $c<98.125$.
+\end{thm}
+\begin{proof}
+Assume $c\ge98.125$. By Theorems~\ref{integrated:uo12:sum}
+and~\ref{oc13:shapes}, $c<102.486$ and $C=dy^6$, with $y$
+squarefree, prime to six and divisible by $d\in\{1,5\}$.
+The case $d=5$ requires $c<98.148$. Row II in the proof of
+Theorem~\ref{integrated:uo12:sum} gives
+\[
+ .18080513c+E+6\log_2\frac{4.5366}
+ {2G((\sqrt t+\sqrt{1+t})^2)}<18.541523
+\]
+with $E=0$ at $d=1$ and $E=.78436$ at $d=5$.
+
+\smallskip\noindent\textit{The ratio and the cost of the fourth-power multiplier.}
+Given $h\le c$, choose $g>2$ such that
+$.18080513h+E+6\log_2(4.5366/(2g))>18.541523$.
+With $z=(g^3-3g)/2$ this implies
+\[
+ t> (z-1/z)^2/4\ge t_0,\qquad
+ P<6.43-.036509h-1.036509\log_2 t_0.
+\]
+Write $A=32 q x^4$, with $q$ fourth-power-free. Then $x$
+is odd and $\operatorname{rad}(q)\mid x$. At $p^j\Vert q$
+charge the following amounts, in units of $10^{-5}$ bits.
+Put $l(p)=\lfloor64\log_2p\rfloor/64$.
+\[
+\begin{array}{c|rrr}
+ &j=1&j=2&j=3\\\hline
+ 3&140000&252100&237800\\
+ p\ge5&31565\,l(p)&54654\,l(p)&74998\,l(p)
+\end{array}
+\]
+At $p=5,j=1$ and $p=7,j=3$ the bottom entries may be
+increased to $78280\,l(5)$ and $109592\,l(7)$, respectively.
+Indeed the actual prime order is $4+j$ or at least $8+j$.
+The first possibilities give the displayed costs by the direct
+profile of Section~\ref{oc13:sec}, including the larger gain
+when $p$ divides the order. At the larger orders even the
+ordinary costs dominate these bounds. This also follows at
+three by comparing orders of the same residue modulo four.
+Dropping the terms with order divisible by four only enlarges
+the search.
+
+\smallskip\noindent\textit{The extra multiplier on the six-full input.}
+For $d=5$ take $h=98.125$, $g=2.2642$. The preceding tests
+permit $t_0=.992$ and give $P<2.86$. The base $y$ must be
+odd between $64063$ and $64231$ inclusive. The eight possibilities
+are
+\[
+ 64085,\ 64105,\ 64115,\ 64135,\ 64145,\ 64165,\ 64195,\ 64205 .
+\]
+Here $5\nmid q$, and $.31565\log_2 600>2.86$.
+The ordinary charges in the table leave $161$ multipliers.
+Use all odd multiples of $\operatorname{rad}(q)$ in
+$.992C<32qx^4<C$. The host test of Theorem~\ref{ba13:finalm}
+with the bound $2^{20}$ on the smaller factor applies because
+$J<2^{100}$. It gives no powerful value in $193877$ positions.
+
+\smallskip\noindent\textit{The pure sixth power.}
+For $785\le i\le819$, let $h=i/8$ and take all squarefree
+$y$ prime to six with $2^i\le y^{48}<2^{i+1}$. This deliberately
+extends the final interval through $102.5$ bits.
+Take $g$ as the largest multiple of $10^{-6}$ satisfying the
+strict reverse test above with $E=0$. Round the lower bound
+on $t$ down to a multiple of $10^{-5}$ and the upper cost
+bound strictly upwards to the same precision. The file
+\texttt{rates.txt} gives $i,10^6g,10^5t_0$ and the cost in units
+of $10^{-5}$. Several entries are
+\[
+\begin{array}{r|rrr}
+ h&g&t_0&P<\\\hline
+ 98.125&2.068055&.07921&6.63929\\
+ 99&2.106199&.18109&5.37084\\
+ 100&2.150655&.34549&4.36837\\
+ 101&2.196049&.56371&3.59976\\
+ 102&2.242401&.84133&2.96444\\
+ 102.375&2.260035&.96231&2.74985
+\end{array}
+\]
+
+Let $C_0,C_1$ be the least and greatest sixth powers in this
+band. Build $q$ in increasing prime order, keeping its cost
+below the bound and $32q\operatorname{rad}(q)^4<C_1$.
+Primes through $750000$ suffice because
+$32\cdot750000^5>2^{102.5}$. Generate every admissible
+multiple $x$ in $t_0 C_0<32 q x^4<C_1$. As $C\equiv1\bmod9$,
+discard $32 qx^4+1\equiv3,6\bmod9$. Each remaining row is
+tested against every $C$ in the band. This includes positions
+where $A\ge C$, which are discarded at the final check.
+The host audit independently generates the multiplier products
+in decreasing prime order, counting $x/\operatorname{rad}(q)$
+by its odd classes modulo eighteen.
+
+The test for a powerful sum is the single-sign character test
+of Theorem~\ref{seven13:result}, with $J<2^{104}$.
+Each input row is $(x,q)$. The device multiplies the two
+unsigned 64-bit words $32x^2$ and $qx^2$ to form $A$, keeping
+both words of the product before adding $C$. It checks orders
+at primes through $127$ and uses both character tables on the
+remaining part. The list contains $208760$ integers below
+$2^{104/5}$ coprime to the removed primes. Every potential
+match is checked by exact powers and divisibility. The positive
+control uses $5250$ positions and agrees with trial division,
+including $19$ primitive powerful sums with $A<C$.
+
+A separate test covers the $1019095$ positions in which $y\mid x$.
+For $x=yz$ one has
+\[
+            J=y^4(y^2+32qz^4).
+\]
+Remove all factors of $y$ from the parenthesis by repeated
+greatest common divisors. The residual integer is less than
+$149^5$ in every tested case. After checking orders at primes
+below $149$ the rest must be a square or a cube, since a
+representation with both nonunit square and cube factors
+would give at least $149^5$. Testing this criterion directly
+predicts $248$ powerful outputs, all nonprimitive.
+
+The full CUDA run gave the following counts. Here $i$ is the
+index of the eighth-bit interval, the middle column of
+counts records all device returns, and the last column counts
+exact powerful sums before testing orientation or coprimality.
+\[
+\begin{array}{c|rrr}
+ i&\text{positions}&\text{returns}&\text{powerful}\\\hline
+ 785\text{--}791&20714043868&21044&161\\
+ 792\text{--}799&20382669257&15224&58\\
+ 800\text{--}807&15731640397&8886&30\\
+ 808\text{--}815& 9896992912&4481&7\\
+ 816\text{--}819& 2310295210&983&0\\\hline
+ \text{total}&69035641644&50618&256
+\end{array}
+\]
+An independent count gives $65502469045$ positions with
+$A<C$, including $251$ of the powerful sums. Every one of the
+$256$ outputs has $\gcd(A,C)>1$. For each, the host constructed
+an explicit representation $J=u^2v^3$. The $248$ predictions
+above agree individually with the sublist for $y\mid x$.
+Thus both possibilities for $d$ are excluded throughout the
+claimed interval. The programs and ledgers are in
+\texttt{new14/sum}.
+\end{proof}

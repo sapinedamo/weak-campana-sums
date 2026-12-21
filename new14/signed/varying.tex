@@ -1,0 +1,114 @@
+\subsection{Different lines on different intervals}
+\label{sr14:varying}
+
+The following consequence uses the additional exact list
+construction of Lemma~\ref{gr14:exact}. It is separate from
+the preceding constant-line result. Retain one common profile
+$a$ with $0\le a\le D$ for a fixed integer $D$, and allow
+$\Lambda_g(u)$ to vary on a fixed finite interval partition.
+Use the corresponding stability masses of
+\cite[(10.1)]{ASH9}. Define
+\[
+ p(u,v)=\frac{1}{f^2}
+ \sum_{\tau:F\hookrightarrow\C}\sum_{g\in G_F}
+ \mathbf1_{\Lambda_g(u)=\Lambda_{c_\tau g}(v)}
+\]
+on the marked square. This is symmetric by replacing $g$
+with $c_\tau g$.
+
+\begin{cor}[Pairwise averaged signs]\label{sr14:piecewise}
+Under the hypotheses of Proposition~\ref{sr14:alg} at the
+specified orders and with Lemma~\ref{gr14:exact}, the same
+left hand side in \eqref{sr14:comparison} is bounded above by
+\begin{align*}
+ &\frac1f\sum_{g\in G_F}\int a(u)h(\Lambda_g(u))\,dR(u)
+ +\frac1{2f}\sum_{g\in G_F} C_{\Lambda_g}(a)\\
+ &\hspace{15mm}+
+ \frac18\iint (1-2p(u,v))
+ \frac{a(u)a(v)}{u+v}\,dB(u)\,dB(v).
+\end{align*}
+For a common evaluated mark $P(u)$ this gives
+\[
+ p(u,v)=\frac1f\#\{\tau:c_\tau P(u)=P(v)\}.
+\]
+\end{cor}
+
+\begin{proof}
+Use as pieces the common refinement of the intervals of
+constancy of the orders and all the lines. Let $t$ be the
+number of marked intervals. The assertion for $t=0$ reduces
+to the case of zero orders. For $t>0$ use the $N=Z^{2t}$
+copies of the exact list construction. The two sides of each
+marked interval have independent offsets. The trace construction
+in Lemma~\ref{tr13:trace} is linear in the prescribed offsets
+on those sides, so the tail bound per copy and the mean energy
+bound hold uniformly over the grid. Only the finite list of
+coefficients changes. Each divided by $n$ remains bounded
+for fixed $L,D$ and partition.
+
+In a cluster group marked pieces by equality of their actual
+lines $\Lambda_g(u)$ before evaluation. For one class the
+auxiliary high or low choice is now a binary label on each
+automorphism and each marked interval, fixed within that
+interval. The exchange table of Theorem~\ref{s13:sign}
+requires the same coefficients $y,h,-h,-y,h'$ as before,
+so its widths on a side at an interval of order $s$ have the
+form $sd$, $0\le d\le n$. Apply Lemma~\ref{gr14:exact} with
+$Z\ge 2Dn$ and combine the ordered copies by
+Lemma~\ref{sr14:cut}. Each class still has a common monomial
+flag. Different classes are paired in reverse order.
+
+At the same automorphism this gives $C_{\Lambda_g}(a)$ by
+\cite[(2.3)]{ASH9}. On each conjugation edge the coefficient
+is negative exactly for equality of the two lines. Count
+ordered edges and divide by two, interchanging $u,v$ for
+the reverse edge. Including the factor $1/2$ from the final
+comparison gives $1/8$ on the full square as displayed.
+For $\Lambda_g(u)=g^{-1}P(u)$ the indicator is independent
+of $g$, which gives the last formula.
+
+The local identities in \eqref{sr14:local} allow rows
+depending on the slot. The representative terms now integrate
+the heights on the separate intervals. Every class count
+per cluster remains bounded independently of the auxiliary
+large prime. The extra scalar cost per copy is bounded by
+$O_{D,t}(d\eta n)$ with constants also depending on the
+initial field and marked region. The packet and mass bounds
+still have factors $Nn$ and $Nn^2$, respectively, and
+$\log N=2t\log Z$. Thus the metric term after normalization
+still tends to zero. The order of limits in
+Proposition~\ref{sr14:alg} applies with the partition fixed.
+\end{proof}
+
+\begin{prop}[Cost of changing a conjugate]\label{sr14:switch}
+Suppose the evaluated marks $P(u)$ lie in one Galois orbit.
+Put $\rho=r_1/d$ for any one of them, as in
+Corollary~\ref{sr14:real}. Write $\mathcal H(P)$ for the sum
+of the two archimedean quadratic terms in
+Corollary~\ref{sr14:piecewise} with $\Lambda_g(u)=g^{-1}P(u)$.
+Then for any constant member $P_0$ of the orbit,
+\[
+ \mathcal H(P)-\mathcal H(P_0)\ \ge\
+ \frac14\iint_{P(u)\ne P(v)}
+ a(u)a(v)\left(\frac1{|u-v|}-\frac1{u+v}\right)dB(u)\,dB(v).
+\]
+In particular a change of mark on two pieces of positive
+marked measure strictly increases this cost. This statement
+concerns the quadratic forms alone.
+\end{prop}
+\begin{proof}
+The fraction of fixed conjugations is constant along the orbit
+when counted with embedding multiplicities. Thus $p(u,v)=\rho$
+on equal pairs. For unequal pairs the change of the first
+kernel is $1/(4|u-v|)$ on the full ordered square by
+\cite[(2.3)]{ASH9}, including the outer factor $1/2$.
+The change of the second is $(\rho-p(u,v))/(4(u+v))$.
+Use $p(u,v)-\rho\le1$ and $u,v>0$. The difference kernel
+is integrable across adjacent distinct intervals. The right
+hand side is strictly positive if two distinct marks occur on
+sets of positive marked measure.
+\end{proof}
+
+Thus a proposed use of different conjugates in different
+frequency intervals must compensate for this positive cost
+through a gain elsewhere, for instance at the finite places.

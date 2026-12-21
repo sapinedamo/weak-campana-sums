@@ -1,0 +1,27 @@
+Running small/verify
+Edge higher orders [(3, 7), (3, 8), (3, 9), (3, 11), (5, 6), (5, 7), (7, 6), (11, 6), (13, 6), (17, 6), (19, 6), (23, 6)]
+Fifth order at five with higher orders through 7 gives h < 103.669
+Fifth order at five with higher orders through 3 gives h < 102.090
+Fifth order at five with higher orders through 11 gives h < 100.240
+Fifth order at five with higher orders through 13 gives h < 98.260
+If 5 divides J at h >= 105.58, only (7,6) and (43,6) remain before testing.
+Four lower cutoffs checked.
+edge 24 rows, 279106646 tested
+many 12 rows, 28338392 tested
+bands 7 rows, 597616668 tested
+Lower bound for radical multipliers checked.
+twist 2 rows, 134837430 tested
+twist43 2 rows, 24252 tested
+Running large/verify
+Forward row checked.
+Both real splits verified.
+Higher-order charges verified.
+[[8133, 8126, 8107, 8091, 8075, 8062, 8049, 8028, 8011, 7998], [7706, 7702, 7691, 7681, 7673, 7665, 7659, 7647, 7637, 7630]]
+Budget table matches coefficient traversal.
+Running large/count
+total A=1 C=1 both>1 max-product
+78731 1034 49739 27958 22667121
+47323 757 29920 16646 10556001
+44066 713 27910 15443 9150625
+26446 525 16754 9167 4879681
+five completed.

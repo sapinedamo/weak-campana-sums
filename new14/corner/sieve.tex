@@ -1,0 +1,22 @@
+\begin{rem}[Short local tests for the forced fourth powers]
+\label{sv14:wheel}
+For a type 1 entry in Corollary~\ref{sv14:final} let $J=x^4+\sigma C$
+with $\sigma=\pm1$. Given an odd prime $p\nmid C$, let $r_p$ count
+the roots of $X^4\equiv-\sigma C\bmod p$. Every root is simple, so
+exactly one of its $p$ lifts is a root modulo $p^2$. Powerfulness
+excludes the other $p-1$ lifts. Removing also $x\equiv0\bmod p^2$
+for squarefreeness leaves $N_p=p^2-1-(p-1)r_p$ classes.
+If $p\mid C$ the sole local restriction here is $p\nmid x$,
+giving $N_p=p(p-1)$.
+
+By the Chinese remainder theorem the exact fraction of odd
+classes surviving these tests through $127$ is
+$\prod_{3\le p\le127}N_p/p^2$, with the product over primes.
+Averaging this fraction over the type 1 entries of each row,
+in order, gives $.228404$, $.227649$ and $.227433$ to six
+decimals. The code in \texttt{corner/residues.py} uses integer
+products and implements the exclusions by arithmetic progressions
+on blocks. These are densities over complete residue periods.
+No assumption of uniformity on the remaining short intervals is
+used, and this test alone eliminates no entire row.
+\end{rem}

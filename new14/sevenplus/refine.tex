@@ -1,0 +1,85 @@
+\subsection{Separating the two signs before solving for the fourth-power base}
+\label{sv14:joint}
+\begin{prop}\label{sv14:refined}
+Retain the hypotheses of Proposition~\ref{sv14:project}, the
+local readings of Section~\ref{oc13:sec} on the direct cover
+and the comparisons of Proposition~\ref{integrated:seven12result}.
+The following are upper bounds for the number of distinct $C$.
+The middle column after the total counts the entries of the
+retained list for which $A=x^4$ with $x$ squarefree is required.
+The final column bounds $a=\log_2 A$ strictly whenever $A$ has
+a prime of order above four.
+\[
+\begin{array}{c|rrr|r}
+ J&\text{total}&\text{forced fourth power}&\text{other}&a<\\\hline
+ A-C&86837&18403&68434&117.15\\
+ A+C&87129&18264&68865&117.28\\
+ A+C\ \text{with }S&24290&9294&14996&105.72
+\end{array}
+\]
+The union of the first two lists has $105315$ entries.
+\end{prop}
+\begin{proof}
+If $W=\prod_{v_p(A)\ge5}p^{v_p(A)}>1$, two independent
+charges are available. In the Gaussian inequality retain
+$.04114\log_2 W>.326$. In the direct inequality retain $.8859$.
+Indeed at three the price of an order at least five is at
+least $1.400$ by the direct ternary table of
+Section~\ref{oc13:sec}. This table uses the order of the
+parameter $\pm A/C$ at three. The two sign choices have
+the same depths at the two types of targets, and the pivot
+bounds use only those depths, the derivative estimates and
+the common profile. At five an exact fifth order costs at
+least $5(.15656)\log_2 5$, and otherwise use
+$6(.09109)\log_2 5$. At every larger prime even the cost
+$5(.06313)\log_2 7$ suffices. These local estimates on $A$
+are unchanged by replacing the lower threshold on $C$ by
+seven. No optional residue savings are used.
+
+Apply Proposition~\ref{integrated:seven12result} with
+$V=1.24020$. Use $M=21.12578$ in the first two rows
+and $M=15.82841$ in the last. The cuts at $u=i/65536$ with
+\[
+\begin{array}{r|rr}
+ i&a<&c<\\\hline
+ 452345&117.15&110.25\\
+ 453744&117.28&110.36\\
+ 607341&105.72&96.46
+\end{array}
+\]
+give the final column by the opposing monotonicities in
+that proposition. If $W=1$, every prime of $A$ has order
+exactly four. Consequently $A\equiv1\bmod4$ and $4\mid J$
+fixes the sign from $C\bmod4$.
+
+For the count, start with the list from
+Proposition~\ref{sv14:project}. Put $i=\lfloor128c\rfloor$,
+$v=\lfloor128\log_2 w\rfloor$ and $j=\lfloor16u\rfloor$.
+Use the sign of the row and the reverse comparison without
+its nonnegative prime corrections. The right side is rounded
+up at $(j+1)/16$, after subtracting $M$, in millionths.
+The first admissible $j$ for this test with
+$j\ge\lfloor(85\cdot128-i-1)/8\rfloor$ and $j\ge0$
+is again most favourable for the two remaining comparisons.
+In fact $c<(i+1)/128$ and $c+u\ge85$ imply this lower
+bound. We can discard $j\ge480$ as before. Use $i/128$,
+$v/128$ and $j/16$ on the left and $j/16$ in both decreasing
+functions on the right. In the Gaussian test the rounded
+left side after moving the linear term in $u$ to the right
+and before adding the extra charge is
+\[
+ \left\lfloor\frac{177150i+423590v}{7\cdot128}\right\rfloor
+\]
+in millionths. Use the same directed rounding for the direct
+test. Intersect with the two caps from Proposition~\ref{sv14:odd},
+and, for $W>1$, also the corresponding two caps just proved.
+Test the $c$ caps by raising $C$ to the hundredth power and
+use $(i+8j)/128$ as a lower bound on $a$.
+
+The file \texttt{sevenplus/refine.py} performs these comparisons.
+It retains an entry as type 2 if the more expensive test passes,
+and otherwise as type 1 only if the cheaper test passes with
+the required sign. Type 0 means excluded. The three flags
+are stored in \texttt{refined.csv.gz}. No test here implies
+the existence of $x$ or of a partner $A$.
+\end{proof}

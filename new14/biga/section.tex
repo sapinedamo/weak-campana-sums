@@ -1,0 +1,218 @@
+\section{Eliminating three dyadic orders for the larger fourth-full input}
+\label{ba14:sec}
+
+\begin{thm}\label{ba14:cut}
+Let $A>C>0$ be coprime fourth-full and six-full integers,
+respectively, with powerful $J=A+C$ or $A-C$. Adopt the hypotheses
+of Theorems~\ref{ba13:cut} and~\ref{ba13:finalm}, the comparison
+and local rules at the additional weights below, and the finite
+checks of this section. Then, writing $a=\log_2 A$, $c=\log_2 C$,
+$m=v_2(A)$ and $n=v_2(C)$, one has
+\[
+ m\in\{0,4,5,6,7,8,9,10,11\},\qquad n\in\{0,7\},\qquad mn=0 .
+\]
+If $n=7$, the following bounds are strict.
+Only the last row uses the extra averaged comparison $S$.
+\[
+\begin{array}{c|rr}
+ J&a<&c<\\\hline
+ A+C&121.65&114.46\\
+ A-C&121.54&114.36\\
+ A+C\text{ with }S&109.12&99.10
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+The initial conditions are $a\ge83$, $m\le13$ and
+$n\in\{0,7,9\}$. Put $u=a-c$ and take $\epsilon=1,0$ for
+sum and difference, respectively. In the notation of
+Theorem~\ref{ba13:cut}, write
+\[
+ F_\epsilon(u)=6\log_2 H_\epsilon(2^{-u}),\qquad
+ L_\epsilon(u)=6\log_2\frac{2G(4\cdot 2^u+2\epsilon)}{4.5366}.
+\]
+Both are bounded above by their sum versions at the same $u$.
+
+\smallskip\noindent\textit{Order seven.}
+Keep the forward comparison $.036509a<1.460+F_\epsilon(u)$.
+In the reciprocal estimate of Theorem~\ref{ba13:cut} replace
+$(L,\alpha,\beta,w_0,w_1,v_0,v_1)$ by
+\[
+ (4.901,1.2362,3.7083,.41759,.27994,.38576,.27081).
+\]
+The four dyadic patterns and the ternary partition are unchanged
+since $1<L/4<\alpha<\beta/2<2$ and $1<\beta/3<\alpha<L/3$.
+The four $B_e$ exceed $.68$. The integrals there give
+\[
+ s-1>.1860427,\quad T<15.251610,\quad
+ \mathcal J_7>6.394424,\quad K_7<16.557904.
+\]
+Thus $.1860427c<M+L_\epsilon(u)$ with $M=16.557904$.
+Under $S$ for a sum one may subtract the reflected saving
+$12D_+/(R\log 2)>5.379938$ as in
+Proposition~\ref{integrated:seven12result}. Direct enclosure
+of the difference gives $M=11.177965$ in this case.
+Intersect at $u=i/65536$ with $i=471437,470349,656330$
+in the order of the statement. This proves the three rows.
+
+\smallskip\noindent\textit{Order nine.}
+Use the original profile of Theorem~\ref{ba13:cut} and
+retain the odd-prime savings. With the sum bound for both signs,
+\[
+ .036509a+P<.168+F_1(u),\qquad
+ .182473c+E<13.437+L_1(u).
+\]
+Here $P$ is the forward penalty of Theorem~\ref{seven13:result},
+which only needs the six-full pole condition. In detail, at
+$p\ge5$ of order $e$ in $A$ charge $e\log_2 p$ times $0,.063,.091$
+at $e=4,5,\ge6$. At three charge $0,.545,1.436$ bits for
+$e=0$ or $4$, $e=5$, $e\ge6$, respectively.
+For $E$ charge $.68\log_2 3$ if $3\mid C$ by
+Lemma~\ref{sp10:three}. For $p\ge5$ of order $e$ in $C$
+charge $e\log_2p$ times $0,.044,.071$ at $e=6,7,\ge8$.
+These rates follow by using $k=7,8$ at those orders in the
+isolated gain calculation of Theorem~\ref{ba13:cut}.
+We have $a<98$, $c<93$ and $c>69$, the last because $u\ge14$
+would contradict the first inequality at $a=83$.
+
+Use the eighth-bit covering of Theorem~\ref{seven13:result}
+with $i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor$. Enclose the
+two right sides at $u=\max(0,i-j-1)/8$ and $(i-j+1)/8$,
+respectively, rounding upwards in millionths of a bit.
+Generate $C$ starting at $512$ and adjoining positive powers
+of distinct increasing odd primes with exponents at least six.
+There are $63505$ such $C$ in the enlarged interval.
+Primes through $18000$ suffice because $18000^6>2^{84}$.
+Omit $i<688,\ j<624$ when both inequalities hold, by
+Theorem~\ref{g11:box}. Use the downward-rounded test
+of Section~\ref{seven13:section} with $\lfloor1024\log_2p\rfloor$
+for prime logarithms and with the new costs. The largest
+remaining budget for $P$ is $1.885636$ bits.
+
+Write $A=qx^4$ with $x$ odd. Put $3^{e\bmod4}$ into $q$
+at $e=v_3(A)$, charging the four residues $0,.545,1.436,1.436$.
+At $p\ge5$ of order $e\ge5$ put $p^{e-4}$ into $q$.
+Generate by increasing primes below $18000$ and orders below
+$30$, since $.315\log_2 18000$ and $.091\cdot30\log_2 5$
+both exceed the budget. The enlarged list contains $34$ multipliers.
+For each, use odd multiples of $\operatorname{rad}(q)$ for $x$
+with $2^{i/8}\le qx^4<2^{(i+1)/8}$. In decreasing order of
+permitted cost on $A$, each such row uses an initial segment
+of the list of $C$.
+
+\smallskip\noindent\textit{Orders twelve and thirteen.}
+For these orders on $A$ return to the forward calculation
+of Theorem~\ref{ba13:finalm}. Take
+\[
+ (L,\alpha,\beta,w_0,w_1)=(5,1.1355,2.2711,.35984,.27333).
+\]
+Here $\beta/2-\alpha=.00005$ is positive, so the $221$ pattern
+still occurs and the same pivot formulas apply. The ternary
+patterns also agree. We obtain $s>1.031970$, $T_f<1.282506$
+and the bounds
+\[
+\begin{array}{c|rr|rr}
+ m&w'_0&w'_1&J'_m>&V'_m<\\\hline
+ 12&.4872&.2262&16.76739&-3.1012\\
+ 13&.4474&.2378&17.47303&-2.7749
+\end{array}
+\]
+with the normalization of that theorem. At three the excesses
+$(B-B_j)\log_2 3$ exceed $.17,.87,1.92,2.45$ for orders
+$4,5,6,\ge7$. At $p\ge5$ with $e\ge5$, the fraction for
+order five gives more than $.768e\log_2 p/(5\log_2 5)$.
+Write $P'$ for the sum of these lower costs. Then
+\[
+ .031970a+P'<V'_m+F_1(u).
+\]
+As $F_1(u)<6.36832$, the maximum budget for $P'$ is
+less than $.614$ at $m=12$ and $.941$ at $m=13$.
+Thus $A=2^m k x^4$ with odd squarefree $x$.
+At $m=12$ only $k=1$ is possible. At $m=13$ the list of
+$k$, with lower costs retained for the search, is
+\[
+ \begin{array}{c|rrrrr}
+ k&1&3&5&7&25\\\hline
+ \text{cost}&0&.87&.768&.92&.921
+ \end{array}
+\]
+and $\operatorname{rad}(k)\mid x$. Indeed two exceptional
+orders are impossible, and the cost excludes every prime
+from eleven on, order six at seven, and order seven at five.
+
+Use the reverse comparison for odd $C$ from the proof of
+Theorem~\ref{ba13:finalm}, which applies at both orders
+since the dyadic loss parameter is one for $m\ge6$.
+Thus $.18119504c<M+L_1(u)$ with $M=16.250632$ and, unless
+$C=y^6$ with squarefree $y$ prime to six, $M=15.469142$.
+Intersect as before, dropping $P'$ for this step.
+\[
+\begin{array}{r|rr|rr}
+ &\multicolumn{2}{c|}{M=16.250632}&
+ \multicolumn{2}{c}{M=15.469142}\\
+ m&i&a<&i&a<\\\hline
+ 12&29819&91.13&40426&87.35\\
+ 13&55183&92.41&66190&88.69
+\end{array}
+\]
+Here $i$ is the cut numerator over $65536$.
+For the search revert to $i=\lfloor8a\rfloor$.
+Take all $83\le i/8<92,93$ respectively. At each $k$ with
+remaining budget compute an integer $t$ such that substituting
+$C/A=t/100$ in the forward inequality at $a=i/8$ contradicts it.
+Take all $C$ with $t\lceil2^{i/8}\rceil/100<C<2^{(i+1)/8}$.
+These lower endpoints exceed $2^{80}$. Use all odd six-full
+values, restricting to $y^6$ with $(y,6)=1$ from $i=699,710$,
+respectively. These indices exceed the two exceptional cutoffs
+after dividing by eight. Enumerate every odd squarefree $x$
+in the given band by integer fourth roots and the required
+divisibility. The list of $C$ on the device uses odd primes
+through $18000$ in the general case, and all odd bases coprime
+to three in the pure case.
+
+For completeness, $18000^7>2^{93}$ and $(3\cdot18000)^6>2^{93}$,
+so in the general case the only additional possibilities are
+$C=p^6$ at primes $18000<p<47000$. We included those in a
+separate host pass. The verification enumerates the full odd
+interval again with primes through $47000$ and compares the lists
+by set difference. A second construction uses $C=b y^6$ with
+every positive prime order in $b$ between seven and eleven.
+Both give $162427$ odd six-full values between $2^{80}$
+and $2^{93}$, including $2728$ of the additional prime powers.
+
+\smallskip\noindent\textit{Verification of the three exclusions.}
+For each pair with $A>C$ test both signs. The device procedure
+of Section~\ref{seven13:section} applies with $J<2^{100}$.
+Remove the primes through $127$, rejecting an order of one.
+A powerful remainder $N=v^3w^2$ would have
+$\min(v,w)<2^{20}$. The two character tables use the
+$119684$ possible smaller factors. After matching characters
+and testing divisibility, check the full cube or square divisor
+and the complementary power by integer arithmetic on the host.
+The separate host pass uses the analogous bound $2^{19}$,
+valid since $J<2^{94}$ there, with the character lists of
+Theorem~\ref{ba13:finalm}. Two small controls agree with
+trial division on $8232$ signed tests each, including $70$
+primitive powerful outputs.
+
+The table counts positions before enforcing $A>C$, then
+the pairs satisfying this inequality, then powerful signed
+outputs before and after coprimality. A pair is counted once
+for the two signs. The control runs are separate.
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{positions}&A>C&\text{powerful}&\text{primitive}\\\hline
+ n=9&10267780727&10267780727&46&0\\
+ m=12&990654839&908431604&0&0\\
+ m=13&2043500669&1919628670&0&0
+\end{array}
+\]
+The last two rows include $40198285$ host positions with
+$37260108$ pairs satisfying $A>C$. The device returned
+$13092$, $831$ and $1618$ signed records respectively before
+the exact checks. The directory \texttt{new14/biga} contains
+the interval calculations, both device runs, the host supplement
+and the independent list reconstruction. This excludes all three
+orders as claimed.
+\end{proof}

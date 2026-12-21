@@ -1,0 +1,201 @@
+\section{The reverse real locus and two height budgets at five}
+\label{lg14:section}
+
+Retain the notation and assumptions of Theorem~\ref{lg13:main},
+including the rational comparisons with the weights and cuts used
+below. In particular $A>C$, $h=\log_2 A$, $d=\log_2(A/C)$,
+$R_*=J^2/(4AC)$ and $J=A+C$ or $A-C$. The signed estimates
+also assume the averaged reflection input $S$ on the reverse fibre.
+
+\begin{thm}\label{lg14:main}
+For either sign we have $h<149.298$, improving to $h<149.225$
+with $S$. If $h\ge144.06$, use $D,D_0$ of Section~\ref{lg13:section}.
+Then
+\[
+ d>\delta+.224(h-144.06)+.887(D-D_0),\qquad
+ \delta=\begin{cases}
+ 13.383 &\text{without }S,\\
+ 15.795 &\text{with }S.
+ \end{cases}
+\]
+\end{thm}
+
+\begin{proof}
+Assume $h\ge144.06$. Then $v_2(AC)=5$ and $J$ is the square
+of an odd squarefree integer. Equation~\eqref{lg13:ratio} gives
+$d>13.25$ and $R_*>2^{11}$ since $2^d\le4R_*+2$.
+
+For the difference the reverse real count is that of
+Section~\ref{integrated:short12:sec}. For the sum the equation
+is $f(v)=R_*>1$ with the same $f$. There are no positive real
+roots. For $v<0$ we have $f(v)=1-H(v)^2/(256v)$, where
+$H(v)=v^3-5v^2+15v+5$ is strictly increasing with a unique
+negative zero. The derivative formula there shows that $f$
+decreases to one and increases back to infinity. Thus there
+are again two real roots. Each gives four real lines by the
+same Cayley transform. Nonrationality follows from
+Corollary~\ref{hm9:reverse}, since the odd prime orders of
+$4AC$ are at least five. In particular summing the averaged
+rule over the twenty-four marks permits a deduction
+$\Delta=2.683525$ for both signs. Without $S$ take $\Delta=0$.
+
+Write $K(B)=K+B-11.835$ in the notation of
+\eqref{lg13:rev}. That comparison now gives
+\[
+ t(2h-d+2)+D<K(B)+\log_2 R_*-\Delta .
+\]
+Using $B=11.835$ first and the rearrangement of
+\eqref{lg13:ratio}, the signed bound gives $d>15.6$,
+so $R_*>2^{13}$ in that case. We can therefore apply
+the following two reverse real estimates. Use the polynomials
+$P_{\rm pol}+wQ_0$ from Section~\ref{integrated:short12:sec}
+in this order, since $|w|=1/R_*$. For the forward estimates
+use $Q+wP$ for $F_5$ as in Proposition~\ref{dg9:arch}.
+In both cases $2^s w\in[l,u]$. The integer $D_{\rm real}$
+uses the upper rounding of Section~\ref{lg13:section}.
+The reverse rows have $(n,G)=(8192,64)$ and the forward
+rows $(16384,128)$, all with $M=40$.
+\[
+\begin{array}{l|rrr|r|c}
+ &s&l&u&D_{\rm real}& B<\\\hline
+ \text{reverse}&11&-1&1&9311387378&11.688679\\
+ &13&-1&1&9839237394&11.655073\\
+ \text{forward}&16&-11&0&42337340892&11.430356\\
+ &16&0&11&42337454505&11.430356\\
+ &19&-17&0&45544756565&11.417409\\
+ &19&0&17&45544778519&11.417409
+\end{array}
+\]
+Indeed the bound is
+$D_{\rm real}/(512Gn)-s-12+12000/(693(2n-1))$.
+Use the first reverse row without $S$ and the second with $S$.
+Inserting them in the preceding comparison and using
+$\log_2 R_*<d-2+2\log_2(4097/4096)$ gives the stated
+values of $\delta$.
+
+For the forward comparison we need only the row $n_2=7$
+of Theorem~\ref{sq10:main}. Take
+$(L_0,a_0,b_0)=(2.99999,1.13117,2.82924)$.
+The dyadic patterns are unchanged because
+$1<a_0<b_0/2<L_0/2<1.5$. In the notation there take
+\[
+\begin{array}{c|rr}
+ k&w_0&w_1\\\hline
+ 2&.54759&.33779\\
+ 7/3&.52127&.36924\\
+ 4&.55005&.46254
+\end{array}
+\]
+The scalar and isolated integrals yield $s_4>1.088518674$
+and $b=5(s_2-\lambda)>1.696027$. At five the numerator
+order is zero or four, and the denominator order is zero
+or at least five. Thus Lemma~\ref{sq10:five} applies with
+$b$ in both cases, since
+$(14s_{7/3}-10\lambda-4s_4)/2>b$.
+Every ordinary numerator order is four. This proves the
+forward estimate with
+\[
+ 24(1+\Phi/\log2)+35\lambda-24Q_2-b\log_2 5<15.000823 .
+\]
+For $R_*\le X$ use the reverse bound with $D\ge D_0$.
+For $R_*\ge X$ use the forward estimate, writing $B_f$
+for its real bound. The resulting ceilings on $h$ are
+\[
+ \frac12\left(\frac{K(B)+\log_2 X-D_0-\Delta}{t}
+        +\log_2(4X+2)-2\right),\quad
+ \frac{B_f+15.000823}{2\cdot.088518674}
+        +\log_2\frac{4X}{4X-1}.
+\]
+Taking $X=2^{16}/11$ without $S$ gives bounds below
+$149.211,149.298$, respectively. With $S$ take
+$X=2^{19}/17$ to obtain bounds below $149.032,149.225$.
+\end{proof}
+
+\begin{prop}\label{lg14:count}
+For $h\ge144.06$ the following numbers bound the sizes of
+the lists of ordered pairs $(a_A,a_C)$ of
+Section~\ref{lg13:section}. The final column also bounds
+the product for each retained pair.
+\[
+\begin{array}{cc|rrr|r|r}
+ & & a_A=1&a_C=1&a_A,a_C>1&\text{total}&\max a_Aa_C\\\hline
+ \text{without }S&2\mid C&1034&49739&27958&78731&22667121\\
+ &2\mid A&757&29920&16646&47323&10556001\\
+ \text{with }S&2\mid C&713&27910&15443&44066&9150625\\
+ &2\mid A&525&16754&9167&26446&4879681
+\end{array}
+\]
+\end{prop}
+
+\begin{proof}
+Use the comparison of \eqref{lg13:mass}. On $A$ we improve the
+additional charge per bit over $s_5$ at orders $e=6,7,8,9$.
+The first set uses normalized weights at depth $e/2$, and the
+second uses weights at separate depths $(e-3)/2,(e-1)/2$.
+\[
+\begin{array}{r|rrr|rrr}
+ &\multicolumn{3}{c|}{p\ge5}&\multicolumn{3}{c}{p=3}\\
+ e&w_0&w_1&f_A&w'_0&w'_1&f_A\\\hline
+ 6&.413&.272&.07727&.264&.258&.11869\\
+ 7&.4194&.2811&.12343&.334&.272&.17670\\
+ 8&.4238&.2895&.15345&.401&.281&.21523\\
+ 9&.4267&.3002&.17454&.413&.289&.24035
+\end{array}
+\]
+At three use $r=(e-3)/2$ and check
+\[
+ 6r g_0(w'_0,r)+6(r+1)g_1(w'_1,r+1)+3+B_3
+ > e(s_5+f_A).
+\]
+These are the tame contacts of Proposition~\ref{dh:prop}.
+Beyond nine we may keep the older rate $.16921$,
+which satisfies $(e+5)\cdot.16921>e f_A$ for all the
+displayed rows. On $C$ take $f_C=u=.142009$.
+
+For each $p^r\Vert a_Z$ take $e=5+r$ and
+$b'=e b(p,e)$ in the notation of Section~\ref{lg13:section},
+except that $b'=.39589$ for $p=3$, $e=6$ to cover
+$11\cdot.03599$. With $\ell(p)$ as there form
+\[
+ D'=\sum b'\ell(p),\qquad W=\sum (e f_Z+.12596 b')\ell(p).
+\]
+The sums run over both coefficients. Then $D'\le D$.
+Discarding orders divisible by five and using the new ratio
+bound, the argument after \eqref{lg13:mass} gives
+\[
+ W<u(h-\delta-.224(h-144.06))-.096102h+V+.12596D_0+F(2^{-d}),
+\]
+where $F(z)=6\log_2((1+\sqrt{1+z})^{1/3}
++(\sqrt{1+z}-1)^{1/3})$ and $V=1.111$ or $.757$
+for even $C$ or even $A$, respectively.
+
+Select the last threshold $b_0\le\max(D',D_0)$ from the
+following table. The rows bound $1000W$ strictly for even
+$C$. Subtract $354$ for even $A$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ b_0&D_0&.5&1&1.5&2&2.5&3&4&5&6\\\hline
+ \text{without }S&8133&8126&8107&8091&8075&8062&8049&8028&8011&7998\\
+ \text{with }S&7706&7702&7691&7681&7673&7665&7659&7647&7637&7630
+\end{array}
+\]
+To verify the table, split $[144.06,149.315]$ at each integer.
+The affine part increases, so use the right endpoint there.
+Use the left endpoint and $D=b_0$ in the lower bound on $d$
+for the last term. Round that lower bound down to a hundredth.
+Bound $z$ above by taking a hundredth root, replace
+$\sqrt{1+z}$ by $1+z/2$, and round the positive roots up
+on the mesh $10^{-10}$ by integer powering.
+
+In the directory \texttt{large} of the new supplement,
+\texttt{verify.py} checks these inequalities. The option
+\texttt{-{}-real} recomputes the six integers above.
+The program \texttt{count.py} applies the table to coprime pairs
+of odd fifth-power-free coefficients with product greater than
+one. Every prime costs more than $.48\ell(p)$, so primes below
+$2^{18}$ suffice. Both the separate-list traversal and the
+simultaneous increasing-prime traversal of
+Section~\ref{lg13:section} give the displayed counts.
+These tests leave $x,y$ in $a_Ax^5\pm a_Cy^5=z^2$
+undetermined.
+\end{proof}

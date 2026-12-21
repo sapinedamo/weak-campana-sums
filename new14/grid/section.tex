@@ -1,0 +1,239 @@
+\section{First returns and ordered grids for arbitrary bounded orders}
+\label{gr14:sec}
+
+We give two refinements of the scalar construction in
+Section~\ref{tr13:sec}. The first controls the exterior by the
+multiplicities of the possible returns to a cluster. The second
+allows an arbitrary fixed finite set of positive orders, using
+the same two independent offsets. We retain the scalar input of
+Lemma~\ref{tr13:composite}. These arguments concern the construction
+of the ordered blocks and their costs.
+
+\subsection{The signed extension}
+
+\begin{lem}[First returns]\label{gr14:tail}
+For any fixed $0<\epsilon<1$ the archimedean bound in
+Lemma~\ref{tr13:scalar} can be replaced by
+$O_\epsilon(n^2m^{-1+\epsilon})$, with the same permitted dependence
+on the core and the prescribed order bounds. This is uniform in the
+number $K$ of lowering steps. The other conclusions of that lemma
+are unchanged.
+\end{lem}
+\begin{proof}
+In the construction of $D^-$ take $Q=(m-1)/2$ and require
+$Q u_->2H$. For a unit interval prescription $[b_0,b_1)$ on side
+$h$ use the positive carry there. For $2\le j\le Q$ prime to $m$,
+subtract the positive carry on side $jh$ for
+$[jb_0,jb_1)$. Also subtract the dyadic tails starting at
+$Q u_-$ as in Lemma~\ref{tr13:scalar}. All truncations are at the
+same $X$.
+
+Below $Q u_-$ the initial carry on any side $k$ has just the
+interval $[jb_0,jb_1)$ intersected with this range, for the least
+positive $j$ with $k=jh$ modulo $m$. If $j>1$ and this intersection
+is nonempty, the corresponding subtracted carry is one there.
+The dyadic tails dominate the initial carry from $Q u_-$ on.
+For a return to either of the prescribed sides let $r_j^\pm$ be
+the least positive representative of $\pm j^{-1}$ modulo $m$.
+The first possible frequency of the subtracted carry there is
+$jr_j^\pm b_0$. Since $jr_j^\pm>1$ this is at least $(m-1)u_-$.
+This proves both the core prescription and the exterior sign.
+
+On the selected cluster a subtracted carry contributes at most
+$1/(jr_j^\pm u_-)$ to the integral against $dR$ on the indicated
+side. To sum this bound write $jr_j^\pm=km\pm1$.
+Here $1\le k\le Q$ and each $j$ divides $km\pm1$. Thus, for
+$\tau$ the positive divisor function and $0<\delta<1$,
+\[
+ \sum_{\substack{2\le j\le Q\\(j,m)=1}}\frac1{jr_j^\pm}
+ \le \sum_{k=1}^{Q}\frac{\tau(km\pm1)}{km\pm1}
+ \ll_\delta m^{-1+\delta}\sum_{k=1}^Q k^{-1+\delta}
+ \ll_\delta m^{-1+2\delta}.
+\]
+Indeed $a+1\le 2^a\le p^{a\delta}$ for $p\ge2^{1/\delta}$,
+and for the finitely many smaller primes the supremum of
+$(a+1)p^{-a\delta}$ is finite. This proves the divisor bound
+used here. The initial carry outside the core on this cluster
+contributes at most $1/((m-1)u_-)$ per side. The dyadic tails
+add at most $2/(Qu_-)$. Put $\delta=\epsilon/2$ and sum with
+the prescribed multiplicities.
+
+The exterior integral on each interacting side is now
+$O_\epsilon(nm^{-1+\epsilon})$. Its support starts above $2H$.
+The core gaps in each lift are $O(n)$, so the kernel bound $2/v$
+at exterior frequency $v$ gives the claimed cost for the bounded
+number of lifts. The positive-extension lowering costs remain
+$O(n^2/m)$ over all $K$ steps by telescoping. At fixed $m$ there
+are still only finitely many nondyadic carries per core interval.
+The common addition, shares and truncation argument of
+Lemma~\ref{tr13:scalar} therefore apply with their original
+dependence on $m$.
+\end{proof}
+
+\subsection{Subdivision along an integer ray}
+
+Fix $D\ge1$. Allow $a$ to be an integer step profile with values
+in $\{0,\ldots,D\}$ on the same bounded marked region.
+The trace offsets of Lemma~\ref{tr13:trace} work without change.
+Indeed the finitely many coefficients, after division by $n$,
+are bounded by $D(2L+1)$, and the common majorant can be chosen
+to dominate $na/2$. Use the same orientation of the sides and
+take $L\ge\max(4,D)$. Let $\mathcal A$ be the set of distinct
+positive values of $a$. A vector indexed by $s\in\mathcal A$
+specifies the increments on all pieces where $a=s$.
+The low or high label is fixed at a given automorphism across
+all those pieces.
+
+\begin{lem}[Ordered grids]\label{gr14:grid}
+With these parameters, Lemma~\ref{s13:tiles} holds for
+$0\le a\le D$ with the same $Z^2$ copies and the same
+lexicographic order. The number of scalar operations and
+comparisons is $O_D(Z^2)$, with $O_D(1+\log Z)$ parallel stages
+at the level of these operations. The additional cost per copy
+is
+\[
+ O_D\bigl(d^3/Z+d\eta n\bigr).
+\]
+The implicit constants of the cost may also depend on the
+original marked region and the initial field. For $d>0$, if
+$C$ is the number of intervals in the subdivision of $[0,Z]$
+at all $kZ/s$ with $s\in\mathcal A$, $0<k<s$, then at most
+$2CZd$ pairs of indices require direct insertion.
+\end{lem}
+
+\begin{proof}
+If $a$ vanishes or $d=0$, the requests are side-uniform.
+Otherwise $1\le d\le n$ and $Dd\le Z$. We omit the common
+addition $U$ and the trace correction $E_{ij}$ for the moment.
+
+\smallskip
+\noindent\emph{Cells and their joining intervals.}
+Fix a residue $0\le r<d$ on the first side. Subtract the baseline
+$T+a(l+r)$ there, leaving the other side unchanged.
+Write the subdivision in the statement as
+\[
+ 0=t_0<t_1<\cdots<t_C=Z,\qquad
+ C\le1+\sum_{s\in\mathcal A}(s-1).
+\]
+Put $w(t)_s=\lfloor st\rfloor$. On the cell $[t_i,t_{i+1}]$
+define the lower and upper corners
+\[
+ (b_i)_s=Z\lfloor st_i/Z\rfloor,\qquad
+ (c_i)_s=(b_i)_s+Z .
+\]
+Thus $b_i\le w(t_i)\le w(t_{i+1})\le c_i$ coordinatewise.
+At each inner cut $t_i$ we have
+\[
+ b_i\le w(t_i)\le c_{i-1},\qquad
+ (c_{i-1}-b_i)_s\in\{0,Z\}.
+\]
+In fact a coordinate crossing a multiple of $Z$ has
+$(b_i)_s=w(t_i)_s=(c_{i-1})_s$. The other coordinates
+remain in their previous interval. This also covers simultaneous
+crossings.
+
+Use one packet for each $[b_i,c_i]$ with the given labels
+and one for each $[b_i,c_{i-1}]$ at an inner cut with the
+labels reversed. Both prescriptions use a side-uniform low
+profile and, at selected pieces, an increment of $Z$.
+Hence any choice on this side can be combined with any of the
+corresponding choices on the other side in the localized packet
+of Lemma~\ref{tr13:scalar}. There are $2C-1$ choices per side.
+
+Hold the other side identical across these packets. Split
+$[b_i,c_i]$ by the ordered list
+\[
+ b_i,\ w(t_i),\ (w(kd))_{t_i<kd<t_{i+1}},\
+ w(t_{i+1}),\ c_i .
+\]
+Repeated vertices may be retained. To split at an intermediate
+vertex compare with a line fixed there on the first side and
+identical on the other side. Such a one-sided source is available
+since its variable width is at most $Z$. All gaps at a given
+automorphism have one weak sign and on the partner side they vanish.
+The comparison has zero cost. Splitting at a middle vertex
+recursively gives the ordered segments at logarithmic depth.
+
+Call the first and last segments of each cell its head and tail.
+At $t_i$ split the reversed packet at $w(t_i)$. Its first segment
+cancels the head of cell $i$ and its second cancels the tail of
+cell $i-1$. More precisely, compare each pair of segments with
+opposite labels. Both outputs are fixed on this side and go to
+one-sided sinks. Again the cost is zero. The initial head and
+the final tail have width zero and can be absorbed directly.
+
+For the flag order, start with the initial head and the interior
+segments of the first cell. At each new cut place the comparison
+with the next head first, the comparison with the preceding tail
+second, and then the next interior segments. Finish with the
+final tail. This schedule respects every cell list and both
+pieces of each reversed packet. It can be implemented as one
+interleaving of independent flags followed by refinements of
+the paired steps, using the direct-sum argument of
+Lemma~\ref{s13:tiles}. The two pieces of an individual split
+never have to be recombined.
+
+\smallskip
+\noindent\emph{Counting the unresolved segments.}
+Put $q=\lfloor Z/d\rfloor$. Every full step
+$[kd,(k+1)d]$, $0\le k<q$, with no cut in its interior yields
+the exact required segment at index $r+kd$, since both endpoints
+have integral coordinates before rounding. At most $C-1$ full
+steps contain a cut in their interior. The only further possible
+index is $r+qd$ if it is less than $Z$. Thus at most $C$ indices
+per residue are omitted. In each cell there are at most two
+other interior segments. These are bounded in width by $Dd$
+because their parameter length is at most $d$ and $sd$ is an
+integer. In particular this applies even to cells too short to
+contain a single full step.
+
+\smallskip
+\noindent\emph{Two sides.}
+For each pair of residues use all $(2C-1)^2$ independent
+combinations. First split the first side for each fixed choice
+of the second. For a retained first index the outputs agree on
+that side for all $2C-1$ choices. Interleave by that index
+and run the construction on the second side. Its fresh splitting
+lines now have partner width at most $Dd$. Each residue pair
+produces the retained pairs in lexicographic order. Merging the
+lists in this order and inserting the missing pairs from fresh
+sources preserves all component orders.
+
+The first side discards at most $2C(2C-1)d^2$ short segments
+with partner width at most $Z$. The second side discards at
+most $2CZd$ with partner width at most $Dd$. At most $Cd$
+individual indices on either side were missed. This accounts
+for at most $2CZd$ missing pairs. Use the direct source or sink
+of Lemma~\ref{s13:tiles}, whose cost for widths $x,y$ is
+$O(xy)$. For the three counts just obtained the respective
+products are at most $DdZ$, $D^2d^2$ and $D^2d^2$.
+The total is $O_D(Zd^3)$. The splits, cancellations, absorptions
+and direct insertions use $O_D(d^2(1+q)^2+Zd)=O_D(Z^2)$
+operations. The two rounds of balanced splitting give the
+asserted depth. All the intermediate profiles are nonnegative
+and $O_D(n)$ with the fixed trace parameters.
+
+For a sink supply the list with its labels reversed on the
+second side only. Match in the same order. The first side has
+zero gaps and the second has one weak sign at each automorphism.
+Both outputs have just one variable side. Finally use the two
+uniform comparisons of Lemma~\ref{s13:tiles} for the positive
+and negative parts of $E_{ij}$. The marked gap bound is now
+$Dd$. The integral of the exterior correction is at most
+$\eta n$ against $dR$ at each automorphism and its support
+begins above $2u_+$. The two comparisons therefore add
+$O_D(d\eta n)$ per copy. Dividing the preceding total by
+$Z^2$ proves the claim.
+\end{proof}
+
+\begin{rem}[Finite controls]\label{gr14:controls}
+The script \texttt{grid/check.py} in the current supplement
+checks $5\,448$ choices of $(\mathcal A,Z,d)$, including all
+nonempty subsets of $\{1,\ldots,6\}$ for $4\le Z\le31$ and
+$1\le d\le\lfloor Z/\max(4,D)\rfloor$ with $D=\max\mathcal A$.
+It checks $66\,560$ paired comparisons and merges the full
+product lists in $155$ cases covering $1\,537\,771$ ordered
+pairs. A separate integer enumeration checks $12\,976$ first
+returns over the odd moduli from $5$ through $255$. These tests
+concern only the finite constructions.
+\end{rem}

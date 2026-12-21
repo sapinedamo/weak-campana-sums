@@ -1,0 +1,25 @@
+Running grid/check
+{
+  "cells": 38728,
+  "coordinates": 129016,
+  "odd_moduli": 126,
+  "ordered_pairs": 1537771,
+  "paired_comparisons": 66560,
+  "product_orders": 155,
+  "profiles_Z_d": 5448,
+  "return_pairs": 12976,
+  "short": 52072
+}
+Running grid/exact
+{
+  "chains": 4096,
+  "emitted": 351584,
+  "matches": 357760,
+  "triple_grids": 584,
+  "triple_rows": 1750168
+}
+Running signed/check
+class masks 16384
+exterior masks 3296
+permutation actions 14
+grids completed.

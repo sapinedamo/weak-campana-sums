@@ -1,0 +1,135 @@
+\section{A common list of fourth powers for each height band}\label{lo14:sec}
+We return to $C>A$ with $A,C$ odd, coprime, fourth-full and
+six-full respectively, and with $J=C-A$ powerful.
+Take $c=\log_2 C$ and $t=A/C$. Retain the hypotheses and
+calculations of Corollary~\ref{oc13:extra}.
+
+\begin{thm}\label{lo14:main}
+With the additional finite checks of this section one has
+\[
+                    86\le c<109.50 .
+\]
+This conclusion is independent of mixed reflection.
+\end{thm}
+\begin{proof}
+In the new range $109.50\le c<110.50$ we have $C=y^6$ with
+$y$ squarefree, $(y,6)=1$, and $A$ is not a fourth power by
+Theorem~\ref{gpu13:cut}. Write $A=qx^4$ with $q$ fourth-power-free
+and $b=\operatorname{rad}(q)$. Then $q>1$, $b\mid x$ and
+$q\equiv1\bmod4$ since $4\mid C-A$. We can charge just the
+smallest order in each nonzero class modulo four, reducing the
+number of separate domains needed.
+
+For $p^j\Vert q$ take $e=4+j$ and charge the cost for order
+$e$ in Section~\ref{oc13:sec}. At three this is $1.400,2.521,2.378$
+respectively. The same section bounds every higher representative
+in each class from below by the chosen cost. For $p\ge5$ this
+follows from monotonicity of $e\kappa$ except possibly when
+$p\mid e$. For the two exceptional choices $p=e=5,7$, use
+$9(.12466)>5(.15656)$ and $11(.12985)>7(.15656)$.
+If $3\nmid q$ and $3\mid x$, also charge $.523$ for the
+order at three. Write $P$ for these charges before rounding.
+Then $P\ge .31565\log_2 b$. Consequently $b<2^{21}$,
+since otherwise \eqref{oc13:direct} implies $t<.011$ while
+$A\ge b^5\ge2^{105}>.011\cdot2^{111}$. In particular a
+prime list through $2100000$ suffices.
+
+For $H\le8c<K$ the following are strict bounds.
+\[
+\begin{array}{rr|rr|rr}
+ H&K&t>&P<&\#y&\#(q,x)\\ \hline
+880&884&.019567&5.663&5977&32417481\\
+879&880&.013108&6.266&1437&31341687\\
+878&879&.008010&7.007&1419&35706239\\
+877&878&.004213&7.972&1394&40762840\\
+876&877&.0016575&9.372&1382&47093221\\
+\end{array}
+\]
+To obtain the third column, take its proposed value $t_0$,
+and bound $G(1+\sqrt{t_0})$ from above by $g$ by bisecting
+$[2,3]$ forty-two times. The increasing function tested is
+$(((g^3-3g)/2)^2-1)^2$. Then
+\[
+ .17954158 H/8+6\log_2(4.5366/g^2)>20.710863
+\]
+contradicts row IV of Section~\ref{oc13:sec} at every
+$t\le t_0$. Substitution of $t_0$ in the direct inequality
+gives the fourth column. The script \texttt{bounds.py} uses
+the odd series for $2\operatorname{arctanh} z$ through
+degree $2k-1$, bounding the tail by
+$2z^{2k+1}/((2k+1)(1-z^2))$ for $0\le z<1$. Here $k=8$ for
+the numerator and $18$ for $\log 2$. Lower bounds on the
+other logarithms follow from integer powers.
+
+Put $\ell(z)=\lfloor1024\log_2 z\rfloor$. Use $\ell(p)/1024$
+in the prime charges and round each charge down to a millionth
+of a bit. Let $P_0$ be their sum. For each admissible $q$ and
+case at three put $T$ equal to the first positive integer satisfying
+\[
+ .036509 H/8+P_0+
+ 1.036509\frac{\ell(T)-\ell(10000)-1}{1024}>3.7951 .
+\]
+Then $t<T/10000$ by \eqref{oc13:direct}. The list of bases
+$y$ in the band uses the exact condition $2^H\le y^{48}<2^K$.
+Put $s=\min y^6$, $z=\max y^6$ on this list. Test all odd
+multiples of $b$ between the two integer endpoints
+\[
+ \left\lfloor\sqrt[4]{\lfloor10000t_0\rfloor s/(10000q)}\right\rfloor,\qquad
+ \left\lfloor\sqrt[4]{Tz/(10000q)}\right\rfloor .
+\]
+These bounds define one common list of $(q,x)$ for every $y$
+in the band. Split $x/b$ into its nine odd classes modulo
+eighteen. When $q\equiv1\bmod3$ and $3\nmid x$, require
+$qx^4\equiv1\bmod9$ since $y^6\equiv1\bmod9$ and $J$ is
+powerful. All remaining pairs are used, including those with
+common factors. The largest endpoint in every row satisfies
+$q x^4<s$ by direct integer comparison.
+
+The device input generator orders the primes by their least
+charge. A partial product can be dropped as soon as the
+accumulated cost reaches the bound or $b^4q\ge2^{111}T/10000$,
+since adjoining factors cannot increase $T$. From $23$ onward
+the primes are also in increasing numerical order. Hence the
+latter test with the least cost of the next prime and the
+factor $p^5$ permits a break for all larger primes.
+
+As a separate construction, \texttt{recount.cpp} loops over all
+odd squarefree $b\le2100000$ and assigns each of its primes one
+of the powers $1,2,3$ in $q$. It computes $\ell$ by integer
+powering. The direct generator uses ten normalized squarings,
+rounding endpoints outward at each step and reverting to integer
+powering if the two endpoints do not determine the next bit.
+After sorting by $q$ and by the class of $x/b$, the two programs
+compare input digests on the concatenation of the $y,q,x$
+arrays in little-endian format, using four, eight and four bytes
+per entry respectively. The $q$ array repeats each coefficient
+once for every admissible $x$.
+
+On the device evaluate $y^6-qx^4$ on the whole Cartesian
+product using the two-word test of Theorem~\ref{gpu13:cut}.
+Here $x<2^{28}$, $q\le b^3<2^{63}$ and the full product
+$qx^4<2^{111}$. The factor $q$ is stored in a full unsigned
+word. Removing the two-part leaves a positive integer below
+$2^{110}$. The same two character tables and host roots suffice.
+In a batch the number of positions is below $2^{32}-2000000$.
+The device checks the range and the two-part, and we require
+that the number returned be below the allocated capacity of
+two million. As a positive control, a separate list of $605$
+tests includes the pair $q=17^6-4,x=1,y=17$ with output four.
+It tests the predicate before the fullness restriction on
+the inputs. Direct division and the device test both find
+eight powerful values and one coprime pair in that control.
+\[
+\begin{array}{r|r|rrr}
+H&\text{positions}&\text{returned}&\text{powerful}&\text{primitive}\\\hline
+880&193759283937&92518&159&0\\
+879&45038004219&22943&62&0\\
+878&50667153141&26835&68&0\\
+877&56823398960&31574&114&0\\
+876&65082831422&38968&294&0\\
+\end{array}
+\]
+Every powerful output in the main tests has noncoprime inputs.
+The checks in \texttt{new14/lower} include an independent
+verification of these records. This proves the bound.
+\end{proof}

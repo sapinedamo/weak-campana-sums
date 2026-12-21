@@ -1,0 +1,151 @@
+\section{The remaining even seven-full input in the difference}
+\label{sv14:sec}
+We use the notation and unsigned assumptions of
+Theorem~\ref{seven13:result}, including the earlier finite tests.
+The order pair $(m,n)=(0,7)$ for a difference has a wider
+range than the corresponding sum with $S$. Here the unsigned
+reverse inequality suffices if both real factors use the
+difference sign before discretization.
+
+\begin{thm}\label{sv14:even}
+Subject to these assumptions and the finite calculation below,
+a powerful difference of coprime fourth-full and seven-full
+inputs requires $A>C$ and both inputs odd. This conclusion
+does not require the mixed reflection rule.
+\end{thm}
+\begin{proof}
+It suffices to treat $m=0,n=7$. With $a=\log_2 A$,
+$c=\log_2 C$, $u=a-c$, use Proposition~\ref{integrated:seven12result}
+and retain the lower costs $P,E$ from the proof of
+Theorem~\ref{seven13:result}. In particular
+$85\le a<110.82$, $7\le c<101.32$ and
+\[
+ \begin{aligned}
+ .036509a+P &< 1.460+6\log_2 H_0(2^{-u}),\\
+ .232274c+E &<16.7469+6\log_2(2G(4\cdot2^u)/4.5366).
+ \end{aligned}
+\]
+Here $H_0(t)$ is the largest real root of $z^3-3t^{1/3}z=2$,
+and $G$ is as in Section~\ref{seven13:section}. Only the
+real factors and the value of the unsigned reverse constant
+have changed from the previous interval construction.
+
+Put $i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor$, $d=i-j$.
+Enclose the first right side upwards at $\max(0,d-1)/8$
+in place of $u$, and the second at $(d+1)/8$. Use the
+same rounding as in Section~\ref{seven13:section}. For each
+$680\le i\le887$ order the allowed $C=128C_0$ by decreasing
+allowance for $P$, with $C_0$ odd and seven-full. Begin with
+all $C<2^{102}$. Primes through $15000$ suffice since
+$128\cdot15000^7>2^{102}$. This gives $66329$ values before
+the cuts. The largest rounded allowance for $P$ is $2.358691$
+bits, so the earlier recursion for $A=qx^4$ needs no prime
+beyond $15000$ either. It gives $100$ multipliers. For each
+$x$ in the odd progression of multiples of $\operatorname{rad}(q)$
+in the prescribed interval, take the initial segment allowed
+by the lower rounded cost of $q$. Keeping only $A>C$ at
+the output test permits the entire cell $d=0$ in the input
+count. Counts refer to positions before this final comparison.
+
+For $0<J=A-C<2^{111}$ use the character and exact division
+tests of Section~\ref{seven13:section}. In particular after
+stripping primes through $127$, a powerful remainder $v^3w^2$
+has $\min(v,w)^5<2^{111}$. The list of possible smaller
+factors has $550328$ entries through $4817983$, including
+$1$. The device uses two unsigned words for $J$ and tests
+the difference sign alone. Every rectangular launch has
+at most $3275050632$ positions, within the unsigned counter
+range. A separate small control checks the device search and
+host test against trial division. Both find $64$ powerful
+outputs, of which $44$ are primitive.
+\[
+\begin{array}{c|rrr}
+a&\text{Positions}&\text{Returned}&\text{Powerful}\\\hline
+{}[85,89)&8\,474\,128\,990&26\,269&62\\
+{}[89,93)&21\,707\,624\,276&26\,592&40\\
+{}[93,97)&47\,937\,436\,747&31\,792&36\\
+{}[97,101)&67\,864\,748\,900&33\,391&33\\
+{}[101,105)&72\,304\,172\,906&24\,653&30\\
+{}[105,109)&42\,176\,051\,694&9\,838&1\\
+{}[109,111)&6\,477\,880\,338&1\,312&0\\
+\hline\text{Total}&266\,942\,043\,851&153\,847&202\\
+\end{array}
+\]
+None of the powerful outputs in the table has coprime inputs,
+as required.
+\end{proof}
+
+The files in \texttt{new14/seven} include the self-contained
+device program \texttt{diff.py}, the interval certificate
+\texttt{bounds.py} and the CPU domain check \texttt{check.py}.
+The last compares all $208$ hashes of ordered input arrays
+with the device ledger. A complete replay also runs
+\texttt{diff.py}.
+
+\subsection{Matching the two profiles to the upper interval}
+
+\begin{prop}\label{sv14:odd}
+For $m=n=0$ retain the comparison and local rules of
+Propositions~\ref{hh10:forward} and~\ref{sv11:reverse} for
+the weights and intervals below. Then the following bounds
+hold strictly. Only the last row uses mixed reflection for
+the reciprocal comparison.
+\[
+\begin{array}{c|r|rr}
+  J&i&a<&c<\\\hline
+ A-C&618443&129.29&119.85\\
+ A+C&618791&129.32&119.88\\
+ A+C\ \text{with }S&812231&121.32&108.93
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Use two choices of profiles, I for both unsigned rows and II
+for the last row. Write $(\alpha,w_0,w_1,k)$ for the forward
+parameters of Proposition~\ref{hh10:forward} with $L_0=5$.
+The last three entries are the multipliers at prime order
+four and the absolute short weight at two. In the reverse
+direction take $(L,\alpha,b,w_0,w_1)$ as in
+Proposition~\ref{sv11:reverse}, measuring order seven.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrr|rrrrr}
+ &\multicolumn{4}{c|}{\text{Forward}}&
+ \multicolumn{5}{c}{\text{Reverse}}\\
+ \mathrm I&1.13726&.37145&.28224&.13798&
+ 4.646&1.33334&3.99999&.41436&.30841\\
+ \mathrm {II}&1.14279&.37100&.28190&.13764&
+ 4.796&1.33334&3.99999&.41107&.30351
+\end{array}
+\]}
+In the forward direction $1<\alpha<5/4<1/(4k)<2$.
+The three dyadic patterns and the split of their last
+integral therefore persist. At odd primes use the order-four
+weights throughout by monotonicity of the derivative bound.
+At three repeat the four deficit formulas in the proof of
+Proposition~\ref{hh10:forward}, replacing $.372,.2825$ by
+$w_0,w_1$ wherever they occur, and retaining the other
+multipliers. For orders $4,5,6,\ge7$ respectively the
+savings in bits exceed $.189,.527,1.404,1.963$ on both
+profiles. In the reverse calculation $1<L/4<\alpha<b/2<2$
+and $1<b/3<\alpha<L/3$. Use the same short weight $1/8$.
+At three the four lower bounds for the excess, before
+multiplication by $\log_2 3$, all exceed $.35$.
+
+Discarding those savings, the two bounds in the proof of
+Proposition~\ref{integrated:seven12result} hold with the
+following slopes and constants. Here $\rho_f$ replaces
+$.036509$, and $\rho_r$ replaces $.232274$.
+\[
+\begin{array}{c|rrrr}
+ &\rho_f&V&\rho_r&M\\\hline
+ \mathrm I&.0363439&2.104259&.2330221&21.200145\\
+ \mathrm {II}&.0360513&2.067710&.2313470&15.700631
+\end{array}
+\]
+The rational integrations in \texttt{forward.py} and
+\texttt{retune.py} round slopes down and constants up.
+For II, $M$ includes the saving $12D_+/(R\log2)>5.336486$.
+Splitting at $u=i/65536$ gives the displayed bounds by
+the same monotonicity argument.
+\end{proof}
