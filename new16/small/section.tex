@@ -1,0 +1,144 @@
+\section{Higher orders in short differences at five}
+\label{sf16:sec}
+
+Assume the hypotheses of Theorem~\ref{sf15:four} and
+Corollary~\ref{sf15:ratio}, including the unsigned comparison
+for its additional profile. Retain $A>C$ coprime and five-full,
+$J=A-C$ powerful, $A\le6C$, $h=\log_2 A$ and
+$r=\#\{p:v_p(AC)\ge6\}$. No reflection term is used.
+
+\begin{thm}\label{sf16:three}
+Under these hypotheses and the finite checks below, the only
+remaining intervals are
+\[
+\begin{array}{c|cc}
+ r&1&2\\\hline
+ h&[90,105)&[90,103).
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+We first test $r=3$ throughout $90\le h<103$.
+Both inputs are odd and $A<6C$. Let $F(u)$ be the six-bit
+integer lower approximation to $64\log_2u$ used in
+Theorem~\ref{sf15:four}. Use the integer score
+\[
+ I(u)=12723F(u)+\sum_{p^e\Vert u}c(p,e)eF(p).
+\]
+For $p\mid e$ take $c(p,e)=7286$. Otherwise take the row
+\[
+\begin{array}{c|rrrrrrr}
+ e&5&6&7&8&9&10&\ge11\\\hline
+ c(p,e)&0&2242&3587&4457&5053&5478&5793 .
+\end{array}
+\]
+By Corollary~\ref{sf15:ratio} these rates round down the
+applicable local rates after multiplication by $10^5$.
+For each $t$ with $A\le tC$ we must have $I(A)+I(C)<64b_t$,
+where
+\[
+\begin{array}{c|rrrr}
+ t&6&5&4.5&4\\\hline
+ b_t&2724727&2706964&2696922&2685891\\[2pt]
+ t&3&2&1.5&\\\hline
+ b_t&2659859&2625424&2602656&
+\end{array}
+\]
+follows by rounding $10^5(13.797008+B)$ upwards.
+
+Use three intervals $H\le h<K$ with endpoints $90,94,99,103$.
+In each generate odd five-full $u$ with $2^H/6<u<2^K$
+by adjoining prime powers in increasing prime order. The list
+index $n$ is the number of higher orders on $u$. At a partial
+product discard $n>3$ or a correction sum which, after adding
+$64\cdot12723(2H-3)$, reaches $64b_6$. Indeed
+$\log_2(AC)>2H-3$. For a completed entry the partner is at least
+$2^H$ if $u<2^H$, and at least $\lfloor u/6\rfloor$ otherwise.
+Add $12723F$ of that lower bound and the cheapest $3-n$
+available higher orders to $I(u)$ before comparing with $64b_6$.
+As in Theorem~\ref{sf15:four} take the first sixteen odd
+primes, excluding divisors of $u$ among the first eleven.
+Use $3587\cdot7F(3)$ at three and $2242\cdot6F(p)$ elsewhere.
+The former is valid since the sixth order at three uses $7286$.
+There are always at least five prices in the list.
+
+For $A$ in list $n$ with $A\ge2^H$ join to list $3-n$
+using the same residue, divisibility, height and score groups
+as in Theorem~\ref{sf15:four}. Impose $A/6<C<A$,
+all seven score bounds, $4\mid J$ and no common prime through
+$131$. Reject $v_3(J)=1$ and $125\mid J$. If $5\nmid AC$
+reject
+\[
+ A/C\equiv6,11,12,16,21,23,24\pmod {25}
+\]
+by Theorem~\ref{sf15:four}.
+
+Use the exact power test of that theorem. The odd part of $J$
+lies below $2^{97}$ in the first two intervals and below
+$2^{101}$ in the last. The corresponding lists of possible
+small factors have sizes $78724$ and $137597$. Split the
+argument of the packed tables as $l+2^{51}j$, with
+$l<2^{51}$ and $j<2^{50}$. Then
+$l+(2^{51}\bmod m)j$ fits in an unsigned $64$-bit word
+for each group modulus $m\le12317$. In the first two intervals,
+when a group detects a divisor $q$, the table also supplies
+its index. For the odd argument $z$ and
+$i=q^{-1}\bmod 2^{128}$, we may reject immediately if
+\[
+ zi^2\bmod 2^{128}>\lfloor(2^{128}-1)/q\rfloor .
+\]
+Indeed $zi\bmod 2^{128}=z/q$ since $q\mid z$. Multiplying
+by $i$ again gives a residue at most the threshold if and
+only if $q\mid z/q$. The table stores the index in bits
+starting at position $48$, above the combined character
+indices, whose range is below $2^{21}3^{12}<2^{48}$.
+
+The entries below are numbers of power tests, with $n$ always
+counted on $A$.
+\[
+\begin{array}{c|rrr}
+ n&[90,94)&[94,99)&[99,103)\\\hline
+0&652566407&828076876&181398754\\
+1&2012500428&2468467310&544065502\\
+2&2013203897&2467746294&544112856\\
+3&655918923&827727313&181422453
+\end{array}
+\]
+The total of 13377207013 tests produced 49 powerful differences,
+all with a common divisor of the inputs. The supplementary
+program \texttt{recover.cpp} cross-checks these hits by factoring
+the odd base $b<2^{21}$ and using every exponent
+$5v_p(b)+j_p$ with $0\le j_p\le4$ at primes of $b$. It joins
+on a common prime larger than $131$ and uses the unpacked
+character tests. Each hit is counted once at its least common
+prime. Trial division confirms all 49 nonprimitive hits.
+
+\smallskip\noindent\emph{Two higher orders.}
+For $r=2$ test $103\le h<105$ by the same method,
+replacing $3-n$ by $2-n$ in the prices and the join.
+Take the odd-part bound $2^{103}$ and $181692$ small factors.
+Split the packed argument after $53$ bits, so again $j<2^{50}$
+and the reductions fit in $64$ bits. The three splits give
+\[
+\begin{array}{c|rrr}
+ n&0&1&2\\\hline
+ \text{list size}&333174&389106&110521\\
+ \text{power tests}&317481196&632097737&317521947
+\end{array}
+\]
+with zero powerful differences in $1267100880$ tests.
+
+\smallskip\noindent\emph{One higher order.}
+For $r=1$ use $105\le h<106$ and replace $3-n$ by $1-n$.
+The odd-part bound is now $2^{104}$, giving $208760$ small
+factors. Split after $54$ bits. In all the searches a group
+reduction uses at most $2^{54}-1+(2^{50}-1)12317<2^{64}$.
+All products in the input recursion are strictly below
+$2^{106}2^{22}=2^{128}$.
+The lists of sizes $318639$ and $297142$ give $788582293$
+and $788734931$ power tests for $n=0,1$ respectively. No powerful
+difference occurs. Thus the upper interval described for
+$r=1$ in Corollary~\ref{sf15:ratio} is empty.
+The logs and verification scripts are in \texttt{new16/small}.
+\end{proof}

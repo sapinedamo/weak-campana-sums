@@ -1,0 +1,13 @@
+R15 score, prices and ratio rounding passed
+odd small factors 104 208760
+odd small factors 103 181692
+odd small factors 101 137597
+odd small factors 97 78724
+lower tests by n 652566407 2012500428 2013203897 655918923 total 5334189655 powerful 37
+middle tests by n 828076876 2468467310 2467746294 827727313 total 6592017793 powerful 12
+top tests by n 181398754 544065502 544112856 181422453 total 1450999565 powerful 0
+overall score joins tests powerful primitive 41147017212 16289545420 13377207013 49 0
+Recovered nonprimitive hits verified 49
+two tests by n 317481196 632097737 317521947 total 1267100880 powerful 0
+one tests by n 788582293 788734931 total 1577317224 powerful 0
+Grand totals for power tests, powerful differences and primitive hits 16221625117 49 0

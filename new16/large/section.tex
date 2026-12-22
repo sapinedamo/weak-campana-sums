@@ -1,0 +1,105 @@
+\section{Three excluded residue classes for large five-full inputs}
+\label{lg16:sec}
+
+Let $A>C>0$ be coprime five-full integers and let
+$J=A+\varepsilon C$ be powerful, with $\varepsilon=\pm1$.
+Write $h=\log_2 A$, $R_*=J^2/(4AC)$ and
+$y=\varepsilon R_*$. Assume the comparisons and local rules of
+Section~\ref{integrated:general}, including the isolated weights
+below. No reflection term is required.
+For the residues below Corollary~\ref{fu11:joint} gives
+$h<128.97$ in general and $h<126.80$ for even $J$.
+Separating the dyadic cases yields the following refinement.
+
+\begin{thm}\label{lg16:main}
+If $5\nmid AC$ and $x=\varepsilon A/C$ satisfies
+$x\equiv1,2$ or $13\pmod {25}$, then
+\[
+\begin{array}{c|r}
+ & h<\\\hline
+ v_2(AC)=5&128.934\\
+ v_2(AC)\ge6&116.695\\
+ J\text{ even}&123.704
+\end{array}
+\]
+\end{thm}
+
+\begin{proof}
+The residue condition is that of \eqref{fu11:condition}.
+Indeed $y=(x+1)^2/(4x)$ is $23$ modulo $25$ for $x=2,13$
+modulo $25$, and $1-y$ has valuation at least four for
+$x=1$ modulo $25$. Take $\nu(5)=1$. By Lemma~\ref{fu11:local}
+the depths $d$ and logarithmic bounds $-\delta$ for the
+forward and reverse fourth-power parameters are
+$(d,\delta)=(2,4/5)$ on five roots in the former case
+and $(5/3,2/3)$ on six roots in the latter. The remaining
+root in the former case costs nothing.
+
+In both cases $d/\delta=5/2$.
+The zero-weight loss per lift is at most
+$(\delta-d/4)\lambda$. There are twenty or twenty-four
+such lifts respectively, giving a total loss at most $6\lambda$.
+For the reverse map this replaces $d_5=10$ by $6$ in
+Theorem~\ref{ff10:main}. The other Gaussian embedding inverts
+the reverse parameter and gives the same estimate in the reciprocal chart.
+For the forward map the second embedding replaces the forward
+parameter $t$ by $1-t$. Lemma~\ref{sq10:five} therefore gives a gain at
+least $10s_{5/2}$ at this embedding, since the depths sum to
+ten over the five or six roots. Use the profile of
+Theorem~\ref{sq10:main} with normalized weights
+$(.52081,.38770)$ at $k=5/2$. The scalar integrals give
+\[
+ s_{5/2}>.91878382,\qquad
+ b_5=5s_{5/2}-3\lambda>3.26287
+\]
+after averaging the two embeddings. Here $\lambda$ always
+belongs to the profile in use.
+
+Apply the two height formulas of Section~\ref{integrated:general}
+with these replacements. The rows below follow the theorem's
+order. The last two columns are strict ceilings for $R_*\le X$
+and $R_*\ge X$, respectively.
+\[
+\begin{array}{r|rrr|rr}
+ X&T&D&B_f&\text{reverse}&\text{forward}\\\hline
+ 1024&-6.1122&10.407444&11.466316&124.418&128.934\\
+ 256&-9.1618&8.189037&11.516336&109.925&116.695\\
+ 256&-4.69704&9.253554&11.516336&122.640&123.704
+\end{array}
+\]
+Below $256$ use $B=13.472$ for odd $J$. For even $J$ each
+bound in Corollary~\ref{ff10:pair} decreases by at least
+$2(.416524523)\log_2(5)/.126446215>15.29$. In the first
+row from $256$ to $1024$ use $B=11.835$.
+\end{proof}
+
+\begin{cor}\label{lg16:list}
+For either fixed sign, restrict to $5\nmid AC$ and $h\ge144.06$.
+The following counts refine Proposition~\ref{lg15:count}.
+The first column of counts retains coefficient pairs prime
+to five. Each subsequent count includes the ordered residues
+of $(A,C)$ modulo $25$. Column I imposes the square condition
+on $J$ modulo $25$. Column II adds Theorem~\ref{lg16:main}.
+Column III further requires $5\nmid J$, which is necessary
+for $h\ge148.389$ by Theorem~\ref{lg15:main}.
+\[
+\begin{array}{cc|r|rrr}
+ &&\text{pairs}&{\rm I}&{\rm II}&{\rm III}\\\hline
+ \text{without }S&2\mid C&37591&255558&210450&180438\\
+ &2\mid A&9951&67626&55684&47764\\
+ \text{with }S&2\mid C&15530&105584&86948&74544\\
+ &2\mid A&4199&28546&23504&20152
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+For each retained pair take $A\equiv a_Au$, $C\equiv a_Cv$
+with $u,v$ independently in $\{1,7,18,24\}$, the fifth
+powers of units modulo $25$. Test $A+\varepsilon C$ against
+all squares including zero, then remove $x=1,2,13$ and
+finally $x=24$ modulo $25$. The involution $v\mapsto-v$
+identifies the counts for the two signs. These are necessary
+tests on residue classes. They make no assertion of global
+solubility. The program \texttt{new16/large/verify.py}
+checks the scalar bounds and both sign counts.
+\end{proof}

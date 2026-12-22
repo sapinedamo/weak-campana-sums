@@ -1,0 +1,150 @@
+\section{Additional height bounds for the seven-full input}
+\label{sv16:sec}
+
+Keep the hypotheses and notation of Proposition~\ref{sv15:project}
+and the subsequent R15 endpoint exclusions. Apply the same comparison
+and local rules to the profiles specified below. All logarithmic sizes
+in the tests are in bits. We apply the mixed reflection hypothesis
+only to the separate row marked $S$.
+
+\subsection{Gaussian estimates for the two signs}
+
+Use the Gaussian rows of Theorem~\ref{r6l:frame} in the reciprocal
+direction and those of Section~\ref{sec:fourfold} in the direct
+direction. Take order one on $[1,L)$ raised to two on $[\alpha,b)$.
+Write $r(k)$ for a lower bound on
+\[
+ 2\sum_{i=0}^1G(w_i,i(\log 2)/2,1-2/k)-1
+\]
+in the notation of Section~\ref{sec:fourfold}. The weights may
+depend on the measured order. The following rates are rounded down
+in millionths, and the constants $D$ are rounded up in bits.
+\[
+\begin{array}{c|rrr|r|rrr}
+ &L&\alpha&b&D&r(7)&r(8)&r(10)\\ \hline
+ \text{inverse }-&3.12&1.09&3&-2.439726&54953&87334&124996\\
+ \text{inverse }+&3&1.095&2.905&.571487&55822&89493&128654\\
+ \text{direct}&3.1&1.222&2.86&3.053332&-&82732&123635
+\end{array}
+\]
+Indeed $1<\alpha<b/2<L/2<2$, so all dyadic pairs are still
+$12,22,21$ and there is no triple. With
+$RQ=1/2+1/(2\alpha)-1/b-1/L$, the unrounded constants are
+\[
+ 4+8\Phi/\log 2-8Q+
+ \begin{cases}
+ 12\lambda-2&\text{reciprocal},\\
+ 14\lambda&\text{direct}.
+ \end{cases}
+\]
+Include both ratios two and three in the scalar term. At three
+use only the isolated lower bounds. These remain valid when
+other readings restrict the kernel. Use negative reflection for
+the totally real reciprocal difference, and positive reflection
+for both other estimates. In particular the negative constant
+in the first row still requires the real term $4+u$.
+
+For $p^e\Vert w$ take $k=e$, replacing it by $10^6$ if $p\mid e$.
+As in Section~\ref{sv15:sec}, the new reciprocal tests read
+\[
+ r(7)c+\sum_{p^e\Vert w} e\log_2 p\,(r(k)-r(7))
+ < D+\begin{cases}4+u&\epsilon=0,\\ F_1(2^u)&\epsilon=1.\end{cases}
+\]
+Here and below use the rates in bits. In the direct test
+take $q=.408936/7\ge\lambda/7$ and
+$v=\log_2 w$. With the sign-dependent $\Psi$ of
+Section~\ref{sv15:sec} the additional inequality is
+\[
+ (r(8)-q)c+r(8)u+qv+Q_W<D+\Psi(2^{-u}).
+\]
+At $p^e\Vert W$ the simple zero permits $k=2e$, or $10^6$
+when $p\mid e$, by the same unit logarithmic multiplier argument.
+The contribution to $Q_W$ is at least
+$e\log_2 p\,(r(k)-r(8))$. One may keep the chosen base weight
+at all primes of order four. The direct pole of order seven
+at seven retains the exemption of Proposition~\ref{sv14:project}.
+The file \texttt{profiles.py} gives all weight pairs and checks
+these constants by rational enclosures.
+
+\subsection{Dihedral estimates and simultaneous costs}
+
+For the direct comparison of Proposition~\ref{hh10:forward} change
+$(\alpha,w_0,w_1,k)$ to $(1.156,.36993,.28109,.13684)$.
+The cuts $1<\alpha<5/4<1/(4k)<2$ and $4k>1/2$ preserve
+the proof. This gives slope $.035296$ and constant $1.982700$
+in the odd row. At primes at least five, the excess rates for
+order five, order at least six, and order divisible by the prime
+are $.062491,.090081,.154460$ respectively, using the weight pairs
+$(.404,.307),(.426,.318),(.51,.319)$. At three use the same
+proposition for orders four and at least six, giving nonnegative
+gain at four, at least $1.358$ at six and $1.918$ above six.
+At order five at three use the two weights $.2763,.2652$
+of Section~\ref{oc13:sec} and the $11,21$ bonuses of
+Lemma~\ref{oc13:pivot}. They give at least $1.333657$ bits.
+These calculations are in \texttt{direct.py}.
+
+For the reciprocal dihedral comparison the extra tests have
+the following parameters, using the same real factor as in
+Proposition~\ref{sv15:project}.
+\[
+\begin{array}{c|rrr|rr|rr}
+ &L&\alpha&b&w_0&w_1&s-1&M\\ \hline
+ \text{both signs}&4.646&1.33334&3.99999&.41436&.30841&.233022&21.200145\\
+ \text{sum with }S&4.84&1.33334&3.99999&.410&.302&.230779&15.641375
+\end{array}
+\]
+In both rows $1<L/4<\alpha<b/2<2$ and $1<b/3<\alpha<L/3$.
+Recompute all corrections of Lemma~\ref{sv15:local} at these cuts,
+retaining its weights at higher orders. In particular the gains
+for $3^7\Vert C$ are at least $1.877719$ and $1.797966$ bits.
+The file \texttt{reciprocal.py} checks the cuts and integrates
+the same clipped affine functions.
+
+For each option of Proposition~\ref{sv14:coherent} require the
+two new direct costs for the same prime and residue. For a single
+small prime use order five for odd orders and six for even orders.
+At five the exceptional order five is separate and the order-six
+row covers all higher orders. For the Gaussian cost at $3^6$
+use the lesser of the improved sixth order and the ordinary
+eighth order. At $5^5$ it is also safe to take the lesser of the
+improved fifth order and the ordinary seventh order. For the
+remaining large primes keep the previous lower prime and order
+five. For multiple primes keep zero extra dihedral cost and at
+least $5(r(10)-r(8))\log_2 15$ in the new Gaussian comparison.
+All rates here are differences from the respective base rates.
+
+\begin{prop}\label{sv16:project}
+Under the assumptions of this section, the following lists suffice
+before the new endpoint searches. The fourth-power column requires
+a squarefree base. The other column leaves the type unrestricted.
+\[
+\begin{array}{c|rrr|rr}
+ J&\text{total}&x^4&\text{other}&\#w&3\mid C\\ \hline
+ A-C&54932&25070&29862&175&19647\\
+ A+C&56409&24936&31473&425&19899\\
+ A+C\text{ with }S&10484&6759&3725&31&3038
+\end{array}
+\]
+The unsigned union contains $76833$ inputs, with $34508$ in
+the intersection. No row implies that a partner exists.
+\end{prop}
+\begin{proof}
+Start with the $77318$ inputs of the R15 endpoint table.
+In Proposition~\ref{sv15:project} now use
+$i=\lfloor512c\rfloor$, $j=\lfloor512u\rfloor$ and
+$l=\lfloor512v\rfloor$. Thus $j\ge85\cdot512-i-1$.
+Intersect the original reciprocal inequalities with the two
+additional ones at $(j+1)/512$, keeping the least admissible
+index. Evaluate all four direct tests at $j/512$, using
+$i/512,l/512$ on the left. The right sides decrease after
+moving the slope in $u$ to the right. Keep the earlier bounds
+on $a,c$ and use $a<128$ in the unsigned rows and $a<119$
+in the conditional row. The assertion follows from
+\texttt{reduce.py} with the rounding of
+Proposition~\ref{sv15:project}, using nine integer square roots
+for the $512$th root. The independent table check in
+\texttt{audit.py} verifies that no flag increases.
+The two unsigned lists lose $393$ and $380$ entries respectively,
+and a further $632$ and $647$ entries pass only the fourth-power
+test in their respective lists.
+\end{proof}

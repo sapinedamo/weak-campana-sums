@@ -1,0 +1,278 @@
+\section{Dyadic orders four through nine on the larger fourth-full input}
+\label{sx16:sec}
+
+\begin{thm}\label{sx16:cut}
+Let $A>C>0$ be coprime fourth-full and six-full integers,
+respectively, with $J=A-C$ or $A+C$ powerful. Assume the
+hypotheses of Theorem~\ref{sx15:cut}, including the same
+comparisons and local rules at the additional profiles below,
+and the finite calculations of this section. Then
+\[
+ m=v_2(A)\in\{0,4,5\},\qquad n=v_2(C)\in\{0,7\},\qquad mn=0 .
+\]
+For $J=A-C$ the list for $m$ reduces to $\{0,5\}$.
+These restrictions do not use the mixed reflection rule $S$.
+At $m=4$ the only remaining sign is $J=A+C$, with
+$\log_2 A<99.53$ and $\log_2 C<96.88$. Under $S$ this
+case is already excluded by Theorem~\ref{hi11:bounds}.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{sx15:cut} it suffices to exclude
+$m=6,7,8,9$ for either sign and $m=4$ for a difference.
+In each case $C$ is odd and
+$a=\log_2 A\ge83$. Put $c=\log_2 C$, $u=a-c$ and take
+$\epsilon=0$ for a difference and $1$ for a sum. We use
+$F_\epsilon$ and $L_\epsilon$ from Theorem~\ref{ba14:cut}.
+
+\smallskip\noindent\textit{Two choices at orders four and seven.}
+In the forward comparison take $L=5$, $H=m/2$ and the following
+parameters. The weights at two are $Hw'_0,Hw'_1$.
+\[
+\begin{array}{c|rrrrrr}
+ m&\alpha&\beta&w_0&w_1&w'_0&w'_1\\\hline
+ 4&1.0925&2.18501&.36699&.27885&.44143&0\\
+ 6&1.1016&2.20321&.36547&.27770&.47183&.11327\\
+ 7&1.0829&2.16581&.36861&.28008&.36483&.14563\\
+ 8&1.1101&2.22021&.36407&.27664&.48162&.16991\\
+ 9&1.0969&2.19381&.36625&.27829&.39872&.18878\\
+ 4'&1.1028&2&.37432&.28442&.42035&0\\
+ 7'&1.1049&2&.37414&.28429&.37030&.13855
+\end{array}
+\]
+In the five unprimed rows $\beta/2-\alpha=.000005$.
+Thus all the dyadic patterns $121,221,211,21$ of
+Theorem~\ref{ba13:finalm} still occur. For $4',7'$ the patterns
+are $111,211,21$ with the breaks $\alpha,5/4$. Use the
+same first equations and omit the middle second reading.
+The bound $d=H-1-\mathbf 1_{2\nmid m}$ is nonnegative in
+every row. For odd $m$ it is exact by the argument in
+Theorem~\ref{ba13:finalm}, since $H>2$. In all seven rows
+the ternary pairs have patterns $11,21$.
+
+In the notation of Theorem~\ref{sx15:cut} the rational
+integrations give the following strict bounds. Write
+$\rho,V$ for the first and last numerical columns.
+\[
+\begin{array}{c|rrrr}
+ m&s-1>&T_f<&J'_m>&T_f+ms-J'_m<\\\hline
+ 4&.035313&1.406569&6.59722&-1.04940\\
+ 6&.034689&1.376166&9.13528&-1.55098\\
+ 7&.035921&1.441588&9.65604&-.96301\\
+ 8&.034065&1.349964&11.66474&-2.04225\\
+ 9&.035017&1.391549&12.28156&-1.57485\\
+ 4'&.037845&1.452494&6.43406&-.83018\\
+ 7'&.037770&1.447111&9.60738&-.89588
+\end{array}
+\]
+Hence $\rho a+P<V+F_\epsilon(u)$ with the following odd-prime
+charges $P$. At three the four formulas for $B_j$ in
+Theorem~\ref{ba13:finalm} give lower charges
+$.18,.86,1.93,2.45$ bits for orders $4,5,6,\ge7$ in the
+unprimed rows. In $4',7'$ retain the short weight $1/10$ and
+the correction $6\Delta$ of Proposition~\ref{hh10:forward}
+at order four. This gives $.26,.60,1.54,2.09$ for the four
+orders. At other odd primes we can retain the basic
+order-four estimate throughout $4',7'$.
+
+For unprimed rows the following lower rates multiply
+$e\log_2 p$ when $p^e\Vert A$ and $p\ge5$. Use the
+last row alone when $p=e=5$.
+\[
+\begin{array}{c|rr|rr}
+ e& w_0&w_1&m=6,8,9&m=4,7\\\hline
+ 5&.40&.30&.0759&.0744\\
+ 6&.42&.31&.1124&.1097\\
+ 7&.44&.32&.1334&.1305\\
+ \ge8&.45&.32&.1462&.1430\\
+ p=e=5&.51&.32&.2052&.2001
+\end{array}
+\]
+Indeed the rates are the excesses over $s$ with derivative
+fraction $1-2/k$ at $k=5,6,7,8$ respectively. The last row
+uses $k=10^6$ by the integral logarithmic coefficient in
+Section~\ref{oc13:sec}. The available budget
+$V+6.36832-83\rho$ is below $1.939$ for $m=6$, $2.424$ for
+$m=4,7$ and $1.888$ for $m=8,9$.
+
+\smallskip\noindent\textit{Odd factors and heights.}
+Every odd prime has order at most seven in $A$. Write
+\[
+ A=2^m qx^4,\qquad x\ \text{odd and squarefree},\qquad
+ \operatorname{rad}(q)\mid x .
+\]
+For $m=8,9$ we obtain the common list
+\[
+ q\in\{1,3,7,11,13,17,19,23,25,29,31\}.
+\]
+For $m=6$ adjoin $9,21,49$. Indeed outside three the
+cost excludes order five at five and every prime from
+$37$ on, order six from $11$ on, and all higher orders.
+An order six at seven costs more than $1.888$ bits.
+Two exceptional orders above four can occur together
+only at three and seven, both of order five, with a
+combined cost above $1.888$.
+
+For $m=4,7$ use the unprimed row to generate $q$. Start with
+$1,3,9$ at costs $0,.86,1.93$ and append factors $p^{e-4}$
+for distinct increasing primes $5\le p<97$ and
+$e\in\{5,6,7\}$ while the sum of costs is below $2.424$.
+The prime cutoff follows from $5\cdot.0744\log_2 97>2.424$.
+There are $36$ multipliers including one. In all five cases
+retain only the costs of the exceptional orders in $q$ when
+$q>1$. At $q=1$ split according to $3\mid x$, keeping the
+order-four charge when appropriate. Use $4'$ or $7'$
+when $q=1$ and the primed row exists. This uses the larger
+slope for the most frequent multiplier.
+
+For odd $C$ apply row I in Theorem~\ref{sx15:cut}, since
+$m=4$ or $m\ge6$. We have
+\[
+ .18119504c+E<16.250632+L_\epsilon(u)
+\]
+with $1.087$ bits if $3\mid C$ and rates $.048,.079$ at
+$p\ge5$ of order $7,\ge8$, respectively. Discard both
+charges for the height bounds, using the primed rows when available.
+As in Theorem~\ref{ba13:cut} split at $u=k/65536$.
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{A-C}&\multicolumn{3}{c}{A+C}\\
+ m&k&a<&c<&k&a<&c<\\\hline
+ 4&163931&98.44&95.93&173722&99.53&96.88\\
+ 6&123472&95.68&93.79&136239&97.09&95.01\\
+ 7&158162&98.03&95.62&168304&99.16&96.60\\
+ 8&83003&93.06&91.79&98915&94.83&93.32\\
+ 9&118201&95.33&93.52&131300&96.78&94.78
+\end{array}
+\]
+
+\smallskip\noindent\textit{Finite domains.}
+For both signs at $m=6,7,8,9$ and only the difference at
+$m=4$, apply the grid of Theorem~\ref{sx15:cut}, with
+$i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor$. In each
+forward row retain the charge $P_0$ just specified and
+choose $l$ such that
+\[
+ F_\epsilon(\log_2(1000/l))<\rho i/8-V+P_0 .
+\]
+Discard $l=1000$. The remaining rows require $1000C>lA$.
+The minimum $l$ in each group justifies the lower bound
+on $j$ in the following table.
+\[
+\begin{array}{c|r|c|c|r|r|r}
+ m&l\ge &i&j&p< &\#C&\text{rows}\\\hline
+ 4&70&[664,794)&[632,773)&71000&280974&1387\\
+ 6&127&[664,777)&[640,761)&60000&222954&1591\\
+ 7&70&[664,794)&[632,773)&71000&280974&4329\\
+ 8,9&136&[664,776)&[640,760)&60000&218980&2260
+\end{array}
+\]
+Enumerate odd six-full $C$ by increasing primes. The two
+cutoffs suffice by $60000^{48}>2^{761}$ and
+$71000^{48}>2^{773}$. The counts precede the ratio and
+cost tests. At $j\le i$ take the strict upper bound for $E$
+from Theorem~\ref{sx15:cut}, using the same rounding in
+thousandths and downward prime logarithms in units of $1/128$.
+For sums omit the same pure sixth powers covered by job~12 of
+Section~\ref{integrated:grid}. Count all remaining positions
+with $lA<1000C<1000A$ for odd squarefree $x$ in the required
+progression.
+
+\smallskip\noindent\textit{Residue tests and exact outputs.}
+For each odd prime $p\le23$ store the positions of $C$
+in bit sets indexed by residues modulo $p$ and $p^2$.
+Put $r=(-1)^\epsilon A\bmod p^2$. Discard $C\equiv r\bmod p$
+unless $p\nmid r$ and $C\equiv r\bmod p^2$. A discarded
+pair has either a common factor or $v_p(J)=1$.
+
+The intervals above imply $J<2^{98}$ for $m=6,8,9$
+and $J<2^{100}$ for $m=4,7$. Strip primes through $127$,
+rejecting exact first orders. A powerful remainder $N$
+has $N=b^2d^3$ with $\min(b,d)^5\le N$. The two respective
+lists of possible smaller factors coprime to the stripped
+primes have $90557$ and $119684$ entries. Use the character
+test of Theorem~\ref{ba13:finalm} with the first $21$ odd
+primes for square classes and the first $12$ primes congruent
+to one modulo three for cube classes. Match $N$ to $d$ in
+the former and to $b^2$ in the latter. Every match still
+requires exact divisibility and an exact complementary
+root. The packed implementation checks agreement with
+individual prime reductions on the entire factor list and
+on $10000$ generated control inputs per run. For each
+list bound separate controls agree with trial division
+on all $50000$ odd integers below $100000$, including
+$236$ powerful integers. They also accept $20000$ constructed
+powerful examples and reject $20000$ examples of exact
+first order at $131$.
+
+The second count below gives the positions surviving the
+bit sets. The last column counts powerful
+outputs with coprime inputs.
+\[
+\begin{array}{cc|rrrr}
+ m&J&\text{positions}&\text{tested}&\text{powerful}&\text{primitive}\\\hline
+ 4&A-C&13552514546&3362108381&0&0\\
+ 6&A-C&3852815980&890249208&0&0\\
+ 6&A+C&5603111987&2691042470&0&0\\
+ 7&A-C&7192135473&3860421687&0&0\\
+ 7&A+C&9752717475&3383520144&2&0\\
+ 8&A-C&1007579177&212392792&1&0\\
+ 8&A+C&1623692366&781930639&0&0\\
+ 9&A-C&2035115987&1112749341&0&0\\
+ 9&A+C&2996258002&1035944996&1&0\\
+\end{array}
+\]
+An independent enumeration $C=d y^6$, taking every positive
+prime exponent of $d$ between seven and eleven, agrees on
+the two input counts and the number of oriented positions
+in every one of the $9567$ rows. The calculations and
+replay instructions are in \texttt{new16/six}.
+This proves the stated restriction.
+\end{proof}
+
+\begin{prop}\label{sx16:five}
+For $m=5$ under the same comparisons and local estimates,
+allow the profiles below. The following bounds are strict.
+\[
+\begin{array}{l|rr}
+ J&a<&c<\\\hline
+ A-C&115.21&111.88\\
+ A+C&115.98&112.55\\
+ A+C\ \text{with }S&95.91&90.54
+\end{array}
+\]
+In the last row, $a\ge93.79$ requires $A=32x^4$, $C=y^6$
+with $x,y$ squarefree, $(xy,6)=1$ and $x\equiv\pm2\pmod9$.
+\end{prop}
+\begin{proof}
+Repeat the primed calculation of Theorem~\ref{sx16:cut} at
+\[
+ (\alpha,\beta,w_0,w_1,w'_0,w'_1)
+=(1.119148,2,.37295,.28338,.33357,0).
+\]
+The bounds are $s-1>.037203$, $T_f<1.413381$,
+$J'_5>6.49120$ and $V<.108193$. The four charges at three
+all exceed $.21$ bits. With $(.407,.309)$ and $k=5$ the
+excess over $s$ exceeds $.0635$ at every other odd prime
+of order at least five. Thus unless $A=32x^4$ with $x$
+squarefree and $(x,6)=1$ we may subtract $.21$ from $V$.
+
+Use row II of Theorem~\ref{integrated:uo12:sum} as in the
+proof of Theorem~\ref{ba13:finalm}, with reverse slope
+$.18080513$ and $M=18.541523$. For the sum under $S$
+the twelve real lines give $12D_+/(R\log2)>5.406408$
+by the calculation of Proposition~\ref{sx15:reflection},
+now at $(L,\alpha,\beta)=(4.9999,1.3175,3.9524)$.
+This permits $M=13.135115$. Unless $C=y^6$ with $y$
+squarefree and $(y,6)=1$ one can subtract a further
+$.78436$ by row II.
+
+Use cut numerators $217985,225003,352110$ over $65536$
+in table order. In the last row with the extra deduction
+on $C$, numerator $373016$ gives $a<93.29$. With just
+the deduction on $A$, numerator $325928$ gives $a<93.79$.
+For the two remaining pure powers $3\mid J$ by reduction
+modulo three, hence $9\mid J$ by powerfulness. As
+$y^6\equiv1\pmod9$, this gives $x^4\equiv7\pmod9$,
+as claimed. The calculations are in \texttt{new16/six/five.py}.
+\end{proof}

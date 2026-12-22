@@ -1,0 +1,30 @@
+\begin{cor}\label{sx16:top}
+Under the hypotheses of Proposition~\ref{sx16:five} and the
+finite check below, the sum at $m=5$ with $S$ requires
+$a<93.79$.
+\end{cor}
+\begin{proof}
+In the residual interval $93.79\le a<95.91$ the proposition gives
+\[
+ A=32x^4,\quad C=y^6,\quad
+ 4809649\le x<6944792,\quad 1\le y<34878 .
+\]
+The bounds on $x$ follow by comparing its $400$th power with
+$2^{8879}$ and $2^{9091}$, and the upper bound on $y$ by comparing
+its $600$th power with $2^{9054}$. Mark all multiples of prime
+squares, keep only bases prime to six and require
+$x\equiv\pm2\bmod9$. This leaves $216353$ bases $x$ and $10601$
+bases $y$. All $2293558153$ ordered pairs have $A>C$ and
+$9\mid J$. Remove the full power of three and apply the
+smaller-factor test in the preceding proof, with $J<2^{98}$.
+The only powerful output occurs at $x=6284509=187y$,
+$y=33607$. In fact
+\[
+ 32\cdot187^4+33607^2=3^2\cdot66883^2,\qquad
+ J=33607^4\cdot3^2\cdot66883^2 .
+\]
+It is nonprimitive. A separate join by the least common
+prime tests $158026848$ noncoprime pairs by the unpacked
+test and recovers this output. The code and logs are in
+\texttt{new16/five}.
+\end{proof}

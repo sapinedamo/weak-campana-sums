@@ -1,0 +1,216 @@
+\section{Exhausting the reflected sum at seven}
+\label{gpu16:sec}
+Assume the hypotheses of Corollary~\ref{cn15:list}, the additional
+profiles of Proposition~\ref{sv16:project} and the finite checks
+in this section. Put $a=h=\log_2 A$, $c=\log_2 C$,
+$A>C$, $u=a-c$ and $J=A+sC$ with $s=\pm1$. The unsigned rows
+do not require mixed reflection.
+
+\begin{thm}\label{gpu16:main}
+The remaining unsigned cases at $(2,4,7)$ satisfy
+\[
+\begin{array}{c|cc|r}
+ J& a&c&c\text{ if }3\mid C\\\hline
+ A-C &[96.550,127.5)&[93,118.427)&<116.835\\
+ A+C &[94.137,127.5)&[93,118.428)&<116.835
+\end{array}
+\]
+With the averaged rule $S$ there is no primitive sum at this
+signature. The difference remains open.
+\end{thm}
+
+\begin{proof}
+\smallskip\noindent\emph{The upper end.}
+Use the argument and notation of Theorem~\ref{cn15:main} in
+four intervals of width $1/8$ for each ordinary sign, starting
+at $127.5$, and two intervals of width $1/4$ for the reflected
+sum, starting at $118.5$. All lower endpoints for $c$ exceed
+$116$ in the first two cases and $100$ in the last. In those
+ranges the R15 files force $W=w=1$. When $3\mid C$ this implies
+$3^7\Vert C$, so apply Lemma~\ref{sv15:local} to the reciprocal
+profile with slope $.232274$ and constant $21.12578$ or
+$15.82841$, subtracting $1.85118$ from that constant.
+This tighter charge is used only after obtaining the lower
+cut for $c$.
+
+The columns in \texttt{new16/upper/cuts.txt} have the meaning of
+Theorem~\ref{cn15:main}. The maximum allowed extra cost on $A$
+is $.158346<.189$. Hence $3\nmid A$ by
+Proposition~\ref{sv14:odd}. Test squarefree $x,y$ with
+$A=x^4$, $C=y^7$, $(x,6)=(y,14)=1$, $y\equiv-s\bmod 4$.
+If $-sy\equiv1\bmod 3$, require $x^4\equiv-sy\bmod9$.
+Use $b=(x^2-1)/2$ and test the odd part of
+$J/4=b(b+1)+(1+sy^7)/4$. The host tests $J$ itself for every
+returned pair. A separate host sieve and a M\"obius count of
+the $x$ bases reproduce the forty input domains. The controls
+give $32$ planted hits for each sign.
+{\small\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{c|rr|rr}
+J&\text{before mod }9&\text{after mod }9&\text{returned}&\text{powerful}\\\hline
+ A-C&153267244556&102407121572&27692&0\\
+ A+C&155029506983&103407380811&28820&0\\
+ A+C\text{ with }S&28321703326&19785593633&5552&0
+\end{array}
+\]}
+Thus $a<127.5$ in the ordinary cases and $a<118.5$ in the
+reflected sum. To bound $c$, take the smaller of the
+reciprocal upper functions from Theorem~\ref{cn15:main} and
+Proposition~\ref{sv15:project}. Split as in
+Corollary~\ref{cn15:list} at $j/65536$. For $3\mid C$ use
+just the latter profile with the extra charge above the stated
+thresholds. The conclusions also hold trivially below them.
+\[
+\begin{array}{c|rr|rr}
+ J&j&j_3&c<&c_3<\\\hline
+ A-C&594648&698968&118.427&116.835\\
+ A+C&594579&698944&118.428&116.835\\
+ A+C\text{ with }S&776191&876562&106.657&105.125
+\end{array}
+\]
+
+\smallskip\noindent\emph{Exhausting fourth-full partners.}
+Start with the R15 list of Corollary~\ref{cn15:list}. The new
+projection is not needed for the finite searches. Factor
+$A=Wx^4$ as in Theorem~\ref{bt15:cut}. We retain exactly the
+two direct inequalities of that proof, with $H_\epsilon$ and
+$\Psi_\epsilon$ for the actual sign as in Section~\ref{sv15:sec}.
+Their right sides decrease with $u$. Apply the same additive
+charge $P(W)$, lower prime logarithms, and directed rounding
+in millionths as in Theorem~\ref{bt15:cut}. For type 1 use
+only $W=1$. Require $W+sC\equiv0\bmod 4$.
+
+For $81\le c<85$ take $i=\lfloor8a\rfloor$, $v=\lfloor8c\rfloor$.
+Use $i/8$ on the left and $(i-v-1)/8$ for $u$ on the right.
+Test $i\ge680$. The direct tests fail at $840$ even with
+zero cost on $W$, as checked for every $C$. Thus $W<2^{105}$.
+In the Gaussian comparison use the same upper bound for
+$\log_2(C/w)$ as in Theorem~\ref{bt15:cut}.
+Here we also require $(W,C)=1$.
+
+For $85\le c<93$ retain the two reverse tests of
+Proposition~\ref{sv15:project}, with $v/8$ as a lower bound on $c$.
+Find the least nonnegative grid index $k$ for which both may
+hold at $u=(k+1)/128$, keeping the prime costs on $C$.
+Set $j=\lfloor k/16\rfloor$, so $8u\ge j$ and $i\ge v+j$.
+Use $\max(0,i-v-1)/8$ for the direct tests. For the upper
+bound on $\log_2(C/w)$ use $(v+1)/8-8\lfloor(\log_2 w)/8\rfloor$.
+This permits a common interval computation for all $C$ with
+the same indices, residue and flag. At $i=928$ the tests fail
+even with $W=1$, so $W<2^{116}$. Repeat this procedure for
+$93\le c<100$ in the reflected sum, changing the reciprocal
+constant to $15.82841$. In this last range $j\ge24$ for
+every input. This is a checked lower bound used to shorten
+the prime list.
+
+In all ranges enumerate the complete powers of $W$ in increasing
+prime order under the allowance from the first direct test.
+Each prime costs at least $.31565\log_2p$. If $P_0$ is the
+upper allowance in millionths, take all odd primes below
+$2^{1+\lfloor P_0/315650\rfloor}$, at most $2^{18}$.
+For $p\ge5$ and $e\ge10$ use $.12985e\log_2p$ as an increasing
+lower bound. At three continue to the size limit on $W$.
+For each row use bisection to find the first failing index $B$
+above the initial index $L$, skipping a failure at $L$.
+At either endpoint $t=L,B$ the least $x$ with $W^8x^{32}\ge2^t$
+equals
+\[
+ 1+\left\lfloor\sqrt[32]{\left\lfloor(2^t-1)/W^8\right\rfloor}\right\rfloor .
+\]
+Test all odd $x$ in the resulting half-open interval.
+We permit extra bases, including nonsquarefree ones, and
+skip $A\le C$ before testing powerfulness.
+
+\smallskip\noindent\emph{The final reflected range.}
+There remain $3063$ inputs with $100\le c<106.657$ after
+the specialized cut at three. All have $C=y^7$, $W=w=1$.
+For $i=\lfloor128c\rfloor$ take $k=\lfloor128u\rfloor$.
+The same reciprocal tests at $(k+1)/128$ bound $k$ below.
+At $k/128$ use the two direct tests and also profile II of
+Proposition~\ref{sv14:odd}. In the last test retain $.189$
+when $3\mid x$. Use $(i+k)/128$ as the lower bound for $a$.
+If $k_0$ is the first possible index and $k_1$ the first
+failing direct index, then
+\[
+ 2^{i+k_0}\le x^{512}<2^{i+1+k_1},\qquad x^{512}<2^{15168}.
+\]
+The second bound is $a<118.5$. Use integer roots as before.
+For each odd residue modulo $450$ discard multiples of $9$ or
+$25$, common divisors at three or five, and exact first orders
+of $J$ at either prime. The surviving progressions have step
+$450$. The files \texttt{tailrows.py} and \texttt{pure.py}
+implement this final test.
+
+\smallskip\noindent\emph{The exact test and the counts.}
+Each packed row has a $128$-bit $C$, a $128$-bit $W$, and
+two $32$-bit endpoints. The block map assigns
+$\lceil n/256\rceil$ consecutive blocks to $n$ positions,
+discarding the padded threads. The full $J$ fits in $106$,
+$117$ and $119$ bits respectively for the first range,
+the two middle ranges and the last range. In each run there
+are $48$ planted squares per sign, recovered with their
+neighbouring controls checked by the host.
+
+Remove the factor at two, already known to have order at
+least two, and strip odd primes through $127$, rejecting
+exact first orders. For a powerful remainder $N=b^2d^3$
+one has $\min(b,d)^5\le N$. For a strict bound $N<2^t$
+list all positive $r$ coprime to the stripped primes with
+$r^5<2^t$, including one. If $d$ is smaller, $N$ has the same
+quadratic characters as $d$. If $b$ is smaller it has the
+same cubic characters as $b^2$. Use $24$ quadratic and $14$
+cubic characters at stripped primes. A device match also
+requires $r\mid N$. On the host test $r^3\mid N$ with
+square quotient or $r^2\mid N$ with cube quotient respectively,
+and check $\gcd(A,C)$ on every powerful output.
+This gives the following counts. The position column counts
+the assigned progressions before the test $A>C$.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|c|rr|rr}
+c&J&\text{rows}&\text{positions}&\text{powerful}&\text{primitive}\\\hline
+{}[81,85)&A-C&3189103&11640425588&357&0\\
+{}[81,85)&A+C&5174895&12280523731&311&0\\
+{}[85,93)&A-C&453813&96767376058&875&0\\
+{}[85,93)&A+C&15374589&110739292025&1684&0\\
+{}[93,100)&A+C,\ S&2816&158782156180&57&0\\
+{}[100,106.657)&A+C,\ S&367648&149538645817&9&0
+\end{array}
+\]}
+The domain hashes agree with separate generation on the
+second machine. An independent reconstruction from the squarefree seventh-power bases in the final range matches all seven progression digests and the total count. The scripts and transcripts are in
+\texttt{new16}. The last two rows exhaust the reflected
+sum once the two earlier sum rows and the upper bound
+on $c$ are included.
+
+For the remaining difference the reciprocal Gaussian
+inequality from Section~\ref{sv16:sec} gives
+$u>.054953\cdot93-1.560274$. For the ordinary sum
+the reciprocal upper bound on $c$ at $u=74569/65536$
+is below $93$. Monotonicity gives the asserted lower
+bounds on $a$.
+\end{proof}
+
+\begin{cor}\label{gpu16:list}
+Without $S$, intersecting Proposition~\ref{sv16:project}
+with the endpoint cuts of Theorem~\ref{gpu16:main} gives
+\[
+\begin{array}{c|r|rr|rr}
+J&\text{total}&W=1\text{ required}&\text{other}&\# w&3\mid C\\\hline
+A-C&43796&23183&20613&67&14171\\
+A+C&44094&23079&21015&92&14190
+\end{array}
+\]
+The union has $63323$ distinct $C$ and $92$ distinct $w$.
+The intersection has $24567$ values of $C$.
+\end{cor}
+\begin{proof}
+At an upper bound $c<t/1000$ compare the integer $C^{1000}$
+with $2^t$, using the specialized cutoff when $3\mid C$.
+Remove all $C<2^{93}$. Keep the flags of
+Proposition~\ref{sv16:project} on each remaining side.
+The file \texttt{upper/final.py} preserves an intermediate
+list of the last $3063$ reflected inputs for the test above.
+The distributed endpoint table sets that column to zero
+after the final check. No entry certifies a solution.
+\end{proof}
