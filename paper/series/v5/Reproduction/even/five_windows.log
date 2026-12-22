@@ -1,0 +1,8 @@
+case 1  i 235809  a < 5607/50
+case 1  i 244561  a < 5547/50
+case 1  i 210210  a < 5547/50
+case 2  i 493799  a < 11953/100
+case 2  i 505537  a < 11859/100
+case 2  i 413568  a < 11859/100
+case 1  after scan a < 110.94 implies c < 108.493 at i = 160390
+case 2  after scan a < 118.59 implies c < 111.939 at i = 435913

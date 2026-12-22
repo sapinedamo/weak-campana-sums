@@ -1,5 +1,24 @@
 # Weak Campana sums and powerful neighbours
 
+**22 December 2026 · Paper II, fifth edition.** Both minimal signatures remain open. Under the reductions of the paper, the previous exclusion with C greater than A at (2,4,6) leaves four orientations. The new version shortens all four intervals and sharpens the coprime-output case at (2,5,5).
+
+[Six papers in English](paper/series/v5/README.md) · [Paper II](paper/series/v5/II_Reflection.pdf) · [LaTeX](paper/series/v5/II_Reflection.tex) · [Reproduction](paper/series/v5/Reproduction/) · [Previous edition](paper/series/v4/)
+
+| Primitive case | Earlier upper bound on log₂ A | Fifth edition | What remains |
+| --- | --- | --- | --- |
+| (2,4,6), odd sum | 127.48 | **126.75**, log₂ C < 117.134 | At most 590,086 smaller inputs under the signed comparisons, including S. |
+| (2,4,6), odd difference | 144.300 | **144.290**, log₂ C < 137.852 | At most 6,020,313 smaller inputs under the stated comparisons. |
+| (2,4,6), difference with v₂(A) = 5 | 114 | **110.94**, log₂ C < 108.493 | Lower heights. The height estimates use no mixed reflection. |
+| (2,4,6), difference with v₂(C) = 7 | 121 | **118.34**, log₂ C < 111.734 | The cut at 118.59 holds without the revised 121 reading. |
+| (2,5,5), both signs | 149 | **148.75** | At heights from 144.06 the remaining output is a square with squarefree root coprime to 30, v₂(AC) = 5 and v₃(A) = 0 or 5. |
+
+Each row uses its stated spectral, local and finite inputs. For the differences the new estimates do not require the mixed rule S. The odd sum and the signed results at five retain S. In the first two rows the counts of C are upper bounds on distinct smaller inputs for each sign. They do not count solutions. At five the restriction on v₃(A) uses the V4 dyadic refinement but is independent of the narrower one-profile list in Proposition 23.1.
+
+The two-column Witt calculation gives T₃(51.974404) and T₃(51.963420) under the counted comparison, independently of the spectral estimates. Its new specialization has a numerical certificate and a written proof. The earlier Lean check does not certify this specialization. Section 18 compares the external Witt estimates.
+
+
+## Earlier results and cumulative record
+
 **22 December 2026 · Paper II, fourth edition.** Both minimal signatures remain open. The larger six-full difference has been excluded under the stated comparisons, local estimates and finite checks. The proof for this sign does not need mixed reflection. At five against five the signed results retain rule $S$.
 
 [Six papers in English](paper/series/v4/README.md) · [Paper II](paper/series/v4/II_Reflection.pdf) · [LaTeX](paper/series/v4/II_Reflection.tex) · [Checks and source](paper/series/v4/Reproduction/) · [Previous edition](paper/series/v3/)

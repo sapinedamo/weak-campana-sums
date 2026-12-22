@@ -1,0 +1,15 @@
+Result	Page	Statement	Inputs	Evidence
+18.1	57	Improved signed two-column bounds	Counted vanishing theorem and its arithmetic input. No spectral comparison.	witt/signed_witt_v5.py
+22.1	73	Integral logarithmic coefficient at 3	Local coefficient rules and stated dihedral lift	Paper proof
+22.2	74	Ternary charges and odd projections	Sign-specific comparisons incl. S for sum, exact minima, local rates, mesh	odd/verify.sh
+22.3	76	Reduction to pure bases over both initial bands	M order charges and upper estimates, finite searches at 5	even/five_windows.py, five_exception.cpp, five_counts.py
+22.4	77	Dyadic pattern 121	Witt slot algebra and local rules	Paper proof
+22.5	77	Better direct profile at n=7	Comparison at new weights, local estimates	even/new_witt.py
+22.6	78	Exceptional strip reaches 118.34	Improved profile, CPU tests	even/extra_windows.py, five_exception.cpp, five_counts.py
+22.7	78	Ternary cancellation for even inputs	Local estimates on reciprocal fibres	even/extra_ternary.py
+22.8	79	Every odd factor prime splits at 2	Elementary for the two pure shapes	Paper proof
+22.9	79	a < 110.94 or 118.34 by placement	Earlier bounds, preceding reductions and device tests	gpu/windows5.py, split5.py, check.py
+22.11	80	a < 126.75 and c < 117.134	Signed reductions including S and odd-sum search	sum/grid.py, count.py, digest.py, check_sum.py and gpu/sums.py
+22.12	81	a < 144.290 and c < 137.852	Odd reduction, both comparisons and finite calculation	odd_diff/square_slice.cpp, verify.py and sum/post.sh
+23.1	81	Single-profile restriction to nine order-six cases	Signed, dyadic and ternary local estimates	five/single_profile.py, order_six.py
+23.2	82	h < 148.75 and v3(A) in {0,5} above 144.06 inclusive	Theorem 21.7 and Corollary 21.8 with signed tests. Independent of Proposition 23.1	search/windows.py, verify.py, upper.cpp, scan.cpp, independent.cpp, check.py, record.py
