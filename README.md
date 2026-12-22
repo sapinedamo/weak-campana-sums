@@ -8,7 +8,7 @@
 
 ## What is settled under S?
 
-**The signature (2,4,7) is excluded in every placement** in the standard integral model under the comparison, local and computational hypotheses of the manuscript, assuming averaged reflection S. The R17 difference search is independent of S. The R16 sum exclusion uses S. The signatures (2,4,6) and (2,5,5) remain open under these same working assumptions.
+**The signature (2,4,7) is closed in the R17 proof framework**, in every placement in the standard integral model. The difference uses the ordinary absolute spectral-height comparison; the sum also uses averaged reflection S, derived in Theorem 148.3 from the cited OpenAI results. We accept those external theorems and S as working inputs. The manuscript's specializations, local estimates and finite-search completeness still require independent mathematical and computational review. The signatures (2,4,6) and (2,5,5) remain open in the same framework.
 
 A weak sum is a triple of pairwise coprime positive integers, one the sum of the other two. A number is *k-full* if each positive prime order is at least k. The unit is allowed. Write A and C for the k-full and ℓ-full entries in (2,k,ℓ). The remaining entry J must be powerful, meaning 2-full. For a sum, the first letter identifies the larger input. For a difference, it is the minuend. At equal thresholds take A > C.
 
@@ -20,7 +20,7 @@ A weak sum is a triple of pairwise coprime positive integers, one the sum of the
 
 ## Interval comparison for every iteration
 
-The height is $h=\log_2\max(A,C)$, $m=v_2(A)$ and $n=v_2(C)$. At (2,5,5), the rows with r concern a short difference $A\le6C$, with $r=\#\{p:v_p(AC)\ge6\}$. The final row includes every sum and the longer differences. The ranges are necessary conditions. An empty set denotes exclusion under the assumptions of its column. The left endpoint is included and the right endpoint is strict. Bold entries changed in R17.
+The height is $h=\log_2\max(A,C)$, $m=v_2(A)$ and $n=v_2(C)$. At (2,5,5), the rows with r concern a short difference $A\le6C$, where $r$ is the number of primes $p$ with $v_p(AC)\ge6$. The final row includes every sum and the longer differences. The ranges are necessary conditions. An empty set denotes exclusion under the assumptions of its column. The left endpoint is included and the right endpoint is strict. Bold entries changed in R17.
 
 ### With averaged reflection S
 
@@ -72,13 +72,25 @@ Page 2 of the manuscript lists both R17 columns. Page 3 displays the signature t
 
 ## Scope of the averaged rule
 
-R17 **assumes S** in its reflected results. Theorem 148.3 gives a conditional derivation using the filtered volume theorem, local estimates and null-profile results cited there. The derivation uses one common real metric. For a constant nonrational mark P the reflected term is
+R17 **uses S as an established working input**, not as an additional open conjecture. Theorem 148.3 derives it from the filtered volume theorem, local estimates and null-profile results cited there. The derivation uses one common real metric and a common order profile. For a constant nonrational mark P the reflected term is
 
 $$
 D_{\mathrm{av}}(a)=\left(1-2\frac{r_1(\mathbb Q(P))}{[\mathbb Q(P):\mathbb Q]}\right)D_+(a).
 $$
 
-The proof and the applicability of the external inputs still require independent review. Even the column without S retains its own comparisons, local hypotheses and finite computations. The [statement matrix](new17/audit/matrix.tsv) records dependencies and proof locations. The source parser checks document structure only.
+### What the comparison hypotheses mean
+
+The main external source is OpenAI, [*Absolute spectral height inequalities on the projective line*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf), 14 December 2026, pinned revision `d8a83e95f2`. The following distinctions are important.
+
+| Input | Exact source or role | Status in the R17 proof framework |
+| --- | --- | --- |
+| Ordinary absolute spectral-height comparison | OpenAI Theorems 2.1 and 3.3 (nonrational marks for unrestricted weights); the rational Gaussian/dihedral specializations in R17, including the comparison in the fourfold and dihedral sections | Accepted external theorems; verify their application to each fibre |
+| Averaged reflection S | R17 Theorem 148.3 and Corollary 148.4, using OpenAI Theorem 8.4, (6.3), Lemmas 6.18, 9.2, 9.6 and 3.2, together with Davenport's 1937 Möbius estimate | Derived in the manuscript for its stated data; accepted as a working input, not a separate conjecture |
+| Local gain estimates | Contact depths, derivative valuations, flag admissibility, exceptional primes (especially 2 and 3), nonrationality of the marks, and explicit Gaussian/dihedral profiles | Mathematical lemmas and specializations in this manuscript; external comparison results do not automatically certify them |
+| Finite exhaustion | Directed rounding, candidate-domain completeness, exact arithmetic and the CPU/CUDA searches and controls | Recorded computational evidence; a full independent reproduction is distinct from checking hashes and controls |
+| Relative comparison | OpenAI Theorem 10.2 specialized over the real quadratic field of discriminant 5 | Separate input for the relative route to (2,5,6) and its consequences, not an additional input to the (2,4,7) rational route |
+
+In particular, the (2,4,7) difference theorem (163.3) does not use S; the sum theorem (156.1) does, and their combination is Corollary 163.4. No separate unproved global conjecture is explicitly invoked in that rational route beyond accepting the cited comparisons. This is a dependency clarification, not a complete proof audit: the external results, the deduction of S, their applicability, the local arguments and the finite exhaustion still need independent review. The [statement matrix](new17/audit/matrix.tsv) records dependencies and proof locations. The source parser checks document structure only. The historical R17 PDF and tag retain their original wording.
 
 ## Why the difference at (2,4,7) changes
 
