@@ -4,7 +4,140 @@
 
 **Revision 18 · 22 December 2026 · Santiago Pineda Montoya**
 
+*Project overview expanded on 22 December 2026. The mathematical status and evidence remain those of R18.*
+
 [Manuscript](paper/Weak_Campana_Sums_R18.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18.tex) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
+
+## The problem and the significance of the project
+
+**The main objective is an exact existence classification for primitive Campana points on the projective line with three marked points and signatures of the form $(2,k,\ell)$.** This is an infinite family of arithmetic problems. Proposition 88.2 of the manuscript reduces the entire classification to two minimal cases, $(2,4,6)$ and $(2,5,5)$. R18 excludes the third former frontier case, $(2,4,7)$, under the comparison framework described below. The two minimal cases remain open.
+
+[Geometric background](#from-orbifold-geometry-to-integer-equations) · [The two decisive signatures](#why-two-signatures-decide-the-entire-family) · [Implications](#what-a-complete-resolution-would-establish) · [Current bounds](#what-is-settled-under-s) · [Proof dependencies](#what-the-comparison-hypotheses-mean) · [Reproduction](#reproduce-the-evidence)
+
+### From orbifold geometry to integer equations
+
+Campana's theory of orbifolds assigns a multiplicity to each marked divisor. It provides an arithmetic framework that interpolates between rational points and integral points and connects questions of finiteness with the geometry of the underlying pair. A basic test case is the projective line with three marked points, $0,1,\infty$, and integer multiplicities $m_0,m_1,m_\infty\ge2$. The associated orbifold divisor is
+
+$$
+\Delta=\left(1-\frac1{m_0}\right)[0]
++\left(1-\frac1{m_1}\right)[1]
++\left(1-\frac1{m_\infty}\right)[\infty].
+$$
+
+Its log canonical degree is
+
+$$
+\deg(K_{\mathbb P^1}+\Delta)=1-\frac1{m_0}-\frac1{m_1}-\frac1{m_\infty}.
+$$
+
+Positive degree is the hyperbolic (general type) case. The orbifold Mordell problem asks for finiteness of Campana points under the appropriate arithmetic conditions. See [Campana's foundational paper](https://doi.org/10.1007/s00229-005-0570-5) ([preprint](https://arxiv.org/abs/math/0410469)) and [Poonen's exposition on the projective line with three fractional points](https://math.mit.edu/~poonen/slides/campana_s.pdf).
+
+Here we use the **standard model over $\mathbb Z$**, over the rational field, and impose the weak (non-classical) multiplicity condition at every finite prime. A rational point outside the marks is represented by $t=a/b$, where $\gcd(a,b)=1$, $b>0$ and $a(a-b)\ne0$. At any prime $p$, the orders of contact with the three marked sections are precisely $v_p(a),v_p(a-b),v_p(b)$. For each mark a positive order must be at least its multiplicity. Thus the three positive integers $|a|,|a-b|,b$ are pairwise coprime, and one is the sum of the other two. Conversely, every such labelled triple determines a rational point satisfying the prescribed contact conditions. This dictionary, including all real placements, is Proposition 16.1 of the [manuscript](paper/Weak_Campana_Sums_R18.pdf).
+
+An integer $N$ is *$m$-full* if every prime dividing $N$ has exponent at least $m$. In particular, $2$-full integers are called powerful. The unit $1$ is $m$-full for every $m$ because it has no prime factors. The condition allows unequal orders. For example, $72=2^3 3^2$ is powerful. It is neither a square nor a cube. Likewise, $2^4 3^5$ is fourth-full.
+
+The family studied here asks for pairwise coprime positive $A,C,J$ with
+
+$$
+J=A+C\quad\text{or}\quad J=|A-C|>0,
+$$
+
+where $J$ is powerful, $A$ is $k$-full and $C$ is $\ell$-full, with $2\le k\le\ell$. The sign and the ordering of the inputs account for all placements of the labelled entries. The unit remains allowed. For $(2,k,\ell)$ the hyperbolic threshold is $1/k+1/\ell<1/2$.
+
+### Why this is connected to abc and generalized Fermat equations
+
+The classical generalized Fermat equation $x^r+y^s=z^t$ imposes perfect-power conditions. Requiring each positive contact order to be divisible by the prescribed multiplicity gives the classical orbifold condition. The weak Campana condition only requires the order to reach the threshold. Thus perfect-power solutions form a subfamily of the weak problem, and a proof for exact powers alone cannot exclude general full integers. For instance, excluding $(2,4,6)$ excludes primitive positive solutions to $x^4+y^6=z^2$ and to its difference variants, as well as all the corresponding mixed-order full-integer equations.
+
+The abc conjecture predicts finiteness in the hyperbolic region. To see the mechanism, write the positive primitive sum as $u+v=w$ with $w=M=\max(u,v,w)$ and thresholds $r,s,t$ assigned to the three entries. Then
+
+$$
+\operatorname{rad}(uvw)\le M^{1/r+1/s+1/t}.
+$$
+
+The usual abc inequality $M\le K_\varepsilon\operatorname{rad}(uvw)^{1+\varepsilon}$ would give an upper bound for $M$ when $1/r+1/s+1/t<1$, by choosing $\varepsilon>0$ sufficiently small. Such finiteness alone permits exceptional solutions. The present project seeks effective numerical bounds and, where possible, emptiness of the relevant Campana point sets.
+
+The surrounding literature includes [Browning and Verzobio, *Sums of three powerful numbers*](https://arxiv.org/abs/2608.24512), on counting primitive Campana points of bounded height, and [Dahmen and Siksek, *Perfect powers expressible as sums of two fifth or seventh powers*](https://doi.org/10.4064/aa164-1-5), on perfect-power equations. The analytic framework developed in this repository uses the [OpenAI absolute spectral-height inequalities](#what-the-comparison-hypotheses-mean), ramified covers and local arithmetic estimates to obtain explicit constraints on the more general full-integer problem.
+
+## Why two signatures decide the entire family
+
+For ordered thresholds, existence is monotone downwards. A witness for a signature is also a witness for any signature obtained by decreasing its multiplicities. Conversely, emptiness propagates upwards. Therefore, one can prove infinitely many exclusions at once by excluding the minimal signatures of an upward-closed region.
+
+There are explicit witnesses on the proposed nonempty side of the boundary.
+
+| Identity | Assignment of $(J,A,C)$ | Signatures witnessed |
+| --- | --- | --- |
+| $1+8=9$ | $(9,8,1)$ | $(2,3,\ell)$ for every $\ell\ge3$, and the ordered family with $k=2$ |
+| $3^4-2^5=7^2$ | $(49,81,32)$ | $(2,4,5)$ and $(2,4,4)$ |
+| $11^4+3^5=122^2$ | $(14884,14641,243)$ | Another witness for $(2,4,5)$ and $(2,4,4)$ |
+
+The two last triples have input minimum orders four and five. They show why the boundary cannot be moved further down. For the first identity, the unit has no finite prime-order restriction, even when the multiplicity is arbitrarily large.
+
+The complementary region has just two minimal signatures.
+
+| Ordered region | A single exclusion that decides the whole region | R18 status |
+| --- | --- | --- |
+| $k=4$, $\ell\ge6$ | $(2,4,6)$ | Open. Some higher signatures, including $(2,4,7)$, are already excluded under the adopted framework. |
+| $\ell\ge k\ge5$ | $(2,5,5)$ | Open. Stronger signatures have separate exclusions. |
+
+Proposition 88.2 establishes the following **unconditional logical equivalence** (the exclusions themselves still need to be proved). If and only if both minimal signatures are empty, for every $3\le k\le\ell$,
+
+$$
+\begin{aligned}
+&\text{a primitive weak sum of signature }(2,k,\ell)\text{ exists}\\
+&\qquad\Longleftrightarrow\quad k=3\text{ or }(k=4\text{ and }\ell\le5).
+\end{aligned}
+$$
+
+For $k=2$ the first witness already establishes existence. Thus, settling the two cases would complete the yes-or-no existence classification of the entire infinite family with first multiplicity two. The same proposition gives a sharp arithmetic formulation. Define
+
+$$
+\mu(N)=\min_{p\mid N}v_p(N)\quad(N>1),\qquad\mu(1)=+\infty.
+$$
+
+For every primitive weak sum with powerful output and both inputs fourth-full, the proposed sharp universal inequality is
+
+$$
+\boxed{\mu(A)+\mu(C)\le9.}
+$$
+
+Indeed, if two minima of at least four sum to ten or more, their ordered pair dominates either $(4,6)$ or $(5,5)$. The two witnesses with minima $(4,5)$ attain equality. In particular, every surviving $(2,4,5)$ triple would have exact minimum orders four and five on the respective high inputs.
+
+## What a complete resolution would establish
+
+If both frontier cases are proved empty and all proof dependencies are validated, the program would achieve the following.
+
+| Consequence | Meaning |
+| --- | --- |
+| Complete signature classification | Decide existence for every sorted $(2,k,\ell)$, including every hyperbolic signature of this form over the standard rational model. |
+| Exact emptiness on a geometrically defined region | Show that all the corresponding three-point rational Campana sets with $k=4,\ell\ge6$ or $k\ge5$ are empty. This is stronger than finiteness on those sets. |
+| Sharp prime-order constraint | Establish the universal bound nine above, with explicit equality examples. |
+| Uniform consequences for Diophantine equations | Exclude the corresponding primitive generalized Fermat subfamilies, for both sums and differences and also for full integers with mixed prime orders. |
+| A reusable effective method | Combine global spectral-height comparisons, local order restrictions and certified finite exhaustion to obtain an exact answer for an infinite family of orbifold problems. |
+
+**Scope of the claim.** This classification concerns existence by signature. Listing every point at the nonempty signatures, including $(2,4,5)$ and $(2,3,\ell)$, is a separate problem. R18 records two $(2,4,5)$ triples below 70 bits and a much higher effective upper bound for any others. General Campana finiteness and classification for arbitrary number fields, additional exceptional primes, other markings or multiplicities with all three thresholds at least three require further arguments. The two exclusions would cover many signatures occurring in Beal-type and generalized Fermat problems, including those dominating $(2,4,6)$ or $(2,5,5)$. They would leave the general Beal problem and the general abc conjecture outside the scope of this classification. For example, allowing the prime 2 as an exceptional place changes the problem, since $1+1=2$ would then satisfy every remaining finite-place multiplicity condition.
+
+A solution of either open signature would itself be meaningful. It would disprove the proposed empty region and the sharp bound nine, without contradicting hyperbolic finiteness. Current bounds and searches have found no such primitive solution. The numerical width of an interval measures the work left for the present height-bound strategy and is not a probability of finding a solution.
+
+### How the proof strategy and the tower fit together
+
+The research combines three complementary stages.
+
+1. **Global height inequalities.** Apply the rational or relative spectral-height comparisons to suitable ramified covers. Averaged reflection $S$ refines certain real-place terms and improves the resulting inequalities. The [dependency table](#what-the-comparison-hypotheses-mean) records exactly which comparisons are used. These bounds reduce infinite problems to explicit finite ranges.
+2. **Local arithmetic.** Impose prime valuations, congruences, signs, relative sizes and coprimality. Project the necessary conditions onto smaller lists of possible inputs or exceptional factors.
+3. **Finite certification.** Exhaust the resulting search domains with reproducible CPU and GPU computations and exact integer checks, including the nonprimitive returns. A candidate list is a necessary-condition list. A remaining entry does not certify a Campana point.
+
+For the two minimal cases the height variable is $h=\log_2\max(A,C)$. The direct certified lower cutoffs recorded in R18 are $83$ and $87$ bits.
+
+| Signature | R18 possible height with $S$ | Sufficient uniform height target for exclusion | Remaining width in bits |
+| --- | --- | --- | ---: |
+| $(2,4,6)$ | $83\le h<144.315$ | $h<83$ | 61.315 |
+| $(2,5,5)$ | $87\le h<149.212$ | $h<87$ | 62.212 |
+
+A proof can also close a signature by ruling out every remaining local branch directly, without reducing its global ceiling to the indicated target. Each new exhaustive lower band increases a cutoff for its covered branch. Each improved analytic estimate lowers a ceiling.
+
+In the signature tower at the top of this README, a green check indicates a known witness, a star marks a first exclusion in an indicated comparison family, a cross marks an exclusion inherited or established in that family, and teal cells use averaged reflection. An amber H marks an effective height bound with a remaining search problem. For existence classification, the two amber cells at $(2,4,6)$ and $(2,5,5)$ are decisive. The comparison assumptions indicated by the colours must be retained when interpreting any exclusion.
+
+**Research status.** The project accepts the stated OpenAI comparisons and $S$ within their hypotheses. R18 is a cumulative AI-assisted research draft. The local derivations, domain coverage, numerical certificates and applicability of the global inputs remain subject to independent mathematical and computational review. The results reported below refer to the published R18 snapshot.
 
 ## What is settled under S?
 
