@@ -1,0 +1,4 @@
+bits 16 noncubes, sieve, coprime, hits (68, 70, 56, 0)
+bits 19 noncubes, sieve, coprime, hits (160, 154, 115, 0)
+bits 21 noncubes, sieve, coprime, hits (274, 247, 188, 0)
+Small direct factor-sieve controls passed.

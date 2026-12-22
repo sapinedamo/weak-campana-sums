@@ -1,0 +1,3 @@
+d=11 h=77, b=[1,2048], sf=1141, tested=7966476340, filter1=2, filter2=0, hits=0, seconds=128.219
+d=11 h=77, b=[2049,16384], sf=7989, tested=227420195, filter1=53236904, filter2=29399207, hits=0, seconds=142.882
+d=11 h=77, b=[16385,53264340], sf=29673286, tested=2002338780, filter1=438402926, filter2=241631368, hits=0, seconds=249.429

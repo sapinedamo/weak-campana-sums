@@ -1,0 +1,997 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,
+ urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en}]{hyperref}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{introtheorem}{Theorem}
+\makeatletter
+\renewcommand{\theintrotheorem}{\ifnum\value{introtheorem}>78 C\@Alph{\numexpr\value{introtheorem}-78\relax}\else\ifnum\value{introtheorem}>52 B\@Alph{\numexpr\value{introtheorem}-52\relax}\else\ifnum\value{introtheorem}>26 A\@Alph{\numexpr\value{introtheorem}-26\relax}\else\Alph{introtheorem}\fi\fi\fi}
+\makeatother
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{hyp}[thm]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sp}{\mathsf S}
+\newcommand{\V}{\mathsf{Vect}_K^{\mathrm{fd}}}
+\newcommand{\gr}{\mathsf{Gr}^{b}_{\Gamma}}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\bp}{\boxtimes}
+\newcommand{\pow}[2]{#1^{\boxtimes #2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ch}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Bb}{\mathcal B}
+
+\newcommand{\ph}{\Phi_{f,\ell}}
+\newcommand{\prooflink}[1]{\unskip\nobreak\hfill\penalty50\hbox{}\nobreak\hfill\mbox{\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}\parfillskip=0pt\finalhyphendemerits=0\par}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=4000 \widowpenalty=4000
+
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introproposition}[introtheorem]{Proposition}
+\setlength{\emergencystretch}{3em}
+\newcommand{\code}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/#1}{#2}}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\src}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex\#L#1}{\textup{[M, #2]}}}
+\newcommand{\proofat}[1]{\hfill\textup{\hyperref[#1]{See \S\ref*{#1}.}}}
+
+\title[Split three-point Campana conditions]{Dessins and conditional finiteness for split three-point Campana conditions}
+\author[S. Pineda Montoya]{Santiago Pineda Montoya}
+\address{Independent researcher, Medell\'in, Colombia}
+\email{sapinedamoscience@gmail.com}
+\date{December 22, 2026}
+\subjclass[2020]{11G50, 11D75, 14H30, 14G05}
+\keywords{Campana point, dessin, Belyi map, spectral height, ramification}
+\hypersetup{pdfauthor={Santiago Pineda Montoya},pdftitle={Dessins and conditional finiteness for split three-point Campana conditions},pdfsubject={Number theory and arithmetic geometry}}
+\begin{document}
+\begin{abstract}
+For three split markings of multiplicities $2,k,\ell$ with $1/k+1/\ell<1/2$, we deduce finiteness over the rationals and imaginary quadratic fields from a rational spectral comparison and its local first-order estimates. Four explicitly described dessins supply the two orientations of the minimal signatures $(2,4,5)$ and $(2,3,7)$. We bound the cost of a fixed set of omitted primes and give an inequality in bounded degree that retains the loss from archimedean embeddings on opposite sides of the unit circle. The comparison is applied to individual nonrational marks. Rational marks are handled separately.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Introduction}
+On a marked projective line the weak Campana condition means that outside a fixed finite set of places each positive contact order reaches its prescribed threshold. At $0$ this order is the positive valuation of the coordinate, at $1$ it is that of its difference from one, and at infinity it is the negative valuation when the coordinate has a pole. The threshold at a place is imposed on the individual contact order. For example, a prime of order five at a point of multiplicity four is permitted. The condition of divisibility by four would exclude it.
+
+\subsection{Antecedents and scope}
+Campana \cite[Conjecture~4.5 and Remark~4.8]{camp:orig} singled out both minimal triples treated below and credited Colliot-Th\'el\`ene with the observation concerning $abc$. The polynomial $abc$ implication is treated by van Schaick \cite[Theorem~1]{d37:vs}, who explains the argument of Smeets and its relation to the work of Abramovich and Elkies. We recall the numerical thresholds in Section~\ref{d37:sec}. Our subject is a different conditional deduction. It combines the rational comparison of OpenAI \cite[Theorem~3.3]{ASH9} with the correspondence between dessins and Bely\u{\i} maps \cite[Proposition~1.4]{r8:sv}. The two orientations are essential because the comparison gains a multiple of the log numerator, while height uses the larger of the numerator and denominator. This article develops the split case of \cite[Sections~84--86]{project}.
+
+Send the markings to $0,1,\infty$ in the order $k,2,\ell$. Over $\Q$ write the coordinate as $Y/Z$ in lowest terms, $Z>0$. We impose the thresholds on $A=|Y|$, $J=|Y-Z|$ and $C=Z$ respectively. These integers are pairwise coprime and one is the sum of the other two. Conversely choosing the sign of $Y$ recovers each such triple. The omitted primes are fixed. An integer equal to one has no positive orders to test.
+
+\subsection{Main results}
+
+\begin{introtheorem}[Split markings]\label{fronta}
+Assume Hypothesis~\ref{hyp:gauss} for the two profiles of Theorem~\ref{r8:dessin} and Lemma~\ref{d37:score}. Let $L$ be $\Q$ or a fixed imaginary quadratic field, with three distinct markings in $\mathbb P^1(L)$ and a fixed finite set of omitted places. For integers $3\le k\le \ell$ with
+\[
+ \frac1k+\frac1\ell<\frac12 ,
+\]
+the $L$-points outside the markings satisfying the weak conditions of multiplicities $2,k,\ell$ form a finite set.
+\proofat{r8:fieldsec}
+\end{introtheorem}
+
+\begin{introtheorem}[The cost of opposite archimedean orientations]\label{frontb}
+Assume Hypothesis~\ref{hyp:gauss} for both profiles. Let $x\ne0,1$ lie in a number field $L$ of degree at most $B$ and satisfy the same hyperbolic conditions at $0,1,\infty$ outside finitely many places. Write $R_{\mathcal T}$ for the product of the rational primes below them and those ramifying in $L$, without repetitions. Let $h$ be absolute logarithmic height and put
+\[
+ u(x)=\min_{\delta\in\{1,-1\}}\frac1{[L:\Q]}
+             \sum_{\sigma:L\hookrightarrow\C}(\delta\log|\sigma x|)_+ .
+\]
+With $s$ the gain for $k=3$ if $k=3$, and for order four if $k\ge4$, we have
+\[
+ (s-1)h(x)\le s\,u(x)+O_B(1+\log R_{\mathcal T}),\quad
+ s>\begin{cases}1.00606& k=3,\\1.0888&k\ge4.\end{cases}
+\]
+\proofat{r8:fieldsec}
+\end{introtheorem}
+
+\section{Proof strategy and dependencies}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+ nodestep/.style={draw=black!70,rounded corners=1.4pt,align=center,text width=6.32cm,minimum height=1.04cm,inner sep=3pt},
+ main/.style={nodestep,fill=black!5,very thick},
+ outer/.style={nodestep,dashed,draw=citeblue},
+ cond/.style={nodestep,dashed,draw=BrickRed,fill=BrickRed!3},
+ arr/.style={-{Stealth[length=1.8mm]},semithick,draw=black!75}]
+\node[outer] (s) at (0,0) {Rational comparison \cite{ASH9}\\and the two isolated readings};
+\node[cond] (a) at (-3.63,-1.85) {Hypothesis~\ref{hyp:gauss}\\Nonrational marks only};
+\node[nodestep] (b) at (3.63,-1.85) {Local losses at bad primes\\Lemmas~\ref{r8:different} and \ref{r8:bad}};
+\node[nodestep] (c) at (0,-3.65) {Height of a complete fibre\\Proposition~\ref{r8:propagate}};
+\node[outer] (d) at (0,-5.40) {Dessin correspondence \cite{r8:sv}};
+\node[nodestep] (e) at (-3.63,-7.25) {Lemma~\ref{r8:leaves} and Theorem~\ref{r8:dessin}\\Degrees $56,48$};
+\node[nodestep] (f) at (3.63,-7.25) {Lemma~\ref{d37:score} and Theorem~\ref{d37:thm}\\Degrees $96,88$};
+\node[nodestep] (g) at (0,-9.05) {Rational finiteness \ref{d37:all}\\and control of rational marks};
+\node[main] (h) at (0,-10.9) {Theorem~\ref{frontb} via \ref{r8:field}\\Archimedean loss};
+\node[main] (i) at (0,-12.75) {Theorem~\ref{fronta} via \ref{r8:imaginary}\\Zero loss in both fields};
+\foreach \x/\y in {s/a,a/b,a/c,b/c,d/e,d/f,e/g,f/g,g/h,h/i} \draw[arr] (\x)--(\y);
+\draw[arr] (c.west) -- ++(-2.0,0) |- (-5.27,-6.31) -- ([xshift=-1.64cm]e.north);
+\draw[arr] (c.east) -- ++(2.0,0) |- (5.27,-6.31) -- ([xshift=1.64cm]f.north);
+\end{tikzpicture}
+\end{center}
+\noindent\small Arrows run from hypotheses to consequences. Blue dashes indicate external results, red dashes the precise assumption, and heavy borders the principal conclusions.\normalsize
+For $k=3$ one needs $\ell\ge7$. For larger $k$ the smallest admissible pair in the componentwise order is $(4,5)$. Theorem~\ref{r8:field} controls the loss on passing to other fields.
+
+\paragraph{Relation to the source.}
+Green references marked M link to the corresponding statements in that snapshot. Any comparison, estimate or finite search invoked from M without a derivation here is an explicit input to the relevant implication.
+
+\section{Two dessins for the signature with orders two, four and five}
+\label{r8:dsec}
+
+A cover with favourable targets may have a pole of excessive order.
+We arrange the other ramification indices first, by a clean dessin on
+the sphere. Three simple zeros serve different purposes. Two absorb
+the ramification of a fourth power and the third splits into the four
+Gaussian targets. This leads to a height bound for $(2,4,5)$, with
+any fixed finite set of exceptional primes. The comparison is rational
+even though the covers need not be defined over $\Q$.
+
+\subsection{The comparison used in both orientations}
+Put $dR(t)=dt/t^2$, $n_v=[E_v:\Q_p]/[E:\Q]$ for a common Galois field $E$, and $\nu_v(p)=1$. All first coefficients below have this valuation normalization. We recall the global comparison to identify the specialization used in the proofs.
+For clarity, the precise external implication used here is
+\cite[\S2.1, (2.2)--(2.4), Theorem~3.3, (3.8)]{ASH9}.
+Work in any finite Galois field containing the marks. Take rational
+flags $\alpha_v$, one determinant-one real metric $L$ at all
+embeddings, a compactly supported nonnegative integral step profile
+$o$ on $(0,\infty)$ and marks outside $\mathbb P^1(\Q)$ throughout
+its positive support. Write $w_v\ge0$ in valuation units with finite
+support and $B=\int o(t)\,dt/t$. In the conventions of that paper
+the weights are $w_v\log p$ and the conclusion is
+\begin{multline*}
+ \sum_{p,v\mid p}n_v\left(D_v^0-\tfrac12 C_p^0(o)
+ - w_v\log p\max\{h_L(\alpha_v),-B/2\}\right)\\
+ \le \int o(t)h_L(P(t))\,dR(t)
+ +\tfrac12\big(C_P(o)+D_P(o)\big).
+\end{multline*}
+The pivot valuations in $D_v^0$ include $\log p$. Write
+\[ C_p^0(o)=(\log p)\sum_{j\ge1}\int o(t)o(t/p^j)\,dR(t). \] Here
+$D_P$ is the signed reflection term. The positive sign is always
+an upper bound. The cutoff leaves nonnegative flag heights unchanged.
+No stability test is needed with these nonrational marks. A rational
+mark requires a separate argument, and the inequality itself remains
+an external input. The local interleavings are allowed by the
+definition preceding (2.2), provided the layers at each individual
+slot retain their order.
+
+
+For clarity we isolate a sufficient consequence in which no numerical bound on the scalar term is required. In a unimodular chart centred at the selected flag, put $c\ge0$ for a lower bound on contact and $d'\le c$ for a lower bound on the valuation of the first coefficient. Define
+\[
+ I_1(x;c,d')=\min(x/2,c-x/2),\quad
+ I_2(x;c,d')=\min(x,d',2c-x).
+\]
+For a step function taking orders $i=1,2$ on disjoint intervals $[l,h)$ and zero elsewhere write
+\[
+ R=\sum i(1/l-1/h),\quad
+ \lambda=\frac1R\sum_{i=2}(1/l-1/h),\quad
+ G(w,S,d')=\frac{\sum\int_l^h I_i(wz;1,d')\,dz/z^2-wS}{R}.
+\]
+
+\begin{hyp}[Constant-mark comparison and isolated readings]\label{hyp:gauss}
+For each profile used below there is a finite constant $\Phi$ depending only on the profile and the Euclidean metric. For every fixed algebraic mark $P\notin\mathbb P^1(\Q)$, any rational flags of heights $S_v$ and nonnegative weights $w_v$ of finite support, one has
+\[
+ \sum_{p,v\mid p}n_v(\log p)\,\mathcal S_v(P)\le h_2(P)+\Phi,
+ \quad
+ \mathcal S_v(P)=\frac{D_v^0}{R\log p}-\frac{w_v S_v}R .
+\]
+Here $h_2$ uses the Euclidean norm at infinity and the maximum norm at the finite places. At each place we use the lower bound
+\[
+ \mathcal S_v(P)\ge
+ \frac{1}{R}\left(\sum_{[l,h)}\int_l^h
+ I_i(w_vz;c,d')\frac{dz}{z^2}-w_v S_v\right).
+\]
+The permissible local charts and first coefficients are those of \cite[Section~2]{ASH9}.
+\end{hyp}
+
+For a constant mark the integral of its height has mass $R$. Move the scalar contacts to the right, bound the signed reflection by its upper sign and divide by $R$. The constant terms for the common profile then give $\Phi$. This explains the global part of the hypothesis. The local part retains only the isolated lower bounds on the pivots. If $w_v=cw$ and the derivative valuation is at least $cd'-u$ with $u\ge0$, homogeneity and the slope bound for the minimum give
+\[
+ \mathcal S_v(P)\ge cG(w,S_v,d')-\lambda u.
+\]
+Only order two depends on that valuation. At weight zero a lower bound $-D$ on the coefficient gives a score at least $-\lambda D$ for $D\ge0$. The flags used here are the axes and diagonals, all of nonnegative height. This is why the cut-off in the comparison does not change their charges.
+
+\subsection{First coefficients and local estimates}
+Use the conventions of \cite[Section 2]{ASH9}.
+In $W(\mathcal O_{\mathbb C_p^\flat})$ put $\theta_s=\theta\varphi^s$
+for Fontaine evaluation after Witt Frobenius, and
+$\xi=p-\langle p\rangle$ for a generator of $\ker\theta$.
+Brackets denote Teichm\"uller representatives from compatible roots.
+For algebraic integral $t$, let $\widetilde t$ be the algebraic lift
+modulo $\xi^2$ after inverting $p$, and set
+$\partial t=\theta((\widetilde t-\langle t\rangle)/\xi)$.
+For $t\ne0$ write $\mathcal L(t)=\partial t/t$, allowing ratios
+by multiplicative extension. Brackets of the same nonzero element
+differ by a unit with evaluation one. Thus $\mathcal L$ is well-defined
+modulo integral errors, and satisfies the logarithmic product rule
+there. For integral arguments the ordinary rules for sums and products
+hold modulo integral errors by lifting the relation and subtracting the
+bracket relation, whose error belongs to $\xi W(\mathcal O_{\mathbb C_p^\flat})$.
+This also treats division by units. Unramified integers have integral
+first coefficients by differentiating their separable residue equations
+and expanding in an integral unramified basis. In a tame field of
+ramification index $e$ the bounds for integral $t\ne0$ are
+\[
+ \nu(\mathcal L(t))\ge-1,\qquad
+ \nu(\partial t)\ge\max\{\nu(t)-1,1/e-1\}.
+\]
+Indeed, after unramified enlargement expand in powers of $p^{1/e}$.
+The logarithmic coefficient of this uniformizer has valuation at
+least $-1$ since $e$ is a unit. This gives the second lower bound
+$1/e-1$ in the expansion. Factoring out the uniformizer power
+gives the logarithmic bound and hence $\nu(t)-1$.
+
+
+
+We now allow wild ramification at a fixed prime. A bound depending only on the local degree suffices because the exceptional set will be finite.
+
+\begin{lem}[Bounded local degree]\label{r8:different}
+Suppose $L/\Q_p$ has degree at most $b$ and ramification index $e$.
+For $0\ne t\in\mathcal O_L$ one has
+\[
+ \nu(\partial t)\ge \nu(t)-1-v_p(e)
+ \ge \nu(t)-D_p(b),\qquad D_p(b)=1+\lfloor\log_p b\rfloor .
+\]
+\end{lem}
+\begin{proof}
+Let $L_0$ be the maximal unramified subextension. A uniformizer $\pi$
+has an Eisenstein equation $P$ of degree $e$ over $L_0$, since its
+valuation $1/e$ forces degree at least $e$ and all conjugates have
+that valuation. In $P'(\pi)$ the nonzero terms have distinct valuations
+modulo $\Z$, with residues $(j-1)/e$ for $1\le j\le e$. Thus
+$\nu(P'(\pi))\le v_p(e)+(e-1)/e$. The sum and product rules
+modulo integral errors, and integrality of $\partial a$ for
+$a\in\mathcal O_{L_0}$, give $P'(\pi)\partial\pi\in\mathcal O_{\C_p}$.
+Write $t=\pi^j u$ with $u$ a unit. The expansion of $u$ in the basis
+$1,\pi,\ldots,\pi^{e-1}$ has integral coefficients by the distinct
+valuation residues of the terms. The product rule gives
+$\nu(\partial u)\ge-\nu(P'(\pi))$. Applying the logarithmic rule
+to $\mathcal L(t)$ now gives
+$\nu(\mathcal L(t))\ge-\nu(P'(\pi))-1/e$, as claimed.
+\end{proof}
+
+Let $F$ be a fixed rational function of degree $d$ over a number
+field $K$ containing $\iota=\sqrt{-1}$. Assume that $F$ has simple
+zeros at $\omega^4=1$. We use the rational flags
+$P_\omega=[1-\omega:\iota(1+\omega)]$ and the marked lines $P_U$
+obtained by replacing $\omega$ by $U$. The flags are two axes and
+two diagonals. Use the conventions of \S\src{23774}{59}, with any
+admissible order profile of orders one and two and Gaussian weights
+$w_0,w_1$ for which both individual gains at a chosen order $k\ge2$
+are positive. Put
+\[
+ s=2\sum_{j=0}^1G(w_j,j(\log2)/2,1-1/k).
+\]
+Write $\lambda,\Phi$ for the derivative and scalar costs.
+The local score is the normalized pivot integral less the flag
+charge, using a primitive row, keeping the scalar contacts on the
+global side as in \S\src{23774}{59}. In particular a zero weight
+and $\nu(\partial t)\ge-D$ give score at least $-\lambda D$.
+We use the projective height of the mark on the global side, so
+no extra finite row content is counted twice.
+
+\begin{lem}[Cost at a fixed prime]\label{r8:bad}
+Take $y\in\Q\setminus\{0,1\}$ with $d$ distinct preimages.
+At a place above $p$ let $m=(v_p(y))_+$.
+Choose a unimodular integral chart with coordinate $t$ vanishing
+at each of the four rational flags. In each chart represent $F$ by
+$P_j(t)/Q_j(t)$ with coprime polynomials scaled to be integral
+locally and having at least one unit coefficient between them.
+Let $b_p$ bound all four valuations $\nu(P_j'(0))$ at every
+place above $p$. Then the sum of the scores over the fibre
+can be taken at least
+\[
+ sm-(2b_p+2)s-d\lambda D_p(d[K:\Q]).
+\]
+\end{lem}
+\begin{proof}
+Every integral chart coordinate of a point in the fibre lies in an
+extension of $\Q_p$ of degree at most $d[K:\Q]$. Thus zero weight
+on every branch suffices when $m\le2b_p+2$, by
+Lemma~\ref{r8:different}. A coordinate equal to zero has zero
+derivative and causes no loss. For larger $m$, the polynomial
+$P_j-yQ_j$ has constant term of valuation at least $m$ and linear
+coefficient of valuation $\nu(P_j'(0))\le b_p$.
+Hensel's lemma at zero gives a point with $\nu(t)\ge m-b_p$.
+The four points are distinct because the primitive determinants
+between different rational flags are units or have valuation at
+most one. Indeed if a single primitive row had contact greater
+than one with two flags their mutual determinant would have
+valuation greater than one, by completing that row to an integral
+basis.
+
+Set $c=m-b_p$. At each chosen point use the corresponding Gaussian
+weight multiplied by $c$. The derivative bound $c-D_p(d[K:\Q])$
+falls short of $(1-1/k)c$ by at most $D_p(d[K:\Q])$.
+The Lipschitz estimate in \S\src{23774}{59} therefore gives
+at least $sc-4\lambda D_p(d[K:\Q])$ from the four branches.
+The others have zero weight, giving the required bound after
+weakening $b_p$ to $2b_p+2$.
+\end{proof}
+
+\subsection{A height inequality for an entire fibre}
+
+Suppose now that $F$ is unramified away from $0,1,\infty$ and
+$F(\infty)\ne y$. Write $F=P/Q$ with relatively prime polynomials
+in $\mathcal O_K[U]$. Enlarge $K$ if necessary to contain the
+centres in all three fibres. Fix a finite set $\mathcal B$ of primes
+containing $2$, the primes ramified in $K$, those dividing an
+index, and those where the homogeneous numerator and denominator
+have a common reduction zero or where distinct centres coalesce.
+Include any primes needed to make the scalar factors in the
+primitive linear factorizations of the three fibres units.
+This excludes only finitely many primes by the nonvanishing of
+the relevant determinants, scalar factors and resultant.
+Outside $\mathcal B$ the local index is preserved at every centre.
+There is no additional critical point in the reduction. Indeed the
+differential is nonzero by the local unit multiplier at a simple
+zero. The prescribed indices already account for the full
+$2d-2$ ramification degree of a separable rational map, by the
+divisor of its differential.
+
+Write $y=Y/Z$ in lowest terms with $Z>0$, $Y\ne0,Z$, and use
+$M=\max(|Y|,Z)$. For a fibre above $a=0,1,\infty$ with index
+multiset $E_a$, define
+\[
+ W_a(j)=\sum_{e\in E_a}(e-j)_++\one_{a=0}(4-4j/k)_+
+ \quad(j\ge1),\qquad (x)_+=\max(0,x).
+\]
+Set $N_0=|Y|,\ N_1=|Y-Z|,\ N_\infty=Z$. Only one of these
+integers can be divisible by a given prime.
+
+\begin{prop}[Fibre bound with short orders]\label{r8:propagate}
+Assume Hypothesis~\ref{hyp:gauss} and the geometric conditions of this section, including $F(\infty)\ne y$. Suppose all the marks of this fibre are
+nonrational. Then
+\begin{equation}\label{r8:propineq}
+ s\log |Y| \le \log M + K_F+
+ \lambda\sum_{a\in\{0,1,\infty\}}\
+ \sum_{\substack{p\mid N_a\\p\notin\mathcal B}}
+ W_a(v_p(N_a))\log p.
+\end{equation}
+One may take, with $n=[K:\Q]$ and coefficient norm $\|\cdot\|_1$,
+\begin{align*}
+ K_F={}&d(\log 2+|\Phi|)+
+ \frac1n\sum_{\sigma:K\hookrightarrow\C}
+ \log\big(\|P^\sigma\|_1+\|Q^\sigma\|_1\big)\\
+ &+\sum_{p\in\mathcal B}
+ \big((2b_p+2)s+d\lambda D_p(dn)\big)\log p .
+\end{align*}
+\end{prop}
+\begin{proof}
+At a good prime dividing $N_a$ to order $j$, the local parameter
+on the base is $y,1-y$ or $1/y$, according to $a$. In a parameter
+$x$ at a centre of index $e$ the map takes the form $x^e u(x)$
+with $u(0)$ a unit and $u$ integral in the local ring. After adjoining
+an unramified root of $u(0)$, the series $u(x)^{1/e}$ lifts
+coefficient by coefficient since $e$ is a unit. The resulting
+coordinate change is invertible on the open unit disc. Thus there
+are $e$ points there with $\nu(x)=j/e$, all in a tame extension.
+A primitive row chart differs from its centre by an element of
+valuation at least $j/e$, and the centre is unramified. Its
+derivative therefore has valuation at least $\min(0,j/e-1)$,
+by the integral sum rule and the tame bound. With weight zero
+the total loss at that centre is at most $\lambda(e-j)_+$.
+A fibre reducing outside the three branch values has only
+unramified lifts by simple-root lifting and costs nothing.
+
+At each of the four marked centres the chart vanishes exactly at
+the flag and its multiplier is a unit. Its contact is $j$ and
+its derivative has valuation at least $j-1$ by the logarithmic
+rule. With weight $jw_i$ the four scores sum to at least
+$sj-4\lambda(1-j/k)_+$. The four simple indices make zero
+contribution to the first sum in $W_0(j)$. This accounts for
+every good-prime term. Apply Lemma~\ref{r8:bad} at the remaining
+primes and average with the local degree weights.
+
+For the upper estimate take a common Galois field containing
+all the points. Each mark is compared separately over $\Q$ using
+Corollary~\src{13985}{37.5} in its rational case
+\cite[Theorem~3.3]{ASH9}. The weights just chosen have finite
+support, the flags and metric are rational, and the assumed
+nonrationality of the individual marks is exactly the required
+condition. The coefficients of $F$ serve only to select
+algebraic marks. No comparison over $K$ is used.
+The summed upper bound is $\sum_U h(P_U)+d\Phi$.
+
+The polynomial $ZP-YQ$ has degree $d$ since $F(\infty)\ne y$.
+At every nonarchimedean place its Gauss norm is at most one.
+At each archimedean embedding its Mahler measure is at most
+$M(\|P^\sigma\|_1+\|Q^\sigma\|_1)$ by the unit-circle bound.
+By multiplicativity of the Gauss norm and Jensen's formula,
+the sum of the logarithms of these local measures with the
+normalized degree weights equals $\sum_U h(U)$, since the leading
+coefficient cancels by the product formula. The row transformation
+has integral entries at finite places, and its Euclidean norm on
+$(1,U)$ is at most $2\max(1,|U|)$ at infinity. Thus
+$h(P_U)\le h(U)+\log2$. Combining the upper and lower estimates
+proves \eqref{r8:propineq}.
+\end{proof}
+
+
+\subsection{The two planar graphs}
+
+The preceding estimate puts a specific condition on the three
+ramification partitions. In the direction $|Y|\ge Z$, every positive
+order outside the exceptional set should cover the corresponding
+indices. We construct maps for each choice of the larger higher-order
+entry. In the following table, superscripts denote repetitions in a
+partition. The subscript on $f$ gives its degree.
+\[
+\begin{array}{c|ccc}
+ &0&1&\infty\\\hline
+ f_{14}&4^2,3,1^3 &2^7 & 5^2,4\\
+ f_{12}&5,4,1^3 &2^6 & 4^3\\ \midrule
+ F_{56}&4^{10},3^4,1^4 &2^{28}&5^8,4^4\\
+ F_{48}&5^4,4^6,1^4 &2^{24}&4^{12}
+\end{array}
+\]
+
+\begin{lem}[Two covers with distinguished leaves]\label{r8:leaves}
+There are rational functions over $\overline{\Q}$ unramified away
+from the three displayed values and realizing the table, with
+$F_{4b}(U)=f_b(U^4)$, $b=14,12$. Both $F_{4b}$ have simple zeros
+at the fourth roots of unity. For each cover, at most $2b$ values
+$y\in\Q\setminus\{0,1\}$ can have even one rational marked line.
+\end{lem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,
+ ed/.style={line width=.85pt,draw=citeblue!75!black},
+ vv/.style={circle,fill=citeblue!75!black,inner sep=2.65pt},
+ lf/.style={circle,fill=urlgreen,inner sep=2.5pt},
+ wc/.style={circle,fill=white,draw=citeblue!75!black,line width=.8pt,inner sep=2.05pt},
+ every label/.style={font=\footnotesize}]
+\begin{scope}
+\node[font=\small] at (2,3.22) {$f_{14}$ \quad orders $4,2,5$};
+\coordinate (X) at (0,0); \coordinate (Y) at (4,0);
+\coordinate (Z) at (2,1.85);
+\draw[ed] (X)--node[wc]{}(Y)--node[wc]{}(Z)--node[wc]{}cycle;
+\draw[ed] (X)..controls (1,-1.95) and (3,-1.95)..node[wc]{}(Y);
+\draw[ed] (X)--node[wc]{}(1.52,-.69) node[lf,label=right:$0$]{};
+\draw[ed] (Y)--node[wc]{}(2.37,.56) node[lf,label=left:$1$]{};
+\draw[ed] (Z)--node[wc]{}(2.95,2.55) node[lf,label=right:$\infty$]{};
+\node[vv,label=left:$4$] at (X){};
+\node[vv,label=right:$4$] at (Y){};
+\node[vv,label=above left:$3$] at (Z){};
+\end{scope}
+\draw[black!20] (5.3,-1.55)--(5.3,3.4);
+\begin{scope}[xshift=7cm]
+\node[font=\small] at (2,3.22) {$f_{12}$ \quad orders $5,2,4$};
+\coordinate (X) at (0,.45); \coordinate (Y) at (4,.45);
+\draw[ed] (X)..controls (1,2.7) and (3,2.7)..node[wc]{}(Y);
+\draw[ed] (X)--node[wc]{}(Y);
+\draw[ed] (X)..controls (1,-1.8) and (3,-1.8)..node[wc]{}(Y);
+\draw[ed] (X)--node[wc]{}(1.55,1.18) node[lf,label=right:$0$]{};
+\draw[ed] (Y)--node[wc]{}(2.45,-.35) node[lf,label=left:$\infty$]{};
+\draw[ed] (X)--node[wc]{}(-.57,-.86) node[lf,label=below:$1$]{};
+\node[vv,label=left:$5$] at (X){};
+\node[vv,label=right:$4$] at (Y){};
+\end{scope}
+\end{tikzpicture}
+\caption{Clean dessins for Lemma~\ref{r8:leaves}. Blue vertices
+carry their valencies. Green leaves carry their chosen source
+coordinates. White vertices above the value one bisect the edges.
+Every face includes the outer boundary where appropriate.}
+\label{r8:dessfig}
+\end{figure}
+
+\begin{proof}
+We use the correspondence between connected dessins and Bely\u{\i}
+maps over $\overline{\Q}$ in \cite[Proposition~1.4]{r8:sv}.
+The vertex colours give the preimages of zero and one, with
+indices their valencies. A face has index half its boundary length,
+counting a bridge on both sides. This last rule follows by
+following the oriented boundary for a complete turn about the pole,
+with two alternating edges for each turn of the image.
+The sphere gives a genus-zero source and hence a projective line
+over $\overline{\Q}$.
+
+For the first dessin start with a triangle, double its bottom
+edge, and insert one leaf into each face. Attach the leaf in the
+bigon to the left endpoint, that in the bounded triangle to the
+right endpoint, and the exterior leaf to the top vertex.
+Before subdivision the vertices have degrees $4,4,3,1,1,1$.
+The face lengths are $2+2,3+2,3+2$. Place a white vertex
+on each of the seven edges. This doubles the boundary lengths
+and gives the first row. For the second dessin take two vertices
+joined by three parallel edges on the sphere. Give each of the
+three faces one additional leaf, two attached to the left vertex
+and one to the right. The degrees are $5,4,1,1,1$, the three
+face lengths are all four, and subdivision adds six white vertices.
+These are precisely the two embeddings in Figure~\ref{r8:dessfig}.
+
+Choose the coordinate $t$ on each source so that the three leaves
+are $0,1,\infty$ as drawn. In both drawings the vertices at the
+other ends of the two leaf edges for $0$ and $\infty$, after
+suppressing the white vertices, have unequal valencies.
+Composing with $t=U^4$ multiplies the two corresponding simple
+indices by four and lifts every other centre four times without
+ramification. This gives the last two rows of the table.
+
+Suppose $P_U$ is rational. The displayed Gaussian row is invertible
+as a projective change of coordinate. Conjugation of its value
+is the value at $1/\overline U$, whence $|U|=1$.
+Consequently $t=U^4$ satisfies
+\[
+ f_b(t)=\overline{f_b}(1/t),
+\]
+where the bar on a function conjugates its coefficients. Indeed
+$f_b(t)=y$ is real. The two rational functions cannot coincide.
+An identity would make $t\mapsto1/\overline t$ an automorphism
+of the embedded coloured graph, because the segment $[0,1]$
+is real. It would exchange the leaves at zero and infinity,
+contradicting the unequal valencies just observed. Cross
+multiplication therefore gives a nonzero homogeneous form of
+degree $2b$. Its roots supply at most $2b$ possible image values.
+\end{proof}
+
+\subsection{Finiteness and the cost of omitting primes}
+
+For a finite set of rational primes $S$, let $R_S=\prod_{p\in S}p$.
+We impose the multiplicity conditions only at primes outside $S$.
+The following bounds keep the dependence on $S$ uniform. They
+apply even if the powers of the primes in $S$ are unrestricted.
+
+\begin{thm}[The rational model of $(2,4,5)$]\label{r8:dessin}
+Assume the rational comparison and the local rules of
+\S\src{23774}{59}. Let $A,C$ be coprime positive integers
+and let $J=A+C$ or $J=|A-C|>0$. Outside $S$ suppose the
+positive prime orders of $A,J,C$ are respectively at least $4,2,5$.
+There is a constant $K$ independent of $A,C,J,S$ such that
+\[
+ (s_4-1)\log\max(A,C)
+ \le K+\lambda
+ \begin{cases}
+ 44\log R_S & A\ge C,\\
+ 37\log R_S & C>A.
+ \end{cases}
+\]
+Here $s_4,\lambda$ are those of the Gaussian profile in
+\S\src{23774}{59}. In particular the set of primitive weak
+sums is finite for every fixed $S$.
+\end{thm}
+\begin{proof}
+Choose $|Y|=\max(A,C)$ and $Z=\min(A,C)$, taking $Y$ negative
+for the sum and positive for a difference. Thus $|Y-Z|=J$.
+Take $k=4$ in Proposition~\ref{r8:propagate} in both directions,
+with the weights $.550,.463$ and orders $1,2,1$ on the bands
+with endpoints $1,1.125,2.845,2.999$. This is the very profile
+used in (\src{23939}{59.1}). To check its gain, subdivide a single band at $1/w$ and a double band at $(3/4)/w$ and $(5/4)/w$, retaining interior cuts only. Integrate each active line $az+b$ as $a\log(h/l)+b(1/l-1/h)$. The logarithm enclosure in Lemma~\ref{d37:score}, with forty terms after reducing the argument to $[1,2]$ by powers of two, gives
+\[
+ 1.0888088609<s_4<1.0888088610.
+\]
+The numerical value uses the two axis and two diagonal contributions, including the diagonal height charge. For $A\ge C$
+use $F_{56}$, and for $C>A$ use $F_{48}$. When $C>A$ the
+orders at the zeros are at least five outside $S$ and hence
+also meet the fourth-order derivative requirement.
+
+At every good prime outside $S$, all the applicable deficits
+$W_a(j)$ vanish by the table. At a good prime in $S$ the
+largest possible loss occurs at $j=1$ in one of the three fibres.
+For $F_{56}$ the three values $W_0(1),W_1(1),W_\infty(1)$ are
+\[
+ 10\cdot3+4\cdot2+3=41,\qquad 28,\qquad
+ 8\cdot4+4\cdot3=44 .
+\]
+For $F_{48}$ they are $4\cdot4+6\cdot3+3=37$, $24$, $36$.
+Apply \eqref{r8:propineq} and take the larger of the two constants
+$K_F$. To cover the exceptional parameters of Lemma~\ref{r8:leaves}
+take its maximum also with $(s_4-1)h(y)$ over the finitely many
+rational values obtained there, using the ordinary logarithmic
+height $h(Y/Z)=\log\max(|Y|,Z)$. For each such value the reduced
+fraction determines $Y,Z$ uniquely. The strict positive coefficient
+on the left bounds the two positive integers for fixed $S$.
+\end{proof}
+
+By the dictionary of Proposition~\src{4943}{16.1} applied away
+from $S$, this gives conditional finiteness for the second
+three-point signature in Campana's list
+\cite[Conjecture~4.5, preprint version]{camp:orig} on the rational
+line with its three rational sections $0,1,\infty$. A fixed
+ordered triple of distinct rational sections can be sent to these
+by a rational projective transformation. After adjoining to $S$
+the finitely many primes at which its matrix or inverse fails
+to be integral, the transformation preserves the local orders,
+since primitive determinants are multiplied by units. The assertion
+therefore extends to such triples and to any componentwise larger
+multiplicities. This argument gives no assertion for general number
+fields. It gives a bound in terms of fixed algebraic maps, with
+no numerical evaluation of $K$ here. In particular finiteness
+leaves open the list of solutions even for $S=\varnothing$,
+where $81-32=49$ provides a solution.
+
+
+\section{The two orientations at multiplicities three and seven}
+\label{d37:sec}
+The three Gaussian bands used at four lose a small amount at order
+three. The loss disappears when every reading has order two.
+Branches of index four are still too expensive above the cube-full
+entry. We place both extra fourth powers above the seven-full entry
+even when measuring the other one.
+
+\begin{lem}[The Gaussian gain at order three]\label{d37:score}
+Use the Euclidean metric and the four Gaussian targets of
+\S\src{23774}{59}. Use order two on $[1,3)$ and zero elsewhere.
+For simple contacts of depth $m\ge3$ with derivative valuation
+at least $m-1$, use weight $.55m$ on each coordinate target and
+$.46m$ on each diagonal. The four normalized isolated gains sum
+to more than $1.006m$.
+\end{lem}
+\begin{proof}
+Set $d=2/3$, $R=4/3$, $u=d/w$ and $v=(2-d)/w$. Both choices
+of weight per unit contact have $1<u<v<3$. Since $m-1\ge dm$,
+integrate $\min(wz,d,2-wz)$ against $dz/z^2$. The three intervals
+cut by $u,v$ contribute $w\log u$, $d(1/u-1/v)$ and
+$2(1/v-1/3)-w\log(3/v)$ respectively. Write $B(w)$ for this sum.
+After target charges the bound per unit contact is
+\[
+ \frac2R\big(B(.55)+B(.46)-.23\log2\big)\in(1.00606,1.00607).
+\]
+For the enclosure take $t=(x-1)/(x+1)$ at each logarithm and
+$2\sum_{j=0}^{19}t^{2j+1}/(2j+1)$ with error at most
+$2|t|^{41}/(41(1-t^2))$ by the geometric series.
+\end{proof}
+
+\begin{thm}[The two orientations at seven]\label{d37:thm}
+Assume the rational comparison of Corollary~\src{13985}{37.5}
+and the local rules of Proposition~\ref{r8:propagate} for the
+profile of Lemma~\ref{d37:score}. Fix a finite set $S$ of primes.
+For positive pairwise coprime $A,C,J$ with one the sum of
+the other two, suppose that every positive order outside $S$
+of $A,C,J$ is at least $3,7,2$, respectively. Then
+\[
+ \max(A,C)\ll\left(\prod_{p\in S}p\right)^{6656}.
+\]
+The implied constant is absolute. Consequently there are only
+finitely many such triples for each fixed $S$.
+\end{thm}
+\begin{proof}
+Begin with a triangle with vertices $V_0,V_1,V_2$ on the sphere,
+reading indices modulo three. Double each edge so that the
+two triangles are separated by three digons. Inside the digon
+joining $V_i$ to $V_{i+1}$ draw a loop based at $V_i$.
+The region outside the loop in the digon now has length three.
+Insert a pendant edge from $V_i$ to a new vertex $L_i$ inside
+the loop. The region there has length three as well, since the
+pendant edge occurs twice in its boundary. There are twelve edges,
+three vertices of degree seven and three of degree one.
+All eight faces are triangles, with lengths counted with repetition.
+
+Subdivide every edge once by a white vertex, keeping the original
+vertices black. By \cite[Proposition~1.4]{r8:sv} the corresponding
+rational function $f$ over $\overline{\mathbb Q}$ has degree $24$,
+with indices
+\[
+ (7,7,7,1,1,1)\quad\text{over }0,\qquad
+ (2^{12})\quad\text{over }1,\qquad (3^8)\quad\text{over }\infty.
+\]
+Superscripts here denote repetitions. Send $L_0,L_1,L_2$ to
+$0,1,\infty$ in the coordinate $t$. Then $f(U^4)$ has indices
+at most $7,2,3$ over these three values. The only new ramification
+occurs at the simple zeros at $0,\infty$, where the index
+becomes four. The points $U^4=1$ are simple zeros.
+Use the parameter $\pm C/A$ with sign chosen so that
+$|1-(\pm C/A)|=J/A$.
+
+For the reverse orientation delete the pendant edge to $L_2$
+and its endpoint before subdivision. This produces a monogon
+within the loop based at $V_2$. The degree is now $22$, and the
+lists for the new function $g$ are
+\[
+ (7,7,6,1,1),\qquad (2^{11}),\qquad (3^7,1).
+\]
+Send $L_0,L_1$ to $0,\infty$ and the simple pole in the monogon
+to $1$. In $1/g(U^4)$ the indices over $0,1,\infty$ are now at
+most $3,2,7$. Its four simple zeros at $U^4=1$ measure $A$.
+Use the parameter $\pm A/C$ with the analogous choice of sign. In this orientation $U=\infty$ is a pole, and in the forward orientation it maps to zero. Thus the degree condition $F(\infty)\ne y$ holds for both maps. The two maps at $(2,4,5)$ also send infinity to zero.
+
+A rational Gaussian mark implies $U\in\mathbb Q(\sqrt{-1})$
+and $\overline U=1/U$. With $b=f$ or $g$, rationality of the
+parameter thus gives $b(t)=\overline b(1/t)$, where the bar on
+the function acts on coefficients. This cannot be an identity.
+Otherwise $t\mapsto1/\overline t$ preserves the coloured dessin
+and interchanges the leaves at $0,\infty$. After suppressing the
+bivalent white vertices, the core vertices are distinguished
+from leaves by degree. Erasing loops and pendant edges exhibits
+the digon containing each loop. The other side of its parallel
+edges contains the third core vertex. Thus a symmetry must
+preserve the directed cycle sending the base of a loop to the
+other vertex of its digon, namely $V_i\mapsto V_{i+1}$.
+Only cyclic permutations do so, and none transposes two leaves.
+There are therefore only finitely many exceptional parameters.
+Coprimality determines $A,C$ from their absolute value.
+
+Apply Proposition~\ref{r8:propagate} to all $96$ and $88$ marks
+respectively, using $k=3$ in that proposition in both cases and
+the profile of Lemma~\ref{d37:score}. All terms $W_a$ vanish
+at good primes outside $S$, by the displayed index bounds.
+For $p\in S$ use $W_a(j)\le W_a(1)$. In order $0,1,\infty$
+the numbers of distinct centres are $(18,48,32)$ in the first
+map and $(32,44,14)$ in the second. Indeed every centre splits
+into four except the two leaves at $0,\infty$, which each give a
+single preimage. Subtracting the counts from the degree and adding
+$4-4/3$ in the first position gives
+\[
+ (242/3,48,64),\qquad (176/3,44,74)
+\]
+for the two triples of values $W_a(1)$. Each prime appears at
+most once. Since $\lambda=1/2$, choosing the orientation measuring
+$M=\max(A,C)$ gives
+\[
+ .00606\log M\le O(1)+\frac{121}{3}\sum_{p\in S}\log p.
+\]
+Here the constant also absorbs the finitely many omitted parameters
+independently of $S$. Now $121/(3\cdot.00606)<6656$ and
+$J\le A+C$, proving both assertions.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, line width=.75pt]
+\foreach \side/\titletext in {0/{Measuring $C$},1/{Measuring $A$}}{
+ \begin{scope}[shift={({7.1*\side},0)}]
+ \node[font=\sffamily\bfseries,text=citeblue] at (0,2.85) {\titletext};
+ \foreach \idx in {0,1,2}{
+  \begin{scope}[rotate={120*\idx},shift={(0,2)},rotate=240]
+   \draw[black!65] (0,0) -- (3.4641,0);
+   \draw[black!65] (0,0) .. controls (.53,-1.56) and (2.93,-1.56) .. (3.4641,0);
+   \draw[citeblue,fill=citeblue!5] (0,0) .. controls (1.4,-.02) and (1.83,-.1) .. (1.83,-.51)
+       .. controls (1.83,-1.03) and (.57,-.82) .. (0,0);
+   \ifnum\idx=2
+    \ifnum\side=1
+      \node[text=linkred] at (1.22,-.46) {$\infty$};
+    \else
+      \draw[urlgreen,thick] (0,0)--(1.22,-.46);
+      \fill[urlgreen] (1.22,-.46) circle (2.5pt);
+    \fi
+   \else
+    \draw[urlgreen,thick] (0,0)--(1.22,-.46);
+    \fill[urlgreen] (1.22,-.46) circle (2.5pt);
+   \fi
+   \fill (0,0) circle (2.5pt);
+  \end{scope}
+ }
+ \node at (0,2.3) {$V_0$};
+ \node at (-2.05,-1.1) {$V_1$};
+ \node at (2.05,-1.1) {$V_2$};
+ \node[text=black!75] at (0,-2.86) {\ifnum\side=0 Degree $24\to96$\else Degree $22\to88$\fi};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two sphere graphs before subdivision. The loop at each
+vertex sits in the digon directed toward the next vertex. Removing
+one green edge produces the simple pole of $g$ in the right panel.
+Degrees are shown before and after substitution of $U^4$.}
+\label{d37:fig}
+\end{figure}
+
+\begin{cor}[Hyperbolic triples with first entry two]\label{d37:all}
+Under the rational comparisons for the two dessin arguments, fix
+a finite set of exceptional primes $S$ and integers $3\le k\le\ell$.
+If $1/k+1/\ell<1/2$, the primitive weak sums over $\mathbb Q$
+of signature $(2,k,\ell)$ outside $S$ form a finite set.
+\end{cor}
+\begin{proof}
+If $k=3$ one has $\ell\ge7$, so Theorem~\ref{d37:thm}
+applies. Otherwise $k\ge4$ and $\ell\ge5$, and the preceding
+two-orientation argument at four and five applies by inclusion.
+\end{proof}
+
+Campana's Remark~4.8 in \cite{camp:orig} already relates the
+three-point question to $abc$. In the setting of van Schaick
+\cite[Theorem~1]{d37:vs}, the identity map gives $q=41/42$ at
+$(2,3,7)$ and $q=19/20$ at $(2,4,5)$, so suitable polynomial
+$abc$ hypotheses also suffice. Indeed in this rational model,
+writing $M=\max(A,C,J)$, the radical is bounded by
+$M^q\prod_{p\in S}p$. An estimate $M\ll_R\operatorname{rad}(ACJ)^R$
+with $Rq<1$ would give the conclusion directly. The argument above
+exhibits specific ramification patterns and uses the rational
+spectral comparison. It yields finiteness in this model, leaving
+the enumeration and the general number-field problem separate.
+
+
+\section{Number fields with one dominant orientation}\label{r8:fieldsec}
+
+The field of a rational function used to select the marks is
+independent of the field of the parameter. The finite-place
+estimates therefore extend to algebraic parameters of bounded
+degree. Two points need attention. An algebraic parameter can
+have conjugates on both sides of the unit circle, and a rational
+mark can now occur without giving a real parameter. We address
+these separately.
+
+For $x\in L\setminus\{0,1\}$ in a number field $L$, use the
+three local orders
+\[
+ j_0=(\operatorname{ord}_{\mathfrak p}x)_+,\quad
+ j_1=(\operatorname{ord}_{\mathfrak p}(1-x))_+,\quad
+ j_\infty=(-\operatorname{ord}_{\mathfrak p}x)_+
+\]
+at each finite prime of $L$, with integral normalization.
+At most one is positive. Write $h(x)$ for the absolute
+logarithmic height and set
+\[
+ L_\pm(x)=\frac{1}{[L:\Q]}\sum_{\sigma:L\hookrightarrow\C}
+          (\pm\log|\sigma x|)_+,\qquad
+ u(x)=\min\{L_+(x),L_-(x)\}.
+\]
+Let $\mathcal T$ consist of the rational primes below the omitted
+places and all rational primes ramifying in $L$. Write
+$R_{\mathcal T}=\prod_{p\in\mathcal T}p$.
+
+\begin{thm}[A bound with archimedean loss]\label{r8:field}
+Assume the rational comparisons and local rules used for
+Theorems~\ref{r8:dessin} and~\ref{d37:thm}. Let $[L:\Q]\le B$.
+Outside the omitted places require the positive local orders at
+$0,1,\infty$ to be at least $k,2,\ell$, where $3\le k\le\ell$
+and $1/k+1/\ell<1/2$. Put $s=s_4$ of Theorem~\ref{r8:dessin}
+when $k\ge4$, and use the gain $s$ of Lemma~\ref{d37:score} when $k=3$.
+Then
+\[
+ (s-1)h(x)\ \le\ s\,u(x)+O_B(1+\log R_{\mathcal T}).
+\]
+In particular the points with $u(x)\le(1-1/s-\epsilon)h(x)$
+are finite for any fixed $\epsilon>0$, bounded degree and fixed
+$\mathcal T$.
+\end{thm}
+\begin{proof}
+Take $y=x$ or $1/x$ so that $L_-(y)=u(x)$. Inversion interchanges
+the orders at $0,\infty$ and preserves the order at one, as follows
+from $1-1/x=(x-1)/x$ and the three valuation cases.
+Choose the map $F$ for that orientation from the applicable theorem.
+Write $K$ for its fixed coefficient and centre field, as in
+Proposition~\ref{r8:propagate}, and $n=[K:\Q]$. Only four maps
+are needed for all $(k,\ell)$.
+
+\smallskip\noindent\emph{Nonrational marks.}
+Suppose first that no mark is rational. In a common Galois field
+use the local degrees $n_v$ and the valuation $\nu_v(p)=1$.
+By the product formula
+\[
+ \sum_{p,v\mid p} n_v(\nu_v y)_+\log p
+ =h(y)-L_-(y)=h(x)-u(x).
+\]
+At $p\notin\mathcal T\cup\mathcal B$ the parameter lies locally
+in an unramified extension. Its positive local orders in the
+normalization $\nu_v$ equal the required integral orders. The
+power-series calculation of Proposition~\ref{r8:propagate} takes
+place over an unramified extension and all the deficits vanish.
+
+At the remaining primes one may use Lemma~\ref{r8:bad} with
+$D_p(dnB)$ and $m=(\nu_v y)_+$. Indeed adjoining $y$ multiplies
+the local degree by at most $B$, and the Hensel argument only
+compares valuations, allowing fractional $m$. At primes outside
+$\mathcal B$ the four derivative bounds $b_p$ may be taken
+zero, since each measured centre is simple with good reduction.
+Thus the total error is $O_B(1+\log R_{\mathcal T})$,
+using $D_p(dnB)\le1+\log_2(dnB)$.
+
+In the global estimate replace $ZP-YQ$ by $P-yQ$.
+At a finite place its Gauss norm is at most $\max(1,|y|_v)$,
+with the normalized absolute value $|p|_v=p^{-1}$. At an
+archimedean embedding the bound for the Mahler measure is
+$\max(1,|\sigma y|)(\|P^\sigma\|_1+\|Q^\sigma\|_1)$.
+Consequently the same summation over the fibre gives the upper
+bound $h(y)+O(1)$. The comparison is still made over $\Q$ at
+each individual algebraic mark. Combining with the measured
+finite height proves the inequality.
+
+\smallskip\noindent\emph{A rational mark.}
+Suppose $P_U=[a:b]$ with coprime rational integers $a,b$.
+The four linear forms $a,b,a-b,a+b$ are nonzero because their
+vanishing would give a point over zero. At an odd prime outside
+$\mathcal T\cup\mathcal B$ dividing one such form, the primitive
+pair reduces to the corresponding axis or diagonal. The Gaussian
+change of coordinates has unit determinant there. Since that
+zero of $F$ is simple and separated from the other centres,
+the valuation of $y$ is exactly the order of the linear form,
+by the local unit factorization. The extension $L$ is unramified
+at the prime, so this order is at least three, in either orientation.
+In particular $a^2,b^2$ are six-full outside
+$\mathcal T\cup\mathcal B$, and
+$|a^2-b^2|=|(a-b)(a+b)|$ is powerful there.
+
+Apply the already proved rational Theorem~\ref{r8:dessin} to
+these two squares. They are positive, distinct and coprime.
+This gives $\log\max(|a|,|b|)\ll 1+\log R_{\mathcal T}$,
+because $\mathcal B$ is fixed. Evaluating the fixed homogeneous
+forms for $F$ after the inverse Gaussian transformation gives
+$h(y)\le d\log\max(|a|,|b|)+O(1)$. Indeed one can clear the
+fixed denominators to make the finite norms at most one and
+use the sum of the absolute coefficients at each archimedean
+place. This proves the required bound also in the exceptional
+case, without any restriction on the number of rational marks.
+
+Finally the stated condition on $u(x)$ leaves $s\epsilon h(x)$
+on the left. Bounded height and degree give finiteness since a
+primitive minimal polynomial of degree $r$ has Mahler measure
+$\exp(rh(x))$ and each coefficient has absolute value at most
+$2^r$ times that measure, by expansion in the roots. This proves Theorem~\ref{frontb}.
+\end{proof}
+
+\begin{cor}[Imaginary quadratic fields]\label{r8:imaginary}
+Under the same assumptions, over every fixed imaginary quadratic
+field the three-point problem with rationally split markings over
+that field has finitely many points for each fixed finite set of
+omitted places and each hyperbolic signature $(2,k,\ell)$.
+\end{cor}
+\begin{proof}
+Send the three distinct field-rational markings to $0,1,\infty$.
+Enlarge the omitted set by the primes of nonintegrality of the
+chosen transformation or its inverse. At every other prime
+primitive determinants retain their orders. The two embeddings
+are complex conjugate, so their absolute values agree on $x$
+and $u(x)=0$. Apply Theorem~\ref{r8:field} with
+$\epsilon=(1-1/s)/2$. Over $\Q$ there is only one archimedean embedding and the same minimum vanishes. The same coordinate change works there. This proves Theorem~\ref{fronta}.
+\end{proof}
+The bound allows a quantitative archimedean loss for fields of
+higher degree. It leaves open configurations where both $L_+(x)$
+and $L_-(x)$ occupy a substantial fraction of $h(x)$.
+
+\subsection{An example of the archimedean loss}
+For $x=(3+\sqrt5)/2$, the other embedding gives $x^{-1}$ and $x$ is a unit. Moreover $1-x$ has norm $-1$. Every finite contact is zero in the indicated model. Here
+\[
+ L_+(x)=L_-(x)=\tfrac12\log x=h(x).
+\]
+Consequently the loss in Theorem~\ref{frontb} can equal the entire height even for an admissible point. The example tests the scope of this particular estimate and makes no infinitude assertion.
+\section{Scope and limitations}
+Finiteness leaves open the exact list of points. The imaginary quadratic argument uses the agreement of the archimedean absolute values. The same conclusion for arbitrary number fields would require further control.
+
+\section{Code and reproducibility}
+The ramification patterns and face lengths are derived in the proofs. The shared script \texttt{gains.py} evaluates the two Gaussian gains using rational bounds on logarithms. No search for all rational points and no GPU enumeration enter this deduction.
+
+\section*{Provenance}
+The analytic inputs are drawn from the spectral-height preprint of OpenAI \cite{ASH9} in the form specified above. Their general proofs have not been independently audited here. ChatGPT and Codex assisted with the mathematical analysis, drafting and checks. The manuscript awaits independent specialist review. No formal verification of the spectral input is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{camp:orig} F. Campana, Fibres multiples sur les surfaces.
+Aspects g\'eom\'etriques, hyperboliques et arithm\'etiques,
+\emph{Manuscripta Math.} \textbf{117} (2005), no.~4.
+\href{https://doi.org/10.1007/s00229-005-0570-5}{doi:10.1007/s00229-005-0570-5}. \href{https://arxiv.org/abs/math/0410469}{Preprint version}.
+
+\bibitem{d37:vs} S. van Schaick,
+\href{https://arxiv.org/abs/2612.18281}{From polynomial abc to Campana's Orbifold Mordell Conjecture},
+preprint, 11 December 2026, arXiv:2612.18281.
+
+\bibitem{ASH9} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2}.
+
+\bibitem{r8:sv} J. Sijsling and J. Voight,
+On computing Bely\u{\i} maps,
+\emph{Publications math\'ematiques de Besan\c{c}on}
+(2014), no.~1, 73--131.
+\href{https://arxiv.org/abs/1311.2529}{arXiv:1311.2529}.
+
+\bibitem{project} S. Pineda Montoya, \href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex}{Weak Campana sums and powerful neighbours}, cumulative exploratory manuscript, December 2026. \href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc}{Source and computation archive, snapshot 6d09ecc}.
+\end{thebibliography}
+\end{document}

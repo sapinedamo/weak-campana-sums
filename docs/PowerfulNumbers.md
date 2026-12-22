@@ -2,6 +2,12 @@
 
 [Project overview](../README.md) · [R18 manuscript](../paper/Weak_Campana_Sums_R18.pdf) · [Proof index](../new18/audit/results.tsv) · [Dependencies](../new18/audit/matrix.tsv)
 
+## Six-paper edition
+
+[Paper II](../paper/series/II_Reflection.pdf), Sections 15–17, gives the common-factor gap, the joint witness restrictions and the two exact-power implications. [Paper III](../paper/series/III_Gaps.pdf) distinguishes the complete 88-bit CPU test from the comparison at arbitrary heights. [Paper IV](../paper/series/IV_Progressions.pdf) extends the earlier conditional bound $d\ge6$ below to $d\ge13$ with the stated additional inputs. [Paper V](../paper/series/V_Powers.pdf) distinguishes the equal-power search from the larger full-number searches. See the [complete series](../paper/series/README.md) for the omitted cases and the [review](../paper/series/Audit/README.md) for the remaining assumptions.
+
+## Cumulative manuscript
+
 The question is how much of a prime factorization an additive relation can force. For $N>1$ write $\mu(N)$ for the smallest positive exponent in its prime factorization, and put $\mu(1)=+\infty$. An $r$-full integer has $\mu(N)\ge r$. A **simple prime divisor** has exponent one. A positive integer is powerful exactly when it has no simple prime divisor.
 
 **Reading the results.** The two proposed exclusions are open. This note distinguishes what their exclusion would imply from results already stated in the draft. A reference to an R18 result carries its comparison, local and computational hypotheses. The page numbers refer to the cumulative R18 PDF. Independent review is pending.
