@@ -1,8 +1,8 @@
 # Weak Campana sums and powerful neighbours
 
-**R15 · 21 December 2026 · Private research draft · Santiago Pineda Montoya**
+**R15 · 21 December 2026 · Research manuscript · Santiago Pineda Montoya**
 
-[Paper](paper/Weak_Campana_Sums_R15.pdf) · [Map](paper/Campana_Map_R15.pdf) · [Candidates](new15/corner/final.csv.gz) · [Counts by bit](data/strata.csv) · [Proof index](new15/audit/coverage.md) · [R14 notes](docs/R14.md)
+[Paper](paper/Weak_Campana_Sums_R15.pdf) · [Map](paper/Campana_Map_R15.pdf) · [Candidates CSV](data/Campana_247_R15.csv) · [Counts by bit](data/strata.csv) · [Proof index](new15/audit/coverage.md) · [R14 notes](docs/R14.md)
 
 **All three signatures remain open.** Page 2 gives the interval table. Figure 32 is on page 599. Theorem 148.3 on page 583 states the averaged inequality. Corollary 150.5 on page 591 gives the smaller-input counts. Sections 147–153 develop the R15 arguments and summarize their dependencies. Results use the specified arithmetic comparisons, local estimates and finite checks. Independent review of the averaged reflection argument and its external inputs remains outstanding.
 
@@ -164,11 +164,11 @@ The lists can overlap between parities. A useful next test is to join the smalle
 
 ## Reproduction
 
-The archive includes a working tree and a portable Git bundle with tags **R14** and **R15** on main. To reconstruct the repository in a new directory, run the following from the extracted folder.
+The tags **R14** and **R15** preserve the original revision snapshots. Clone the public repository to inspect both revisions and verify the current files.
 
 ~~~bash
-git clone history.bundle ../campana-git
-cd ../campana-git
+git clone https://github.com/sapinedamo/weak-campana-sums.git
+cd weak-campana-sums
 git log --oneline --decorate
 git diff --stat R14 R15
 bash verify.sh integrity
