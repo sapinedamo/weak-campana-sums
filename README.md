@@ -10,9 +10,9 @@
 
 ## The problem and the significance of the project
 
-**The main objective is an exact existence classification for primitive Campana points on the projective line with three marked points and signatures of the form $(2,k,\ell)$.** This is an infinite family of arithmetic problems. Proposition 88.2 of the manuscript reduces the entire classification to two minimal cases, $(2,4,6)$ and $(2,5,5)$. R18 excludes the third former frontier case, $(2,4,7)$, under the comparison framework described below. The two minimal cases remain open.
+**The main objective is an exact existence classification for primitive Campana points on the projective line with three marked points and signatures of the form $(2,k,\ell)$.** This is an infinite family of arithmetic problems. Proposition 88.2 of the manuscript shows that the proposed classification is equivalent to excluding two minimal cases, $(2,4,6)$ and $(2,5,5)$. R18 excludes the third former frontier case, $(2,4,7)$, under the comparison framework described below. The two minimal cases remain open. The distinction between [exact powers and full integers](docs/PowerfulNumbers.md#the-exact-power-cases) explains what remains.
 
-[Geometric background](#from-orbifold-geometry-to-integer-equations) · [The two decisive signatures](#why-two-signatures-decide-the-entire-family) · [Implications](#what-a-complete-resolution-would-establish) · [Current bounds](#what-is-settled-under-s) · [Proof dependencies](#what-the-comparison-hypotheses-mean) · [Reproduction](#reproduce-the-evidence)
+[Geometric background](#from-orbifold-geometry-to-integer-equations) · [The two decisive signatures](#why-two-signatures-decide-the-entire-family) · [Implications](#what-a-complete-resolution-would-establish) · [Erdős and powerful numbers](#powerful-numbers-and-consecutive-integers) · [Current bounds](#what-is-settled-under-s) · [Proof dependencies](#what-the-comparison-hypotheses-mean) · [Reproduction](#reproduce-the-evidence)
 
 ### From orbifold geometry to integer equations
 
@@ -34,7 +34,7 @@ Positive degree is the hyperbolic (general type) case. The orbifold Mordell prob
 
 Here we use the **standard model over $\mathbb{Z}$**, over the rational field, and impose the weak (non-classical) multiplicity condition at every finite prime. A rational point outside the marks is represented by $t=a/b$, where $\gcd(a,b)=1$, $b>0$ and $a(a-b)\ne0$. At any prime $p$, the orders of contact with the three marked sections are precisely $v_p(a),v_p(a-b),v_p(b)$. For each mark a positive order must be at least its multiplicity. Thus the three positive integers $|a|,|a-b|,b$ are pairwise coprime, and one is the sum of the other two. Conversely, every such labelled triple determines a rational point satisfying the prescribed contact conditions. This dictionary, including all real placements, is Proposition 16.1 of the [manuscript](paper/Weak_Campana_Sums_R18.pdf).
 
-An integer $N$ is *$m$-full* if every prime dividing $N$ has exponent at least $m$. In particular, $2$-full integers are called powerful. The unit $1$ is $m$-full for every $m$ because it has no prime factors. The condition allows unequal orders. For example, $72=2^3 3^2$ is powerful. It is neither a square nor a cube. Likewise, $2^4 3^5$ is fourth-full.
+A positive integer $N$ is *$m$-full* if every prime dividing $N$ has exponent at least $m$. In particular, $2$-full integers are called powerful. The unit $1$ is $m$-full for every $m$ because it has no prime factors. The condition allows unequal orders. For example, $72=2^3 3^2$ is powerful. It is neither a square nor a cube. Likewise, $2^4 3^5$ is fourth-full.
 
 The family studied here asks for pairwise coprime positive $A,C,J$ satisfying one of the following two equations.
 
@@ -83,7 +83,7 @@ Proposition 88.2 establishes an **unconditional logical equivalence** (the exclu
 
 A primitive weak sum of signature $(2,k,\ell)$ exists exactly when $k=3$, or when $k=4$ and $\ell\le5$.
 
-For $k=2$ the first witness already establishes existence. Thus, settling the two cases would complete the yes-or-no existence classification of the entire infinite family with first multiplicity two. The same proposition gives a sharp arithmetic formulation. Define
+For $k=2$ the first witness already establishes existence. Excluding the two cases would therefore prove the stated classification for the entire family with first multiplicity two. The same proposition gives a sharp arithmetic formulation. Define
 
 $$
 \mu(N)=\min_{p\mid N}v_p(N)\quad(N>1),\qquad\mu(1)=+\infty.
@@ -106,14 +106,37 @@ If both frontier cases are proved empty and all proof dependencies are validated
 | Complete signature classification | Decide existence for every sorted $(2,k,\ell)$, including every hyperbolic signature of this form over the standard rational model. |
 | Exact emptiness on a geometrically defined region | Show that all the corresponding three-point rational Campana sets with $k=4,\ell\ge6$ or $k\ge5$ are empty. This is stronger than finiteness on those sets. |
 | Sharp prime-order constraint | Establish the universal bound nine above, with explicit equality examples. |
-| Uniform consequences for Diophantine equations | Exclude the corresponding primitive generalized Fermat subfamilies, for both sums and differences and also for full integers with mixed prime orders. |
-| A reusable effective method | Combine global spectral-height comparisons, local order restrictions and certified finite exhaustion to obtain an exact answer for an infinite family of orbifold problems. |
+| Simple prime divisors | For coprime positive inputs, both the sum and every positive absolute difference would have a prime of exponent exactly one whenever the inputs are fourth-full and sixth-full, or both are fifth-full. |
+| Fifth-full inputs | Theorem 120.1 treats exact fifth powers under its own assumptions. Excluding $(2,5,5)$ would extend the conclusion to **all** coprime fifth-full inputs, including unequal prime exponents within a single input. [Fourth-power counterexamples for both signs](docs/PowerfulNumbers.md#why-five-would-be-sharp) show sharpness. |
+| Mixed powers and generalized Fermat equations | For coprime positive $a,b$ and integers $r,s\ge4$ with $r+s\ge10$, each positive sum or absolute difference of $a^r,b^s$ would have a simple prime. In particular, it could never equal $z^t$ for a positive integer $z$ and $t\ge2$. The two mixed witnesses above attain $r+s=9$. |
+| Products in arithmetic progression | Excluding $(2,4,6)$ would rule out a powerful product $(x-d)x(x+d)$ for **every cube-full step** $d$ with $x>d>0$ and $\gcd(x,d)=1$. The two endpoints may share a prime. |
 
-**Scope of the claim.** This classification concerns existence by signature. Listing every point at the nonempty signatures, including $(2,4,5)$ and $(2,3,\ell)$, is a separate problem. R18 records two $(2,4,5)$ triples below 70 bits and a much higher effective upper bound for any others. General Campana finiteness and classification for arbitrary number fields, additional exceptional primes, other markings or multiplicities with all three thresholds at least three require further arguments. The two exclusions would cover many signatures occurring in Beal-type and generalized Fermat problems, including those dominating $(2,4,6)$ or $(2,5,5)$. They would leave the general Beal problem and the general abc conjecture outside the scope of this classification. For example, allowing the prime 2 as an exceptional place changes the problem, since $1+1=2$ would then satisfy every remaining finite-place multiplicity condition.
+**What is already known within the draft.** For coprime integers $a>b>0$, Theorems 120.1 and 56.4 together give a simple prime in each of $a^m+b^m$ and $a^m-b^m$ for every $m\ge5$ under their stated inputs. With the additional exclusion of $(2,5,6)$, any witness for $(2,5,5)$ would require at least one input that is **not a perfect power of any exponent greater than one**. For exact powers with $r,s\ge4$ and $r+s\ge10$, combining the R18 results already covers the sum. For positive differences the only case these arguments leave is $a^4-b^6>0$ with odd bases and a nonsquare powerful output. [Proofs and precise assumptions](docs/PowerfulNumbers.md#the-exact-power-cases).
 
-A solution of either open signature would itself be meaningful. It would disprove the proposed empty region and the sharp bound nine, without contradicting hyperbolic finiteness. Current bounds and searches have found no such primitive solution. The numerical width of an interval measures the work left for the present height-bound strategy and is not a probability of finding a solution.
+**Scope.** The proposed classification would decide existence by signature. Listing all points on the nonempty signatures remains a separate problem. For example, Theorem 79.1 finds exactly two $(2,4,5)$ triples below 70 bits. Corollary 101.1 leaves room for others at larger heights. The proposed classification covers the standard rational model with no omitted primes. If 2 is omitted, even $1+1=2$ passes all the remaining tests. The manuscript also gives a separate [finiteness result](docs/PowerfulNumbers.md#related-results-in-the-manuscript) for a wider class of models. The general Campana, abc and Beal problems lie outside this existence classification.
 
-### How the proof strategy and the tower fit together
+**If a witness exists.** A single example in either open case would refute the bound nine while remaining compatible with hyperbolic finiteness. Under the separate R18 exclusions of $(2,4,7)$ and $(2,5,6)$, the two open cases are the only undecided cells. A witness at six must have input minima $(4,6)$ and one at five must have $(5,5)$. Even after relabelling, the same triple could not witness both. [See the argument and its assumptions](docs/PowerfulNumbers.md#what-if-a-witness-exists).
+
+## Powerful numbers and consecutive integers
+
+A **powerful** number is 2-full. A **cube-full** number is 3-full. For example, $432=2^4\cdot3^3$ is cube-full even though it is not a perfect power. A **simple prime divisor** of $N$ is a prime that occurs exactly once in its factorization. A positive integer is powerful exactly when it has no simple prime divisor.
+
+[Erdős problem 366](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/366.lean) asks whether a powerful positive integer $n$ can have a cube-full successor $n+1$. **The order matters.** The examples $8+1=9$ and $12167+1=12168$ put the cube-full term first. Both witness the reverse direction.
+
+| Question | What follows and which assumptions it uses |
+| --- | --- |
+| **366** · Powerful predecessor of a cube-full integer | The manuscript gives a **conditional negative answer**. Corollaries 32.5 and 34.6 each leave only the two reverse pairs above, under separate comparisons and finite checks. Neither open signature is required. |
+| **364** · Three consecutive powerful integers | Already excluded under the rational comparison, local rules and checks of Theorem 64.3. The [OpenAI paper on Erdős–Mollin–Walsh](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf) gives a separate proof. |
+| **137, length three** · Can the product of three consecutive positive integers be powerful? | The same Theorem 64.3 rules this out even when only the product is assumed powerful. Longer products require other arguments. |
+| **936, powers of two** · When are $2^m-1$ or $2^m+1$ powerful? | Under Theorem 64.3, for $m\ge1$ the only cases are $2^1-1=1$ and $2^3+1=9$. The factorial variants are separate. |
+
+**Why the unit matters.** Theorem 64.3 excludes $(2,4,8)$ under its stated inputs. Setting the eight-full entry to 1 shows that every fourth-full $X>1$ has a simple prime in **each** of $X-1$ and $X+1$. This covers $X=2^m$ for $m\ge4$. In problem 366, a cube-full $X$ could still have a prime of order exactly three. The exclusions at $(2,4,6)$ and $(2,5,5)$ alone do not address that case.
+
+**Why the product matters.** If $x>1$ and $(x-1)x(x+1)$ is powerful, coprimality of $x$ and $x^2-1$ makes both factors powerful. Then $x^2$ is fourth-full and $x^2-1$ is its powerful predecessor, contradicting the unit argument. For a cube-full step $d$ coprime to $x$, the same identity gives the [square-input case of $(2,4,6)$](docs/PowerfulNumbers.md#products-with-a-variable-step) through $x^2-d^2=(x-d)(x+d)$.
+
+[Proofs, exact hypotheses, prime-order restrictions and further consequences](docs/PowerfulNumbers.md) · [R18 statement matrix](new18/audit/matrix.tsv)
+
+## How the proof strategy and the tower fit together
 
 The research combines three complementary stages.
 
@@ -128,7 +151,7 @@ For the two minimal cases the height variable is $h=\log_2\max(A,C)$. The direct
 | $(2,4,6)$ | $83\le h<144.315$ | $h<83$ | 61.315 |
 | $(2,5,5)$ | $87\le h<149.212$ | $h<87$ | 62.212 |
 
-A proof can also close a signature by ruling out every remaining local branch directly, without reducing its global ceiling to the indicated target. Each new exhaustive lower band increases a cutoff for its covered branch. Each improved analytic estimate lowers a ceiling.
+A proof can also close a signature by ruling out every remaining local branch directly, without reducing its global ceiling to the indicated target. The width in bits measures a gap between height bounds. It gives no probability of existence.
 
 In the signature tower at the top of this README, a green check indicates a known witness, a star marks a first exclusion in an indicated comparison family, a cross marks an exclusion inherited or established in that family, and teal cells use averaged reflection. An amber H marks an effective height bound with a remaining search problem. For existence classification, the two amber cells at $(2,4,6)$ and $(2,5,5)$ are decisive. The comparison assumptions indicated by the colours must be retained when interpreting any exclusion.
 
@@ -268,6 +291,7 @@ The main external source is OpenAI, [*Absolute spectral height inequalities on t
 | Averaged reflection S | R17 Theorem 148.3 and Corollary 148.4, using OpenAI Theorem 8.4, (6.3), Lemmas 6.18, 9.2, 9.6 and 3.2, together with Davenport's 1937 Möbius estimate | Derived in the manuscript for its stated data; accepted as a working input, not a separate conjecture |
 | Local gain estimates | Contact depths, derivative valuations, flag admissibility, exceptional primes (especially 2 and 3), nonrationality of the marks, and explicit Gaussian/dihedral profiles | Mathematical lemmas and specializations in this manuscript; external comparison results do not automatically certify them |
 | Finite exhaustion | Directed rounding, candidate-domain completeness, exact arithmetic and the CPU/CUDA searches and controls | Recorded computational evidence; a full independent reproduction is distinct from checking hashes and controls |
+| Cube-full neighbours | Degree 24 under Theorem 32.1, or relative degree 48 over $\mathbb{Q}(\sqrt{3})$ under Hypothesis 34.1 | Separate alternatives for problem 366, each with finite checks. Assuming averaged reflection S alone does not establish either route. |
 | Relative comparison | OpenAI Theorem 10.2 specialized over the real quadratic field of discriminant 5 | Separate input for the relative route to (2,5,6) and its consequences, not an additional input to the (2,4,7) rational route |
 
 In particular, the (2,4,7) difference theorem (163.3) does not use S; the sum theorem (156.1) does, and their combination is Corollary 163.4. No separate unproved global conjecture is explicitly invoked in that rational route beyond accepting the cited comparisons. Independent review of the deduction of S, applicability, local arguments and finite exhaustion is pending. The [statement matrix](new18/audit/matrix.tsv) records dependencies and proof locations. The source parser checks document structure only. The historical R17 PDF and tag retain their original wording.
