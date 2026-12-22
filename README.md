@@ -2,9 +2,11 @@
 
 **R15 · 21 December 2026 · Research manuscript · Santiago Pineda Montoya**
 
+[![R15 Campana signature status map showing known examples, comparison-dependent exclusions, and height bounds for the three open signatures](docs/campana-signature-status-r15.png)](paper/Campana_Map_R15.pdf)
+
 [Paper](paper/Weak_Campana_Sums_R15.pdf) · [Map](paper/Campana_Map_R15.pdf) · [Candidates CSV](data/Campana_247_R15.csv) · [Counts by bit](data/strata.csv) · [Proof index](new15/audit/coverage.md) · [R14 notes](docs/R14.md)
 
-**All three signatures remain open.** Page 2 gives the interval table. Figure 32 is on page 599. Theorem 148.3 on page 583 states the averaged inequality. Corollary 150.5 on page 591 gives the smaller-input counts. Sections 147–153 develop the R15 arguments and summarize their dependencies. Results use the specified arithmetic comparisons, local estimates and finite checks. Independent review of the averaged reflection argument and its external inputs remains outstanding.
+**Three signatures remain open at R15.** The yellow cells mark (2,4,6), (2,4,7) and (2,5,5). Page 2 gives the interval table. Figure 32 is on page 599. Theorem 148.3 on page 583 states the averaged inequality. Corollary 150.5 on page 591 gives the smaller-input counts. Sections 147–153 develop the R15 arguments and summarize their dependencies. Results use the specified arithmetic comparisons, local estimates and finite checks. Independent review of the averaged reflection argument and its external inputs remains outstanding.
 
 ## Four questions at a glance
 
