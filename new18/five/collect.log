@@ -1,0 +1,21 @@
+Projection fields: factors, coefficients, largest coefficient product, X_count, Y_count, a_A=1, a_C=1, both>1
+C windows, signed values, masks, GMP checks, squares 3438883 12629291938004 15736176 1 0
+C tested 214 remaining (2750, 2229, 130321, 1272, 103, 66, 1164, 999)
+height 144.06 all (2750, 2229, 130321, 1272, 103, 66, 1164, 999) 3|A (1053, 973, 14641, 924, 19, 16, 890, 67)
+unit pairs and columns I,II,III 1439 9738 8014 6910
+height 148.242 all (2634, 2157, 130321, 1240, 95, 61, 1143, 953) 3|A (1003, 932, 14641, 895, 18, 15, 864, 53)
+unit pairs and columns I,II,III 1394 9436 7764 6692
+height 149.20 all (2610, 2144, 130321, 1233, 92, 60, 1139, 945) 3|A (995, 926, 14641, 889, 18, 15, 859, 52)
+unit pairs and columns I,II,III 1387 9386 7728 6664
+F upper at 16.21, millionths 2128884
+log2(uv) > 39.269 via row 2
+A windows, signed values, masks, GMP checks, squares 2371678 13391274582873 16310584 0 0
+A tested 49 remaining (440, 393, 14641, 257, 28, 18, 245, 130)
+height 144.06 all (440, 393, 14641, 257, 28, 18, 245, 130) 3|A (171, 169, 1331, 167, 6, 4, 165, 0)
+unit pairs and columns I,II,III 270 1816 1506 1310
+height 148.242 all (401, 362, 14641, 244, 27, 17, 234, 111) 3|A (165, 163, 875, 161, 6, 4, 159, 0)
+unit pairs and columns I,II,III 249 1686 1392 1200
+height 149.20 all (394, 357, 14641, 242, 25, 16, 232, 109) 3|A (163, 161, 625, 159, 6, 4, 157, 0)
+unit pairs and columns I,II,III 247 1674 1384 1192
+F upper at 16.21, millionths 2128884
+log2(uv) > 42.365 via row 1

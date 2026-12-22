@@ -1,0 +1,68 @@
+\section{Nonsquare fourth-full terms in three descending bands}
+\label{gu18:sec}
+\begin{thm}\label{gu18:cut}
+Assume Theorem~\ref{top17:cut}, Propositions~\ref{sx17:shape}
+and~\ref{sx17:ratio}, the direct bound \eqref{oc13:direct}
+and the finite checks below. For $C>A$ at $(2,4,6)$ with
+$C-A$ powerful and $A$ nonsquare, one has $c=\log_2 C<106$.
+This calculation does not use $S$.
+\end{thm}
+\begin{proof}
+Suppose $106\le c<108.861$. Then $C=y^6$,
+$y$ squarefree, $(y,6)=1$ and $t=A/C<1/4$. The inequalities
+$208000^6<2^{106}$ and $289559^{6000}<2^{108861}<289560^{6000}$
+give the outer loop. In the unique expression $A=qx^4$ with
+$q$ fourth-power-free, put $b=\operatorname{rad}(q)$. Then
+$b\mid x$ and $q\ne b^2$. Both inputs are odd and $4\mid C-A$,
+so $q\equiv1\bmod4$.
+
+The common cutoff $b<2^{21}$ holds for all three bands. Otherwise
+the lower charge $P\ge .31565\log_2 b$ and
+\[
+ 3.7951-.036509\cdot106-1.036509\log_2(.012)<21(.31565)
+\]
+give $t<.012$ by \eqref{oc13:direct}. But
+$A\ge b^5\ge2^{105}>.012\cdot2^{111}>.012C$. As in
+Theorem~\ref{top17:cut}, generate the minimal rounded charges
+through a common budget of $40$ bits. Use its definition of
+$T$ at $H=848$ for every band, discarding products with
+$10000b^4q\ge2^{111}T$. This gives $1174716$ products before
+testing the base. For a band with largest base $Y$ take the
+odd multiples of $b$ up to the fourth root of
+$\min(T,2500)Y^6/(10000q)$. Apply the extra charge $.523$
+for $3\nmid q$, $3\mid x$ and the test modulo nine in
+Theorem~\ref{lo14:main}. The largest $qx^4$ in each retained
+progression is strictly below the smallest $y^6$ in its band.
+
+The first two rows use $108\le c<108.861$ and $107\le c<108$.
+The third uses $106\le c<107$. The inclusive integer lower
+endpoints are tested by $2^{8\lfloor c\rfloor}\le y^{48}$.
+The input enumeration by prime products in \texttt{sweep.py}
+and the separate enumeration by squarefree radical in
+\texttt{recount.cpp} agree on each ordered digest.
+\[
+\begin{array}{r|r|r|r|r}
+\lfloor c\rfloor & \#y& \text{progressions}&\#(q,x)&\text{positions}\\\hline
+108&8334&1995167&43585537&363241865358\\
+107&8696&1778428&37507792&326167759232\\
+106&7744&1555895&31503704&243964683776
+\end{array}
+\]
+Apply the same two-word arithmetic and the two character tables
+as in Theorem~\ref{top17:cut}, since $0<y^6-qx^4<2^{110}$.
+The positive and negative controls on $605$ small positions
+give eight powerful differences including one primitive example.
+Each full-band return is tested on the host. Every powerful
+return is separately factored and checked for coprimality in
+\texttt{new18/gpu/check.py}.
+\[
+\begin{array}{r|r|r|r}
+\lfloor c\rfloor&\text{returned}&\text{powerful}&\text{primitive powerful}\\\hline
+108&295918&2156&0\\
+107&292459&2236&0\\
+106&245635&1941&0
+\end{array}
+\]
+Since $b\mid x$, primitivity requires $(x,y)=1$. These tests
+therefore exclude every nonsquare possibility in the three bands.
+\end{proof}

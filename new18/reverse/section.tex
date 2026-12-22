@@ -1,0 +1,234 @@
+\section{The two ends of the difference with the six-full term larger}
+\label{cs18:sec}
+
+Write $J=C-A>0$, $c=\log_2 C$ and $t=A/C$ at $(2,4,6)$.
+The two comparisons of Section~\ref{oc13:sec} restrict the
+same ratio in opposite directions. We first combine them for
+each $C$. The resulting list also identifies some nonsquare
+$C$ for which one only needs to test fourth powers on the
+other side. The programs and counts for this section are in
+\texttt{new18/reverse}.
+
+\subsection{Projecting both comparisons onto the six-full input}
+
+\begin{prop}\label{cs18:project}
+Under the hypotheses of Corollary~\ref{sx17:joint}, including
+$S$, the comparisons of Section~\ref{oc13:sec} and the finite
+checks below, the last row of that corollary reduces from
+$165738$ to $157675$ possible values of $C$. They split as
+follows, where $d$ contains the full power of three and every
+prime power of order greater than six in $C=d y^6$.
+\[
+\begin{array}{lr}
+ d=1 &81745\\
+ d>1,\ C\text{ square}&25860\\
+ C\text{ nonsquare},\ C\equiv1\bmod4 &23833\\
+ C\text{ nonsquare},\ C\equiv3\bmod4 &26237\\ \hline
+ \text{Total}&157675
+\end{array}
+\]
+In the third row $2205$ inputs require $A=x^4$ with $x$
+squarefree and $3A>C$. Also $3\mid C$ implies $c<100.133$,
+and a square $C$ with $c\ge104$ has $d=1$.
+\end{prop}
+
+\begin{proof}
+Both inputs are odd and $4\mid J$, so $A\equiv C\bmod4$.
+Use lower charges $P_0,E_0$ on $A,C$ respectively in
+\eqref{oc13:direct} and reciprocal profile III. Thus
+\[
+\begin{aligned}
+ .036509c+1.036509\log_2 t+P_0&<3.7951,\\
+ .17982055c+E_0+K_1(t)&<20.753219,\qquad
+ K_1(t)=6\log_2\frac{4.5366}{G(1+\sqrt t)^2}.
+\end{aligned}
+\]
+Here $G(z)\ge2$ solves $G(z)^3-3G(z)=2\sqrt z$ and
+$K_1$ decreases. By the proof of Corollary~\ref{sx17:list},
+use $P_0=.886$ at residue three, and $P_0=1.168$ at
+residue one whenever $A$ is not the fourth power of a
+squarefree integer. This latter restriction holds for every
+square $C$ by Corollary~\ref{pa17:case}. In the third row
+first use $P_0=0$ and then repeat with $P_0=1.168$.
+
+For $E_0$ use profile III. At three take
+$2.47,2.26,2.59,3.73,3.50,3.84$ for orders
+$6,7,8,9,10,\ge11$ respectively. For a prime $p\ge5$
+of order $e>6$ use the following multipliers on $e\log_2 p$. Take
+$.04864$, $.08110$, $.10435$, $.12093$ for $7,8,9,\ge10$,
+replacing the rate by $.19052$ if $p\mid e$.
+Omit all other charges. For any $0<z<1$ we obtain
+\[
+ c<\max\left\{\frac{3.7951-P_0-1.036509\log_2 z}{.036509},
+             \frac{20.753219-E_0-K_1(z)}{.17982055}\right\}.
+\]
+Indeed $t\ge z$ gives the first bound and $t\le z$ the
+second. At $z=1$ use only the second.
+
+For the enumeration take $D=2^{24}$ and $z=i/D$. Bisect in
+$i$ near the crossing and test also $i=D$. Every chosen
+bound is certified separately. For lower binary logarithms
+start with a normalized mantissa rounded down to $96$
+fractional bits. Square and normalize $24$ times, rounding
+down after each step. The resulting exponent divided by $D$
+is a lower bound, since the represented value never exceeds
+the corresponding power of the input. For an upper bound
+$u/D$ on $G(1+\sqrt z)$ choose the first integer $u\ge2D$
+with
+\[
+ b=(u^3-3uD^2)^2-4D^6>0,\qquad b^2>16D^{11}i .
+\]
+Round $4.5366D^2/u^2$ down to $48$ fractional bits before
+taking its lower logarithm. Round the resulting height
+upper bound upwards to $h/1024$. The permitted $C$ are at
+most $\lfloor(2^h-1)^{1/1024}\rfloor$, computed by ten
+integer square roots.
+
+Adjoin factors of $d$ in increasing prime order, keeping
+$d<2^{106}$ by Proposition~\ref{sx17:shape}. A partial
+product failing the reciprocal inequality at $c=86,t=1$
+cannot extend. For each $d$ take squarefree $y$ coprime
+to $6d$, requiring $y>1$ or $v_3(d)=6$ by
+Corollary~\ref{lp17:both}. Intersect with $c\ge86$,
+using $c<106$ for $d>1$ and $y<289560$ for $d=1$ by
+Theorem~\ref{top17:cut}. The upper numerators at denominator
+$1024$ for $3\mid C$ and for the second row are $102536$
+and $106447$ respectively.
+
+For a separate verification, read the $165738$ old integers
+directly from the second enumeration in \texttt{new17/six}.
+For each of the $8063$ omissions and $2205$ fourth-power
+restrictions, \texttt{audit.py} factors $C$ and verifies
+the contradiction at a new split with denominator $2^{40}$.
+It bounds the square root upwards before bisecting for $G$.
+For a normalized logarithm of $x\in[1,2)$ it takes the first
+$22$ odd terms of the series for
+$2\operatorname{arctanh}((x-1)/(x+1))$, rounding down at
+$80$ fractional bits and dividing by an upper bound for
+$\log 2$. For each fourth-power restriction it also verifies
+$.17982055c+E_0+K_1(1/3)>20.753219$ by rounding the
+argument upwards. This gives $3A>C$.
+\end{proof}
+
+\subsection{The first height band and the forced fourth powers}
+
+\begin{prop}\label{cs18:low}
+Under the assumptions of Proposition~\ref{cs18:project} and
+the finite checks here, $c\ge87$ and all $2205$ forced
+fourth-power cases of that proposition are excluded.
+The remaining list contains $150952$ values, of which
+$105455$ are squares, before the upper cut below.
+\end{prop}
+
+\begin{proof}
+For $86\le c<87$ take every odd fourth-full $A<C$ with
+$A\equiv C\bmod4$. For the forced cases use every odd
+$x$ with $C/3<x^4<C$. Omitting squarefreeness enlarges
+the test. The first band has $4555$ inputs, of which
+$2150$ are squares and $37$ belong to the forced list.
+Thus removing both sets leaves
+$157675-4555-2205+37=150952$ inputs.
+
+The code groups up to $512$ inputs $C$ of one residue
+and fixes $A$ in turn. Bit sets modulo $p^2$ reject
+common primes and orders one in $J$ at the odd primes
+through $83$ and at $97,103,109,127$. The remaining
+positions use a variant of the smaller-factor test of
+Theorem~\ref{sx17:odd}. Write
+\[
+ z=\lfloor C/4\rfloor-\lfloor A/4\rfloor
+   =J/4=2^b w,\qquad w\text{ odd}.
+\]
+We have $w<2^L$ with $L=85,104$ respectively.
+If $w$ is powerful, take $v$ to be the product of its
+primes of odd order. Then $w=u^2v^3$ and $\min(u,v)^5<2^L$.
+At the trial primes just used other than three, if any
+divides $z$, use the original stripping and exact test of
+Theorem~\ref{sx17:odd}. Otherwise compute the residue
+classes of $z$ by subtracting the two offsets modulo each
+group product. For a short $v$ the quadratic characters
+of $z$ at the first $21$ primes are those of $2^b v$,
+and $v\equiv w\bmod8$. For a short $u$ the cubic classes
+at the $14$ primes congruent to one modulo three are those
+of $2^b u^2$. Thus the first table needs just the signs
+of the characters at two for odd $b$ and the second needs three copies
+indexed by $b\bmod3$. A unique possible short factor must
+divide $z$. Multiple matches are kept. Use the original
+exact test on survivors, then require $(A,C)=1$.
+\[
+\begin{array}{l|rrrr}
+ &\text{positions}&\text{after bit sets}&\text{powerful}&\text{primitive}\\ \hline
+86\le c<87&17430284156&3418403781&123&0\\
+\text{forced }x^4&10864827731&4177183283&0&0
+\end{array}
+\]
+The search builds fourth-full integers by adjoining primes
+with exponents at least four. An independent count instead
+writes $A=q\operatorname{rad}(q)^4 v^4$ with $q$ fourth-power-free,
+enumerates the exponents $5,6,7$ of the first factor
+$q\operatorname{rad}(q)^4$ and counts the allowable $A$ for
+each fixed $C$. For the second row the count per $C$ is
+$F(C-1)-F(\lfloor C/3\rfloor)$, where
+$F(X)=\lfloor(\lfloor X^{1/4}\rfloor+1)/2\rfloor$.
+\end{proof}
+
+\subsection{The square case above the upper cut}
+
+\begin{prop}\label{cs18:square}
+Under the hypotheses of Proposition~\ref{sx17:ratio} and
+the finite checks here, a remaining difference $C-A>0$
+at $(2,4,6)$ with $c\ge106$ requires $A$ nonsquare.
+This assertion does not require $S$.
+\end{prop}
+
+\begin{proof}
+By Proposition~\ref{sx17:ratio}, $C=N^2$ with $N=y^3$,
+$y$ squarefree prime to six, and $4A<C$. If $A=T^2$ then
+$T=k^3u^2$ with $k$ odd and squarefree, $u$ odd and $2T<N$.
+Corollary~\ref{pa17:case} excludes $k=1$. As in
+Proposition~\ref{pa17:top}, $(N,T)=1$ forces the odd parts of
+$N-T$ and $N+T$ to be powerful, since their gcd is two.
+If $3\nmid T$ then $3\mid J$, whence $9\mid J$. Since
+$N\equiv\pm1\bmod9$, also $T\equiv\pm1\bmod9$. Thus for $3\nmid k$
+use $u\equiv1,3,9,15,17\bmod18$, including the multiples
+of three. For $3\mid k$ use all odd $u$.
+
+The bands have endpoints $106,107,108,108.861$. The
+corresponding lower endpoints for $y$ and the final excluded
+endpoint are $208064,233544,262144,289560$, by integer
+powers. With $M$ the excluded endpoint of a band,
+enumerate odd $s^3z^2<M^3$ with $s$ squarefree. At each
+such value $w$ set the bit at
+$\lfloor w/2\rfloor\bmod 2^{33}$. These marks cover the odd
+parts of both factors whenever they are powerful, since
+$(N+T)/2<N$. Distinct values at one bit can only add tests.
+
+For each $T$ intersect $N>2T$ with bit sets excluding common
+primes and orders one in either factor for primes from five
+through $43$. Of the two factors, one has order one at two.
+Check the bit for its odd part first, then check the other.
+For both odd parts use exact division by all odd primes
+through $4096$, rejecting order one. The remaining part
+is below $2^{60}=4096^5$ and, if powerful, must be a square
+or a cube. Indeed in any representation $a^2 b^3$
+with both $a,b>1$ they would each exceed $4096$. Test both
+roots by integer powers and finally check coprimality.
+The penultimate column counts successes for the two
+odd parts before the final gcd test.
+\[
+\begin{array}{r|rrrrr}
+ \lfloor c\rfloor&\# y&\# T&\text{positions}&\text{both}&
+ \text{primitive}\\ \hline
+106&7744&17995165&128168571056&124&0\\
+107&8696&21401423&171157172204&134&0\\
+108&8334&24846963&192601889978&146&0
+\end{array}
+\]
+For the position count retain $T$ only when there is
+at least one $N>2T$. An independent count uses the
+sixth powers in the projected list. For fixed $N,k$ it
+counts $u$ in the indicated progressions up to
+$\lfloor\sqrt{(N-1)/(2k^3)}\rfloor$ for $k<10001$.
+For larger $k$ it instead counts larger $N$ by binary
+search. All nine ranges of $k$ in each band agree.
+\end{proof}

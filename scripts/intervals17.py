@@ -42,7 +42,7 @@ if __name__=='__main__':
     f=io.StringIO()
     csv.writer(f,lineterminator='\n').writerows(data)
     dst=ROOT/'data/intervals_R17.csv'
-    md=ROOT/'README.md'
+    md=ROOT/'docs/R17.md'
     text=md.read_text()
     for signed,name in [(1,'with-S'),(0,'without-S')]:
         start,stop='<!-- '+name+' -->','<!-- end-'+name+' -->'

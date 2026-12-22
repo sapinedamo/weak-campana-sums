@@ -1,0 +1,232 @@
+\section{The odd sum at six and a projection for both signs}
+\label{os18:sec}
+
+\begin{thm}\label{os18:sum}
+For $(2,4,6)$ assume the hypotheses of Corollary~\ref{sx17:upper},
+including $S$, and the finite check below. If $A>C$ and $A+C$ is
+powerful with both inputs odd, then
+\[
+          a<127.48,\qquad c<117.50.
+\]
+\end{thm}
+
+\begin{proof}
+Suppose at least one bound fails. By Corollary~\ref{sx17:upper},
+put $A=x^4$, $C=11^7z^6$ with $x,z$ squarefree, $(xz,66)=1$,
+$(x,z)=1$ and $x\equiv\pm2\bmod9$. Then $C\equiv2\bmod9$ and
+$9\mid J=A+C$. If $J\equiv18\bmod27$, then $J/C\equiv9\bmod27$,
+giving $a<116.31$ by Theorem~\ref{hi11:bounds}. Thus
+$J\equiv0,9\bmod27$. Also $J\equiv4\bmod8$.
+
+Use $u=a-c$ and the functions of Theorem~\ref{ba14:cut}. The
+two comparisons in the proof of Corollary~\ref{sx17:list}
+and the order-seven charge $1.177867$ at eleven give
+\[
+ a<D(u)=\frac{2.12610+F_1(u)}{.036509},\qquad
+ c<R(u)=\frac{14.170557+L_1(u)}{.17982055}.
+\]
+The first bound decreases with $u$ and the second increases.
+If $a\le127$, then $c\ge117.50$, so $u\le9.50$ and
+$R(9.50)<117.50$, a contradiction. We already have $a<128$.
+
+Take $a_0=i/128\le a<a_1=(i+1)/128$. For each $i$ from $16256$
+through $16383$ choose $r_0,r_1$ on the grid of denominator
+$65536$ satisfying
+\[
+        r_0+R(r_0)<a_1,\qquad D(r_1)<a_0 .
+\]
+Then $u<r_1$ and $a<u+R(u)$, whence
+\[
+              a_0-r_1<c<a_1-r_0 .
+\]
+For the upper bound use $c<R(r_0)$ if $u\le r_0$ and
+$c=a-u$ otherwise. Impose also $c\ge117.50$ when $a_1\le127.48$.
+The program \texttt{grid.py} checks the two strict inequalities
+by the rational enclosures of \texttt{new17/six/core.py}.
+It encloses the corresponding integer intervals for $x,z$ by
+integer powers. The nonempty bands start at $i=16280$.
+
+\smallskip\noindent\emph{A small factor in one of two classes.}
+The integer $Q=J/36$ is odd. A prime $p\mid Q$ is coprime to
+$11xz$ and
+\[
+       \left(\frac{x^2}{11^3z^3}\right)^2\equiv-11\pmod p.
+\]
+By quadratic reciprocity $p\bmod11$ belongs to $1,3,4,5,9$.
+Except at three, such a prime must have order at least two.
+Remove the powers of these primes up to $139$, checking the
+orders as they are removed. The remaining factor $B$ must be powerful.
+We have $Q<2^{123}$ since $x<2^{32}$ and $11^7z^6<2^{120}$.
+Write $B=d^3w^2$, putting an odd order of at least three into
+$d$ once and assigning the remaining even part to $w^2$.
+At least one of $d,w$ is below $2^{25}$, since otherwise
+$B\ge2^{125}$.
+
+Sieve the positive integers below $2^{25}$, permitting only primes
+above $139$ in the five residue classes. This gives $1432732$
+values, including one. For each candidate $d$ store its quadratic
+classes at the first $24$ primes from five on. For each candidate
+$w$ store the cubic classes of $w^2$ at the first $15$ primes
+congruent to one modulo three. All these primes are at most $139$.
+Use the corresponding classes of $B$ for lookup, keeping collisions.
+In the quadratic test also $B\equiv d\bmod8$. Test $d^3\mid B$
+with square quotient, or $w^2\mid B$ with cube quotient, by exact
+division and integer roots.
+
+\smallskip\noindent\emph{Counting the tests.}
+For the lookup, $Q=(x^4-25)/36+(11^7z^6+25)/36$ is a sum of
+integers. At each pair of test primes precompute the classes
+at the sum of the two residues modulo their product, recording a
+separate flag for divisibility. A flagged prime of order one
+or in a forbidden class rejects the position. Otherwise one
+may revert to individual divisions and recompute all classes.
+If there is no flag, $v_3(Q)$ up to three is read modulo $81$,
+and its contribution is subtracted in the groups of order two
+and three. At higher order use individual divisions.
+
+For each band, take squarefree $z$ prime to $66$ and odd $x$
+prime to $11$ with the stated residue modulo nine. Require the
+two allowed residues of $J$ modulo $27$. We may omit both the
+squarefreeness test on $x$ and $(x,z)=1$ in generating the
+positions, since the prime restrictions are necessary for
+every genuine pair. The program \texttt{new18/odd/test.cpp}
+tests $7\,583\,341\,187$ positions and returns none.
+The independent count in \texttt{audit.py} groups $x$ by the
+$60$ allowed classes modulo $594=2\cdot27\cdot11$ and agrees
+on each of the $104$ bands.
+\end{proof}
+
+\begin{prop}\label{os18:direct}
+Assume the comparisons and local rules of
+Section~\ref{sec:fourfold} and Theorem~\ref{r6rev:forward}.
+For $A>C$, $A$ fourth-full, $C$ six-full, $(A,C)=1$ and
+$J=A-C$ or $A+C$ powerful, put
+\[
+ W=\prod_{\substack{p\ne2,\ p^e\Vert A\\ e\ge5}}p^e,
+ \qquad N=\prod_{\substack{p^6\Vert C\\p\ne2,3}}p^2
+            \prod_{\substack{p^7\Vert C\\p\ne2,7}}p .
+\]
+With $t=C/A$ and $\epsilon=0,1$ for difference and sum respectively,
+write
+\[
+ \Psi_\epsilon(t)=2\log_2\left(1+2\sqrt t+
+                \sqrt{4\sqrt{\epsilon t^2+t}+4\sqrt t}\right).
+\]
+Then
+\[
+ .08582a+.04114\log_2 W
+   < D+\Psi_\epsilon(t)+.42359\log_2 N ,
+\]
+with $D=3.199,1.511,3.624$ at $(m,n)=(0,0),(5,0),(0,7)$,
+respectively.
+\end{prop}
+\begin{proof}
+Apply the direct Gaussian comparison with the cuts and weights
+in the proof of Theorem~\ref{r6rev:forward}. We extend its pole
+calculation to order six. At an odd prime $p^e\Vert C$, all
+eight branches of
+\[
+       C/Y=U^8/(4(U^4-1)),\qquad Y=\pm A,
+\]
+have $\nu_p(U)=e/8$ by the Newton polygon. The logarithmic
+multiplier $8-4U^4/(U^4-1)$ is a unit. Thus the first
+coefficient has valuation at least $e/8-1$, and the aggregate
+loss is at most $(8-e)_+\lambda\log_2p$. If $p\mid e$, the
+logarithmic coefficient of $C/Y$ is integral, since the unit
+part is unramified and $p\mathcal L(p)$ is integral. As in
+the proof of \eqref{sev7:a}, this removes the loss entirely.
+This gives precisely the majorant $\lambda\log_2N$ with
+$\lambda<.42359$. Nothing changes at primes of $A$. For $n=7$
+the dyadic estimate before \eqref{r6rev:coupled} gives
+$.658+7(.42359)<3.624$, without absorbing any dyadic order
+into $N$. The remaining dyadic bounds are those of the same
+proof. Use the archimedean estimate of Section~\ref{sv15:sec}
+for the indicated sign.
+\end{proof}
+
+\begin{cor}\label{os18:projection}
+Assume the hypotheses of Corollary~\ref{sx17:joint},
+Proposition~\ref{os18:direct} and Theorems~\ref{r6l:frame},
+\ref{os18:sum} and~\ref{dr18:cut}. Assume also the finite checks
+below. For $A>C$ the table gives upper counts of distinct $C$
+within each row. The columns after the retained count have
+the meaning of Corollary~\ref{sx17:joint}.
+\[
+\begin{array}{rcc|rr|rrr}
+ J&m&n&\text{previous}&\text{retained}&
+ A/2^m\notin\mathcal F&C\text{ square}&\text{forced pair}\\\hline
+ A-C&0&0&6889490&6458261&2191080&4246832&3046083\\
+ A+C&0&0&744892&645896&274699&168233&0\\
+ A-C&5&0&298686&270354&160206&163988&55683\\
+ A-C&0&7&253390&232474&66306&0&0
+\end{array}
+\]
+No compatibility between rows or existence of a partner is asserted.
+\end{cor}
+\begin{proof}
+Take the previous count, with its exception flag, from
+Corollary~\ref{sx17:joint}. Use the strict upper limits
+$(a,c)$ in row order
+\[
+ (144.315,137.872),\quad (127.48,117.50),\quad
+ (114,110.906),\quad (121,113.917).
+\]
+Retain both inequalities in the proof of Corollary~\ref{sx17:list}
+with its charges on $C$, rounded down as there. Also require
+the inequality of Proposition~\ref{os18:direct} and, by
+Theorem~\ref{r6l:frame},
+\[
+ .02778c+.02739H_7+.01364H_8<T+Z_\epsilon(u),
+\]
+where $H_i$ sums $e\log_2p$ over odd $p^e\Vert C$ with $e\ge i$,
+$T=1.818,1.818,.981,1.316$ and
+\[
+ Z_0(u)=4+u-2.4673,\qquad
+ Z_1(u)=\log_2\bigl(4(\sqrt{2^u}+\sqrt{1+2^u})^2\bigr).
+\]
+
+When $W>1$ is required, use $W\ge3^5$, raised to $5^5$ if
+$3\mid C$. At $m=5$ use $P\ge.576$, raised to $.886$ when
+$3\mid C$ by the rates in Theorem~\ref{sx17:sum}. Otherwise use
+$P\ge.886$, raised to $1.091$ when $7\mid C$. Indeed in that
+case an order five at a prime other than three or five costs
+at least $5(.06313)\log_2 11>1.091$. The alternatives cost
+more by Theorem~\ref{sx17:odd} and Corollary~\ref{sx17:list}.
+When both inputs are odd and $A\equiv1\bmod4$ is required, use
+$1.168$ instead, raised to $1.268$ when $13\mid C$. A lone
+order five preserving this residue, apart from five itself,
+would then need $p\ge17$. Also
+$6(.09109)\log_2 5>1.268$. As before, $W>1$ is mandatory
+when $A\equiv3\bmod4$ is required, and in counting exceptions.
+In the other cases omit the extra costs on $A$.
+
+Write $d=128$, $j=\lfloor dc\rfloor$ and $k=\lfloor du\rfloor$.
+Impose the upper limit on $c$ exactly by integer powers. For an
+upper limit $a<h$ take
+\[
+ \max(0,83d-j-1)\le k\le\lceil dh\rceil-j-1.
+\]
+With $c\ge j/d$ and $a\ge(j+k)/d$, use both direct tests at
+$u=k/d$. Their right sides decrease. At the largest admissible
+$k$, if any, use both reverse tests at $u=(k+1)/d$, since their
+right sides increase. This permits a single search in $k$ per
+test of a given $C$.
+
+The code in \texttt{new18/odd/projection.cpp} uses integer
+powers for the indices and downward multiples of $1/d$ for
+prime logarithms on the left, upward multiples on the right.
+The function bounds in \texttt{mesh.py} use a binary scale of
+$2^{112}$, integer roots and upper bisection for the positive
+cubic roots. For the logarithm normalize to $[1,2]$, then square
+and normalize $28$ times, rounding upwards. Each normalization
+records the corresponding power of two. Bounding the final
+mantissa by two adds at most one unit of $2^{-28}$ at the
+original scale to this rounded calculation. Round the resulting
+upper bounds up to millionths of a bit and verify monotonicity.
+As an independent check, \texttt{validate.py} inverts all $148488$
+function bounds. It encloses powers of two by rounding exponents
+on a grid of step $2^{-44}$ and multiplying directed square roots
+on the scale $2^{96}$. For a proposed upper bound on a cubic
+root it checks the defining polynomial at a lower enclosure of
+that bound, with the other quantities rounded against the test.
+\end{proof}

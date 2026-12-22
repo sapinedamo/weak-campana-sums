@@ -1,0 +1,135 @@
+\section{Three bounds when the fourth-full term is larger}
+\label{dr18:sec}
+\begin{thm}\label{dr18:cut}
+At $(2,4,6)$ take $A>C$, $J=A-C$, $a=\log_2 A$, $c=\log_2 C$,
+$u=a-c$. Assume the hypotheses of Corollary~\ref{sx17:upper},
+the same comparison and local rules at the weights below and
+the finite checks here. Both bounds in each row are strict.
+These bounds do not require $S$.
+\[
+\begin{array}{cc|rr|rr}
+m&n& a\text{ before search}&c\text{ before search}&
+ a\text{ after search}&c\text{ after search}\\\hline
+0&0&144.315&137.872&144.315&137.872\\
+5&0&115.150&111.819&114&110.906\\
+0&7&121.529&114.351&121&113.917
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+Use $F_0$ from Theorem~\ref{ba14:cut} and the increasing
+$\mathcal L_*$ of Section~\ref{sv17:sec}. The latter depends only
+on the ratio and the sign. Indeed the reciprocal parameters are
+$-B,-1/B$ for $B=(\sqrt{2^u}+\sqrt{2^u-1})^2$ on this difference
+as well. Keep both factors of the product in
+Theorem~\ref{sig7:height}. Use
+\[
+ \rho a<V+F_0(u),\qquad \tau c<M+\mathcal L_*(u).
+\]
+The constants and the cut $r=i/65536$ are
+\[
+\begin{array}{cc|rrrr|r}
+m&n&\rho&V&\tau&M&i\\\hline
+0&0&.036783508&2.164100652&.1835246&21.21045&422275\\
+5&0&.037203&.108193&.18080513&18.541523&218283\\
+0&7&.036509&1.460&.1860427&16.557904&470390
+\end{array}
+\]
+The two even rows use Corollary~\ref{sx17:list}. The odd reverse
+row is from Theorem~\ref{hi11:bounds}. In the odd direct row we
+need only consider $a\ge142.14$. Below that threshold $u\ge r$
+already gives $c<142.14-r$, and $u<r$ uses only the reverse row.
+
+At $a\ge142.14$ in the odd row the same theorem gives $A=x^4$,
+$C=y^6$, $(xy,6)=1$, with squarefree bases. In
+Proposition~\ref{hh10:forward} take
+\[
+ (L_0,\alpha,\beta,w_0,w_1,k)=(5,1.1284,2,.37218,.28280,.13852).
+\]
+Only order four occurs on $A$. With $d=L_0/4$ and $t=1/(4k)$,
+we have $1<\alpha<d<t<2$, $4k>1/2$ and $2kd<1/2$.
+Thus the dyadic patterns and pivot bounds there apply unchanged.
+At three $j=0$, with the same two paired patterns since
+$\alpha<L_0/3<2$. In the notation of that proposition put
+\[
+\begin{aligned}
+R&=1-1/5+1/\alpha-1/2,\qquad \lambda=(1/\alpha-1/2)/R,\\
+Q_3&=((1-1/\alpha)/2+1/\alpha-3/5)/(3R),\\
+H&=\tfrac54(1-1/\alpha)-k\log\alpha-\tfrac14(1/\alpha-1/d)
+     -(1/d-1/2)\\
+ &\qquad +k\log(t/d)+\tfrac12(1/t-1/2)-k\log(2/t).
+\end{aligned}
+\]
+Using the two gains at contact two, the slope and cost satisfy
+\[
+\begin{aligned}
+ 3(g_0(2,w_0)+g_1(2,w_1))-1&>.036783508,\\
+ 12\Phi^+/\log 2+(3+6\lambda-12Q_3)\log_2 3
+ -6(H-2kS_0)/R&<2.164100652 .
+\end{aligned}
+\]
+Here $\Gamma\ge2.41509$ in the scalar bound. See the enclosures
+in \texttt{bounds.py}. To bound $2^r$
+at precision $D=2^{96}$ start at $D2^i$ and replace
+$z$ by $\lfloor\sqrt{Dz}\rfloor$ sixteen times. The error is
+less than two units since the derivative is at most $1/2$
+throughout. Round the two square roots in $B$ upwards and use
+monotonicity of the product in $B$. For $F_0(r)$ use the lower
+endpoint for $2^r$ and upper roots for the increasing functions
+of $2^{-r}$. Splitting at $u=r$, the maximum of
+$r+(M+\mathcal L_*(r))/\tau$ and $(V+F_0(r))/\rho$ bounds $a$.
+Subtract $r$ for $c$. This proves the first two columns of bounds.
+
+\smallskip\noindent\emph{Finite check for the even rows.}
+Take respectively $a\ge114$ and $a\ge121$. The three columns
+of Corollary~\ref{sx17:upper} imply
+\[
+        A=2^m x^4,\qquad C=2^n y^6,\qquad (xy,6)=1
+\]
+with $x,y$ squarefree. Cover $a$ by the half-open intervals
+$[b,b+.01)$ starting at the indicated thresholds. In each
+choose $i_b$ with $(V+F_0(i_b/65536))/\rho<b$. Thus
+$u<i_b/65536$ and $c>b-i_b/65536$. If $c_*$ is the first bound
+for $c$ in the table and $l_b=\lfloor1000(b-i_b/65536)\rfloor/1000$,
+test all the indicated bases in
+\[
+   2^{(b-m)/4}\le x<2^{(b+.01-m)/4},\qquad
+   2^{(l_b-n)/6}\le y<2^{(c_*-n)/6}.
+\]
+The endpoints and the integers $i_b$ in \texttt{wide.txt}
+are certified in \texttt{windows.py}. Floating point proposes
+values only. Integer powers and directed rational arithmetic
+certify every endpoint. The last interval for $n=7$ extends
+to $121.53$.
+
+Use two unsigned words for the difference, computing the squares
+of $x^2$ and $y^3$ before shifting by the prescribed orders at
+two. All products lie below $2^{122}$. Each rectangular input
+has positive difference, verified at the extreme bases.
+After removing primes through $127$, rejecting order one, a
+powerful residual $q$ has the form $q=v^3w^2$ with $v$
+squarefree. Consequently $\min(v,w)^5\le q<2^{122}$.
+The list of integers free of these small primes below $2^{122/5}$
+has $2521580$ members, including one. Use Lemma~\ref{lp17:rough}
+on this list. If $v$ is small the quadratic characters match
+those of $v$, and if $w$ is small the cubic characters match
+those of $w^2$. Both tables keep collisions. Divisibility by
+the proposed smaller factor is necessary. The host then tests
+exact divisibility by its cube or square and the complementary
+integer root. Two controls use $20\le x\le60$, $0\le y\le3$
+for each choice of $(m,n)$. Trial division agrees in every
+position, including the positive controls at $y=0$.
+\[
+\begin{array}{cc|r|r|r|r}
+m&n&\text{boxes}&\text{positions}&\text{returned}&\text{primitive powerful}\\\hline
+5&0&115&89100195991&32227&0\\
+0&7&53&96794815839&36499&0
+\end{array}
+\]
+The separate odd-base sieve in \texttt{audit.py} checks the
+ordered inputs by their digests. Finally repeat the reverse
+cut with the certified bounds $a<114,121$, respectively. The
+upper bound for $c$ is now the maximum of
+$(M+\mathcal L_*(r))/\tau$ and the difference between the new bound for $a$ and $r$.
+Use $i=202790,464230$ in that order.
+\end{proof}

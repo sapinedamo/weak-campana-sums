@@ -1,0 +1,565 @@
+\section{A second digit at two and the two five-full entries}
+\label{f18:sec}
+
+Let $A>C>0$ be coprime five-full integers with
+$J=A+\varepsilon C$ powerful, where $\varepsilon=\pm1$.
+We assume the comparisons and local rules of
+Theorem~\ref{lg17:main}, including $S$, for the profiles below.
+We use
+\[
+ h=\log_2 A,\quad d=\log_2(A/C),\quad R_*=\frac{J^2}{4AC},
+ \qquad A=Xu^5,\qquad C=Yv^5
+\]
+with the exceptional factors $X,Y$ of Section~\ref{lg17:sec}.
+In particular $u,v$ are squarefree, coprime to $5XY$ and
+to each other. The exponents in $X,Y$ are at least six,
+except that $5^5$ is also retained. Reducing these exponents
+modulo five gives the coefficients $a_A,a_C$.
+
+\begin{thm}\label{f18:height}
+For either sign one has $h<149.212$. If $5\mid J$ then
+$h<148.242$. For $h\ge144.06$, with $D'$ as in the proof of
+Theorem~\ref{lg17:main},
+\begin{equation}\label{f18:ratio}
+ d>16.217+.2299(h-144.06)+.885(D'-.312415).
+\end{equation}
+\end{thm}
+
+\subsection{The reverse comparison}
+
+In this subsection take the reverse profile
+$(L,\alpha,\beta)=(2.93339,1.13832,2.74513)$ of
+Theorem~\ref{lg17:main}. Write
+\[
+ R=1-1/L+1/\alpha-1/\beta,\quad
+ \lambda=(1/\alpha-1/\beta)/R,\quad Q=u_{12}+2u_{22}+u_{21}
+\]
+with the masses of Section~\ref{sh11:sec}. We strengthen the
+estimate on the twelve deeper rows in Lemma~\ref{sh11:seven}.
+
+\begin{lem}\label{f18:digit}
+Let a zero-weight row have coordinate $\tau$ with
+$\nu(\tau)=c=11/12$ and $\nu(\partial\tau)\ge-D=-1/3$,
+where $\nu(2)=1$. Its integrated contribution without
+contents is at least $Q-\lambda D$ in units of $\log 2$.
+\end{lem}
+\begin{proof}
+Put $\delta=(-\nu(\partial\tau))_+$. If $\delta\le1/12$,
+Lemma~\ref{prior17:pivot} gives a contribution at least
+$c(u_{12}+u_{22}+u_{21})-\lambda/12$. This suffices since
+\[
+ \lambda/4+c(u_{12}+u_{22}+u_{21})-Q>.03437.
+\]
+Otherwise $c+\delta>1$, so the same lemma gives one unit of
+saving on both $12$ and $21$. We prove a saving of two upper
+units on $22$.
+
+Read the lower slot in full. For the common Witt inputs $V,W$
+write $V_i=\theta_i V$, $W_i=\theta_i W$. On the lower kernel,
+\[
+ r=\nu(W_0)\ge\delta,\qquad V_0=-\tau W_0.
+\]
+The first follows from integrality of the lower quotient.
+Hence $\nu(V_0)>1$ and the first upper reading saves at least
+one, since $\nu(V_1)\ge1$ and
+$\nu(\tau W_1)\ge c+\min(1,2\delta)>1$.
+
+On its additional kernel we claim $r\ge1/2$. Suppose $r<1/2$.
+Then $\nu(W_1)=2r$ and $\nu(V_1)=c+2r$. Expand
+$V=[z_0]+2[z_1]+4V'$ as in Lemma~\ref{d18:digits}, with
+$a_i=\nu(z_i^\sharp)$. First $a_0\ge1$. Since $c+2r<2$,
+the evaluation at slot one implies $1+2a_1\ge c+2r$.
+Now $1+a_1\ge (1+c)/2+r>c+r$, so the evaluation at
+slot zero gives $a_0\ge c+r$. The reduction of $W$ modulo
+two has tilt valuation $r$. In the identity
+\[
+ V+[\tau]W=\xi B_0,\qquad \xi=2-[2],
+\]
+reduction modulo two thus gives tilt valuation at least
+$c+r-1$ for $B_0$. Since $0<c+r-1<1$, the same lower
+bound holds for $\nu(\theta B_0)$. Yet the second equation
+at slot zero requires $\theta B_0=-(\partial\tau)W_0$,
+of valuation $r-\delta<c+r-1$. This proves the claim.
+
+Consequently $\nu(W_1)\ge1$, and the reductions of $V,W$
+have valuations at least $1,1/2$ respectively. In
+$\varphi V+[\tau]\varphi W=\xi B_1$ the same reduction now
+gives $\nu(\theta B_1)\ge\min(2,c+1)-1=c$.
+The second upper pivot is therefore at least
+$\min(c,1-\delta)\ge2/3$. Compared with the isolated bound
+$-D$, it saves another full unit. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{f18:height}]
+We may take $h\ge144.06$. By Theorem~\ref{lg17:main},
+$v_2(AC)=5$, $J$ is the square of an odd squarefree integer
+and $D'\ge.312415$. The twelve rows in the lemma previously
+used $Q'=Q-u_{22}/3$. Replacing $Q'$ by $Q$ decreases the
+reverse right side by $4u_{22}$. The coefficient of $d$
+after rearrangement is $s=s_5$ there. We have
+\[
+ 1.129892<s<1.129893,\qquad
+ u_{22}=\frac{7808317506250}{122215088610473},\qquad
+ \frac{4u_{22}}{s}>.22618 .
+\]
+All earlier lower bounds on $R_*$ still apply. Adding this
+increment to \eqref{lg17:ratio} proves \eqref{f18:ratio}.
+
+\subsection{Separate forward weights at five}
+
+Use the forward comparison \eqref{sq10:ineq}, with $N=J^2$,
+$P=4AC$, $n_2=7$. All odd positive orders in $N$ are four,
+and all odd positive orders in $P$ are at least five. In
+particular $E_N=0$, $T_4=1$. Use $L=3$ and the cuts $a,b$
+below. The endpoint has zero mass, so only two contributes
+a contact between slots. Here $1<a<b/2<L/2<2$ and
+\[
+ R=1-1/L+1/a-1/b,\quad
+ \lambda=(1/a-1/b)/R,\quad Q=(1/2+1/(2a)-1/b-1/L)/R.
+\]
+Put $s_k=2\sum_{i=0}^1 G(w_i,i(\log2)/2,1-1/k)$
+as in Lemma~\ref{dg9:scalar}. The entries after $k$ in the
+next table are in millionths. The last pair gives the
+weights for $s_k$.
+\[
+\begin{array}{c|r|rr|rr|rr}
+ &k&a&b&w_{0,4}&w_{1,4}&w_{0,k}&w_{1,k}\\\hline
+ 5\nmid J&2&1131262&2829228&550044&462531&547592&337790\\
+ 5\mid J&7/3&1126221&2827171&550759&463133&520555&369638
+\end{array}
+\]
+By Lemmas~\ref{sq10:two} and~\ref{sq10:five} we may use
+\[
+ b_5=\begin{cases}
+ 5(s_2-\lambda)&5\nmid J,\\
+ (14s_{7/3}-10\lambda-4s_4)/2&5\mid J,
+ \end{cases}
+ \quad
+ K=24(1+\Phi/\log 2)+35\lambda-24Q-b_5\log_2 5.
+\]
+In the second row $v_5(N)=4$. In the first, any positive
+$v_5(P)$ is at least five. As in Corollary~\ref{sq10:range},
+for $R_*>Z>1$ we obtain
+\begin{equation}\label{f18:cap}
+ h<\frac{K+B}{2(s_4-1)}+\log_2\frac{4Z}{4Z-1}.
+\end{equation}
+
+Use $Z=2^{24}/r$ in each row below. If $h$ reaches the
+claimed ceiling, \eqref{f18:ratio} and $2^d\le4R_*+2$
+give $R_*>Z$. Use $Q_{\rm pol}+wP_{\rm pol}$ for the
+forward map of Proposition~\ref{dg9:arch}, in the order
+of Theorem~\ref{lg14:main}. The mesh has $n=131072$,
+$G=256$, $M=40$ and the two ranges for $2^{24}w$ are
+$[-r,0]$ and $[0,r]$. The upper integers of
+Theorem~\ref{lg15:main} give the following bounds.
+\[
+\begin{array}{c|r|rr|r}
+ &r&D_{\rm real}^-&D_{\rm real}^+& B<\\\hline
+ 5\nmid J&388&814586068068&814586317020&11.415231\\
+ 5\mid J&453&814598848440&814599139331&11.415977
+\end{array}
+\]
+We bound $B$ by the larger integer divided by $512Gn$,
+minus $24+12$, plus $12000/(693(2n-1))$.
+
+In Lemma~\ref{dg9:scalar} we use the sharper lower bound
+$2.415092$ for $\gamma+\log(2\pi)$. With $n_0=2000000$,
+sum $\lfloor10^{16}/j\rfloor/10^{16}$ up to $n_0$,
+subtract $\log n_0+1/n_0$ and add $\log(6.283185307)$.
+This gives a lower bound exceeding the stated value by the
+harmonic sum estimate and Machin's formula. The improvement
+decreases the upper approximation for $\Phi$ by
+$2\cdot10^{-6}(1+2\lambda)/4$. The directed scalar
+bounds give the following strict inequalities.
+\[
+\begin{array}{c|rrr|r}
+ &s_4>&b_5>&K<&\text{right side of \eqref{f18:cap}}<\\\hline
+ 5\nmid J&1.088515079&1.696210257&14.999704164&149.211506\\
+ 5\mid J&1.088686993&1.762963740&14.878280571&148.241915
+\end{array}
+\]
+The last column uses the unrounded intervals. Both rows
+contradict the assumed height. This proves the theorem.
+\end{proof}
+
+\subsection{A separate charge at each remaining order}
+
+\begin{prop}\label{f18:list}
+Under Theorem~\ref{f18:height} and Corollary~\ref{lg17:tail},
+for $h\ge144.06$ there are lists of $2964$ and $489$
+necessary ordered pairs $(X,Y)$ for even $C$ and even $A$,
+respectively. Their projections to $(a_A,a_C)$ have sizes
+$2422$ and $442$. If $3\mid A$ the ordered pair counts
+decrease to $1130$ and $205$.
+\end{prop}
+
+\begin{proof}
+Retain the direct dihedral comparison of \eqref{lg17:mass}.
+We use nine profiles with $L=5$ and the parameters below.
+The column $w$ is in units of $10^{-5}$ and gives the short
+absolute weight at two for even $A$. The long weight is
+zero. The four columns after $w$ are in millionths. The last
+two are integer charges as defined below.
+{\small
+\[
+\begin{array}{r|rrr|rrrr|rr}
+ &\alpha&\beta&w&\sigma&q&V_C&V_A&T_5&T_6\\\hline
+ 1&1.347&2.352&73090&95853&113575&1137897&118961&450594&1256474\\
+ 2&1.400&2.456&70274&92030&110962&995842&119602&451601&1300278\\
+ 3&1.430&2.540&69288&89662&110565&907931&117973&468506&1349244\\
+ 4&1.438&3.568&66021&90861&136657&906851&138555&786318&1863633\\
+ 5&1.365&2.400&72000&95011&113245&1088255&122357&457048&1283302\\
+ 6&1.408&2.710&67500&92547&119600&897706&106406&574655&1522189\\
+ 7&1.419&2.835&67000&90147&122220&826309&77714&624933&1618885\\
+ 8&1.350&2.500&70000&98301&119481&1132822&151009&525398&1395971\\
+ 9&1.430&3.680&66000&93273&139321&946837&161256&810197&1887083
+\end{array}
+\]}
+The first four reuse the cuts of Section~\ref{lg17:sec}.
+All satisfy $5/4<\alpha<5/3$, $1<\beta/2<2$ and
+$\beta/3<\alpha$. Thus the unmeasured charges $B_2,B_3$
+of Theorem~\ref{lg15:main} and the even-$A$ procedure in
+Theorem~\ref{lg17:main} apply without changing the slot patterns.
+
+Write $g_i(z,k)=G(z,S_i,1-1/k)$, with
+$S_i=(\log2)/2+(2i-1)(\log3)/4$. For an ordinary prime
+$p\ge5$ with $p^e\Vert A$ take
+\[
+ s_e=3\sum_{i=0}^1g_i(z_{e,i},e/2).
+\]
+When $p\mid e$ replace $s_e$ by $s_{200000}$ in the charge
+at this prime. Indeed the logarithmic coefficient is integral
+by the tame parameter calculation of Proposition~\ref{dh:prop}.
+In particular the derivative valuation is at least the depth.
+The baseline $s_5$ always uses $e=5$ without replacement.
+Set $M=10^6$, and take the integer charge
+\[
+ O(p,e)=
+ \begin{cases}
+ \lfloor Me(s_e-s_5)\rfloor & p\nmid e,\\
+ e\lfloor M(s_{200000}-s_5)\rfloor & p\mid e .
+ \end{cases}
+\]
+
+For $3^e\Vert A$ use $H_i=(e-3)/2+i$ and the following
+derivative lower bound at $H=H_i$,
+\[
+ D=H-\begin{cases}1/2&3\mid 2H,\\1&3\nmid 2H.\end{cases}
+\]
+Indeed the local coordinate belongs to a tame field of
+ramification index at most two by the Hensel argument in
+Proposition~\ref{dh:prop}. The square roots there and the
+cube roots of unity lie in an unramified enlargement of
+$\mathbb Q_3(\sqrt3)$. Factor the coordinate as
+$(\sqrt3)^{2H}$ times a unit. When $3\mid2H$ the
+logarithmic coefficient of the power is integral, and the
+unit has first coefficient of valuation at least $-1/2$.
+Otherwise the ordinary tame estimate suffices.
+
+For the normalized ternary weight $z$ at $H_i$ put
+\[
+ G_i=H_i g_i(z,H_i/(H_i-D))+
+ \frac1{3R}\int_1^{5/3} b(u)\frac{du}{u^2}.
+\]
+Here $R=1-1/L+1/\alpha-1/\beta$ and $x=H_i z u$.
+Apply Lemma~\ref{oc13:pivot} with $0\le x\le H_i$.
+The patterns $12,11,21$ are cut at
+$\max(1,\beta/3),\alpha$. The respective values of $b(u)$ are
+\[
+ [2H_i-D-3x]_0^{H_i-D},\qquad
+ [H_i-3x]_0^1,\qquad
+ \begin{cases}
+ 1 & H_i=1,\\
+ [3x-3D]_0^1 & H_i>1.
+ \end{cases}
+\]
+Here $[t]_0^y=\min(y,\max(0,t))$, and $3D\ge H_i$ whenever
+$H_i>1$. Put $T_e=\lfloor M(6G_0+6G_1+3+B_3-es_5)\rfloor$.
+The last two columns of the table display $T_5,T_6$ before
+division by $M$. In particular the order-six charge can
+exceed that at order seven, so we retain the individual values.
+
+For reproducibility, each line of \texttt{new18/five/weights.csv}
+begins with $1000\alpha,1000\beta,10^5w$ and then the
+ordinary normalized weight pairs in order
+\[
+ 5,6,7,8,9,10,11,12,13,14,16,17,200000,
+\]
+followed by the ternary pairs at orders $5$ through $24$,
+all pairs in units of $10^{-5}$. These indices cover the
+inputs in Corollary~\ref{lg17:tail}. Integrate each affine
+piece $a+bu$ over $[l,r]$ against $du/u^2$ as
+$a(1/l-1/r)+b\log(r/l)$, with logarithms enclosed as in
+Lemma~\ref{dg9:scalar}. Round down $s_5-1$ to $\sigma$
+and round up $2\lambda/5$ and
+$12\Phi/\log2+(3+B_3)\log_2 3+B_2$ to $q$ and $V$
+respectively, using millionths. We obtain
+\begin{equation}\label{f18:mass}
+ \sigma h+E_A+q\log_2Y<V+q(h-d)+F(2^{-d}),
+ \qquad E_A=\frac{1}{M}\sum_{p^e\Vert X} L(p,e)\log_2 p,
+\end{equation}
+where $L(p,e)=O(p,e)$ at $p\ge5$ and $L(3,e)=T_e$.
+As in \eqref{lg17:mass} this discards the nonnegative
+charge at $3^5\Vert A$. When imposing $3\mid A$, exclude
+$3\mid Y$ and add $T_5\log_2(3)/M$ if $3\nmid X$.
+
+It remains to impose all nine inequalities at the same
+height. Use $\ell(p)=\lfloor\log_2(p^{1024})\rfloor/1024$
+in the nonnegative left charges and in $D'$.
+Explicitly the latter sum uses $b(p,e)e\ell(p)$ over
+$p^e\Vert XY$, with $10^6b(p,e)=72873$ when $p\mid e$ and
+$0,22425,35878,44583,50539,54793$ at $e=5,6,7,8,9,\ge10$
+otherwise. Take its maximum with $.312415$ in
+\eqref{f18:ratio} and call the affine right side $d_*(h)$.
+By the formula for $F$ in Proposition~\ref{lg14:count},
+\[
+ F(2^{-d})\le f(d_*(h)),\qquad
+ f(t)=2+\frac6{.693}\left(\frac{2^{-t}}{12}
+                 +2^{-(t+2)/3}\right).
+\]
+Indeed $\sqrt{1+z}-1\le z/2$, $(1+x)^{1/3}\le1+x/3$
+and $\log(1+x)\le x$ for nonnegative arguments.
+
+For the floor $h_0$ under consideration and $h_1=149.212$,
+compute the resulting upper slack in \eqref{f18:mass} at
+both endpoints. For $f$ alone round the argument down to
+hundredths, round each power of two up to a multiple of
+$10^{-12}$ by integer powering and round $f$ up to millionths.
+The slack bound is convex in $h$ since $f$ is convex.
+If the endpoint bounds are $l_i,r_i$, feasibility requires
+a common $t\in[0,1]$ with
+\[
+ l_i+(r_i-l_i)t>0 \qquad (1\le i\le9).
+\]
+Intersect these rational intervals, retaining every nonempty
+intersection. The results of \texttt{new18/five/refine.py}
+are as follows, before the additional finite tests below.
+The subscript three imposes $3\mid A$. Each maximum refers
+to the product $a_Aa_C$.
+\[
+\begin{array}{cc|rrr|rrr}
+ &h_0&\#(X,Y)&\#(a_A,a_C)&\max&
+ \#(X,Y)_3&\#(a_A,a_C)_3&\max_3\\\hline
+ 2\mid C&144.06&2964&2422&130321&1130&1050&14641\\
+ &148.242&2840&2342&130321&1080&1009&14641\\
+ &149.20&2808&2324&130321&1070&1001&14641\\
+ 2\mid A&144.06&489&442&14641&205&203&1331\\
+ &148.242&442&403&14641&178&176&875\\
+ &149.20&435&398&14641&172&170&625
+\end{array}
+\]
+\end{proof}
+
+\begin{cor}\label{f18:three}
+In the same range the following bounds are strict. The last
+two columns impose $3\mid A$. Here $C_5=v^5$.
+\[
+\begin{array}{c|rr|rr}
+ & d<&\log_2 C_5>&d\ (3\mid A)<&\log_2 C_5\ (3\mid A)>\\\hline
+ 2\mid C&46.107&92.817&39.819&99.106\\
+ 2\mid A&37.136&101.789&30.930&108.077
+\end{array}
+\]
+Moreover, for $2\mid A$ and $3\mid A$ one of $a_A,a_C$
+equals one.
+\end{cor}
+\begin{proof}
+Use the first profile of \eqref{f18:mass}. It gives
+$O(5,6)=235569$, while $T_7=997025$ is the smallest $T_e$
+for $6\le e\le24$. Since $a_Aa_C>1$, the quantity
+$M(E_A+q\log_2Y)$ is at least
+\[
+ \min\{T_7\log_2 3,6Mq\log_2 3,235569\log_2 5\}.
+\]
+For $3\mid A$ retain the contribution at order five.
+If $3^5\Vert A$, an order at least six must occur at a
+prime at least five. If $3^e\Vert A$ with $e\ge6$, the
+charge at three alone suffices. Thus the minimum can be
+replaced by
+\[
+ \min\{T_7\log_2 3,T_5\log_2 3+235569\log_2 5\}.
+\]
+In the upper bounds on $d$, use $q>\sigma$, $h<149.212$
+and the upward rounding of $f(36)$ to millionths when
+$d\ge36$, except in the last case where we use $f(27)$
+for $d\ge27$. The smaller ratios already satisfy the stated
+bounds. For $\log_2 C_5$ use $h\ge144.06$, $f(16.21)$
+rounded up to millionths, and the lower bounds zero and
+$T_5\log_2 3/M$ on $E_A$, respectively. The computation is in
+\texttt{extra.py}. Finally none of the $203$ projected
+pairs in Proposition~\ref{f18:list} for even $A$ divisible
+by three has both coefficients greater than one.
+\end{proof}
+
+\subsection{Signed tests with the nine inequalities}
+
+For even $C$ consider $XY\ge2^{63}$ on the first list of
+Proposition~\ref{f18:list}. It gives $214$ pairs, with
+\[
+ Y\in\{1,729,2187,3125,6561,15625,19683,59049,78125,117649\}.
+\]
+For even $A$ take $XY\ge2^{52}$, giving $49$ pairs
+with $Y=1$ or $729$. We describe the exact finite test so
+that its scope can be checked separately.
+
+Write $w=\varepsilon v$, so $J=Xu^5+Yw^5$. The progressions
+of Corollary~\ref{lg17:tail} again apply. For even $C$ one
+has $u\equiv X\pmod8$, $w\equiv2\pmod4$. For even $A$
+both possible values of $Y$ equal one modulo eight, giving
+$u\equiv2\pmod4$, $w\equiv1\pmod8$. Enumerate positive
+squarefree $u$ coprime to $5XY$ with $u<2^{20}$ for $Y=1$
+or $u<2^{22}$ for $Y>1$. At each upper endpoint $U$ check
+$XU^5>2^{1194/8}$. Partition $144\le h<1194/8$ into
+eighths by comparing $(Xu^5)^8$ with integer powers of two.
+
+On a band $[h_0,h_1)$ use $d_*(h)$ of the preceding proof.
+For profile $i$ let $E_i$ be its lower charge using $\ell(p)$,
+including $T_5\ell(3)/M$ whenever $3\mid u$. With $f_0$
+the upward bound on $f(d_*(h_0))$ computed as above, use
+\begin{align*}
+ 5\log_2 |w|&>
+ \max_i\frac{\sigma_i h_0+E_i-V_i-f_0}{q_i},\\
+ 5\log_2 |w|&<
+ h_1-d_*(h_1)-\lfloor1024\log_2 Y\rfloor/1024 .
+\end{align*}
+Indeed $f(d_*(h))$ decreases and $h-d_*(h)$ increases.
+These estimates use \eqref{f18:ratio} and \eqref{f18:mass}
+only at actual heights $h\ge144.06$, even in the band
+that straddles this endpoint.
+
+After division by five round the logarithm endpoints out to
+multiples of $1/256$. Discard disjoint windows. For endpoint
+$j/256$ use the integer part of the $256$th root of $2^j$
+below and that integer plus one above. Both integer
+endpoints are included. For $X=mt^5$, $m=a_A$, the scan
+record consists of $m,tu$ and both window endpoints.
+The four positive fields are below $2^{30}$.
+Use the integer masks, signed progressions, supplementary
+residue checks and GMP square test of Corollary~\ref{lg17:tail}
+with the indicated $Y$. The source \texttt{tail.py} generates
+the records and runs the C++ scanner of that corollary.
+For even $C$ and $Y>1$, \texttt{mixed.py} sets the constant
+$Y$ once per process at first use.
+
+\begin{cor}\label{f18:tail}
+Under Proposition~\ref{f18:list} and the finite tests,
+for $h\ge144.06$ the following product bounds and counts
+of necessary possibilities hold. The final three columns
+partition the coefficient pairs.
+\[
+\begin{array}{c|rr|rr|rrr}
+ &XY<&\log_2(uv)>&\#(X,Y)&\#(a_A,a_C)&a_A=1&a_C=1&a_A,a_C>1\\\hline
+ 2\mid C&2^{63}&39.269&2750&2229&66&1164&999\\
+ 2\mid A&2^{52}&42.365&440&393&18&245&130
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+The combined counters for both signs are as follows. The
+penultimate column counts integers presented to the exact
+GMP square predicate.
+\[
+\begin{array}{c|r|r|r|r|r|r}
+ &\#(X,Y)&\text{windows}&\text{signed values}
+ &\text{after masks}&\text{GMP}&\text{squares}\\\hline
+ 2\mid C&214&3438883&12629291938004&15736176&1&0\\
+ 2\mid A&49&2371678&13391274582873&16310584&0&0
+\end{array}
+\]
+Every tested pair is therefore excluded. This proves the
+product bounds. Delete these pairs before reducing exponents
+modulo five. The remaining lists have $1272$ and $257$
+distinct values of $X$ and $103$ and $28$ distinct values
+of $Y$, respectively.
+
+Put $x=\log_2 X$. For every prime power in $X$ on either
+list, the charge in \eqref{f18:mass} satisfies
+$6L(p,e)\ge eO(5,6)$ by the order checks in \texttt{collect.py}.
+Hence $E_A\ge O(5,6)x/(6M)$, which yields
+\[
+ 5\log_2(uv)>
+ h-x+\frac{\sigma h+O(5,6)x/(6M)-V-2.128884}{q},
+\]
+using the bound on $f(16.21)$. Use the second profile
+for even $C$, with $O(5,6)=253261$, and the first for
+even $A$, with $O(5,6)=235569$. The right side increases
+in $h$ and decreases in $x$. Substituting $h=144.06$ and
+$x=63,52$ respectively proves the stated lower bounds.
+\end{proof}
+
+The final restrictions by height and divisibility are below.
+The subscript three again imposes $3\mid A$. The last two
+columns give residue counts for either fixed sign using
+Corollary~\ref{lg16:list}. First require $5\nmid XY$,
+then project to $(a_A,a_C)$ and append the two residues
+of the full inputs modulo $25$. Column II imposes the square
+test and Theorem~\ref{lg16:main}. Column III also requires
+$5\nmid J$. This last restriction is necessary for every
+$h\ge148.242$ by Theorem~\ref{f18:height}.
+\[
+\begin{array}{cc|rr|rr|rr}
+ &h_0&\#(X,Y)&\#(a_A,a_C)&\#(X,Y)_3&\#(a_A,a_C)_3
+ &{\rm II}&{\rm III}\\\hline
+ 2\mid C&144.06&2750&2229&1053&973&8014&6910\\
+ &148.242&2634&2157&1003&932&7764&6692\\
+ &149.20&2610&2144&995&926&7728&6664\\
+ 2\mid A&144.06&440&393&171&169&1506&1310\\
+ &148.242&401&362&165&163&1392&1200\\
+ &149.20&394&357&163&161&1384&1192
+\end{array}
+\]
+In particular, when $5\mid J$ and $h\ge144.06$ there
+are at most $276$ and $49$ coefficient pairs for even $C$
+and even $A$. Indeed the difference between columns II
+and III in each first row counts exactly four residue
+pairs per eligible coefficient pair. The unit fifth powers
+form the group $\{1,7,18,24\}$ modulo $25$, and
+$A+\varepsilon C\equiv0\pmod{25}$ specifies the quotient
+of the two fifth powers. A quotient in that group therefore
+has exactly four representations.
+
+\begin{cor}\label{f18:exception}
+In the range of Corollary~\ref{f18:tail}, if $3\mid A$
+and $5\mid J$, then either $Y=1$ or
+\[
+ X=1,\qquad Y=7^e,\qquad 6\le e\le9.
+\]
+For even $A$ the latter alternative requires $e=6$.
+If in addition $2\mid A$ and $3^6\mid A$, then $Y=1$ and
+\[
+ X\in\{3^7\cdot11^6,\ 3^8\cdot13^6,\ 3^7\cdot23^6\}.
+\]
+\end{cor}
+\begin{proof}
+Since $u,v$ are prime to five, $5\mid J$ forces
+$5\nmid XY$ and $X/Y\in\{1,7,18,24\}$ modulo $25$.
+Here both signs give the same test. Keep those full pairs
+and repeat the interval test with upper endpoint $148.242$.
+In the last two columns impose $3\mid A$ as before. The
+entries count full pairs and their projections.
+\[
+\begin{array}{c|rr|rr}
+ &\#(X,Y)&\#(a_A,a_C)&\#(X,Y)_3&\#(a_A,a_C)_3\\\hline
+ 2\mid C&312&276&135&134\\
+ 2\mid A&50&49&23&23
+\end{array}
+\]
+Selecting $Y>1$ in the third numerical column gives just
+the four and one pairs stated above. The condition
+$3^6\mid A$ forces $3\mid X$, leaving $43$ and $3$
+pairs, respectively. Factoring the last three values of
+$X$ gives the displayed set. The check in \texttt{branch.py}
+also records that for even $A$ divisible by three, without
+any restriction at five, $Y>1$ requires
+\[
+ (X,Y)\in\{(1,5^6),(1,5^7),(1,5^8),(1,7^6),(7^6,5^5)\}.
+\]
+\end{proof}
+
+The files in \texttt{new18/five} give the weights, signed
+counts, record digests and compressed lists.
+Run \texttt{sh verify.sh -{}-full} there for the scalar,
+mesh, enumeration and signed checks. The remaining positive
+multipliers still have to give the exact square of a
+squarefree integer. Neither the residue counts nor the
+product bounds decide those cases.

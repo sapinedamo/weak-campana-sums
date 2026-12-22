@@ -1,0 +1,36 @@
+Y 117649
+C 63 64 factors 7
+windows SHA256 665354d6ced410653cf21c25050dc30d364f79c36d44de046c3bcc59d1eedb03
+windows 278034, signed values 35455279866, mask survivors 33383, checksum 7497929192517, GMP checks 0, squares 0
+Y 78125
+C 63 64 factors 7
+windows SHA256 2efdaa4622b41973f9da43b8b0381a5a7ed46835935be5c81b53f0445d337d75
+windows 312324, signed values 61402721004, mask survivors 108652, checksum 25171373565338, GMP checks 0, squares 0
+Y 59049
+C 63 64 factors 9
+windows SHA256 e28099afb8dda527a20aa46656df92756d9ed9974184b7d00ef684e0c65fc95e
+windows 367995, signed values 65660697272, mask survivors 65883, checksum 14851786562675, GMP checks 0, squares 0
+Y 19683
+C 63 64 factors 10
+windows SHA256 660f6bbe4d490d07462d4ace8635493410f1168a051647283fbbddabb325e213
+windows 327704, signed values 193493896472, mask survivors 222328, checksum 51916362038926, GMP checks 0, squares 0
+Y 15625
+C 63 64 factors 9
+windows SHA256 d197512cd116e48e27b1d69fd9926ae293eda5212f53caa0b032fded7e88bcf4
+windows 277390, signed values 312714321962, mask survivors 496906, checksum 114453772012624, GMP checks 0, squares 0
+Y 6561
+C 63 64 factors 12
+windows SHA256 8cd6d08612e479684178f44a3a203069a5024fe95ab44c5b14dba1968abc9b1e
+windows 323553, signed values 505924038830, mask survivors 543148, checksum 126000734478180, GMP checks 0, squares 0
+Y 3125
+C 63 64 factors 12
+windows SHA256 a3152e322c666eaab97668d9e9e0e681f80a70069ba493b0439b2a2dfa5e127b
+windows 275336, signed values 534362366366, mask survivors 893022, checksum 196563469339136, GMP checks 0, squares 0
+Y 2187
+C 63 64 factors 17
+windows SHA256 488400135b32195994fc938fe1c07c3b48112ea162004e69e1930d026ba4d3a2
+windows 348434, signed values 883138476576, mask survivors 899881, checksum 200983893160771, GMP checks 0, squares 0
+Y 729
+C 63 64 factors 20
+windows SHA256 7296e7989021457ecc0f306f82e9d71e2b493a04759ded5640db65a84398a2ce
+windows 340746, signed values 1116628944340, mask survivors 1239161, checksum 254913857816063, GMP checks 0, squares 0
