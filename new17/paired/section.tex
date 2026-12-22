@@ -1,0 +1,181 @@
+\section{A square six-full input above a fourth power}
+\label{pa17:sec}
+
+\begin{thm}\label{pa17:test}
+Let $N$ be odd and cube-full, $1<N<320000^3$. Under the finite
+checks of this section there is no odd $x$ with $(x,N)=1$,
+$x^2<N$ and $N^2-x^4$ powerful. This finite assertion requires
+no height comparison.
+\end{thm}
+\begin{proof}
+Put $L=N-x^2$ and $R=N+x^2$. Their gcd is two. Thus the odd
+parts of both must be powerful, and this is also sufficient
+since both factors are even. Write
+\[
+ L=d z^2,\qquad d=2^\epsilon v,\qquad v\mid z,
+ \quad \epsilon\in\{0,1\},\quad v\text{ odd and squarefree}.
+\]
+This is the unique squarefree decomposition of $L$, including
+its factor at two. In particular $d v^2<N$ and $z$ is a unit
+modulo $N$. The condition $v\mid z$ is equivalent to powerfulness
+of the odd part of $L$.
+
+\smallskip\noindent\emph{A short search for the squarefree part.}
+Let $B=\lceil N^{1/3}\rceil$. By oddness $x^2\equiv1\bmod8$.
+If $N\equiv3,7\bmod8$ then $d=2v<2B$, $z$ is odd, and
+$d\equiv N-1\bmod8$. If $N\equiv5\bmod8$, then $d=v$ and
+$4dv^2<N$. For $N\equiv1\bmod8$ we need $16dv^2<N$ for odd
+$d$ and $4dv^2<N$ for even $d$. In these last two residue
+classes $d<B$ since for $d=2v$ we have $4dv^2=d^3$.
+
+Write $N=t y^3$ by taking $v_p(y)=\lfloor v_p(N)/3\rfloor$.
+Then $t$ is cube-free, $\operatorname{rad}(t)\mid y$, and
+$3\le y<320000$. For every odd $y$ use $t=1$ and all products
+of the first and second powers of distinct primes of $y$ below
+$320000^3/y^3$. Up to a sign, $xz^{-1}$ reduces modulo $y$ to
+a unique $1\le r\le(y-1)/2$. Thus
+\[
+ d\equiv-r^2\pmod y .
+\]
+For each $r$ enumerate the indicated progression with the
+bounds just proved. When $t=1$ and $d<2B$ is even, exactly one
+even representative in $(0,2y)$ is possible for a unit $r$.
+Use all lifts of the residue of $d$ within its specified range
+for the general case. Check squarefreeness of $v$ by a sieve.
+A nonunit $2r$ modulo $y$ can be discarded.
+
+\smallskip\noindent\emph{Recovering the base.}
+There is a unique lift of $r$ to a root of $-d$ modulo $N$.
+Starting with $w=r$, $m=y$, take $n=\gcd(y,N/m)$ and replace
+\[
+ w\longleftarrow w+m\left[-\frac{w^2+d}{m}(2r)^{-1}\right]_n,
+ \qquad m\longleftarrow mn ,
+\]
+where brackets give the least nonnegative residue. Indeed
+$n\mid y\mid m$ and $2w\equiv2r\bmod n$. The first two steps
+have $n=y$ and the remaining steps use the prime factors of $t$.
+Replace the final $w$ by $\min(w,N-w)$.
+
+For a solution there is an integer $k$ with
+$|wz-kN|=x$, and $\gcd(k,z)=1$. The latter follows from
+$\gcd(x,z)=1$. Also $2xz<N$ since
+$N-2xz=(x-z)^2+(d-1)z^2$ and $N$ is odd.
+Thus $k/z$ is a convergent of $w/N$. To see this directly,
+put $\alpha=w/N$ and take consecutive convergents
+$p_i/q_i,p_{i+1}/q_{i+1}$ with $q_i\le z<q_{i+1}$, starting
+at $0/1$. Such a pair exists as the final denominator is $N$.
+If $(k,z)$ differs from $(p_i,q_i)$, its coefficients in this
+unimodular basis are nonzero with opposite signs by the
+denominator bounds. Since consecutive errors alternate or the
+last one vanishes, $|z\alpha-k|\ge|q_i\alpha-p_i|$. This gives
+\[
+ 1\le |kq_i-p_i z|\le 2z|z\alpha-k|=2zx/N<1 .
+\]
+We can therefore use the ordinary Euclidean algorithm on $N,w$,
+keeping the absolute remainders $x$ and corresponding denominators
+$z$. Test every pair for which $x,z\le\lfloor\sqrt N\rfloor$.
+The denominator starts at one and increases, so termination loses
+no solution. Require $x$ odd, $v\mid z$, $x^2+dz^2=N$ and
+$\gcd(x,y)=1$. This is a version of Cornacchia's algorithm that
+also checks later convergents.
+
+\smallskip\noindent\emph{Checking the other factor.}
+Remove two and every prime through $4096$ from $R$, rejecting
+any odd prime of order one. A powerful remainder below $2^{60}$
+is a square or a cube. Indeed write it as $a^2 b^3$. If both
+factors exceed one, both exceed $4096$, which is impossible.
+Conversely either perfect power suffices. Integer comparisons
+correct the square and cube root estimates in both directions.
+
+The two programs in \texttt{new17/paired} give the following
+counts. The second column counts eligible $N$. The next counts
+$(N,r,d)$ after the unit test, followed by the counts of coprime
+pairs with the indicated odd parts powerful.
+\[
+\begin{array}{c|r|r|r|r}
+ & N &\text{lifts}&L&L,\ R\\\hline
+ t=1&159999&2541857583&233220&0\\
+ t>1&259368&3584576190&187034&0
+\end{array}
+\]
+The pure cube program compares the actual $x$ lists with direct
+enumeration through $y=401$. The other program checks $N\le401^3$
+the same way. The main inequalities are integer tests, with
+$N<2^{55}$ and 128-bit unsigned products for the lifting and
+representation tests that need them.
+
+\smallskip\noindent\emph{Independent checks.}
+The separate count in \texttt{audit.py} writes $N=z^3a^4b^5$,
+with $a,b$ odd, squarefree and coprime, so $y=zab$ and
+$t=ab^2$. For fixed $v$ count unit roots by multiplying
+the numbers $1+(\frac{-d}{p})$ over primes $p\mid y$,
+setting the count to zero whenever $(d,y)>1$.
+Each root modulo $p$ lifts uniquely. Divide by two for
+the smaller sign. This gives the same lift counts in all
+$64$ blocks. The two accepted-base lists also agree in
+$1160$ direct tests through $N=1001^3$ and $24$ large
+controls using all even forms $L=\delta d^3h^2<N$,
+$\delta\in\{1,2\}$, with odd $d$ and repetitions permitted.
+
+
+\end{proof}
+
+\begin{cor}\label{pa17:case}
+Under the assumptions of Theorem~\ref{lo14:main} and the finite
+calculation of Theorem~\ref{pa17:test}, a remaining difference
+$C-A>0$ at $(2,4,6)$ requires either a prime of odd order in $C$
+or a prime of order not divisible by four in $A$.
+\end{cor}
+\begin{proof}
+Otherwise $A=x^4$ and $C=N^2$, with $N$ cube-full. Both inputs
+are odd. The bound $C<2^{109.50}$ gives $N<320000^3$ since
+$2^{219}<320000^{12}$. Apply Theorem~\ref{pa17:test}.
+\end{proof}
+
+\begin{prop}\label{pa17:top}
+Assume Theorems~\ref{oc13:shapes} and~\ref{lo14:main}
+and the finite checks here. In the difference $C-A>0$ at
+$(2,4,6)$, if $c=\log_2 C\ge108.861$, then $A$ is not a square.
+\end{prop}
+\begin{proof}
+We have $C=N^2$, $N=y^3$ with $y$ squarefree and prime to six.
+Since $289559^{6000}<2^{108861}$ and $311744^{12}>2^{219}$,
+it suffices to take $289560\le y<311744$, yielding $6745$
+values. A square $A=T^2$ requires $T$ odd and powerful.
+Write $T=k^3u^2<N$ with $k$ squarefree by taking the product
+of primes of odd order. Theorem~\ref{pa17:test} covers $k=1$.
+For $k>1$ the odd parts of $N\pm T$ must both be powerful.
+If $3\nmid T$, exactly one factor is divisible by three and
+its order is at least two. Hence $T\equiv\pm1\bmod9$ since
+$N=y^3$. When $3\nmid k$ this restricts the odd $u$ to
+$1,3,9,15,17$ modulo $18$, allowing also for $3\mid T$.
+
+For each $T$ keep a bit for each $N>T$. For the primes
+$5\le p\le43$ remove common multiples of $p$ and pairs
+for which $p\Vert N-T$ or $p\Vert N+T$. These conditions
+depend only on the two residues modulo $p^2$.
+Exactly one of $N\pm T$, say $V$, has order one at two.
+Then $V/2$ is odd and less than $311744^3$. Enumerate
+the $139619639$ odd powerful values $h=d^3z^2$ below that
+bound, with odd squarefree $d$ and odd $z$. Mark the
+$139324666$ distinct indices $\lfloor h/2\rfloor\bmod 2^{33}$.
+Retain only a pair whose index $\lfloor V/4\rfloor\bmod 2^{33}$
+is marked. A collision can only add a test. Check both odd
+parts exactly by the $4096$ test in Theorem~\ref{pa17:test},
+then check $(N,T)=1$.
+
+The program \texttt{squares.cpp} reports the following counts.
+Each row in the first column represents one $(k,u)$ with
+nonempty range in $N$. The second counts pairs $(T,N)$
+before the prime masks. The last column imposes coprimality.
+{\small
+\[
+\begin{array}{r|r|r|r|r|r|r}
+ (k,u)&(T,N)&\text{masks}&\text{table}&V&\text{both}&\text{primitive}\\\hline
+ 39260441&250851837672&58315321577&946123562&9810&210&0
+\end{array}
+\]}
+The domain count was repeated by summing the admissible residue
+classes through $\lfloor\sqrt{(N-1)/k^3}\rfloor$ and, on shorter
+rows, counting the admissible $N$ for fixed $T$ by bisection.
+\end{proof}

@@ -1,0 +1,79 @@
+\section{The upper endpoint when the six-full term is larger}
+\label{top17:sec}
+
+\begin{thm}\label{top17:cut}
+For $(2,4,6)$ and $C-A>0$, under the assumptions of
+Proposition~\ref{pa17:top}, the direct bound
+\eqref{oc13:direct} and the computation below,
+\[
+                   86\le c<108.861 .
+\]
+This reduction does not use $S$.
+\end{thm}
+\begin{proof}
+Use the same $6745$ values of $y$ as in
+Proposition~\ref{pa17:top}. Write $A=qx^4$ with $q$ fourth-power-free,
+and $b=\operatorname{rad}(q)$. Then $b\mid x$, $q\equiv1\bmod4$
+and $q\ne b^2$ by that proposition. In particular $q>1$.
+We use $H=870$, $K=876$, so that $H\le8c<K$.
+The bound $H/8=108.75$ intentionally enlarges the band in
+the direct comparison. The list of $y$ still starts at $289560$.
+
+Take the charges $P$ and their downward rounding $P_0$ in
+Theorem~\ref{lo14:main}, including the extra $.523$ if
+$3\nmid q$ and $3\mid x$. We have $b<2^{21}$, for otherwise
+the direct bound and $P\ge.31565\log_2 b$ give $t=A/C<.011$.
+Indeed
+\[
+ 3.7951-.036509(870/8)-1.036509\log_2(.011)
+       <21(.31565),\qquad 2^{105}>.011\cdot 2^{111}.
+\]
+But $A\ge b^5$. Every minimal exponent charge in $q$ is
+at most $1.60\log_2 p$, including the three individual
+cases at three. Thus their sum is below $40$ bits. We may
+generate all products up to this budget. No positive lower
+bound on $t$ is needed.
+
+For each product choose $T$ as in Theorem~\ref{lo14:main},
+with $H=870$. Equivalently $T$ is the first positive integer
+for which
+\[
+ \frac{.036509 H}{8}+P_0+
+  1.036509\frac{\ell(T)-\ell(10000)-1}{1024}>3.7951,
+ \qquad \ell(v)=\lfloor1024\log_2 v\rfloor .
+\]
+Then $t<T/10000$. In generating $q$ omit the extra charge
+depending on $x$. Stop a product if $10000b^4q\ge 2^{111}T$.
+Adding factors cannot increase $T$. Use all odd multiples
+$x$ of $b$ with
+\[
+ 1\le x\le\left\lfloor\sqrt[4]{T\cdot311743^6/(10000q)}\right\rfloor.
+\]
+Apply the extra charge when appropriate and the residue test
+modulo nine from Theorem~\ref{lo14:main}. The largest base
+on each progression satisfies $qx^4<289561^6$, checked in
+both enumerations.
+
+The product recursion in \texttt{top.py} and the independent
+loop over odd squarefree $b$ in \texttt{recount.cpp} give
+$1159931$ products before base tests and $2145197$
+nonempty progressions containing $48560673$ pairs $(q,x)$.
+In the square test $b^2$ is formed in an unsigned 64-bit word.
+The ordered input digests agree. As in Theorem~\ref{lo14:main},
+form $y^6-qx^4$ on the device and use the two tables of
+Lemma~\ref{lp17:rough}, with the tighter bound $2^{110}$,
+so the smaller factor is below $2^{22}$. In particular the
+two lists use the same $479241$ possible smaller factors.
+The $605$ control positions give eight powerful values including
+one coprime example. The full product gives
+\[
+\begin{array}{r|r|r|r}
+ \text{positions}&\text{returned}&\text{powerful}&\text{primitive}\\\hline
+ 327541739385&242195&1578&0
+\end{array}
+\]
+Every powerful return is checked by a separate factorization
+and a gcd calculation in \texttt{new17/top/check.py}.
+Together with Proposition~\ref{pa17:top} this excludes
+the indicated band. The lower endpoint is unchanged.
+\end{proof}

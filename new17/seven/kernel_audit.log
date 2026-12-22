@@ -1,0 +1,14 @@
+scan.py ae9b32fdae2ec58cade5c5ea875a7264d0373a129cc4a951383d16e3b799395f generated source d33e99335d7ac0a68104e8ac7640aaf11efcb06bbca64f034dbe2b9e37b6ddf5
+key and divisibility checks 40000, exact stripping checks 60000
+rough limit 50859008 size 5789596 maximum 50859007
+constructed powerful checks 24003, exact first-order rejections 12000
+controlled step 18 rows 18 blocks 27 returned 18
+controlled step 450 rows 18 blocks 27 returned 18
+all CPU kernel controls passed
+fast.py f6c5b04713e70e9770da05663eac6875dbb6297445c4de2e4acb3082c2a4bc1f generated source 8c625271e7b74970df22a4f11ef672f0a6512c1342128f67df2269141cef6714
+key and divisibility checks 40000, exact stripping checks 60000
+rough limit 50859008 size 5789596 maximum 50859007
+constructed powerful checks 24003, exact first-order rejections 12000
+mask positions 4034, live without and with square 1973 68
+controlled step 450 rows 18 blocks 27 returned 18
+all CPU kernel controls passed

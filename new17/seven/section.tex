@@ -1,0 +1,226 @@
+\section{A ternary descent for the difference at seven}
+\label{sv17:sec}
+
+Assume the hypotheses of Corollary~\ref{gpu16:list} with the
+same comparisons and local rules for the profiles below. Take
+$S$ as an assumption. Its contribution depends on the fibre.
+Write $J=A-C>0$, $A=Wx^4$, $C=wy^7$, with the conventions of
+Section~\ref{gpu16:sec}, and put $a=\log_2 A$, $c=\log_2 C$,
+$u=a-c$.
+
+\subsection{Real lines and the exact archimedean factor}
+
+A real line in \eqref{dh:fibre} requires $|U|=1$, hence the
+parameter lies in $[0,1]$. The direct parameter is $X=A/C>1$.
+For $B=(\sqrt X+\sqrt{X-1})^2$ the two reciprocal parameters
+of Theorem~\ref{sig7:height} are $-B,-1/B$. Thus neither
+dihedral comparison receives a subtraction from
+Corollary~\ref{sg15:apply}. In the inverse Gaussian comparison
+the eight lines are already real by Theorem~\ref{r6l:frame}.
+For the direct Gaussian equation $T^2-4T/X+4/X=0$ one has
+$|T|=2/\sqrt X<1$ by $u>3$ in the proof of
+Theorem~\ref{gpu16:main}. Thus $|U|\ne1$ and none of
+$[1-U:\iota(1+U)]$ is real. The sign count gives no further
+improvement on these four comparisons.
+
+In each reciprocal dihedral estimate use
+\[
+ \mathcal L_*(u)=6\log_2
+ \frac{G(1+B)G(1+1/B)}{4.5366}.
+\]
+This is the exact product in Theorem~\ref{sig7:height}
+with its baseline removed. To verify monotonicity put
+$G(1+t)=2\cosh(\operatorname{arsinh}(\sqrt t)/3)$.
+The derivative of its logarithm with respect to $\log t$ is
+\[
+ \tfrac16\sqrt{t/(1+t)}
+ \tanh\!\left(\operatorname{arsinh}(\sqrt t)/3\right).
+\]
+It increases with $t$, so the product increases with $B\ge1$.
+
+\subsection{Removing ramification from a local row}
+
+\begin{lem}\label{sv17:descent}
+On the measured reciprocal fibre at $3^7\Vert C$, every
+integral target coordinate lies in an unramified extension of
+$\mathbb Q_3$. At the six long targets, with depth three,
+the first coefficient has valuation at least three.
+\end{lem}
+\begin{proof}
+The measured parameter $Y$ lies in $\mathbb Q_3$ with
+$\nu Y=7$ by Theorem~\ref{sig7:height}. Take
+$z^2=1-Y$, $d^2=-Y$, $U^3=z+d$. Choose a finite unramified
+extension $K$ containing $z$ and a square root of $Y/3^7$.
+Write $\rho=\zeta-\zeta^2$, so $\rho^2=-3$ and
+$d=\pm3^3\rho\sqrt{Y/3^7}$. The nontrivial automorphism
+$\sigma$ of $K(\rho)/K$ negates $d$ and inverts $\zeta$.
+
+Choose the sign $\delta$ congruent to $z$ modulo three.
+Since $\nu(z-\delta)=7$, the lifting argument in
+Proposition~\ref{dh:prop} gives a root $V$ in $K(\rho)$
+of $V^3=z+d$ with $\nu(V-\delta)=5/2$.
+It is the unique such root because distinct cube roots differ
+at depth $1/2$. Now $(z+d)(z-d)=1$. Both $\sigma V$ and
+$V^{-1}$ have that depth at $\delta$ and cube $z-d$,
+so they coincide. Every $U=\zeta^j V$ therefore satisfies
+$\sigma U=U^{-1}$. In particular
+\[
+ \sigma(1-U,\zeta-\zeta^2U)
+   =-U^{-1}(1-U,\zeta-\zeta^2U).
+\]
+The projective line descends to $K$, as do its coordinates
+in each rational target chart. The long contact from
+Proposition~\ref{dh:prop} is $(7-1)/2=3$.
+Write that coordinate as $3^3v$ with $v$ an unramified unit.
+Both $3\mathcal L(3)$ and $\mathcal L(v)$ are integral,
+so the logarithmic product rule gives the assertion.
+\end{proof}
+
+Use the following reciprocal profiles with $r=s-1$,
+constant $M$ and ternary gain $E_7$ as in Section~\ref{sv16:sec}.
+The last three columns are in millionths.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrr|rr|rrr}
+ & L&\alpha& b&w_0&w_1&r&M&E_7\\\hline
+ 1&4.646&1.33334&3.99999&.41436&.30841&233022&21200145&1919554\\
+ 2&4.476&1.31142&3.93424&.42173&.31422&235620&21555731&2034826\\
+ 3&4.42424&1.29384&3.88151&.42580&.31603&236908&21745883&2082349\\
+ 4&4.71&1.33334&3.99999&.41296&.30632&232358&21128082&1886525
+\end{array}
+\]}
+The pairs of multipliers at $3^7$ are, in order,
+$(.30574,.32854)$, $(.31120,.33440)$,
+$(.31419,.33766)$ and $(.30500,.32762)$.
+Retain Lemma~\ref{sv15:local} at all other orders.
+At seven use its short calculation with $H=2$, $D=1$
+and the indicated first multiplier. On the long branches
+use only the isolated gain, with $H=3$ and the relative
+derivative bound $1-10^{-6}$ by Lemma~\ref{sv17:descent}.
+Thus the first profile increases the previous $1.877719$
+to $1.919554$ bits at the same cuts. The third profile
+gives a larger ternary gain with a different slope and constant.
+
+\subsection{Additional direct and Gaussian inequalities}
+
+Use the following direct rows in Proposition~\ref{hh10:forward},
+with $b=2$ and the last two columns in millionths.
+\[
+\begin{array}{rrrrr|rr}
+ L&\alpha&w_0&w_1&k&r&V\\\hline
+ 5.01857&1.16219&.36910&.28046&.13624&34968&1948699\\
+ 5.01067&1.14645&.37051&.28153&.13727&35874&2046537\\
+ 5.00693&1.13967&.37113&.28200&.13774&36232&2089991
+\end{array}
+\]
+Since $1<\alpha<L/4<1/(4k)<2$, $4k>1/2$ and $L/3<2$,
+the dyadic patterns $111,211,21$ and ternary patterns $11,21$
+are unchanged. The scalar integral now includes the overlap
+at ratio five with coefficient $\log5$. At five keep the
+isolated lower bounds, which remain valid on a preceding
+kernel. For the short target at $3^4$ take absolute weight
+$1/(2L)$ so that $3x\le1/2$ on the paired interval.
+The improvement $\Delta$ in Proposition~\ref{hh10:forward}
+then has the lower bound
+\[
+ \frac{\tfrac12\log(L/(3\alpha))+\tfrac12\log(3/2)-S_0}{2LR}.
+\]
+Use the order-five calculation at three
+of Section~\ref{sv16:sec}, and the old order-six and higher
+bounds of Proposition~\ref{hh10:forward} evaluated at the new
+cuts. For $p\ge5$ use the three pairs of excess weights in
+Section~\ref{sv16:sec}. The costs in millionths are
+{\small
+\[
+\begin{array}{c|rrrr|rrr}
+ &3^4&3^5&3^6&3^{\ge7}&e=5&e\ge6&p\mid e\\\hline
+ 1&147772&1311226&1325624&1885004&61989&89286&152886\\
+ 2&180170&1360695&1385476&1944324&62553&90224&154854\\
+ 3&194362&1381998&1411810&1970305&62782&90615&155692
+\end{array}
+\]}
+The last three entries are rates per $e\log_2p$, with the
+last superseding the preceding two when applicable.
+
+Finally add two inverse Gaussian tests of
+Section~\ref{sv16:sec} with the fixed pairs shown here for
+all orders. The last two entries are in millionths.
+\[
+\begin{array}{rrrrr|rr}
+ L&\alpha&b&w_0&w_1&r(7)&D\\\hline
+ 3.13149&1.09766&3&.53477&.44970&54707&-2465038\\
+ 3.09080&1.08839&2.99037&.53810&.45249&55292&-2402304
+\end{array}
+\]
+These cuts preserve the paired intervals of that section.
+The script \texttt{bounds.py} in \texttt{new17/seven} verifies
+all constants by rational enclosures.
+
+\subsection{Projection before the finite searches}
+
+\begin{prop}\label{sv17:projection}
+Under the stated hypotheses the difference satisfies
+\[
+ 96.552789<a<127.5,\qquad 93\le c<118.426 .
+\]
+When $3\mid C$ one has $a>97.312$ and $c<115.427$.
+If $w>1$ then $c<114.287$, and if $W>1$ then $c<110.219$.
+The following counts refer to the projection alone.
+\[
+\begin{array}{c|r|rr|rr}
+ &\#C& W=1\text{ required}&\text{other}&\# w&3\mid C\\\hline
+ A-C&43465&23005&20460&67&13861\\
+ A+C\text{ before }S&44094&23079&21015&92&14190\\
+ A+C\text{ with }S&0&0&0&0&0
+\end{array}
+\]
+There are $18\,770$ difference inputs with $w=1$ and
+$C\equiv1\bmod4$, necessary for $W=w=1$.
+\end{prop}
+\begin{proof}
+Use $N=16384$ and lower indices $i,v$ for $Nc,N\log_2 w$.
+Start with the rows of Corollary~\ref{gpu16:list}.
+Retain the old reciprocal inequalities and add those above,
+all with $\mathcal L_*$ for the dihedral terms.
+The Gaussian inequalities supply a lower bound for
+$j=\lfloor Nu\rfloor$. In particular
+$u>.054707\cdot93+2.465038-4=3.552789$.
+For $3\mid C$ the second dihedral profile requires
+$\mathcal L_*(u)>2.391755$, including the smallest charge
+over the encountered orders. At $70648/N>4.312$ the upper
+enclosure is $2.391579$. This proves the lower bounds for $a$.
+
+Use bisection with the right sides at $(j+1)/N$ to discard
+initial indices. At a failing upper endpoint monotonicity
+discards the entire preceding interval. Apply the old and
+new direct tests at $j/N$ and use $(i+j)/N$ on the left
+for $a$. For $W>1$ keep the joint costs of
+Section~\ref{sv16:sec}. In the additional three direct tests
+use another common representative as in that section.
+A single prime up to thirteen is tested at orders five and
+six subject to the residue and coprimality conditions.
+At five order six covers all orders above five. At larger
+primes use the lower representatives seventeen and nineteen
+for residues one and three of the prime, respectively.
+For several primes retain five times the ordinary fifth rate
+times $\log_2 15$. The displayed ternary table suffices for
+this lower bound also at three. A failure at $W>1$ still
+allows $W=1$ only when $C\equiv1\bmod4$.
+
+The file \texttt{project.py} uses the rounding directions
+of Proposition~\ref{sv15:project}, with $96$ fractional bits
+for radicals. In $1+B=2X+2\sqrt{X(X-1)}$ use an upper bound
+for the first factor and a lower bound for $B$ in the
+second factor of $\mathcal L_*$. The integer cubic solver
+checks its upper output in the increasing branch.
+Rates and gains round down and right sides up in millionths.
+The calculation drops $242$ rows of type one and $89$ of
+type two and restricts another $64$ to type one. Of the
+$331$ removed inputs, $310$ are divisible by three.
+The file \texttt{audit.py} compares the maxima of the four
+specified sets by integer thousandth powers and replays
+every changed flag with separate real arithmetic.
+The two sum columns are inherited unchanged. The union
+before applying $S$ contains $63\,081$ inputs, with
+$24\,478$ in both lists.
+\end{proof}
