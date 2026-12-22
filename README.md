@@ -8,6 +8,8 @@
 
 [Current manuscript](paper/Weak_Campana_Sums_R18_1.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18_1.tex) · [R18 manuscript](paper/Weak_Campana_Sums_R18.pdf) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
 
+**Computational infrastructure.** The computational work in this research programme is supported by the author's companion repository [PrimeLabCUDA (primelab-cuda)](https://github.com/sapinedamo/primelab-cuda), which provides the CUDA prime-sieving and prime-table infrastructure used on ManuPC. The project-specific search kernels, exact numerical certificates and independent CPU verification routines are archived in this repository for reproducibility. PrimeLabCUDA is currently a private repository; access to its source requires permission.
+
 ## The problem and the significance of the project
 
 **The main objective is an exact existence classification for primitive Campana points on the projective line with three marked points and signatures of the form $(2,k,\ell)$.** This is an infinite family of arithmetic problems. Proposition 88.2 of the manuscript shows that the proposed classification is equivalent to excluding two minimal cases, $(2,4,6)$ and $(2,5,5)$. R18 excludes the third former frontier case, $(2,4,7)$, under the comparison framework described below. The two minimal cases remain open. The distinction between [exact powers and full integers](docs/PowerfulNumbers.md#the-exact-power-cases) explains what remains.
@@ -394,7 +396,7 @@ Use a little-endian 64-bit host with Python 3.12, NumPy, SymPy, GNU C++17, OpenM
 | `bash verify.sh rebuild` | Rebuild the R15 projections and input domains. |
 | `bash verify16.sh extended` | Include the additional R16 pure and upper-end checks. |
 
-For full replays see the component guides for [even differences](new18/direct/README.md), [odd sums and projections](new18/odd/README.md), [larger six-full inputs](new18/reverse/README.md), [nonsquare GPU inputs](new18/gpu/README.md) and [five-full entries](new18/five/README.md). Record verification uses the CPU. The two GPU searches used a GeForce RTX 3050 Laptop GPU with 6 GB, Windows x64, Python 3.14 and CUDA 12 NVRTC. The nonsquare job also uses the external PrimeLabCUDA2 package, version 2.0.0. Full replays of the long searches are separate.
+For full replays see the component guides for [even differences](new18/direct/README.md), [odd sums and projections](new18/odd/README.md), [larger six-full inputs](new18/reverse/README.md), [nonsquare GPU inputs](new18/gpu/README.md) and [five-full entries](new18/five/README.md). Record verification uses the CPU. The two GPU searches used a GeForce RTX 3050 Laptop GPU with 6 GB, Windows x64, Python 3.14 and CUDA 12 NVRTC. The nonsquare job and the R18.1 unit-gap CUDA search use the companion [PrimeLabCUDA2 package](https://github.com/sapinedamo/primelab-cuda), version 2.0.0. Full replays of the long searches are separate.
 
 From the paper directory, run pdfLaTeX on each R18 source with Latin Modern and TikZ. Repeat until references stabilize. The source fragments under `new18` are embedded in the flat paper. Run `python3 scripts/intervals18.py` to reconcile both sources with the interval tables and plots. Its `--emit` option writes the CSV and both README tables.
 
