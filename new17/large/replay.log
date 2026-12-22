@@ -1,0 +1,14 @@
+C bands 67 cutoff 64
+factors windows signed values survivors gmp squares 14608 24545822 147169341733684 180557906 12 0
+remaining pairs, X, Y, coefficients 3866 2025 109 2844
+a_A=1, a_C=1, both>1, largest product 71 1585 1188 148877
+maximum XY 18403822429987669587
+lower bound for 100 log2(uv) 3913
+A bands 9 cutoff 54
+factors windows signed values survivors gmp squares 1188 12622192 57222532003267 70164694 5 0
+remaining pairs, X, Y, coefficients 658 436 29 551
+a_A=1, a_C=1, both>1, largest product 19 374 158 14641
+maximum XY 17804320388674561
+lower bound for 100 log2(uv) 4209
+all factors windows signed values survivors gmp squares 15796 37168014 204391873736951 250722600 17 0
+remaining.csv.gz decompressed SHA256 60fb870c791f0687f4d4211b237c236cca22fb44d088b025a9c0c5758f4bdd63

@@ -1,0 +1,12 @@
+control even C 117649 windows 5, signed values 50800, mask survivors 2, checksum 18446744073694492546, GMP checks 2, squares 2
+control even C 15625 windows 5, signed values 50800, mask survivors 2, checksum 18446744073707551618, GMP checks 2, squares 2
+control even C 19683 windows 5, signed values 50800, mask survivors 2, checksum 18446744073707072226, GMP checks 2, squares 2
+control even C 2187 windows 5, signed values 50800, mask survivors 2, checksum 18446744073709271682, GMP checks 2, squares 2
+control even C 3125 windows 5, signed values 50800, mask survivors 2, checksum 18446744073709151618, GMP checks 2, squares 2
+control even C 59049 windows 5, signed values 50800, mask survivors 2, checksum 18446744073701993346, GMP checks 2, squares 2
+control even C 6561 windows 5, signed values 50800, mask survivors 2, checksum 18446744073708711810, GMP checks 2, squares 2
+control even C 729 windows 5, signed values 50800, mask survivors 2, checksum 18446744073709498338, GMP checks 2, squares 2
+control even C 78125 windows 5, signed values 50800, mask survivors 2, checksum 18446744073699551618, GMP checks 2, squares 2
+control even A 1 windows 5, signed values 25400, mask survivors 2, checksum 18446744073709434018, GMP checks 2, squares 2
+control even C 1 windows 5, signed values 50800, mask survivors 2, checksum 18446744073709551490, GMP checks 2, squares 2
+control pure 1 windows 5, signed values 50800, mask survivors 2, checksum 18446744073708027922, GMP checks 2, squares 2

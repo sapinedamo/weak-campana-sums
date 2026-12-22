@@ -1,0 +1,90 @@
+C bands 67 cutoff 64
+factors windows signed values survivors gmp squares 14608 24545822 147169341733684 180557906 12 0
+remaining pairs, X, Y, coefficients 3866 2025 109 2844
+a_A=1, a_C=1, both>1, largest product 71 1585 1188 148877
+maximum XY 18403822429987669587
+lower bound for 100 log2(uv) 3913
+A bands 9 cutoff 54
+factors windows signed values survivors gmp squares 1188 12622192 57222532003267 70164694 5 0
+remaining pairs, X, Y, coefficients 658 436 29 551
+a_A=1, a_C=1, both>1, largest product 19 374 158 14641
+maximum XY 17804320388674561
+lower bound for 100 log2(uv) 4209
+all factors windows signed values survivors gmp squares 15796 37168014 204391873736951 250722600 17 0
+remaining.csv.gz decompressed SHA256 60fb870c791f0687f4d4211b237c236cca22fb44d088b025a9c0c5758f4bdd63
+matched C 84 92 1
+matched C 80 84 1
+matched C 78 80 1
+matched C 76 78 1
+matched C 74 76 1
+matched C 74 76 729
+matched C 74 76 2187
+matched C 72 74 1
+matched C 72 74 729
+matched C 72 74 2187
+matched C 72 74 3125
+matched C 70 72 1
+matched C 70 72 729
+matched C 70 72 2187
+matched C 70 72 3125
+matched C 70 72 6561
+matched C 70 72 15625
+matched C 69 70 1
+matched C 69 70 729
+matched C 69 70 2187
+matched C 69 70 3125
+matched C 69 70 6561
+matched C 69 70 15625
+matched C 68 69 1
+matched C 68 69 729
+matched C 68 69 2187
+matched C 68 69 3125
+matched C 68 69 6561
+matched C 68 69 15625
+matched C 68 69 19683
+matched C 67 68 1
+matched C 67 68 729
+matched C 67 68 2187
+matched C 67 68 3125
+matched C 67 68 6561
+matched C 67 68 15625
+matched C 67 68 19683
+matched C 66 67 1
+matched C 66 67 729
+matched C 66 67 2187
+matched C 66 67 3125
+matched C 66 67 6561
+matched C 66 67 15625
+matched C 66 67 19683
+matched C 66 67 59049
+matched C 66 67 78125
+matched C 66 67 117649
+matched C 65 66 1
+matched C 65 66 729
+matched C 65 66 2187
+matched C 65 66 3125
+matched C 65 66 6561
+matched C 65 66 15625
+matched C 65 66 19683
+matched C 65 66 59049
+matched C 65 66 78125
+matched C 65 66 117649
+matched C 64 65 1
+matched C 64 65 729
+matched C 64 65 2187
+matched C 64 65 3125
+matched C 64 65 6561
+matched C 64 65 15625
+matched C 64 65 19683
+matched C 64 65 59049
+matched C 64 65 78125
+matched C 64 65 117649
+matched A 70 73 1
+matched A 68 70 1
+matched A 66 68 1
+matched A 64 66 1
+matched A 62 64 1
+matched A 60 62 1
+matched A 58 60 1
+matched A 56 58 1
+matched A 54 56 1
