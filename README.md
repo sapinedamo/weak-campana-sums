@@ -1,12 +1,24 @@
 # Weak Campana sums and powerful neighbours
 
+**22 December 2026 · Paper II, revised.** Both minimal signatures remain open.
+The [six English papers](paper/series/v3/README.md) include a revised [Paper II](paper/series/v3/II_Reflection.pdf) ([LaTeX](paper/series/v3/II_Reflection.tex), [reproduction files](paper/series/v3/Reproduction/II)). The other five articles are unchanged. The historical R18.1 tables and figure below describe the inputs to this revision.
+
+| Case | Result in the revised Paper II | Scope |
+| --- | --- | --- |
+| Two-column Witt comparison | $M<T_3(51.974624)$ at $(2,4,5)$ and $(2,4,6)$, $M<T_3(51.963655)$ at $(2,5,5)$ | $M$ is the largest of all three entries and $T_3(x)=2^{2^{2^x}}$. The signed argument uses the counted comparison, independently of spectral estimates. The new specialization is a paper proof. |
+| $(2,4,6)$, $C-A>0$ | $97\le\log_2 C<106$, with at most 66,836 projected values of $C$ | M 172.1 including $S$, and the new GPU test |
+| $(2,4,6)$, $A-C>0$, odd inputs | $\log_2 A<144.300$, $\log_2 C<137.860$ | M 112.4 and 167.1, plus the finite test. No $S$ required. |
+| $(2,5,5)$, $A>C$, $3\mid A$, $5\mid J$ | $\log_2 A<144.06$ for either sign | M §171 with $S$ and the signed test. The general upper bound remains 149.212. |
+
+The sharper conditional spacing exponents in Theorem C are $3/50$ and $3/40$. The [previous edition and its audit](paper/series/v2/) are preserved.
+
 [![Revision 18 signature tower and status of all three cases under averaged reflection](docs/campana-signature-status-r18.png)](paper/Campana_Map_R18.pdf)
 
 **Revision 18.1 · 22 December 2026 · Santiago Pineda Montoya**
 
 *Unit-gap update. R18.1 adds the analytic deductions for Erdős 366 and the independently reproduced search below $2^{88}$. The signature tower and the two remaining Campana intervals retain their R18 status.*
 
-[Current manuscript](paper/Weak_Campana_Sums_R18_1.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18_1.tex) · [R18 manuscript](paper/Weak_Campana_Sums_R18.pdf) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
+[Cumulative R18.1 manuscript](paper/Weak_Campana_Sums_R18_1.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18_1.tex) · [R18 manuscript](paper/Weak_Campana_Sums_R18.pdf) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
 
 **Computational infrastructure.** The computational work in this research programme is supported by the author's companion repository [PrimeLabCUDA (primelab-cuda)](https://github.com/sapinedamo/primelab-cuda), which provides the CUDA prime-sieving and prime-table infrastructure used on ManuPC. The project-specific search kernels, exact numerical certificates and independent CPU verification routines are archived in this repository for reproducibility. PrimeLabCUDA is currently a private repository; access to its source requires permission.
 

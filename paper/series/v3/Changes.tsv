@@ -1,0 +1,7 @@
+Result	Page	Subject	Dependence	Evidence
+15.4	53	Spacing on the two bounded domains	Exact finite verification	spacing, two implementations and count
+15.5	53	Theorem C, exponents 3/50 and 3/40	First product inequality, local hypotheses and finite checks	15.1 and 15.4
+18.1	57	Proposition F, bounds for all placements	Project 11 counted input and Pineda Montoya two-column method. No S or ASH. New polynomial argument on paper.	witt, exact costs only
+19.1	60	Proposition G, reverse difference	M 172.1 including S and projection	reverse, device records, counts and partial CPU replay
+19.2	61	Proposition G, three divides A and five divides J	M 171 including S, square reduction and earlier lists	quintic, CPU, independent counts, positive controls
+19.3	62	Upper endpoint for odd inputs	M 112.4 and 167.1 without S	quartic, CPU, independent counts, control

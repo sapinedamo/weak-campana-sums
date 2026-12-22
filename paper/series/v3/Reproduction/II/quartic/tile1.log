@@ -1,0 +1,16 @@
+x=72450419205 sign=-1 mod9=0 marks=8522506 trials=1033481030 passed=41500 coprime=38256 powerful=0
+x=72450419205 sign=-1 mod9=1 marks=3059874 trials=1026369921 passed=1571 coprime=1429 powerful=0
+x=72450419205 sign=1 mod9=0 marks=7652000 trials=1032295844 passed=29866 coprime=27646 powerful=0
+x=72450419205 sign=1 mod9=1 marks=2747355 trials=1031110659 passed=1200 coprime=1116 powerful=0
+x=72466419205 sign=-1 mod9=0 marks=8521334 trials=1033481030 passed=41973 coprime=38656 powerful=0
+x=72466419205 sign=-1 mod9=1 marks=3059522 trials=1026369921 passed=1636 coprime=1521 powerful=0
+x=72466419205 sign=1 mod9=0 marks=7651388 trials=1032295844 passed=29474 coprime=27260 powerful=0
+x=72466419205 sign=1 mod9=1 marks=2747060 trials=1031110659 passed=1226 coprime=1140 powerful=0
+x=72482419205 sign=-1 mod9=0 marks=8520048 trials=1033481610 passed=41711 coprime=38495 powerful=0
+x=72482419205 sign=-1 mod9=1 marks=3059103 trials=1026370499 passed=1643 coprime=1537 powerful=0
+x=72482419205 sign=1 mod9=0 marks=7650701 trials=1032296426 passed=29746 coprime=27488 powerful=0
+x=72482419205 sign=1 mod9=1 marks=2746835 trials=1031111241 passed=1237 coprime=1133 powerful=0
+x=72498419205 sign=-1 mod9=0 marks=7868770 trials=874897366 passed=27150 coprime=24987 powerful=0
+x=72498419205 sign=-1 mod9=1 marks=2825284 trials=868877429 passed=1051 coprime=968 powerful=0
+x=72498419205 sign=1 mod9=0 marks=7066066 trials=873894042 passed=19420 coprime=17940 powerful=0
+x=72498419205 sign=1 mod9=1 marks=2537007 trials=872890719 passed=767 coprime=706 powerful=0
