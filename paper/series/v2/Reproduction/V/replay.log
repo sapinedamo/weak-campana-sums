@@ -1,0 +1,75 @@
+support sizes 15115 29048
+B=7 d=34 positive=923 negative=1726 total=2649
+B=8 d=49 positive=2658 negative=5361 total=8019
+B=23 d=11325 positive=18719036071 negative=44245494988 total=62964531059
+B=24 d=16091 positive=53137684274 negative=125929085120 total=179066769394
+derivative case=1 active=2098 inactive=3905 signs=113208 hits=0
+derivative case=2 active=29 inactive=211120 signs=1129980 hits=0
+order-six list=0 count=71198
+order-six list=1 count=91272
+order-six list=2 count=126424
+m=6 largest=2298 total pairs so far=1605715 hits=0
+m=7 largest=760 total pairs so far=1781364 hits=0
+m=8 largest=331 total pairs so far=1814799 hits=0
+m=9 largest=174 total pairs so far=1824048 hits=0
+m=10 largest=103 total pairs so far=1827325 hits=0
+m=11 largest=68 total pairs so far=1828750 hits=0
+m=12 largest=47 total pairs so far=1829445 hits=0
+m=13 largest=35 total pairs so far=1829828 hits=0
+m=14 largest=27 total pairs so far=1830057 hits=0
+m=15 largest=22 total pairs so far=1830206 hits=0
+m=16 largest=18 total pairs so far=1830307 hits=0
+m=17 largest=15 total pairs so far=1830378 hits=0
+m=18 largest=13 total pairs so far=1830435 hits=0
+m=19 largest=11 total pairs so far=1830476 hits=0
+m=20 largest=10 total pairs so far=1830507 hits=0
+m=21 largest=9 total pairs so far=1830534 hits=0
+m=22 largest=8 total pairs so far=1830555 hits=0
+m=23 largest=7 total pairs so far=1830572 hits=0
+m=24 largest=6 total pairs so far=1830583 hits=0
+m=25 largest=6 total pairs so far=1830594 hits=0
+m=26 largest=5 total pairs so far=1830603 hits=0
+m=27 largest=5 total pairs so far=1830612 hits=0
+m=28 largest=5 total pairs so far=1830621 hits=0
+m=29 largest=4 total pairs so far=1830626 hits=0
+m=30 largest=4 total pairs so far=1830631 hits=0
+m=31 largest=4 total pairs so far=1830636 hits=0
+m=32 largest=4 total pairs so far=1830641 hits=0
+m=33 largest=4 total pairs so far=1830646 hits=0
+m=34 largest=3 total pairs so far=1830649 hits=0
+m=35 largest=3 total pairs so far=1830652 hits=0
+m=36 largest=3 total pairs so far=1830655 hits=0
+m=37 largest=3 total pairs so far=1830658 hits=0
+m=38 largest=3 total pairs so far=1830661 hits=0
+m=39 largest=3 total pairs so far=1830664 hits=0
+m=40 largest=3 total pairs so far=1830667 hits=0
+m=41 largest=3 total pairs so far=1830670 hits=0
+m=42 largest=3 total pairs so far=1830673 hits=0
+m=43 largest=2 total pairs so far=1830674 hits=0
+m=44 largest=2 total pairs so far=1830675 hits=0
+m=45 largest=2 total pairs so far=1830676 hits=0
+m=46 largest=2 total pairs so far=1830677 hits=0
+m=47 largest=2 total pairs so far=1830678 hits=0
+m=48 largest=2 total pairs so far=1830679 hits=0
+m=49 largest=2 total pairs so far=1830680 hits=0
+m=50 largest=2 total pairs so far=1830681 hits=0
+m=51 largest=2 total pairs so far=1830682 hits=0
+m=52 largest=2 total pairs so far=1830683 hits=0
+m=53 largest=2 total pairs so far=1830684 hits=0
+m=54 largest=2 total pairs so far=1830685 hits=0
+m=55 largest=2 total pairs so far=1830686 hits=0
+m=56 largest=2 total pairs so far=1830687 hits=0
+m=57 largest=2 total pairs so far=1830688 hits=0
+m=58 largest=2 total pairs so far=1830689 hits=0
+m=59 largest=2 total pairs so far=1830690 hits=0
+m=60 largest=2 total pairs so far=1830691 hits=0
+m=61 largest=2 total pairs so far=1830692 hits=0
+m=62 largest=2 total pairs so far=1830693 hits=0
+m=63 largest=2 total pairs so far=1830694 hits=0
+m=64 largest=2 total pairs so far=1830695 hits=0
+m=65 largest=2 total pairs so far=1830696 hits=0
+m=66 largest=2 total pairs so far=1830697 hits=0
+B=27 d=46029 positive=1213147035888 negative=2891421921520 total=4104568957408
+q<2^17 q=4019 residues=29588 tests=11610336 squares=369 primitive=0
+B=24 d=16091 positive=53137684274 negative=125929085120 total=179066769394
+q<2^19 q=14834 residues=118664 tests=506289 squares=73 primitive=0

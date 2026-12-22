@@ -1,0 +1,8 @@
+PASS pell.log
+PASS d6better.log
+PASS d7better.log
+PASS bounds.log
+PASS twelve-odd.log
+PASS twelve-even.log
+PASS d10better.log
+PASS eleven.log
