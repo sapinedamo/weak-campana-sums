@@ -1,0 +1,1711 @@
+{
+  "in:cyc": {
+    "context": "Derived using the OpenAI spectral theorem, the framed comparison and the frequency-dependent threshold. No extra comparison hypothesis."
+  },
+  "wild19:main": {
+    "context": "Cyclic comparison, the six versus eleven exclusion and two independent searches for short orders at least four."
+  },
+  "cy19:extra": {
+    "context": "Individual cyclic tests for the extra orders at two and three. A height reduction only."
+  },
+  "wb19:main": {
+    "context": "Cyclic comparison and the short-order exclusion with two additional searches for orders two and three."
+  },
+  "wb19:growth": {
+    "context": "Cyclic comparison and the divisibility extension at the finite threshold."
+  },
+  "wc19:sharp": {
+    "context": "Cyclic comparison with fractional charges and a finite seed from the divisibility extension."
+  },
+  "wc19:spacing": {
+    "context": "Cyclic comparison and fractional charges at reduced exceptional supports."
+  },
+  "ten:main": {
+    "context": "Cyclic comparison on both fibres, the divisible-order case, the symmetric exclusion and five dyadic searches. Only the stated branches."
+  },
+  "wb19:unit": {
+    "context": "Two-root cyclic comparison, local gains and the separate 242,813,041-entry finite exclusion."
+  },
+  "wb19:distance": {
+    "context": "Two-root cyclic comparison and the consecutive-integer exclusion, independent of the comparison on R."
+  },
+  "ten7:row": {
+    "context": "The stated windows and arithmetic in three limbs. The use of high-order restrictions is justified by the cyclic exclusions."
+  },
+  "gap19:power": {
+    "context": "Cyclic estimates applied individually to the twelve marks. The order correction handles arbitrary common factors."
+  },
+  "gap19:main": {
+    "context": "Cyclic theorem, divisible orders and separate finite tests of the two neighbours. No additional comparison on R."
+  },
+  "main:o": {
+    "context": "The two numerical exponents use Corollary 37.5 on R. The qualitative conclusion is also obtained using the cyclic route."
+  },
+  "ap19:empty": {
+    "context": "Uses the comparison on R from Corollary 37.5. A stronger statement with the cyclic input is in gap19:main."
+  },
+  "main:n": {
+    "context": "Cyclic height and Corollary 37.5 on R, via Theorem 3.3 of the cited spectral-height preprint. Requires the two interval computations."
+  },
+  "as19:input": {
+    "context": "Derived from Theorem 10.2 of the cited OpenAI preprint. For P and R its Theorem 3.3 suffices for nonrational marks. The general spectral inequality is external."
+  },
+  "as19:mass": {
+    "context": "The elementary estimates handle a dominant line. The remaining stable data use Corollary 37.5."
+  },
+  "sv:full": {
+    "context": "Exclusion using the cyclic comparison and computer-assisted finite sieves. The full finite exclusion has not been proved in Lean."
+  },
+  "sv:finite": {
+    "context": "Computational exclusion by four searches. Device keys and coverage implications are verified separately from host and CUDA execution."
+  },
+  "st24:main": {
+    "context": "Cyclic height for two six-full entries, Kummer descent and finite searches. Independent of Corollary 37.5."
+  },
+  "st24:restriction": {
+    "context": "Irreducibility plus the two specified profiles. Restricts any residual application of a comparison on R."
+  },
+  "st24:certificate": {
+    "context": "Algebraic criterion and Lean check on the emitted records. Enumeration is a separate computation."
+  },
+  "formal:small": {
+    "context": "Complete Lean certificate on the 35-bit square, without the height input."
+  },
+  "formal:window": {
+    "context": "Cyclic height via the imported full-pairs theorem and the complete 35-bit exclusion. The Boolean value remains open in Lean."
+  },
+  "cert4:front": {
+    "context": "Complete Lean certificate on the 42-bit square with checked membership and 23 segments."
+  },
+  "rect4:eq": {
+    "context": "Lean equivalence subject to the adjacent threshold, cost bounds and optimized sum bounds. The list rejections are a separate obligation."
+  },
+  "uni4:test": {
+    "context": "Height and weight instantiated. Prior and Comparison still required. This larger finite test has not been executed."
+  },
+  "formal:chains": {
+    "context": "Deterministic linked-list proof under per-bucket serialization and completed insertion before queries."
+  },
+  "formal:bucketcount": {
+    "context": "Count before allocation under the table model. Does not verify the GPU binary or CUDA memory model."
+  },
+  "prim4:criterion": {
+    "context": "Lean proof of the two-gcd criterion for the rough quotient with the stated bound."
+  },
+  "prim4:scan": {
+    "context": "Lean equivalence of the finite scans and correctness of arbitrary batch remainder trees. No full disjunction evaluated."
+  },
+  "size4:count": {
+    "context": "Elementary support-count identity. The displayed counts are independently evaluated by two integer programs."
+  },
+  "wide4:front": {
+    "context": "Lean proof of the 49-bit square. The outer bound uses the imported cyclic theorem in a separate build."
+  },
+  "cert4:div": {
+    "context": "Lean proof of a unitary divisor obstruction via the square-cube decomposition."
+  },
+  "cert4:segments": {
+    "context": "Lean proof of suffix coverage from successful rows, without trusting their producer."
+  },
+  "front:rat": {
+    "context": "Exclusion and spacing. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Exclusion and spacing under the stated inputs",
+    "calculations": "56.5, 58.2, 59.3, 60.1",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "front:rel": {
+    "context": "Mixed exclusion and remaining intervals. Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "logical_status": "Mixed exclusion and remaining intervals under the stated inputs",
+    "calculations": "61.3, 61.6",
+    "external_dependencies": "Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "dh:prop": {
+    "context": "Local estimates. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Local estimates under the stated inputs",
+    "calculations": "certify_dihedral.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "dh:height": {
+    "context": "Height at six. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Height at six under the stated inputs",
+    "calculations": "certify_dihedral.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "lem:r5box": {
+    "context": "Finite boxes only. Finite computation without height assumptions",
+    "logical_status": "Finite boxes only under the stated inputs",
+    "calculations": "box.cpp, parity.cpp, confirm.cpp, controls.py",
+    "external_dependencies": "Finite computation without height assumptions",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:six": {
+    "context": "Extended exclusion. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Extended exclusion under the stated inputs",
+    "calculations": "dbox.cpp, dcount.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:bsix": {
+    "context": "Extended exclusion with divisible orders. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Extended exclusion with divisible orders under the stated inputs",
+    "calculations": "bbox.cpp, gpu_extra.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "pent:thm": {
+    "context": "Height at five. Real quadratic comparison, ASH Theorem 10.2, Lemma 10.3",
+    "logical_status": "Height at five under the stated inputs",
+    "calculations": "certify_pentagon.py",
+    "external_dependencies": "Real quadratic comparison, ASH Theorem 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "pent:mixedprop": {
+    "context": "Mixed height. Real quadratic comparison, ASH Theorem 10.2, Lemma 10.3",
+    "logical_status": "Mixed height under the stated inputs",
+    "calculations": "certify_pentagonal_mixed.py",
+    "external_dependencies": "Real quadratic comparison, ASH Theorem 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "dhgap:simple": {
+    "context": "Simple factors. Rational at six and relative at five",
+    "logical_status": "Simple factors under the stated inputs",
+    "calculations": "56.2-56.3 and 57.1",
+    "external_dependencies": "Rational at six and relative at five",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "dhgap:spacing": {
+    "context": "Spacing without coprimality. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Spacing without coprimality under the stated inputs",
+    "calculations": "56.2-56.3, 58.1",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "gauss:four": {
+    "context": "Exclusion at 14 and bounds. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Exclusion at 14 and bounds under the stated inputs",
+    "calculations": "verify14.py, gauss14.cpp, reverse14.cpp",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:four13": {
+    "context": "Exclusion at 13. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Exclusion at 13 under the stated inputs",
+    "calculations": "verify13.py, rev.py, gauss13.cpp, reverse13.cpp",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:four12": {
+    "context": "Exclusion at 12. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Exclusion at 12 under the stated inputs",
+    "calculations": "verify12.py, rev12.py, gauss12.cpp, reverse12.cpp",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:forward": {
+    "context": "Forward direction only. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Forward direction only under the stated inputs",
+    "calculations": "checkg.py, forward8.cpp classes 1 and 2, odd11.cpp class 0",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:ratio": {
+    "context": "Height at 9 to 11. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Height at 9 to 11 under the stated inputs",
+    "calculations": "ratio4.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:smallorders": {
+    "context": "Bound involving exact prime orders. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Bound involving exact prime orders under the stated inputs",
+    "calculations": "ratio4.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:mixthm": {
+    "context": "Exclusion at eight, bounds at six and seven. Rational at eight. Relative comparison also used in the mixed height argument",
+    "logical_status": "Exclusion at eight, bounds at six and seven under the stated inputs",
+    "calculations": "rates5.py, five8.cpp, box.cpp",
+    "external_dependencies": "Rational at eight. Relative comparison also used in the mixed height argument",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "f257:prop": {
+    "context": "Necessary upper filters. Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "logical_status": "Necessary upper filters under the stated inputs",
+    "calculations": "verify257.py",
+    "external_dependencies": "Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "f257:upper": {
+    "context": "Upper box subject to three filters. Finite computation under the stated filters. Derivation of the filters is a separate claim",
+    "logical_status": "Upper box subject to three filters under the stated inputs",
+    "calculations": "grids257.py, limits257.hpp, f257.cpp",
+    "external_dependencies": "Finite computation under the stated filters. Derivation of the filters is a separate claim",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:seven": {
+    "context": "Exclusion at seven. Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "logical_status": "Exclusion at seven under the stated inputs",
+    "calculations": "60.1, 61.1-61.2, all77.log, f257.log",
+    "external_dependencies": "Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:rats": {
+    "context": "Heights only. Rational comparison, ASH Theorem 3.3",
+    "logical_status": "Heights only under the stated inputs",
+    "calculations": "rational56.py",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "f256:thm": {
+    "context": "Lower box and parity. Finite lower box without comparison. Other exclusions use the rational comparison",
+    "logical_status": "Lower box and parity under the stated inputs",
+    "calculations": "parity56.cpp, f256.cpp, m9cal.py, m9.cpp, verify56.py",
+    "external_dependencies": "Finite lower box without comparison. Other exclusions use the rational comparison",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:heights": {
+    "context": "Remaining height intervals. Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "logical_status": "Remaining height intervals under the stated inputs",
+    "calculations": "enhanced.py, 56.3, 61.5",
+    "external_dependencies": "Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r5:scope": {
+    "context": "Necessary conditions only. Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "logical_status": "Necessary conditions only under the stated inputs",
+    "calculations": "56.5, 61.3, 61.6",
+    "external_dependencies": "Rational and real quadratic comparisons, ASH Theorems 3.3 and 10.2, Lemma 10.3",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "orbit266:main": {
+    "context": "Irreducibility and degree of hypothetical example. Cyclic comparison, Proposition 6.1",
+    "logical_status": "Irreducibility and degree of hypothetical example under the stated inputs",
+    "calculations": "orbit266/check.sh",
+    "external_dependencies": "Cyclic comparison, Proposition 6.1",
+    "observations": "Inspect the standing assumptions and branches in the text. No independent or Lean verification of this result is claimed."
+  },
+  "r6:intro1": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "gaussian, lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:intro2": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixforward, sixreverse, device, screen_audit",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:intro3": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "See individual results cited in this statement",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6l:frame": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6l:mass": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6l:wild": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:box": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "gaussian, lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:join": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "gaussian, lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:eight": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "gaussian, lowfour",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6rev:inv": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "reverse11",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6rev:forward": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "reverse11",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6a:reflection": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "audit6",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6a:rational": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "audit6",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:positive": {
+    "context": "Local Witt and pivot rules as stated",
+    "external_dependencies": "Local Witt and pivot rules as stated",
+    "logical_status": "Local lemma under the stated valuation and kernel conditions",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:short": {
+    "context": "Local Witt and pivot rules as stated",
+    "external_dependencies": "Local Witt and pivot rules as stated",
+    "logical_status": "Local lemma under the stated valuation and kernel conditions",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:budget": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:test": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:forward": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6f:spacing": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixforward",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:bounds": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:diffbox": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:diff": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:sums": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:residual": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:gpu": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "sixforward, sixreverse, device, screen_audit",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:six": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixforward, sixreverse, device, screen_audit",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6a:shortgap": {
+    "context": "No height theorem needed to test the specified domain",
+    "external_dependencies": "No height theorem needed to test the specified domain",
+    "logical_status": "Finite computational statement. The displayed filters define its scope.",
+    "calculations": "audit6",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:spacing": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:signedgap": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse/newgap.py, spacing.py, audit6/small_gap.cpp",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6s:gap59": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "sixreverse/newgap.py, spacing.py, audit6/small_gap.cpp",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6p:twists": {
+    "context": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "external_dependencies": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "fivefive",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6p:local": {
+    "context": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "external_dependencies": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "fivefive",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6p:pure": {
+    "context": "Classical arithmetic, see proof and references including Bennett and Skinner for the pure-power obstruction",
+    "external_dependencies": "Classical arithmetic, see proof and references including Bennett and Skinner for the pure-power obstruction",
+    "logical_status": "Arithmetic restriction without spectral comparison",
+    "calculations": "fivefive",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6p:odd": {
+    "context": "Classical arithmetic, see proof and references including Bennett and Skinner for the pure-power obstruction",
+    "external_dependencies": "Classical arithmetic, see proof and references including Bennett and Skinner for the pure-power obstruction",
+    "logical_status": "Arithmetic restriction without spectral comparison",
+    "calculations": "fivefive",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6p:height": {
+    "context": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "external_dependencies": "Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. See the proof for further inputs.",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "fivefive",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:two5": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "device/gen550.cpp, gen551.cpp, scan55.py, scan55b.py, check55.py and sixreverse/checks55.py",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:final": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs for bounds and necessary conditions only in the undecided cases",
+    "calculations": "See individual results cited in this statement",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r6:sp": {
+    "context": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "external_dependencies": "Rational comparison, ASH Theorem 3.3 and local rules as specified. Real quadratic comparison over Q(sqrt(5)), ASH Theorem 10.2 and Lemma 10.3. Signed or unstable cases also use the indicated volume and calibration arguments",
+    "logical_status": "Conditional on the stated comparison inputs",
+    "calculations": "See individual results cited in this statement",
+    "observations": "AI-assisted research draft. No new Lean formalization. Independent human review pending.",
+    "novelty": "No worldwide priority claim. See manuscript and source-review notes.",
+    "exceptional_cases": "See orientation, parity and unit restrictions in statement and proof. Consult the retained logs for finite branches."
+  },
+  "r7:box": {
+    "context": "Finite computation without a height comparison, for the three strict cutoffs.",
+    "observations": "CPU low pass and two GPU passes on shared lists. Raw and final counts agree. Positive control at 32 bits. No Lean certificate."
+  },
+  "r7:introV": {
+    "context": "Finite computation without a height comparison, for the three strict cutoffs.",
+    "observations": "CPU low pass and two GPU passes on shared lists. Raw and final counts agree. Positive control at 32 bits. No Lean certificate."
+  },
+  "r7:spacing": {
+    "context": "Rational and relative signed comparisons, previous small differences, three new one-variable sieves.",
+    "observations": "gap55.py checks constants. The three sixth.cpp rows were evaluated including the exceptional coefficient at three.",
+    "logical_status": "conditional spacing bound"
+  },
+  "six7:main": {
+    "context": "Rational comparison on the Eisenstein frame, joint with the previous six-full estimate.",
+    "observations": "three.py bounds the integrals and the two coefficient pairs. No unconditional upper bound in the larger fourth-full orientation.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "six7:limit": {
+    "context": "Local or elementary optimization of the stated isolated functional.",
+    "observations": "Exact scalar checks in three.py or pent7.py. No optimality beyond this functional."
+  },
+  "pent7:envelope": {
+    "context": "Local or elementary optimization of the stated isolated functional.",
+    "observations": "Exact scalar checks in three.py or pent7.py. No optimality beyond this functional."
+  },
+  "sig7:class": {
+    "context": "Rational comparison with the dihedral frame and the dyadic exceptions of the square descent.",
+    "observations": "Four split searches and one Gaussian enumeration. sign/check.sh verifies the rational enclosures and the list sizes. No certificate for the external comparison.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:squares": {
+    "context": "Rational comparison with the dihedral frame and the dyadic exceptions of the square descent.",
+    "observations": "Four split searches and one Gaussian enumeration. sign/check.sh verifies the rational enclosures and the list sizes. No certificate for the external comparison.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:output": {
+    "context": "Rational comparison with the dihedral frame and the dyadic exceptions of the square descent.",
+    "observations": "Four split searches and one Gaussian enumeration. sign/check.sh verifies the rational enclosures and the list sizes. No certificate for the external comparison.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:norm": {
+    "context": "Rational comparison with the dihedral frame and the dyadic exceptions of the square descent.",
+    "observations": "Four split searches and one Gaussian enumeration. sign/check.sh verifies the rational enclosures and the list sizes. No certificate for the external comparison.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:all": {
+    "context": "Rational comparison with the dihedral frame and the dyadic exceptions of the square descent.",
+    "observations": "Four split searches and one Gaussian enumeration. sign/check.sh verifies the rational enclosures and the list sizes. No certificate for the external comparison.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:height": {
+    "context": "Rational comparison on the marks of two reciprocal fibres, using the square obstruction.",
+    "observations": "transfer.py and transfer7.py bound the profile constants. Norms of paired fibres, small dyadic orders and multipliers at three need independent specialist review.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sig7:two": {
+    "context": "Rational comparison on the marks of two reciprocal fibres, using the square obstruction.",
+    "observations": "transfer.py and transfer7.py bound the profile constants. Norms of paired fibres, small dyadic orders and multipliers at three need independent specialist review.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sev7:thm": {
+    "context": "Rational comparison with two Gaussian orientations.",
+    "observations": "Integer cuts in seven and lower7.py. Small seventh-order products rechecked separately by the finer grid, except the seven-full unit product treated by seven.cpp.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "sev7:height": {
+    "context": "Rational comparison with two Gaussian orientations.",
+    "observations": "Integer cuts in seven and lower7.py. Small seventh-order products rechecked separately by the finer grid, except the seven-full unit product treated by seven.cpp.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "r7:lower7prop": {
+    "context": "Rational comparison with two Gaussian orientations.",
+    "observations": "Integer cuts in seven and lower7.py. Small seventh-order products rechecked separately by the finer grid, except the seven-full unit product treated by seven.cpp.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "joint:seven": {
+    "context": "Rational comparison with the paired fibres and earlier Gaussian rates.",
+    "observations": "joint.py checks the fourteen signs and the sixth-order constants with outward rounding. Endpoints exclude no candidates in the intermediate range by themselves.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "joint:six": {
+    "context": "Rational comparison with the paired fibres and earlier Gaussian rates.",
+    "observations": "joint.py checks the fourteen signs and the sixth-order constants with outward rounding. Endpoints exclude no candidates in the intermediate range by themselves.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "r7:introW": {
+    "context": "Rational comparison with the paired fibres and earlier Gaussian rates.",
+    "observations": "joint.py checks the fourteen signs and the sixth-order constants with outward rounding. Endpoints exclude no candidates in the intermediate range by themselves.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "r7:short": {
+    "context": "Rational Gaussian comparisons, three direct rectangles, exceptional order calculation and GPU tests.",
+    "observations": "Twenty-five rows. check.py matched progression totals and recomputed gcd on the forty-six powerful records. charges.py checks the short-order losses. No new Lean certificate.",
+    "logical_status": "conditional on rational comparison and local rules"
+  },
+  "pent7:height": {
+    "context": "Relative comparison on row P. Signed real comparison needed for the stronger difference bound.",
+    "observations": "Bounds in pent7.py. Exceptional equations are necessary only in the indicated tails.",
+    "logical_status": "conditional height restriction"
+  },
+  "r7:introX": {
+    "context": "Relative comparison on row P. Signed real comparison needed for the stronger difference bound.",
+    "observations": "Bounds in pent7.py. Exceptional equations are necessary only in the indicated tails.",
+    "logical_status": "conditional height restriction"
+  },
+  "pent7:crt": {
+    "context": "Classical congruences and primes in fixed progressions.",
+    "observations": "The construction is local for each fixed modulus. It produces no integral identities."
+  },
+  "pent7:dyadic": {
+    "context": "Classical isogeny parametrization, Bennett and Skinner conductor computation and inertia at the remaining odd prime.",
+    "observations": "Checked the parametrization against Table 3, the hypotheses of the Frey model and the dyadic congruences. The statements apply to putative solutions. No level elimination."
+  },
+  "pent7:image": {
+    "context": "Classical isogeny parametrization, Bennett and Skinner conductor computation and inertia at the remaining odd prime.",
+    "observations": "Checked the parametrization against Table 3, the hypotheses of the Frey model and the dyadic congruences. The statements apply to putative solutions. No level elimination."
+  },
+  "r7:final": {
+    "context": "Separate rational, relative and signed comparisons in the indicated signatures, plus the recorded finite tests.",
+    "observations": "Collection of necessary conditions only. All three excluded ranges leave unresolved cases.",
+    "logical_status": "partial and conditional"
+  },
+  "e8:intro": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "r8:dessin": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "d37:thm": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "d37:all": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "r8:field": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "r8:imaginary": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Finiteness for the stated fields, orientations, markings and omitted places.",
+    "observations": "Check rational-mark exceptions, fixed primes and archimedean orientation. Finiteness does not imply emptiness."
+  },
+  "e8:intro2": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Both signs, orientation as stated. Degree 24 and the auxiliary degree 8 cover in the reverse case.",
+    "observations": "Numerical constants in frontier8/covers/checks.py. The comparison and local applicability require separate verification."
+  },
+  "e8:num": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Both signs, orientation as stated. Degree 24 and the auxiliary degree 8 cover in the reverse case.",
+    "observations": "Numerical constants in frontier8/covers/checks.py. The comparison and local applicability require separate verification."
+  },
+  "e8:boundary": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Both signs, orientation as stated. Degree 24 and the auxiliary degree 8 cover in the reverse case.",
+    "observations": "Numerical constants in frontier8/covers/checks.py. The comparison and local applicability require separate verification."
+  },
+  "e8:intro3": {
+    "logical_status": "Finite computer-assisted result",
+    "context": "Direct primitive pairs, unit allowed, strict cutoffs on the two inputs, both signs.",
+    "observations": "CPU and two related GPU screens. Source and logs in frontier8/boxes. No comparison used. No Lean certificate."
+  },
+  "test8:box": {
+    "logical_status": "Finite computer-assisted result",
+    "context": "Direct primitive pairs, unit allowed, strict cutoffs on the two inputs, both signs.",
+    "observations": "CPU and two related GPU screens. Source and logs in frontier8/boxes. No comparison used. No Lean certificate."
+  },
+  "sharp8:pivot": {
+    "logical_status": "Profile estimates under the specified local data",
+    "context": "Frequency intervals, depth and transferred pivot in profile I.",
+    "observations": "Check separation, floors and exceptional orders before applying a row."
+  },
+  "sharp8:transfer": {
+    "logical_status": "Profile estimates under the specified local data",
+    "context": "Frequency intervals, depth and transferred pivot in profile I.",
+    "observations": "Check separation, floors and exceptional orders before applying a row."
+  },
+  "sharp8:bounds": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "The stronger signed rows require the extra input S.",
+    "observations": "Unsigned rows suffice in Corollary 88.1."
+  },
+  "r8c:mass": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Rational control of the part of order exactly five outside five.",
+    "observations": "Not a claim about the full relative comparison."
+  },
+  "r8c:orbit": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "One orbit over the indicated quadratic field with additional profile conditions.",
+    "observations": "Check the weight and field assumptions before applying."
+  },
+  "pent8:class": {
+    "logical_status": "Algebraic obstruction under stated hypotheses",
+    "context": "Quadratic ideal and unit conditions for the displayed families.",
+    "observations": "No claim of eliminating every ideal class or every unit."
+  },
+  "pent8:both": {
+    "logical_status": "Algebraic obstruction under stated hypotheses",
+    "context": "Quadratic ideal and unit conditions for the displayed families.",
+    "observations": "No claim of eliminating every ideal class or every unit."
+  },
+  "pent8:unit": {
+    "logical_status": "Algebraic obstruction under stated hypotheses",
+    "context": "Quadratic ideal and unit conditions for the displayed families.",
+    "observations": "No claim of eliminating every ideal class or every unit."
+  },
+  "pent8:bound": {
+    "logical_status": "Implication using the relative comparison",
+    "context": "Adjusted pentagonal profiles.",
+    "observations": "These upper bounds are superseded for the full interval by Theorem 87.1."
+  },
+  "ff8:main": {
+    "logical_status": "Implication using the real quadratic comparison",
+    "context": "Two orientations and sign corrections for four against five.",
+    "observations": "Distinguish from Corollary 87.2 which only needs the rational comparison."
+  },
+  "ff8:unit": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "Additional square and factorization conditions on the four against five example.",
+    "observations": "The two examples are classical. No uniqueness assertion in the general signature."
+  },
+  "ff8:window": {
+    "logical_status": "Implication under both comparisons",
+    "context": "Short-order mass and relative inequalities for four against five.",
+    "observations": "Auxiliary restriction only."
+  },
+  "r8:different": {
+    "logical_status": "Local, geometric or scalar statement under the indicated data",
+    "context": "Check the chosen normalization of the valuation or cover and the profile when applicable.",
+    "observations": "Check the displayed proof and cited inputs. No direct height conclusion."
+  },
+  "r8:bad": {
+    "logical_status": "Local, geometric or scalar statement under the indicated data",
+    "context": "Check the chosen normalization of the valuation or cover and the profile when applicable.",
+    "observations": "Check the displayed proof and cited inputs. No direct height conclusion."
+  },
+  "r8:leaves": {
+    "logical_status": "Local, geometric or scalar statement under the indicated data",
+    "context": "Check the chosen normalization of the valuation or cover and the profile when applicable.",
+    "observations": "Check the displayed proof and cited inputs. No direct height conclusion."
+  },
+  "d37:score": {
+    "logical_status": "Local, geometric or scalar statement under the indicated data",
+    "context": "Check the chosen normalization of the valuation or cover and the profile when applicable.",
+    "observations": "Check the displayed proof and cited inputs. No direct height conclusion."
+  },
+  "r8:propagate": {
+    "logical_status": "Implication under the stated rational comparison and local bounds",
+    "context": "A comparison for a fibre without rational marks.",
+    "observations": "The height application must deal separately with rational marks."
+  },
+  "e8:final": {
+    "logical_status": "Conditional upper bounds and finite computational lower bounds",
+    "context": "Corollary 88.1 combines both sources.",
+    "observations": "Each displayed interval remains to be treated. The two known examples are omitted."
+  },
+  "e8:equiv": {
+    "logical_status": "Elementary equivalence",
+    "context": "Unit allowed. Existence for ordered thresholds with the first threshold two.",
+    "observations": "The equivalence uses no comparison. The two exclusions in (i) remain open here."
+  },
+  "sum9:intro": {
+    "logical_status": "Finite lower cutoffs with conditional upper bounds",
+    "context": "Two signs and all stated orientations, including the unit, primitive pairs only.",
+    "observations": "Rational comparisons and local rules for each row. Recheck the effective constants. The intervals are open problems."
+  },
+  "sum9:final": {
+    "logical_status": "Finite lower cutoffs with conditional upper bounds",
+    "context": "Two signs and all stated orientations, including the unit, primitive pairs only.",
+    "observations": "Rational comparisons and local rules for each row. Recheck the effective constants. The intervals are open problems."
+  },
+  "g9:box": {
+    "logical_status": "Finite computer-assisted exclusion",
+    "context": "Strict lower boxes, both signs. Integer tests without comparison.",
+    "observations": "Both CPU and CUDA passes use one checked list supplier. Check the least-prime split and unit, arithmetic widths, mask, character tables and final gcd. No Lean verification."
+  },
+  "up9:thm": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Larger six-full entry. Extra square claim uses Corollary sig7:all.",
+    "observations": "Includes the previous rational-mark exclusion, the old finite test and calculations in upper. New odd orders at two survive."
+  },
+  "up9:square": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Larger six-full entry. Extra square claim uses Corollary sig7:all.",
+    "observations": "Includes the previous rational-mark exclusion, the old finite test and calculations in upper. New odd orders at two survive."
+  },
+  "up9:pivot": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Dyadic profile and weights. Local rationality of the pole is essential.",
+    "observations": "Inspect the first kernel, units in each chart and isolated third slots."
+  },
+  "up9:pole": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Dyadic profile and weights. Local rationality of the pole is essential.",
+    "observations": "Inspect the first kernel, units in each chart and isolated third slots."
+  },
+  "l9:forward": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Larger fourth-full entry. Extra signed input only for the indicated row.",
+    "observations": "Costs at two and three, three gains and ratio cutoffs in lower/reduce.py. Final band may contain nonsquare powerful differences."
+  },
+  "l9:bound": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Larger fourth-full entry. Extra signed input only for the indicated row.",
+    "observations": "Costs at two and three, three gains and ratio cutoffs in lower/reduce.py. Final band may contain nonsquare powerful differences."
+  },
+  "ar9:main": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Transformed square and product with distinct thresholds.",
+    "observations": "Check the transformed dyadic order two and three-adic fourth order. Cube-full cases have prior treatment. Analytic checks in arithmetic."
+  },
+  "ar9:rec": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Transformed square and product with distinct thresholds.",
+    "observations": "Check the transformed dyadic order two and three-adic fourth order. Cube-full cases have prior treatment. Analytic checks in arithmetic."
+  },
+  "ar9:prod": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Transformed square and product with distinct thresholds.",
+    "observations": "Check the transformed dyadic order two and three-adic fourth order. Cube-full cases have prior treatment. Analytic checks in arithmetic."
+  },
+  "ar9:powers": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Transformed square and product with distinct thresholds.",
+    "observations": "Check the transformed dyadic order two and three-adic fourth order. Cube-full cases have prior treatment. Analytic checks in arithmetic."
+  },
+  "ar9:spacing": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Common divisors allowed, unrestricted nonzero difference.",
+    "observations": "Review the loss per common prime, the difference between pole orders two and four and the two disjoint finite ranges. See spacing.cpp and moderate.cpp."
+  },
+  "mix9:rates": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Common divisors allowed, unrestricted nonzero difference.",
+    "observations": "Review the loss per common prime, the difference between pole orders two and four and the two disjoint finite ranges. See spacing.cpp and moderate.cpp."
+  },
+  "mix9:space": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Common divisors allowed, unrestricted nonzero difference.",
+    "observations": "Review the loss per common prime, the difference between pole orders two and four and the two disjoint finite ranges. See spacing.cpp and moderate.cpp."
+  },
+  "sum9:space": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Common divisors allowed, unrestricted nonzero difference.",
+    "observations": "Review the loss per common prime, the difference between pole orders two and four and the two disjoint finite ranges. See spacing.cpp and moderate.cpp."
+  },
+  "mass9:main": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive pairs, powerful output. Q is a product over odd primes of order exactly two.",
+    "observations": "Check the upper real correction for small ratios, distinct dyadic rows and final strict rounding. Neither absolute bound claims attainment."
+  },
+  "mix9:power": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive pairs, powerful output. Q is a product over odd primes of order exactly two.",
+    "observations": "Check the upper real correction for small ratios, distinct dyadic rows and final strict rounding. Neither absolute bound claims attainment."
+  },
+  "mix9:integer": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive pairs, powerful output. Q is a product over odd primes of order exactly two.",
+    "observations": "Check the upper real correction for small ratios, distinct dyadic rows and final strict rounding. Neither absolute bound claims attainment."
+  },
+  "sum9:orders": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive pairs, powerful output. Q is a product over odd primes of order exactly two.",
+    "observations": "Check the upper real correction for small ratios, distinct dyadic rows and final strict rounding. Neither absolute bound claims attainment."
+  },
+  "pn9:dup": {
+    "logical_status": "Algebraic estimates and residue restrictions",
+    "context": "Actual fifth powers, cyclotomic twist, notation local to the section.",
+    "observations": "Check normalization of heights and quadratic units. Modular restrictions are necessary conditions."
+  },
+  "pn9:real": {
+    "logical_status": "Algebraic estimates and residue restrictions",
+    "context": "Actual fifth powers, cyclotomic twist, notation local to the section.",
+    "observations": "Check normalization of heights and quadratic units. Modular restrictions are necessary conditions."
+  },
+  "pn9:ten": {
+    "logical_status": "Computer-assisted finite statement, global only with the comparison where stated",
+    "context": "Ten specified twists and local restrictions at five and two.",
+    "observations": "Check two-isogeny descent images, independence and bounded lattice enumeration. Code in pent. No rank assertion inferred just from finite search."
+  },
+  "pn9:main": {
+    "logical_status": "Computer-assisted finite statement, global only with the comparison where stated",
+    "context": "Ten specified twists and local restrictions at five and two.",
+    "observations": "Check two-isogeny descent images, independence and bounded lattice enumeration. Code in pent. No rank assertion inferred just from finite search."
+  },
+  "sum9:fifth": {
+    "logical_status": "Computer-assisted finite statement, global only with the comparison where stated",
+    "context": "Ten specified twists and local restrictions at five and two.",
+    "observations": "Check two-isogeny descent images, independence and bounded lattice enumeration. Code in pent. No rank assertion inferred just from finite search."
+  },
+  "dg9:method": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Weighted roots, processed archimedean bounds and profile limitation.",
+    "observations": "The limitation concerns full pole charge and isolated orders at most two. Arithmetic checks in degree. It gives no obstruction to other bounds."
+  },
+  "dg9:arch": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Weighted roots, processed archimedean bounds and profile limitation.",
+    "observations": "The limitation concerns full pole charge and isolated orders at most two. Arithmetic checks in degree. It gives no obstruction to other bounds."
+  },
+  "dg9:scalar": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Weighted roots, processed archimedean bounds and profile limitation.",
+    "observations": "The limitation concerns full pole charge and isolated orders at most two. Arithmetic checks in degree. It gives no obstruction to other bounds."
+  },
+  "dg9:barrier": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Weighted roots, processed archimedean bounds and profile limitation.",
+    "observations": "The limitation concerns full pole charge and isolated orders at most two. Arithmetic checks in degree. It gives no obstruction to other bounds."
+  },
+  "hm9:forms": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive four-form argument and application to reverse fibre.",
+    "observations": "Check parity, common factors and the separate Gaussian hypotheses. The stronger forms statement uses the additional comparison indicated there."
+  },
+  "hm9:reverse": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Primitive four-form argument and application to reverse fibre.",
+    "observations": "Check parity, common factors and the separate Gaussian hypotheses. The stronger forms statement uses the additional comparison indicated there."
+  },
+  "bud9:disc": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Fourth-root reverse fibre with content subtracted only once.",
+    "observations": "Check derivative bounds, local field indices, wild order four at five, order five at two, integral multipliers and translated content."
+  },
+  "bud9:two": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Fourth-root reverse fibre with content subtracted only once.",
+    "observations": "Check derivative bounds, local field indices, wild order four at five, order five at two, integral multipliers and translated content."
+  },
+  "bud9:five": {
+    "logical_status": "Local or analytic estimate with the stated normalization",
+    "context": "Fourth-root reverse fibre with content subtracted only once.",
+    "observations": "Check derivative bounds, local field indices, wild order four at five, order five at two, integral multipliers and translated content."
+  },
+  "bud9:max": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Larger five-full input and smaller fourth-full input.",
+    "observations": "Check the exclusion of rational marks. local/bounds.py verifies rounding only. No relative comparison is used."
+  },
+  "hm9:gap": {
+    "logical_status": "Implication under separate Hypothesis 2.1 of the cited fourth-full work",
+    "context": "Common divisors allowed. Classification through 2202.",
+    "observations": "The direct enumeration reaches a finite input limit only. Inspect the short-order loss and gap/run.sh. The stronger thresholds elsewhere rely on separate inputs."
+  },
+  "hm9:all": {
+    "logical_status": "Implication under separate Hypothesis 2.1 of the cited fourth-full work",
+    "context": "Common divisors allowed. Classification through 2202.",
+    "observations": "The direct enumeration reaches a finite input limit only. Inspect the short-order loss and gap/run.sh. The stronger thresholds elsewhere rely on separate inputs."
+  },
+  "sum9:combine": {
+    "logical_status": "Implication under rational comparison and the stated local rules",
+    "context": "Two actual fifth powers and a powerful primitive output.",
+    "observations": "The supports are disjoint. Neither the odd-order conclusion nor the elliptic descent transfers to arbitrary five-full inputs."
+  },
+  "final10:intro": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Primitive inputs and both signs in the indicated signatures.",
+    "observations": "Left endpoints are direct finite exclusions. Right endpoints require the cited hypotheses. Check the ordering C>A before imposing oddness of C."
+  },
+  "final10:factors": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Primitive inputs and both signs in the indicated signatures.",
+    "observations": "Left endpoints are direct finite exclusions. Right endpoints require the cited hypotheses. Check the ordering C>A before imposing oddness of C."
+  },
+  "final10:table": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Primitive inputs and both signs in the indicated signatures.",
+    "observations": "Left endpoints are direct finite exclusions. Right endpoints require the cited hypotheses. Check the ordering C>A before imposing oddness of C."
+  },
+  "final10:seven": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Primitive inputs and both signs in the indicated signatures.",
+    "observations": "Left endpoints are direct finite exclusions. Right endpoints require the cited hypotheses. Check the ordering C>A before imposing oddness of C."
+  },
+  "g10:box": {
+    "logical_status": "Finite computer-assisted exclusion independent of height comparison",
+    "context": "Two extended rectangles and directed tests at orders 7 and 9.",
+    "observations": "Check the two disjoint passes for coverage, positive control, signed residues, integer width, strict inequalities, and hash inputs. Row 9 covers sixth powers after 128 is removed."
+  },
+  "sp10:three": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "At four against six the parity is that of the six-full term.",
+    "observations": "Check the long-profile overlaps and valuation of the first coefficient, especially the order-seven pole. The last directed search needs only the shape from 89 bits onward."
+  },
+  "sp10:even": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "At four against six the parity is that of the six-full term.",
+    "observations": "Check the long-profile overlaps and valuation of the first coefficient, especially the order-seven pole. The last directed search needs only the shape from 89 bits onward."
+  },
+  "sp10:window": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "At four against six the parity is that of the six-full term.",
+    "observations": "Check the long-profile overlaps and valuation of the first coefficient, especially the order-seven pole. The last directed search needs only the shape from 89 bits onward."
+  },
+  "sp10:odd": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "At four against six the parity is that of the six-full term.",
+    "observations": "Check the long-profile overlaps and valuation of the first coefficient, especially the order-seven pole. The last directed search needs only the shape from 89 bits onward."
+  },
+  "hh10:forward": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input only.",
+    "observations": "Inspect the joint dyadic and ternary savings, bisection bounds for each sign, and the use of exact fourth orders on the reciprocal square."
+  },
+  "hh10:cut": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input only.",
+    "observations": "Inspect the joint dyadic and ternary savings, bisection bounds for each sign, and the use of exact fourth orders on the reciprocal square."
+  },
+  "hh10:combined": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input only.",
+    "observations": "Inspect the joint dyadic and ternary savings, bisection bounds for each sign, and the use of exact fourth orders on the reciprocal square."
+  },
+  "hh10:square": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input only.",
+    "observations": "Inspect the joint dyadic and ternary savings, bisection bounds for each sign, and the use of exact fourth orders on the reciprocal square."
+  },
+  "prod10:lemma": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Two product bounds. Common factors only where explicitly allowed.",
+    "observations": "Check pole losses on the reduced pair and the separate small-difference enumeration. Q is an odd squarefree product."
+  },
+  "prod10:powerthm": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Two product bounds. Common factors only where explicitly allowed.",
+    "observations": "Check pole losses on the reduced pair and the separate small-difference enumeration. Q is an odd squarefree product."
+  },
+  "prod10:both": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Two product bounds. Common factors only where explicitly allowed.",
+    "observations": "Check pole losses on the reduced pair and the separate small-difference enumeration. Q is an odd squarefree product."
+  },
+  "prod10:spacing": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Two product bounds. Common factors only where explicitly allowed.",
+    "observations": "Check pole losses on the reduced pair and the separate small-difference enumeration. Q is an odd squarefree product."
+  },
+  "ff10:lift": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The reverse map applied to the product.",
+    "observations": "Review the short pole, logarithmic identities and archimedean correction. The bounded interval tests require no global comparison."
+  },
+  "ff10:local": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The reverse map applied to the product.",
+    "observations": "Review the short pole, logarithmic identities and archimedean correction. The bounded interval tests require no global comparison."
+  },
+  "ff10:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The reverse map applied to the product.",
+    "observations": "Review the short pole, logarithmic identities and archimedean correction. The bounded interval tests require no global comparison."
+  },
+  "ff10:pair": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The reverse map applied to the product.",
+    "observations": "Review the short pole, logarithmic identities and archimedean correction. The bounded interval tests require no global comparison."
+  },
+  "ff10:exclude": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The reverse map applied to the product.",
+    "observations": "Review the short pole, logarithmic identities and archimedean correction. The bounded interval tests require no global comparison."
+  },
+  "sq10:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The forward map at five reads the squared output.",
+    "observations": "The order-four pole charge can be omitted at five against five only. Check the local coefficient estimates and the exact moment thresholds."
+  },
+  "sq10:two": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The forward map at five reads the squared output.",
+    "observations": "The order-four pole charge can be omitted at five against five only. Check the local coefficient estimates and the exact moment thresholds."
+  },
+  "sq10:five": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The forward map at five reads the squared output.",
+    "observations": "The order-four pole charge can be omitted at five against five only. Check the local coefficient estimates and the exact moment thresholds."
+  },
+  "sq10:range": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The forward map at five reads the squared output.",
+    "observations": "The order-four pole charge can be omitted at five against five only. Check the local coefficient estimates and the exact moment thresholds."
+  },
+  "sq10:global": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "The forward map at five reads the squared output.",
+    "observations": "The order-four pole charge can be omitted at five against five only. Check the local coefficient estimates and the exact moment thresholds."
+  },
+  "de10:rho": {
+    "logical_status": "Local arithmetic and explicit descent with the cited inputs",
+    "context": "Cyclotomic factor of actual fifth powers.",
+    "observations": "Review the local additive reduction, choice of generators and exact height bounds."
+  },
+  "de10:gap": {
+    "logical_status": "Local arithmetic and explicit descent with the cited inputs",
+    "context": "Cyclotomic factor of actual fifth powers.",
+    "observations": "Review the local additive reduction, choice of generators and exact height bounds."
+  },
+  "de10:one": {
+    "logical_status": "Local arithmetic and explicit descent with the cited inputs",
+    "context": "Cyclotomic factor of actual fifth powers.",
+    "observations": "Review the local additive reduction, choice of generators and exact height bounds."
+  },
+  "de10:local": {
+    "logical_status": "Local arithmetic and explicit descent with the cited inputs",
+    "context": "Cyclotomic factor of actual fifth powers.",
+    "observations": "Review the local additive reduction, choice of generators and exact height bounds."
+  },
+  "de10:main": {
+    "logical_status": "Bounded computer-assisted statement, conditional extension as indicated",
+    "context": "Coprime signed fifth powers only.",
+    "observations": "The test concerns the product of the primes in q. The use of the absolute height bound for larger bases requires the external comparison."
+  },
+  "de10:both": {
+    "logical_status": "Bounded computer-assisted statement, conditional extension as indicated",
+    "context": "Coprime signed fifth powers only.",
+    "observations": "The test concerns the product of the primes in q. The use of the absolute height bound for larger bases requires the external comparison."
+  },
+  "mq10:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Simultaneous comparison for the same primitive pair.",
+    "observations": "Check ternary weights at order four. The last height bound uses an upper bound on the positive coefficient in the divisor of the saving. See mass_check.py and conclusions.py."
+  },
+  "final10:orders": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Simultaneous comparison for the same primitive pair.",
+    "observations": "Check ternary weights at order four. The last height bound uses an upper bound on the positive coefficient in the divisor of the saving. See mass_check.py and conclusions.py."
+  },
+  "final10:fifth": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Simultaneous comparison for the same primitive pair.",
+    "observations": "Check ternary weights at order four. The last height bound uses an upper bound on the positive coefficient in the divisor of the saving. See mass_check.py and conclusions.py."
+  },
+  "g11:box": {
+    "logical_status": "Finite computer-assisted statement",
+    "context": "Only the stated finite regions. No global height comparison.",
+    "observations": "Check the signs, strict endpoints, gap recursion, character buckets and integer root tests. The score in g11:mod is an explicit part of its hypothesis."
+  },
+  "g11:mod": {
+    "logical_status": "Finite computer-assisted statement",
+    "context": "Only the stated finite regions. No global height comparison.",
+    "observations": "Check the signs, strict endpoints, gap recursion, character buckets and integer root tests. The score in g11:mod is an explicit part of its hypothesis."
+  },
+  "g11:edge": {
+    "logical_status": "Finite computer-assisted statement",
+    "context": "Only the stated finite regions. No global height comparison.",
+    "observations": "Check the signs, strict endpoints, gap recursion, character buckets and integer root tests. The score in g11:mod is an explicit part of its hypothesis."
+  },
+  "f11:box": {
+    "logical_status": "Finite computer-assisted statement",
+    "context": "Only the stated finite regions. No global height comparison.",
+    "observations": "Check the signs, strict endpoints, gap recursion, character buckets and integer root tests. The score in g11:mod is an explicit part of its hypothesis."
+  },
+  "hi11:cancel": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input. The mixed sign rule is needed only where stated.",
+    "observations": "Inspect the choice of lifted root at three and the ordering of the second pivot. For the signed sum, check the remaining ninth order against row 11."
+  },
+  "hi11:extra": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input. The mixed sign rule is needed only where stated.",
+    "observations": "Inspect the choice of lifted root at three and the ordering of the second pivot. For the signed sum, check the remaining ninth order against row 11."
+  },
+  "hi11:cost": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input. The mixed sign rule is needed only where stated.",
+    "observations": "Inspect the choice of lifted root at three and the ordering of the second pivot. For the signed sum, check the remaining ninth order against row 11."
+  },
+  "hi11:bounds": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input. The mixed sign rule is needed only where stated.",
+    "observations": "Inspect the choice of lifted root at three and the ordering of the second pivot. For the signed sum, check the remaining ninth order against row 11."
+  },
+  "hi11:closed": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger fourth-full input. The mixed sign rule is needed only where stated.",
+    "observations": "Inspect the choice of lifted root at three and the ordering of the second pivot. For the signed sum, check the remaining ninth order against row 11."
+  },
+  "od11:sum": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger odd six-full input. The sum exclusion uses the additional mixed reflection rule.",
+    "observations": "The all-real direct comparison for the difference is distinct from the mixed sign rule. Check the local estimates and the ratio bounds before using the pure power test."
+  },
+  "od11:cross": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger odd six-full input. The sum exclusion uses the additional mixed reflection rule.",
+    "observations": "The all-real direct comparison for the difference is distinct from the mixed sign rule. Check the local estimates and the ratio bounds before using the pure power test."
+  },
+  "od11:diff": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger odd six-full input. The sum exclusion uses the additional mixed reflection rule.",
+    "observations": "The all-real direct comparison for the difference is distinct from the mixed sign rule. Check the local estimates and the ratio bounds before using the pure power test."
+  },
+  "od11:edge": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Larger odd six-full input. The sum exclusion uses the additional mixed reflection rule.",
+    "observations": "The all-real direct comparison for the difference is distinct from the mixed sign rule. Check the local estimates and the ratio bounds before using the pure power test."
+  },
+  "sv11:forward": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Seven-full smaller term, with extensions to a six-full entry as stated.",
+    "observations": "The proof with no signed assumption uses the order-nine region. Check the third frequency and the repeated quotient bounds."
+  },
+  "sv11:reverse": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Seven-full smaller term, with extensions to a six-full entry as stated.",
+    "observations": "The proof with no signed assumption uses the order-nine region. Check the third frequency and the repeated quotient bounds."
+  },
+  "sv11:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Seven-full smaller term, with extensions to a six-full entry as stated.",
+    "observations": "The proof with no signed assumption uses the order-nine region. Check the third frequency and the repeated quotient bounds."
+  },
+  "sv11:six": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Seven-full smaller term, with extensions to a six-full entry as stated.",
+    "observations": "The proof with no signed assumption uses the order-nine region. Check the third frequency and the repeated quotient bounds."
+  },
+  "sh11:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:quot": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:one": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:seven": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:unit": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:contacts": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:range": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "sh11:mod": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse reading of the product at two.",
+    "observations": "Check the quartic transformation, second quotient, and higher depth rows. The mod 25 corollary invokes only the local part of fu11:main."
+  },
+  "fu11:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse and forward readings at five.",
+    "observations": "Track the chosen sign, the distinction between divisibility by 25 and 125, and the common factors in the two nonprimitive hits."
+  },
+  "fu11:local": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse and forward readings at five.",
+    "observations": "Track the chosen sign, the distinction between divisibility by 25 and 125, and the common factors in the two nonprimitive hits."
+  },
+  "fu11:joint": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse and forward readings at five.",
+    "observations": "Track the chosen sign, the distinction between divisibility by 25 and 125, and the common factors in the two nonprimitive hits."
+  },
+  "rs11:main": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Reverse and forward readings at five.",
+    "observations": "Track the chosen sign, the distinction between divisibility by 25 and 125, and the common factors in the two nonprimitive hits."
+  },
+  "end11:intro": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Intersection of the directed restrictions.",
+    "observations": "Check the scope of the mixed sign rule, actual powers versus full inputs, derivative gain at order six at three, and the separate lower and upper endpoints."
+  },
+  "end11:table": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Intersection of the directed restrictions.",
+    "observations": "Check the scope of the mixed sign rule, actual powers versus full inputs, derivative gain at order six at three, and the separate lower and upper endpoints."
+  },
+  "end11:55": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Intersection of the directed restrictions.",
+    "observations": "Check the scope of the mixed sign rule, actual powers versus full inputs, derivative gain at order six at three, and the separate lower and upper endpoints."
+  },
+  "end11:seven": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Intersection of the directed restrictions.",
+    "observations": "Check the scope of the mixed sign rule, actual powers versus full inputs, derivative gain at order six at three, and the separate lower and upper endpoints."
+  },
+  "f11:strip": {
+    "logical_status": "Conditional on the cited rational comparison and local estimates",
+    "context": "Intersection of the directed restrictions.",
+    "observations": "Check the scope of the mixed sign rule, actual powers versus full inputs, derivative gain at order six at three, and the separate lower and upper endpoints."
+  },
+  "integrated:a": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations.",
+    "observations": "The unconditional finite test has a strict 24-bit base bound. The all-base implication assumes the stated inputs."
+  },
+  "integrated:b": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:c": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:factor": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:od12:shape": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:m5off": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:oddcut": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:uo12:sum": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:seven12quot": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:seven12result": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:short12:theorem": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "integrated:short12:close": {
+    "context": "R12. Consult the local assumptions of the section. Conditional height or exclusion when stated. Signed refinements use the separate rule, with the exception of signed fifth powers, where signs refer to the two operations."
+  },
+  "tr13:transfer": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "tr13:composite": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "tr13:trace": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "tr13:scalar": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "s13:tiles": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "s13:sign": {
+    "context": "Proposed argument using ASH9 filtered volume, local and scalar inputs as specified. Only the averaged conclusion for one constant line is used.",
+    "logical_status": "Analytic argument awaiting independent review. Finite checks concern only the indicated identities."
+  },
+  "oc13:shapes": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "oc13:pivot": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "oc13:square": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "gpu13:cut": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "oc13:extra": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "ba13:cut": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "ba13:m": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "ba13:finalm": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification.",
+    "observations": "Lean covers the earlier weaker numerical cuts. The final refinement also uses the later profile and two finite searches."
+  },
+  "seven13:result": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification.",
+    "exceptional_cases": "The n=7 sum exclusion uses averaged S. Both exclusions for m=5 apply without it."
+  },
+  "tw13:odd": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "tw13:even": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "tw13:edge": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "lg13:main": {
+    "context": "Section assumptions and listed finite tests where required. Refer to new13 for the calculation.",
+    "logical_status": "Implication under the stated prerequisites. No general classification."
+  },
+  "sf15:four": {
+    "context": "Earlier comparison and finite results, together with the exhaustive order-four split. Additional profile in the ratio refinement."
+  },
+  "sf15:ratio": {
+    "context": "Earlier comparison and finite results, together with the exhaustive order-four split. Additional profile in the ratio refinement."
+  },
+  "cn15:main": {
+    "context": "Rational comparisons, local rules, recorded tests and averaged reflection for the indicated sum."
+  },
+  "cn15:list": {
+    "context": "Rational comparisons, local rules, recorded tests and averaged reflection for the indicated sum."
+  },
+  "sv15:local": {
+    "context": "Order-sensitive charges, previous finite lists and profile comparisons. Reflection only for the indicated sum."
+  },
+  "sv15:project": {
+    "context": "Order-sensitive charges, previous finite lists and profile comparisons. Reflection only for the indicated sum."
+  },
+  "lo15:sym": {
+    "context": "Local volume and auxiliary construction using the cited comparison rules or analytic inputs of Section 147."
+  },
+  "lo15:common": {
+    "context": "Local volume and auxiliary construction using the cited comparison rules or analytic inputs of Section 147."
+  },
+  "lo15:majorant": {
+    "context": "Local volume and auxiliary construction using the cited comparison rules or analytic inputs of Section 147."
+  },
+  "lo15:cyclo": {
+    "context": "Local volume and auxiliary construction using the cited comparison rules or analytic inputs of Section 147."
+  },
+  "sx15:cut": {
+    "context": "Rational comparisons and local rules. Finite search for the dyadic orders. Reflection only for the indicated refinement."
+  },
+  "sx15:reflection": {
+    "context": "Rational comparisons and local rules. Finite search for the dyadic orders. Reflection only for the indicated refinement."
+  },
+  "bt15:cut": {
+    "context": "Conditional on the preceding projection and comparison inputs and the exhaustive partner computation."
+  },
+  "lg15:main": {
+    "context": "Three profiles and the earlier comparison inputs. Reflection only where specified."
+  },
+  "lg15:count": {
+    "context": "Three profiles and the earlier comparison inputs. Reflection only where specified."
+  },
+  "sg15:finite": {
+    "context": "Averaged reflection with the rational data and filtered volume, local and cancellation estimates stated in Section 148. Independent review pending."
+  },
+  "sg15:vanishing": {
+    "context": "Averaged reflection with the rational data and filtered volume, local and cancellation estimates stated in Section 148. Independent review pending."
+  },
+  "sg15:rule": {
+    "context": "Averaged reflection with the rational data and filtered volume, local and cancellation estimates stated in Section 148. Independent review pending."
+  },
+  "sg15:apply": {
+    "context": "Averaged reflection with the rational data and filtered volume, local and cancellation estimates stated in Section 148. Independent review pending."
+  },
+  "sx16:cut": {
+    "context": "Rational comparison and local estimates for the fourth-full term above a six-full input. The signed branches add averaged S."
+  },
+  "sx16:five": {
+    "context": "Profiles at dyadic order five under the stated comparisons. Signed estimates use averaged S."
+  },
+  "sx16:top": {
+    "context": "Averaged S and a finite elimination at dyadic order five."
+  },
+  "sv16:project": {
+    "context": "Rational comparisons, local profiles and integer projection before the final endpoint searches."
+  },
+  "gpu16:main": {
+    "context": "Rational comparisons, local profiles and R16 finite endpoint searches. Exclusion of the sum uses averaged S."
+  },
+  "gpu16:list": {
+    "context": "Finite filter comparison with the previously established endpoint cuts, without S."
+  },
+  "sf16:three": {
+    "context": "Local rules, rational comparisons and finite checks for short differences at five."
+  },
+  "lg16:main": {
+    "context": "Fifth-order local refinement with the comparisons and profiles stated at the start of the section."
+  },
+  "lg16:list": {
+    "context": "Coefficient counts under the fifth-order refinement with the displayed congruence restrictions."
+  },
+  "sx17:sum": {
+    "context": "Rational comparisons, local estimates, averaged S and finite tests of the even cases for sums with A larger."
+  },
+  "pa17:test": {
+    "context": "Finite computation without a height comparison for the specified cube-full inputs and fourth powers."
+  },
+  "pa17:case": {
+    "context": "Earlier comparison bound and finite cube-full calculation. No S."
+  },
+  "pa17:top": {
+    "context": "Shape and height theorems with the square and fourth-power calculations. No S."
+  },
+  "sv17:descent": {
+    "context": "Local descent at three under the specified inertia, normalization and coordinate hypotheses."
+  },
+  "sv17:projection": {
+    "context": "Rational comparisons with the refined ternary charge and integer projection before the device search."
+  },
+  "lp17:cover": {
+    "context": "Rational comparison, local estimates, R15 list, R16 height endpoints and integer interval checks. No S."
+  },
+  "lp17:rough": {
+    "context": "Local or elementary factorization test and finite character table construction."
+  },
+  "lp17:diff": {
+    "context": "Rational comparisons, local rules and all 66 device packets for the difference. No S."
+  },
+  "lp17:both": {
+    "context": "The difference calculation with the R16 reflected sum under averaged S."
+  },
+  "top17:cut": {
+    "context": "Shape theorem, direct inequality, square cases and CUDA product search for nonsquares. No S."
+  },
+  "lg17:main": {
+    "context": "Rational and local comparisons, averaged S, integer mesh bounds and enumeration of both exceptional factors."
+  },
+  "lg17:tail": {
+    "context": "Averaged S, high-range factor lists and the finite signed square sieve."
+  },
+  "final17:orders": {
+    "context": "Threshold monotonicity applied to the conditional exclusion at seven, together with the dyadic restrictions at six."
+  },
+  "sx17:odd": {
+    "context": "Rational comparisons, local estimates and all remaining even sum cases under averaged S."
+  },
+  "sx17:shape": {
+    "context": "Local profiles and the three searches for nontrivial sixth-power coefficients. No S."
+  },
+  "sx17:list": {
+    "context": "Projection of the sixth-full input before the later R17 reductions. The sum intervals use averaged S."
+  },
+  "sx17:upper": {
+    "context": "Additional shape restrictions and bounds using the assumptions of the preliminary count."
+  },
+  "sx17:joint": {
+    "context": "The preliminary projection with the upper endpoint cut and the consequence of the (2,4,7) exclusion under averaged S. The fourth-power exclusion from paired factors applies only to C larger."
+  },
+  "sx17:ratio": {
+    "context": "Upper endpoint, sixth-power shape, paired factors and two finite ratio searches for C larger. No S."
+  }
+}

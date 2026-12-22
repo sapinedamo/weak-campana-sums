@@ -1,0 +1,274 @@
+\section{The remaining difference at seven}
+\label{lp17:sec}
+
+We start again at the endpoint of R15. The calculation does not
+rely on the new descent or on the refinement of
+Proposition~\ref{sv17:projection}. Using the larger list
+separates the finite verification from the improvements at three.
+We assume the rational comparisons, local rules and finite steps
+used for the difference in Theorem~\ref{gpu16:main}, retaining
+Propositions~\ref{sv14:odd} and~\ref{sv14:refined}.
+
+\begin{lem}\label{lp17:cover}
+For a primitive difference $J=A-C$ of signature $(2,4,7)$,
+write $A=Wx^4$, $C=wy^7$ with the conventions of
+Theorem~\ref{bt15:cut} and Proposition~\ref{sv14:project}.
+The following finite sets of progressions in $x$ suffice.
+A group in a row fixes $\lfloor\log_2 C\rfloor$. The last column
+counts terms before the additional prime tests on the device.
+{\small
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{groups}&\text{step}&\text{progressions}&\text{terms}\\\hline
+ W>1                 &18&18 &1140206&46981398312\\
+ W=1,\ w>1           &22&450&1547136&270537328701\\
+ W=w=1               &26&450&2216528&2980192233663\\\hline
+ \text{total}        &66&   &4903870&3297710960676
+\end{array}
+\]}
+\end{lem}
+
+\begin{proof}
+Let $a=\log_2 A$, $c=\log_2 C$, $u=a-c$, $v=\log_2 w$.
+Theorem~\ref{gpu16:main} gives $a<127.5$, $93\le c<118.427$
+and $c<116.835$ for $3\mid C$. We have $0<u<30$ by
+Proposition~\ref{sv14:project}. The R15 list of
+Corollary~\ref{cn15:list} has $44132$ nonzero difference
+entries satisfying the new cuts on $C$. They are tested
+without using the finer R16 type restrictions.
+
+\smallskip\noindent\emph{Lower endpoint.}
+Put $i=\lfloor128c\rfloor$ and $l=\lfloor128v\rfloor$.
+Apply both reciprocal tests of Proposition~\ref{sv15:project}
+for the difference with the costs of Lemma~\ref{sv15:local}
+and the Gaussian excess there. For $3\mid C$, $3\nmid w$,
+include the charge at order seven. At grid index $k$ use
+$i/128$ on the left and $(k+1)/128$ for $u$ on the right.
+The first Gaussian row in Section~\ref{sv16:sec}
+gives $u>.054953c-1.560274$. Take $j$ to be the least
+nonnegative index passing both tests, increased if necessary
+to at least
+$\lfloor .054953i-128\cdot1.560274\rfloor$.
+Then $j\le\lfloor128u\rfloor$. A value $j\ge3840$ is impossible.
+
+\smallskip\noindent\emph{Upper endpoint.}
+Use $t=2^{-k/128}$ and the functions for the difference of
+Section~\ref{sv15:sec}. With $P(W)$ as in
+Theorem~\ref{bt15:cut}, the direct tests are
+\begin{align*}
+ .036509(i+k)/128+P(W)&<2.12610+6\log_2 H_0(t),\\
+ \frac{.177150i+.423590l}{7\cdot128}
+   +.08582k/128+.04114\log_2 W&<3.199+\Psi(t).
+\end{align*}
+Here $.177150=7(.08582)-.423590$. We use $(i+k)/128$
+as a lower bound for $a$ at the true index.
+For $W=1$ impose in addition profile I of
+Proposition~\ref{sv14:odd}, with $z=\mathbf1_{3\mid x}$,
+\[
+ .0363439(i+k)/128+.189z<2.104259+6\log_2 H_0(t).
+\]
+The gain at three uses the exact fourth order. For $W>1$
+use the additional bounds $c<110.25$, $a<117.15$ from
+Proposition~\ref{sv14:refined}. Enforce the first through
+$i/128$ and the second through $(i+k)/128$.
+
+Use lower logarithms $\lfloor1024\log_2 p\rfloor/1024$
+in the extra charges, rounding each charge down in millionths.
+For the direct tests put the linear cost in $k$ on the right,
+round that side up and round the remaining costs down, as in
+Proposition~\ref{sv15:project}. To reuse the first table for
+profile I add $\lceil36509k/128\rceil-21841$ in millionths,
+and round the new slope term down. The rounded margins
+decrease with $k$. Even at $j$ the allowance on $P(W)$
+is at most $2.685923$. Enumerate the larger list under $3.5$ bits,
+using $W<2^{118}$ and primes below $4096$, since a single
+prime costs at least $.31565\log_2 p$. This gives $729$ products
+including one. Keep $W\equiv C\bmod4$, $(W,C)=1$ and impose
+$W=1$ for type one.
+
+Let $b$ be the first failing index at or above $j$, taking
+$3840$ if no such index occurs. Discard a failure at $j$.
+Since $128a=128c+128u<i+1+b$, we may use the following
+function and interval.
+\[
+ F(n,W)=\min\{x\ge1:(Wx^4)^{128}\ge 2^n\}.
+\]
+\[
+ F(i+j,W)\le x<\min(F(i+1+b,W),F(16320,W)).
+\]
+To compute $F$ take seven successive integer square roots of
+$2^n-1$, divide by $W$ rounding down, take two more integer
+square roots and add one. The upper endpoints can be found
+separately for $3\mid x$ and $3\nmid x$.
+
+Restrict to odd $x$. At $p=3$, and also at $p=5$ when $W=1$,
+forbid $p^2\mid x$, $p\mid\gcd(x,WC)$, or $p\Vert Wx^4-C$.
+These conditions are necessary by squarefreeness, coprimality
+and powerfulness. The steps are $2\cdot9$ and $2\cdot9\cdot25$.
+There are $221853$ intervals before splitting. The two programs
+\texttt{domain.py} and \texttt{partner\_audit.py} use different
+constructions of $W$ and the interval endpoints with the same
+scalar comparison routines. They agree on all progression
+counts and on all $66$ input digests.
+\end{proof}
+
+\begin{lem}\label{lp17:rough}
+Let $0<J<2^{128}$ and $4\mid J$. Strip all powers of two and
+all prime factors through $127$, rejecting any odd prime of
+order one. If $J$ is powerful, the remainder $D$ has one of
+the forms
+\[
+ D=b^3z^2\qquad\text{or}\qquad D=b^2z^3,\qquad
+ b^5<2^{128},\quad (b,\prod_{p\le127}p)=1.
+\]
+Conversely, either form suffices after this stripping test.
+\end{lem}
+\begin{proof}
+Every exponent at least two is a nonnegative combination of
+two and three. Write $D=s^2t^3$ and choose $b=\min(s,t)$.
+The converse follows prime by prime, including the stripped
+orders. The list of permitted $b$ includes one and has
+$5789596$ entries with maximum $50859007$.
+
+For the square test, take the $24$ largest primes at most
+$127$. For every such $p$ the quadratic character of $D$
+equals that of $b$ in the first case. For the cube test take
+the $14$ largest primes $p\le127$ congruent to one modulo
+three. In the second case $D^{(p-1)/3}$ agrees with
+$(b^2)^{(p-1)/3}$ modulo $p$. The entries are units, so
+indexing the lists by these two vectors loses no witness.
+In either list it suffices on the device to test $b\mid D$,
+returning every match for the stronger divisibility and
+exact root tests in both lists on the host.
+\end{proof}
+
+\begin{thm}\label{lp17:diff}
+Assume the hypotheses of Lemma~\ref{lp17:cover} and the
+finite checks below. There is no primitive difference of
+signature $(2,4,7)$. This assertion does not require $S$.
+\end{thm}
+\begin{proof}
+Only $A>C$ with both inputs odd and $4\mid J$ remains.
+First use the step $18$ on every row with $W>1$, then step
+$450$ for $W=1$, $w>1$. Form $Wx^4-C$ in two unsigned words.
+For an odd prime $p$, multiplication by $p^{-1}\bmod 2^{128}$
+gives a word pair at most $\lfloor(2^{128}-1)/p\rfloor$
+exactly when $p$ divides the input, in which case this pair
+is its quotient. This implements the stripping in
+Lemma~\ref{lp17:rough}. Divisibility by a possible $b$
+is tested by expanding $D$ in four base-$2^{32}$ digits and
+reducing the positional weights modulo $b$ before summing.
+The sum is below $2^{60}$. Every returned position is recomputed
+with arbitrary precision, including a gcd test on every
+powerful difference.
+
+\smallskip\noindent\emph{The pure case.}
+It remains to consider $J=x^4-y^7$ where $x,y$ are odd and
+squarefree, $y\equiv1\bmod4$ and $7\nmid y$. The progressions
+cover $18907$ distinct smaller inputs before the new analytic
+projection. For each $C=y^7$ and prime $7\le p\le127$ construct
+two masks of length $32$ indexed by $x\bmod p^2$. For
+$X=x+450j$, $0\le j<32$, set the first bit at $j$ if
+\[
+ p^2\nmid X,\qquad p\nmid\gcd(X,C),\qquad
+ p\nmid X^4-C\ \ \text{or}\ \ p^2\mid X^4-C ,
+\]
+where the last disjunction is a single condition. Set the
+second bit if $p^2\mid X^4-C$. The sum of the $28$ moduli is
+$138796$. Each table entry uses a square reduced modulo $p^2$
+before the next squaring, so $127^4<2^{32}$ suffices.
+
+Intersect the first masks and truncate at the progression end.
+Split the result according to the union of the second masks.
+Without a bit in the union, no prime from seven through $127$
+divides the difference. Thus this queue needs to strip only
+two, three and five. The complementary queue includes all
+positions needing an additional division and uses the full test.
+The two queues occupy opposite ends of one array of padded
+positions. Their masks are disjoint and every live bit is
+written once. A group has at most $1524$ different values of $C$.
+The host checks $x_{\rm upper}+256\cdot450<2^{32}$,
+$Wx^4<2^{128}$ and positivity. There are at most $2231679$
+terms per progression. Each batch has at most $2^{27}$ terms
+and $200000$ progressions in this run. Even with padding by
+$255$ slots per progression the offsets fit in $32$ bits.
+The first two runs use the same limits on offsets with at most
+$2^{28}$ terms. All three require fewer than two million
+matches per batch, checked before reading the results.
+
+\smallskip\noindent\emph{Controls and counts.}
+The direct kernel recovered $50$ planted powerful values
+at each step size. The mask kernel recovered all $297$ planted
+coprime controls and the direct host classification agreed
+on all $21681$ control positions. A separate sequential CPU
+translation of each generated device source checked $24003$
+constructed powerful numbers and $12000$ first-order
+rejections. It also compared the mask queues against direct
+tests at $4034$ positions. These controls test the implementation.
+Exhaustion depends on the actual device runs.
+
+\[
+\begin{array}{l|r|r|r}
+ &\text{returned}&\text{powerful}&\text{primitive}\\\hline
+ W>1&20480&15&0\\
+ W=1,\ w>1&97293&47&0\\
+ W=w=1&886955&20&0\\\hline
+ \text{total}&1004728&82&0
+\end{array}
+\]
+The counts omit controls. The two pure queues contain
+$1\,205\,843\,706\,681$ and $66\,542\,591\,076$ positions respectively. The search files are
+in \texttt{new17/lower}, with independent checks in
+\texttt{new17/seven}. The last column rules out every
+remaining difference.
+\end{proof}
+
+\paragraph{A check on coprimality.}
+A separate CPU search covers the nonprimitive part of the pure
+packets. Let $p$ be the least prime dividing both $x$ and $y$.
+The device masks force $p>127$. Writing $x=pz$ gives
+\[
+ x^4-y^7=p^4K,\qquad K=z^4-p^3(y/p)^7 .
+\]
+Since $y$ is squarefree, $p\mid K$ implies $p\mid z$ and
+$p^3\Vert K$. Thus $K$ must itself be powerful, and this
+condition is sufficient. The bounds give $K<2^{100}$.
+Generate the intervals for each possible $p$ and remove
+duplicates by the least-prime rule. Of $8542968128$ odd
+positions before the local masks, $1662495164$ survive.
+The CPU calculation gives $20$ powerful differences, with the
+same counts by group as the pure device run. For each one we
+observe $x=ap^2$, $y=bp$, $\gcd(x^4,y^7)=p^7$. In $17$ of them
+$a=b=1$. The other triples $(p,a,b)$ are
+$(2909,7,5)$, $(4987,7,3)$ and $(3389,65,17)$.
+These shapes were checked after the search.
+
+
+For example, in the pure group at $\lfloor\log_2 C\rfloor=110$,
+take $x=746545865=5\cdot13\cdot3389^2$ and $y=57613=17\cdot3389$.
+One obtains
+\[
+ x^4-y^7=2^2\cdot3^3\cdot103^2\cdot229^2\cdot3389^7.
+\]
+This is powerful. But $\gcd(x^4,y^7)=3389^7$ and the quotient
+$x^4/3389^7$ has order one at $3389$. Thus even reducing the
+pair to coprime integers loses the required fourth-full
+condition. The separate computation in
+\texttt{new17/nonprimitive} recovers this example by restricting
+to common prime factors of the two bases.
+
+\begin{cor}\label{lp17:both}
+Assume the comparisons, local rules and finite checks in
+Theorems~\ref{gpu16:main} and~\ref{lp17:diff}. With averaged
+reflection $S$ for the sum, the standard integral model admits
+no primitive weak sum of signature $(2,4,7)$ in any placement.
+\end{cor}
+\begin{proof}
+Theorem~\ref{gpu16:main} excludes the sum with $S$, and
+Theorem~\ref{lp17:diff} treats the difference. The former
+theorem already incorporates the restrictions on the order
+of the two larger thresholds. Without $S$ the remaining list
+is precisely the $44094$ possible sum inputs in
+Corollary~\ref{gpu16:list}, including $23079$ that require a
+fourth power. A list entry is only a necessary condition.
+\end{proof}

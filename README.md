@@ -1,218 +1,173 @@
 # Weak Campana sums and powerful neighbours
 
-**R15 · 21 December 2026 · Research manuscript · Santiago Pineda Montoya**
+[![Revision 17 signature tower and status of all three cases under averaged reflection](docs/campana-signature-status-r17.png)](paper/Campana_Map_R17.pdf)
 
-[![R15 Campana signature status map showing known examples, comparison-dependent exclusions, and height bounds for the three open signatures](docs/campana-signature-status-r15.png)](paper/Campana_Map_R15.pdf)
+**Revision 17 · 22 December 2026 · Santiago Pineda Montoya**
 
-[Paper](paper/Weak_Campana_Sums_R15.pdf) · [Map](paper/Campana_Map_R15.pdf) · [Candidates CSV](data/Campana_247_R15.csv) · [Counts by bit](data/strata.csv) · [Proof index](new15/audit/coverage.md) · [R14 notes](docs/R14.md)
+[Manuscript](paper/Weak_Campana_Sums_R17.pdf) · [LaTeX](paper/Weak_Campana_Sums_R17.tex) · [Three-page map](paper/Campana_Map_R17.pdf) · [Map source](paper/Campana_Map_R17.tex) · [Interval table](data/intervals_R17.csv) · [Guide to the proofs](new17/audit/README.md) · [Proof index](new17/audit/results.tsv)
 
-**Three signatures remain open at R15.** The yellow cells mark (2,4,6), (2,4,7) and (2,5,5). Page 2 gives the interval table. Figure 32 is on page 599. Theorem 148.3 on page 583 states the averaged inequality. Corollary 150.5 on page 591 gives the smaller-input counts. Sections 147–153 develop the R15 arguments and summarize their dependencies. Results use the specified arithmetic comparisons, local estimates and finite checks. Independent review of the averaged reflection argument and its external inputs remains outstanding.
+## What is settled under S?
 
-## Four questions at a glance
+**The signature (2,4,7) is excluded in every placement** in the standard integral model under the comparison, local and computational hypotheses of the manuscript, assuming averaged reflection S. The R17 difference search is independent of S. The R16 sum exclusion uses S. The signatures (2,4,6) and (2,5,5) remain open under these same working assumptions.
 
-| Question | R14 | R15 | What remains |
+A weak sum is a triple of pairwise coprime positive integers, one the sum of the other two. A number is *k-full* if each positive prime order is at least k. The unit is allowed. Write A and C for the k-full and ℓ-full entries in (2,k,ℓ). The remaining entry J must be powerful, meaning 2-full. For a sum, the first letter identifies the larger input. For a difference, it is the minuend. At equal thresholds take A > C.
+
+| Signature | R16 with S | R17 with S | Remaining question |
 | --- | --- | --- | --- |
-| Averaged Rule S | Common filtration and a volume hypothesis for the presentations | Fixed auxiliary prime, symmetric local calculation and a deduction from ASH9 for the rational data | Review the application of ASH9 and its hypotheses. The conclusion averages over embeddings. |
-| (2,4,7) | 103,728 smaller inputs, 850 multipliers | 77,318 smaller inputs, 428 multipliers. Both signs require 85 ≤ h < 128. The reflected sum requires h < 119. | Determine or exclude a fourth-full partner for each surviving row. |
-| (2,4,6) | For A > C, m ≤ 11. The reflected sum with n = 0 had h < 128.55. | Orders 10 and 11 excluded. The reflected sum with n = 0 has h < 128 and c < 118.18. | Treat the odd case and remaining even orders in the intervals below. |
-| (2,5,5) | Short differences allowed 1 ≤ r ≤ 4. Other cases had h < 149.298. | The r = 4 branch is excluded without S. Other cases have h < 149.296, or h < 149.223 with S. | Resolve r = 1, 2, 3 without S, and determine the bases for sums and larger ratios. |
+| (2,4,7) | 43,796 possible C for A−C | **Excluded** | Independently review the comparison inputs and reproduce the computations. |
+| (2,4,6) | C−A below 109.50 bits. Even-input sums possible for A > C. | C−A below **108.861** bits. A sum requires **A > C and both inputs odd**. | Test the odd sum and both orientations of the difference. |
+| (2,5,5) | Below 149.223 bits, below 148.389 when 5 divides J | Below **149.218** bits, below **148.263** when 5 divides J | Resolve all remaining sums and the differences with A > 6C. |
 
 ## Interval comparison for every iteration
 
-A positive integer is k-full if every positive prime order is at least k. The unit is allowed. For (2,k,ℓ), A is k-full, C is ℓ-full, gcd(A,C) = 1 and the positive sum or difference J is powerful. In a sum the larger input is written first. For equal thresholds choose A > C.
+The height is $h=\log_2\max(A,C)$, $m=v_2(A)$ and $n=v_2(C)$. At (2,5,5), the rows with r concern a short difference $A\le6C$, with $r=\#\{p:v_p(AC)\ge6\}$. The final row includes every sum and the longer differences. The ranges are necessary conditions. An empty set denotes exclusion under the assumptions of its column. The left endpoint is included and the right endpoint is strict. Bold entries changed in R17.
 
-Use **h = log₂ max(A,C)**, **c = log₂ C**, **m = v₂(A)**, **n = v₂(C)** and **r = #{p with vₚ(AC) ≥ 6}**. Intervals include their left endpoint and exclude their right endpoint. ∅ records exclusion under that column's assumptions. The r rows concern A − C with A ≤ 6C. The last row covers every sum and differences with A > 6C.
+### With averaged reflection S
 
-| Signature | Case | R14 without S | R14 with S | R15 without S | R15 with S |
-| --- | --- | ---: | ---: | ---: | ---: |
-| (2,4,6) | C−A, m=0 | [86,109.50) | [86,109.50) | [86,109.50) | [86,109.50) |
-| (2,4,6) | C+A, m=0 | [86,115.290) | ∅ | [86,115.290) | ∅ |
-| (2,4,6) | C+A, m=5 | [86,98.125) | ∅ | [86,98.125) | ∅ |
-| (2,4,6) | A+C, n=0 | [83,141.22) | [83,128.55) | [83,141.22) | **[83,128)** |
+<!-- with-S -->
+
+| Signature | Case | R14 | R15 | R16 | R17 |
+| --- | --- | --- | --- | --- | --- |
+| (2,4,6) | C−A, m=0 | [86,109.50) | [86,109.50) | [86,109.50) | **[86,108.861)** |
+| (2,4,6) | C+A, m=0 | ∅ | ∅ | ∅ | ∅ |
+| (2,4,6) | C+A, m=5 | ∅ | ∅ | ∅ | ∅ |
+| (2,4,6) | A+C, n=0 | [83,128.55) | [83,128) | [83,128) | [83,128) |
 | (2,4,6) | A−C, n=0 | [83,144.35) | [83,144.35) | [83,144.35) | [83,144.35) |
-| (2,4,6) | A+C, n=7 | [83,121.65) | [83,109.12) | [83,121.65) | [83,109.12) |
+| (2,4,6) | A+C, n=7 | [83,109.12) | [83,109.12) | [83,109.12) | **∅** |
 | (2,4,6) | A−C, n=7 | [83,121.54) | [83,121.54) | [83,121.54) | [83,121.54) |
-| (2,4,7) | A+C | [85,129.125) | [85,121) | **[85,128)** | **[85,119)** |
-| (2,4,7) | A−C | [85,129.125) | [85,129.125) | **[85,128)** | **[85,128)** |
-| (2,5,5) | A−C, r=1 | [90,106) | ∅ | [90,106) | ∅ |
-| (2,5,5) | A−C, r=2 | [90,105) | ∅ | [90,105) | ∅ |
-| (2,5,5) | A−C, r=3 | [90,103) | ∅ | [90,103) | ∅ |
-| (2,5,5) | A−C, r=4 | [90,100) | ∅ | **∅** | ∅ |
-| (2,5,5) | Other cases, including sums | [87,149.298) | [87,149.225) | **[87,149.296)** | **[87,149.223)** |
+| (2,4,7) | A+C | [85,121) | [85,119) | ∅ | ∅ |
+| (2,4,7) | A−C | [85,129.125) | [85,128) | [96.550,127.5) | **∅** |
+| (2,5,5) | A−C, r=1 | ∅ | ∅ | ∅ | ∅ |
+| (2,5,5) | A−C, r=2 | ∅ | ∅ | ∅ | ∅ |
+| (2,5,5) | A−C, r=3 | ∅ | ∅ | ∅ | ∅ |
+| (2,5,5) | A−C, r=4 | ∅ | ∅ | ∅ | ∅ |
+| (2,5,5) | Other cases, including sums | [87,149.225) | [87,149.223) | [87,149.223) | **[87,149.218)** |
 
-Bold entries mark changes since R14. The [machine-readable comparison](data/intervals.csv) uses identical endpoints. The map omits the empty r = 4 bar while retaining the row on page 2. Bar width measures a height range in bits. It does not measure the number of pairs or the probability of finding a solution.
+<!-- end-with-S -->
 
-![R15 height ranges before and after averaged reflection](docs/intervals.png)
+### Without averaged reflection S
 
-### Evolution of comparable upper bounds
+<!-- without-S -->
 
-| Case | R13 | R14 | R15 |
-| --- | ---: | ---: | ---: |
-| (2,4,6), C − A, m = 0 | 110.50 | 109.50 | 109.50 |
-| (2,4,6), C + A, m = 5 | 102.486 | 98.125 | 98.125 |
-| (2,4,6), A + C, n = 0, with S | 128.55 | 128.55 | **128** |
-| (2,4,7), A − C, n = 0 | 129.32 | 129.125 | **128** |
-| (2,4,7), A + C, n = 0 | 129.35 | 129.125 | **128** |
-| (2,4,7), A + C, n = 0, with S | 121.41 | 121 | **119** |
-| (2,5,5), other cases | 149.315 | 149.298 | **149.296** |
+| Signature | Case | R14 | R15 | R16 | R17 |
+| --- | --- | --- | --- | --- | --- |
+| (2,4,6) | C−A, m=0 | [86,109.50) | [86,109.50) | [86,109.50) | **[86,108.861)** |
+| (2,4,6) | C+A, m=0 | [86,115.290) | [86,115.290) | [86,115.290) | [86,115.290) |
+| (2,4,6) | C+A, m=5 | [86,98.125) | [86,98.125) | [86,98.125) | [86,98.125) |
+| (2,4,6) | A+C, n=0 | [83,141.22) | [83,141.22) | [83,141.22) | [83,141.22) |
+| (2,4,6) | A−C, n=0 | [83,144.35) | [83,144.35) | [83,144.35) | [83,144.35) |
+| (2,4,6) | A+C, n=7 | [83,121.65) | [83,121.65) | [83,121.65) | [83,121.65) |
+| (2,4,6) | A−C, n=7 | [83,121.54) | [83,121.54) | [83,121.54) | [83,121.54) |
+| (2,4,7) | A+C | [85,129.125) | [85,128) | [94.137,127.5) | [94.137,127.5) |
+| (2,4,7) | A−C | [85,129.125) | [85,128) | [96.550,127.5) | **∅** |
+| (2,5,5) | A−C, r=1 | [90,106) | [90,106) | [90,105) | [90,105) |
+| (2,5,5) | A−C, r=2 | [90,105) | [90,105) | [90,103) | [90,103) |
+| (2,5,5) | A−C, r=3 | [90,103) | [90,103) | ∅ | ∅ |
+| (2,5,5) | A−C, r=4 | [90,100) | ∅ | ∅ | ∅ |
+| (2,5,5) | Other cases, including sums | [87,149.298) | [87,149.296) | [87,149.296) | [87,149.296) |
 
-R13 grouped some cases differently. Its (2,4,6) bound for A + C covered all n. Its short-difference split at five used a ratio. R14 removed n = 7 at (2,4,7) for both signs without S.
+<!-- end-without-S -->
 
-## Averaged Rule S
+Page 2 of the manuscript lists both R17 columns. Page 3 displays the signature tower. The [map](paper/Campana_Map_R17.pdf) puts the tower first, the two sets of assumptions on page 2 and a comparison of the remaining intervals on page 3. Teal identifies exclusions using S. The earlier relative route to (2,5,7) also remains available.
 
-For a fixed nonrational marked line P let d be the degree of its field of definition and r₁ the number of real embeddings. The reflected contribution is
+## Scope of the averaged rule
 
-$$D_{\mathrm{av}}(a)=\left(1-2\frac{r_1}{d}\right)D_+(a).$$
+R17 **assumes S** in its reflected results. Theorem 148.3 gives a conditional derivation using the filtered volume theorem, local estimates and null-profile results cited there. The derivation uses one common real metric. For a constant nonrational mark P the reflected term is
 
-Here a denotes the profile. The proof uses rational flags, a common real determinant-one metric and a common order profile. For stable data it gives the global inequality in Section 148. For arbitrary finite-support nonnegative weights it uses the stated truncation and nonrationality of every marked line. A conclusion at each embedding would be stronger.
+$$
+D_{\mathrm{av}}(a)=\left(1-2\frac{r_1(\mathbb Q(P))}{[\mathbb Q(P):\mathbb Q]}\right)D_+(a).
+$$
 
-| Step | Argument | Source |
-| --- | --- | --- |
-| Local volumes | Integral offsets of any size in the symmetric power and one common evaluated line | [Local calculation](new15/local/section.tex) |
-| Auxiliary field | Keep one auxiliary prime fixed. For every B > 0 the exterior cost is bounded by a constant times $(1+\log Y)^{-B}$. | [Carry bounds](new15/local/section.tex) |
-| Volume and limit | Check finite admissibility, control the normalized remainder and apply the filtered volume inequality. | [Averaged proof](new15/sign/section.tex) |
-| Arithmetic use | Double counting gives 12 real lines out of 24 at six and seven and 8 out of 24 at five, for the specified applications. | [Fibre counts](new15/sign/section.tex) |
+The proof and the applicability of the external inputs still require independent review. Even the column without S retains its own comparisons, local hypotheses and finite computations. The [statement matrix](new17/audit/matrix.tsv) records dependencies and proof locations. The source parser checks document structure only.
 
-The argument uses ASH9, Theorem 8.4 including (8.3), (6.3), Lemmas 6.18, 9.2 and 9.6, and Lemma 3.2 for the unrestricted-weight conclusion. It also uses the Davenport estimate cited in the paper. The bibliography identifies the pinned text. Removing the S column leaves the ordinary arithmetic dependencies in place.
+## Why the difference at (2,4,7) changes
 
-The finite controls cover 29,110 carry subintervals, 104,520 level entries, 300,300 exchanges and 30,012 unordered edges. These check discrete constructions. The volume estimate is an external mathematical input.
+The relevant dihedral fibres have no real lines for this difference. The inverse Gaussian test already uses all eight real lines. The reflected rule therefore gives no additional saving here. The calculation instead uses the smaller input C to restrict its possible fourth-full partners.
 
-## (2,4,7) from both ends
+1. The [analytic refinement at three](new17/seven/README.md) reduces the R16 list of 43,796 possible C to 43,465 and forces a fourth power on 64 additional inputs. These are necessary input conditions.
+2. The [device search](new17/lower/README.md) starts from a larger R15 list with the endpoint cuts, independently of this new refinement. It tests 4,903,870 progressions in 66 groups. A second construction reproduces all 66 input digests.
+3. The host checks each returned position with exact arithmetic. Coprimality is essential. The [separate CPU calculation](new17/nonprimitive/README.md) reconstructs the nonprimitive powerful differences in the pure family.
 
-Here A > C, both inputs are odd and 4 divides J. Write C = w y⁷. The squarefree y contains exactly the primes other than seven of order seven in C. Other prime powers remain in w. Use arbitrary-precision integers or text for both columns.
+For instance, $x=746545865$ and $y=57613$ yield $x^4-y^7=2^2\cdot3^3\cdot103^2\cdot229^2\cdot3389^7$. The gcd of $x^4$ and $y^7$ is $3389^7$. Dividing it out leaves order one at 3389 in the first input.
 
-| List | R14 | After order costs | R15 | Type 1 | Type 2 | Distinct w | Upper bound on c | If 3 divides C |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| A − C | 75,985 | 59,437 | 55,325 | 24,683 | 30,642 | 177 | 118.825 | 118.345 |
-| A + C | 76,346 | 61,086 | 56,789 | 24,538 | 32,251 | 428 | 118.826 | 118.346 |
-| A + C with S | 15,835 | 13,532 | 10,603 | 6,707 | 3,896 | 32 | 107.059 | 106.595 |
-| Union of both signs | 103,728 | 83,539 | **77,318** | | | **428** | | |
-| Both signs | 48,603 | 36,984 | 34,796 | | | | | |
+Write $A=Wx^4$ and $C=wy^7$. The position count precedes the additional device tests. Control positions are excluded.
 
-All upper bounds are strict. Every row now has c ≥ 81. The union fell by 26,410 (25.46%) and the multiplier count by 422 (49.65%). The reflected sum is contained in the ordinary sum. Adding the two ordinary lists would count 34,796 inputs twice.
-
-Read **difference**, **sum** and **sum_with_S** separately. A zero excludes that C in the indicated case. A one requires A = x⁴ with squarefree x. A two allows higher prime orders in A and can also allow a pure fourth power. Each positive flag is a necessary condition. None certifies a solution.
-
-### Upper end
-
-The [projection](new15/seven/section.tex) adds ternary, Gaussian and reciprocal order costs. Two computations of the logarithmic floors give the same intermediate file. The [upper test](new15/corner/section.tex) then splits the height interval into 26 bands. Whenever 3 divides J, 9 must divide it. Sorting by fourth powers modulo 9 removes 179,522,531,621 positions from the device workload.
-
-| Case | Bands | Before mod 9 | GPU positions | Returned to CPU | Powerful |
+| Family | Groups | Positions | Returned | Powerful | Primitive |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| A − C, [128,129.125) | 9 | 237,964,892,702 | 162,136,324,238 | 44,380 | 0 |
-| A + C, [128,129.125) | 9 | 246,201,808,114 | 168,159,017,648 | 46,440 | 0 |
-| A + C with S, [119,121) | 8 | 92,651,429,386 | 67,000,256,695 | 18,408 | 0 |
-| Total | 26 | 576,818,130,202 | **397,295,598,581** | **109,228** | **0** |
+| W > 1 | 18 | 46,981,398,312 | 20,480 | 15 | 0 |
+| W = 1 and w > 1 | 22 | 270,537,328,701 | 97,293 | 47 | 0 |
+| W = w = 1 | 26 | 2,980,192,233,663 | 886,955 | 20 | 0 |
+| **Total** | 66 | 3,297,710,960,676 | 1,004,728 | 82 | 0 |
 
-[Device log](new15/corner/bands.log) · [Host enumeration](new15/corner/recount.log) · [Reconciliation](new15/corner/check.log)
+The [original device hashes](new17/device_hashes.py) check the three CUDA transcripts after restoring Windows line endings. The [packet ledger](data/search_247_R17.csv) records the two pure queues and hashes. The [device transcripts](new17/lower) include the two direct controls and the mask controls. A [sequential CPU translation](new17/seven/partner-audit.md) checks the generated kernels on constructed examples.
 
-ManuPC used an NVIDIA GeForce RTX 3050 6 GB Laptop GPU. PrimeLabCUDA2 v2.0.0 generated the prime list with the CUDA backend and fallback disabled. The Python program compared it with a host sieve. A separate NVRTC kernel performed the pair tests. The recorded elapsed time was 965.503 s including controls. Each of the 104 device domains matched an independent host digest. Two 32 × 32 controls recovered all 32 diagonal cases per sign. The counts exclude controls. Positions need not yield distinct J.
+Without S, [44,094 possible C](data/Campana_247_R17.csv) remain for the **sum** alone. Of these, 23,079 require W = 1. The two sum columns encode the ordinary and reflected flags. A value of 0 excludes an input, 1 requires a fourth power and 2 retains the broader fourth-full case. See the [counts by bit](data/strata_R17.csv).
 
-### Lower end
+Raising either threshold preserves an exclusion. Under these assumptions (2,k,ℓ) is excluded whenever k ≥ 4 and ℓ ≥ 7. Consequently at (2,4,6) an odd prime must have order exactly six in C. At (2,5,5) each input must have an order of five or six. The stronger requirement of order five on each input uses the separate relative result at (2,5,6).
 
-The [CPU proof](new15/bottom/section.tex) starts from the R14 list independently of the new projection. For each candidate C below 2⁸¹ it bounds W in A = W x⁴ by the direct and Gaussian budgets. The interval endpoints use integer powers. Bit masks impose squarefreeness and local restrictions, then character and exact root tests check the survivors.
+## What remains at (2,4,6)
 
-| Sign | Intervals | Length before sieving | Tested | Powerful | Primitive |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| A − C | 51,166 | 8,586,676,307 | 1,306,375,768 | 0 | 0 |
-| A + C | 51,179 | 8,676,423,719 | 1,312,526,633 | 0 | 0 |
-| Total | **102,345** | **17,263,100,026** | **2,618,902,401** | **0** | **0** |
+For a larger fourth-full term the [even-input sum searches](new17/six/README.md) cover both dyadic possibilities under S. The difference retains $(m,n)=(0,0),(5,0),(0,7)$.
 
-[Search rows](new15/bottom/rows.txt) · [34 boxes](new15/bottom/bottom.log) · [Reconciliation](new15/bottom/check.log)
-
-**Next finite task.** In 2⁸¹ ≤ C < 2⁸² there are 685 distinct C, including 553 shared between signs. The difference has 43 forced and 513 other rows. The sum has 35 forced and 647 other rows. Using S reduces the sum to 43 forced and 281 other rows. A stronger test can convert a type 2 row to type 1. The [38 one-bit strata](data/strata.csv) support disjoint scheduling and coverage checks.
-
-## (2,4,6) and (2,5,5)
-
-### Dyadic orders for A > C at six
-
-The remaining orders are m ∈ {0,4,5,6,7,8,9}, n ∈ {0,7}, mn = 0. For C > A, C is odd. The R14 condition on C − A from 109 bits still requires C to be an exact sixth power and excludes a pure fourth power for A.
-
-| m | A − C positions | A + C positions | Powerful | Primitive |
+| Sum A+C | Initial positions | Tested after filters | Powerful | Primitive |
 | --- | ---: | ---: | ---: | ---: |
-| 10 | 224,852,387 | 424,592,806 | 0 | 0 |
-| 11 | 499,045,246 | 822,391,929 | 0 | 0 |
+| m = 5 | 3,750,179,236 | 1,374,882,465 | 2 | 0 |
+| n = 7 and h ≥ 106 | 28,278,744,823 | 8,249,682,854 | 0 | 0 |
+| n = 7 and h < 106 | 250,279,210,803 | 72,319,163,708 | 0 | 0 |
 
-The [two enumerations](new15/six/README.md) agree on 1,054 jobs and 1,970,882,368 oriented positions. The separate A + C refinement for n = 0 uses Rule S and reciprocal profile III.
+For C > A the reflected sum is excluded. The difference admits two separate reductions without S.
 
-### Short differences at five
+- If C is a square and A a fourth power, the factorization $N^2-x^4=(N-x^2)(N+x^2)$ leads to a lift and continued-fraction search. Among 419,367 odd cube-full inputs, 420,254 pairs pass the left-factor test and none pass both. The [independent checks](new17/paired/audit.md) include 1,184 exact comparisons of accepted-base lists.
+- Throughout $108.861\le h<109.50$, the earlier shape theorem forces $C=y^6$. The [other squares](new17/paired/squares-audit.md) give 250,851,837,672 pairs before prime masks. The [nonsquare search](new17/top/README.md) gives 327,541,739,385 positions with 6,745 values of y. Neither yields a primitive pair.
 
-The [five splits](new15/small/four.log) by higher orders in A and C give 3,654,899,333 exact tests. Both powerful hits fail coprimality. Their gcd values are 479⁵ and 2141⁵. A [second enumeration](new15/small/recover.log) recovers the two hits, and [trial division](new15/small/verify.log) checks their factorizations. This removes r = 4 without S. For the remaining cases the extra unsigned profile in Corollary 151.2 gives the following strict caps.
+The [first count](new17/six/post_counts.log) and the [independent count](new17/six/post_audit_cases.log) give the following upper bounds on distinct C in each row after the order-six test and the final height cuts. The same C may occur in multiple rows. A count of C does not count solutions or compatible partners.
 
-| A/C at most | r = 1 | r = 2 | r = 3 |
-| ---: | ---: | ---: | ---: |
-| 1.5 | 101.342 | 99.858 | 98.293 |
-| 2 | 102.444 | 100.960 | 99.396 |
-| 3 | 104.090 | 102.605 | 101.041 |
-| 4 | 105.320 | 103.836 | 102.272 |
-| 4.5 | 105.839 | 104.354 | 102.790 |
-| 5 | 106 | 104.825 | 103 |
-| 6 | 106 | 105 | 103 |
+| Orientation | Dyadic orders (m,n) | Possible C | Among them, square C |
+| --- | --- | ---: | ---: |
+| A−C | (0,0) | 6,889,490 | 4,420,012 |
+| A+C | (0,0) | 744,892 | 183,597 |
+| A−C | (5,0) | 298,686 | 182,894 |
+| A−C | (0,7) | 253,390 | 0 |
+| C−A | (0,0) | 165,738 | 112,005 |
 
-### High range at five
+In the last row the square entries require A to be different from a fourth power. For $106\le h<108.861$ the additional shape calculation forces $C=y^6$ with y squarefree and coprime to six, leaving 24,774 possible C in that band. Two ratio searches cover 18,712,447,285 positions and force **4A < C** there without S. This restriction on fourth powers applies only when C is larger.
 
-From 144.06 bits J must be an odd square. If 5 divides J, the unsigned limit is h < 148.389. For the table, d = log₂(A/C) and Y is the factor left in C after removing exact fifth powers at primes other than five. Each row counts a relaxed list of ordered odd coefficient pairs before finding the bases.
+## What remains at (2,5,5)
 
-| Conditions | R14 pairs | R15 pairs | d below | Values of Y |
-| --- | ---: | ---: | ---: | ---: |
-| Even C | 78,731 | 49,006 | 51.312 | 227 |
-| Even A | 47,323 | 12,929 | 46.008 | 109 |
-| Even C with S | 44,066 | 20,230 | 51.312 | 143 |
-| Even A with S | 26,446 | 5,447 | 46.008 | 66 |
+At $h\ge144.06$ the earlier comparisons imply that J is an odd square with squarefree root. Write $A=Xu^5$ and $C=Yv^5$, retaining the full contribution of 5 and of orders at least six in X,Y. Reducing exponents modulo five gives the coefficient pairs. The two counts measure different sets because several full factors may give the same coefficient.
 
-[Ordered pairs](new15/large/coefficients.csv.gz) · [Exceptional factors](new15/large/exceptional.csv.gz) · [Three profiles](new15/large/section.tex)
+| Even input | R16 coefficient pairs | R17 before search | R17 after search | Remaining full pairs | Necessary product bound |
+| --- | ---: | ---: | ---: | ---: | --- |
+| C | 20,230 | 16,920 | 2,844 | 3,866 | XY < 2⁶⁴ |
+| A | 5,447 | 1,722 | 551 | 658 | XY < 2⁵⁴ |
 
-The lists can overlap between parities. A useful next test is to join the smaller factor lists to the coefficient pairs by the common odd part before searching for fifth-power bases.
+The [signed square sieve](new17/large/README.md) covers 204,391,873,736,951 positions in the tested ranges of the two parities. The final integer test checks 17 values and finds zero squares. The [remaining list](new17/large/remaining.csv.gz) still needs the multipliers u and v. The argument also leaves the lower heights in the table open.
 
-## Reproduction
-
-The tags **R14** and **R15** preserve the original revision snapshots. Clone the public repository to inspect both revisions and verify the current files.
+## Reproduce the evidence
 
 ~~~bash
-git clone https://github.com/sapinedamo/weak-campana-sums.git
+git clone --branch R17 https://github.com/sapinedamo/weak-campana-sums.git
 cd weak-campana-sums
-git log --oneline --decorate
-git diff --stat R14 R15
-bash verify.sh integrity
-bash verify.sh records
+bash verify17.sh extended
 ~~~
 
-The R15 tests use a little-endian 64-bit host with Python 3.12, NumPy, GNU C++17, OpenMP and GMP. Keep assertions enabled. The Linux checks are run from the repository root.
+Use a little-endian 64-bit host with Python 3.12, NumPy, SymPy, GNU C++17, OpenMP, GMP with its C++ interface and OpenSSL development files. Leave assertions enabled. The script sets single-threaded BLAS. Some checks require several minutes.
 
-| Command | Scope |
+| Command | Coverage |
 | --- | --- |
-| `bash verify.sh integrity` | Validate SHA-256 for the files in the tracked snapshot except the manifest itself. |
-| `bash verify.sh records` | Reconcile the recorded CPU and GPU domains and outputs, rerun the Rule S controls and small-difference checks, validate the CSV strata and regenerate the proof index. |
-| `bash verify.sh rebuild` | Recompute the projection, partner ranges, upper bands, CPU digests, six-full domains, fifth-order profiles and coefficient tables in a temporary tree, then run the record checks. |
-| `bash verify.sh cpu` | Recompile and replay the three exhaustive R15 CPU searches. This costs substantially more time than checking their logs. |
-| `bash verify-r14.sh all` | Replay the R14 host checks with the additional dependencies in [R14 notes](docs/R14.md). |
+| `bash verify.sh integrity` | Check the SHA-256 manifest. |
+| `bash verify17.sh` | Check the snapshot, prior records, R17 transcripts, interval tables, proof index, factor lists and arithmetic controls. |
+| `bash verify17.sh domains` | Reconstruct the difference packets twice, compare CPU kernel controls, rebuild the upper-band domain and repeat the independent checks described in the script. |
+| `bash verify17.sh extended` | Run both the record checks and the domain checks. |
+| `bash verify.sh rebuild` | Rebuild the R15 projections and input domains. |
+| `bash verify16.sh extended` | Include the additional R16 pure and upper-end checks. |
 
-### Device replay on Windows
+The record checks do not rerun every search. Follow the separate instructions for [CPU at six](new17/six/README.md), [paired factors](new17/paired/README.md), [CUDA at six](new17/top/README.md), [CUDA at seven](new17/lower/README.md), [CPU controls at seven](new17/seven/README.md) and [the fifth-order signed search](new17/large/README.md). Both new CUDA searches use an NVIDIA GeForce RTX 3050 6 GB Laptop GPU. A full device replay requires Windows x64, CUDA 12 NVRTC and the external PrimeLabCUDA2 version 2.0.0 package. The CPU checks of the supplied results require no GPU.
 
-Use 64-bit Python with NumPy, an NVIDIA device, a CUDA 12 toolkit exposing NVRTC and a matching driver. The original script expects the separate PrimeLabCUDA2 version 2.0.0 installation at `%USERPROFILE%\PrimeLabCUDA2` and a valid `CUDA_PATH`. That package is an external dependency. Keep the delivered LF source bytes so the program digest matches. Run from **new15/corner** in Command Prompt.
+From `paper/`, compile the two standalone R17 sources using pdfLaTeX with Latin Modern, TikZ and the packages in their preambles. Repeat until the references stabilize. The source fragments in `new17` are embedded in the full paper. Run `python3 scripts/intervals17.py` to check both R17 sources against the tables. Its `--emit` option updates the CSV and both README tables.
 
-~~~bat
-python -B -u bands.py > replay.log
-python -B check.py replay.log
-~~~
+### Earlier revisions
 
-The first command launches the 26 bands. To inspect just the first band, append the argument 1 to the program name. The checker requires all 26. The recorded GPU log was normalized from CRLF to LF. Its original Windows SHA-256 was `4caaaf12c9596f972cb6492f98eb208ccd42342291cb0e21150c3fb83a61f5e1`. The final uncompressed candidate SHA-256 is `3c1346e224d848d1f206f542fb47a28ba39c7eeba00636fa73204be93f6795cd`.
+[R16 evidence and changes](docs/R16.md) · [R15 README and snapshot](https://github.com/sapinedamo/weak-campana-sums/tree/2681e60268c149de70bcd6cb822292d94b751ea0) · [R14 notes](docs/R14.md) · [Git history](https://github.com/sapinedamo/weak-campana-sums/commits/main/)
 
-### Article, data and proof index
-
-Compile both flat sources from **paper** with Tectonic, the Latin Modern fonts and the accompanying figures. The eight R15 source fragments in **new15** are included verbatim in the paper and require its definitions.
-
-~~~bash
-cd paper
-tectonic --keep-intermediates Weak_Campana_Sums_R15.tex
-tectonic Campana_Map_R15.tex
-~~~
-
-The [statement matrix](new15/audit/matrix.tsv) and [result list](new15/audit/results.tsv) index 535 statements and 492 explicit proof blocks with no unresolved pointers in the parser. A matched pointer verifies document structure. The index does not certify a proof or verify external results. The R14 and R15 manuscripts and computational additions are included. Instructions for older runs refer to the corresponding earlier private archives.
-
-## Updating the table
-
-Run `python3 scripts/intervals.py` to extract the comparison from the two flat sources. Run `python3 scripts/strata.py` for the separate one-bit inventory.
-
-For the next revision retain the 14 case definitions, record both columns, add new rows if a class splits, and keep excluded rows for comparison. Regenerate the CSV and the README table from the new sources, distinguish signs from the deduplicated union and retain the device log, host counts, endpoint checks and positive controls. Record any new analytic input alongside its affected rows.
-
+R17 integrates the R16 mathematics into the manuscript. The earlier sections record intermediate bounds and their assumptions. For the current conclusions use the front table and the section *Remaining cases in R17*. Older historical references to independent supplements describe their original archives.
