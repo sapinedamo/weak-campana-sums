@@ -1,16 +1,18 @@
 # Weak Campana sums and powerful neighbours
 
-**22 December 2026 · Paper II, revised.** Both minimal signatures remain open.
-The [six English papers](paper/series/v3/README.md) include a revised [Paper II](paper/series/v3/II_Reflection.pdf) ([LaTeX](paper/series/v3/II_Reflection.tex), [reproduction files](paper/series/v3/Reproduction/II)). The other five articles are unchanged. The historical R18.1 tables and figure below describe the inputs to this revision.
+**22 December 2026 · Paper II, fourth edition.** Both minimal signatures remain open. The larger six-full difference has been excluded under the stated comparisons, local estimates and finite checks. The proof for this sign does not need mixed reflection. At five against five the signed results retain rule $S$.
 
-| Case | Result in the revised Paper II | Scope |
+[Six papers in English](paper/series/v4/README.md) · [Paper II](paper/series/v4/II_Reflection.pdf) · [LaTeX](paper/series/v4/II_Reflection.tex) · [Checks and source](paper/series/v4/Reproduction/) · [Previous edition](paper/series/v3/)
+
+| Case | New conclusion | What is required |
 | --- | --- | --- |
-| Two-column Witt comparison | $M<T_3(51.974624)$ at $(2,4,5)$ and $(2,4,6)$, $M<T_3(51.963655)$ at $(2,5,5)$ | $M$ is the largest of all three entries and $T_3(x)=2^{2^{2^x}}$. The signed argument uses the counted comparison, independently of spectral estimates. The new specialization is a paper proof. |
-| $(2,4,6)$, $C-A>0$ | $97\le\log_2 C<106$, with at most 66,836 projected values of $C$ | M 172.1 including $S$, and the new GPU test |
-| $(2,4,6)$, $A-C>0$, odd inputs | $\log_2 A<144.300$, $\log_2 C<137.860$ | M 112.4 and 167.1, plus the finite test. No $S$ required. |
-| $(2,5,5)$, $A>C$, $3\mid A$, $5\mid J$ | $\log_2 A<144.06$ for either sign | M §171 with $S$ and the signed test. The general upper bound remains 149.212. |
+| $(2,4,6)$, $C>A$, difference | All 66,836 projected values of $C$ tested. Of 1,752 powerful differences after filtering, none was primitive. | Rational and all-real comparisons, local bounds and earlier finite reductions. No $S$. |
+| $(2,4,6)$, either sign | A witness must have $A>C$. One sum row and three difference rows survive. | The difference result plus the earlier signed sum exclusion with $S$. |
+| $(2,4,6)$, $C>A$ | The products of simple primes exceed $C^{1/270}$ for the difference and $C^{1/290}$ for the sum. | The respective exclusions and simple-prime local estimates. With $AC$ even the exponents increase to $1/181$ and $1/194$. |
+| $(2,5,5)$, $A>C$ | $h=\log_2 A<149$. For $h\ge144.06$, $J$ is the square of a squarefree integer prime to 30. | Signed inputs of M, local bounds, earlier lists and signed tests of both signs. Independent of the new dyadic refinement. |
+| $(2,5,5)$, $144.06\le h<149$ | The even-$C$ list falls from 2,750 to 2,126 pairs. One has $v_3(A)\le8$. If $3^6\mid A$, then $C=v^5$ with $v$ squarefree and prime to five. | Additional local Witt calculation and two searches on the reduced lists. |
 
-The sharper conditional spacing exponents in Theorem C are $3/50$ and $3/40$. The [previous edition and its audit](paper/series/v2/) are preserved.
+The signed two-column Witt bounds in Proposition F and the spacing estimates in Theorem C are retained. The counted comparison used in Proposition F is separate from the spectral estimates used for the search domains. The R18.1 tables and figure below document the earlier stage of the argument.
 
 [![Revision 18 signature tower and status of all three cases under averaged reflection](docs/campana-signature-status-r18.png)](paper/Campana_Map_R18.pdf)
 

@@ -1,0 +1,14 @@
+Small factors 324831
+Trial division 50000 odd inputs, powerful 236
+Constructed 20000 powerful and 20000 exact first orders at 131
+Quick controls 25000 planted and 25000 direct comparisons
+rows 5000000 checked 1008233734 powerful 0
+rows 10000000 checked 1869873703 powerful 0
+rows 15000000 checked 2741552464 powerful 0
+rows 20000000 checked 3116987266 powerful 0
+rows 25000000 checked 3677891937 powerful 0
+rows 30000000 checked 4169954693 powerful 0
+rows 35000000 checked 4675601309 powerful 0
+rows 40000000 checked 5187016502 powerful 0
+rows 45000000 checked 5683337229 powerful 0
+105 3 0 367 46875889 17203451263 15867758678 5869877755 1 0 c2a4ed0558bec2999b066f7e20860fe8cd8cc1455f5f01b8a228ce39c65b67de

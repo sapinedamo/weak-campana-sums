@@ -1,0 +1,12 @@
+Result	Page	Statement	Inputs	Evidence
+20.1	63	Projection of C for the positive difference	Rational and all-real comparisons and earlier tests, without S	difference/project_audit.py
+20.2	64	No primitive powerful difference with C>A	Previous lemma, direct local charges and full finite test	difference/exhaust.py, domains.cpp, masks.cpp, sample.cpp, check.py
+20.3	65	Alternative proof for five against six	Forward exclusion and preceding theorem, with additional signed assumptions for sums	Mathematical consequence
+20.4	66	Quantitative simple-prime products	Respective exclusion and simple-prime local readings	Proof and rational bounds
+21.1	67	Exclude 5 dividing J at h >= 144.06	M signed inputs, V3 and new tests	output/windows.py, scan.cpp, recount.py
+21.2	68	Exclude 3 dividing J and 5 not dividing J at h >= 144.06	M signed inputs and residue bound	output/windows3.py, scan3.cpp, recount3.py, record.py
+21.3	69	Two-digit congruence at two	Local algebra only	Paper proof
+21.4	69	Refined list for even C	Local readings, M signed lists	local/dyadic.py, audit.py
+21.6	70	Ratio ceilings	M forward comparison, height bound and mesh	local/caps.py
+21.7	71	h < 149 and upper-range root coprime to 30	Original lists and signed output exclusions, without new dyadic gain	upper/windows.py, upper.cpp, independent.cpp
+21.8	72	Ternary order at most eight and C a fifth power if 3^6 divides A	Refined lists and new signed tests	upper/nine.py, order.py, upper.cpp, direct.py
