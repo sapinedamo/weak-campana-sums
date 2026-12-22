@@ -1,0 +1,371 @@
+#include <bits/stdc++.h>
+#include <gmp.h>
+using namespace std;
+using U=unsigned __int128;
+// Compile with g++ -O3 -std=c++17 -fopenmp run.cpp -lgmp -o run
+const int M=1<<22;
+constexpr U lim=U(1)<<95;
+bool sieve[M]; vector<int> primes;
+struct test_prime {
+    U iv,threshold,p;
+    unsigned long long magic,rem;
+    unsigned char sq[128]={},cu[128]={};
+    inline unsigned long long small(unsigned long long z)const{
+        unsigned long long h=(U(z)*magic)>>64;
+        return z-h*(unsigned long long)p;
+    }
+    inline int reduce(U z)const{
+        unsigned h=small(small((unsigned long long)z)+(z>>64)*rem);
+        return h>=p?h-(int)p:h;
+    }
+    test_prime(int q):p(q) {
+        magic=(U(1)<<64)/q;rem=(U(1)<<64)%q;
+        iv=1;
+        for(int i=0;i<7;i++)iv*=2-p*iv;
+        threshold=(~U(0))/p;
+        assert(p*iv==1);
+        for(int i=1;i<q;i++){
+            sq[i]=1;
+            if(q%3==1)cu[i]=1;
+        }
+        for(int i=1;i<q;i++){
+            sq[(i*i)%q]=0;
+            cu[(i*i*i)%q]=0;
+        }
+        if(q%3==1) {
+            int a=1;while(!cu[a])a++;
+            for(int i=1;i<q;i++)if(cu[i]&&!cu[i*a%q])cu[i]=2;
+            // A character is used only to identify matching cube cosets.
+        }
+    }
+};
+vector<test_prime> trial;
+using keys=vector<vector<unsigned>>;
+keys sv(1<<21),su(531441);
+pair<int,int> key(U z){
+    int a=0,b=0,na=0,nb=0;
+    for(const auto& t:trial){
+        int j=t.reduce(z);
+        if(na<21){a=2*a+t.sq[j];na++;}
+        if(nb<12&&t.p%3==1){b=3*b+t.cu[j];nb++;}
+        if(na==21&&nb==12)break;
+    }
+    return {a,b};
+}
+bool power(U z,int n){
+    mpz_t a,r;
+    mpz_inits(a,r,nullptr);
+    mpz_import(a,1,1,sizeof(U),0,0,&z);
+    int yes=mpz_root(r,a,n);
+    mpz_clears(a,r,nullptr);
+    return yes!=0;
+}
+bool original(U z){
+    assert(z>0&&(z&3)!=2);
+    while(!(z&1))z>>=1;
+
+    for(const auto& t:trial){
+        U y=z*t.iv;
+        if(y>t.threshold)continue;
+        y*=t.iv;
+        if(y>t.threshold)return false;
+        do{z=y;y*=t.iv;}while(y<=t.threshold);
+    }
+    if(z==1)return true;
+    assert(z<lim);
+    auto [a,b]=key(z);
+    for(U v:sv[a]){
+        U d=v*v*v;if(d>z)break;
+        if(z%d==0&&power(z/d,2))return true;
+    }
+    for(U u:su[b]){
+        U d=u*u;if(d>z)break;
+        if(z%d==0&&power(z/d,3))return true;
+    }
+    return false;
+}
+U gcd128(U x,U y){while(y){U r=x%y;x=y;y=r;}return x;}
+using W=unsigned long long;
+constexpr W mask=(1ULL<<21)-1;
+static unsigned char pres[1<<18], prec[66431];
+template<W M> struct Pack{
+    W val[M];
+    void init(){
+      int na=0,nb=0;
+      for(const auto&t:trial){
+        int p=t.p;
+        if(M%p==0){
+          for(int i=0;i<M;i++){
+            int j=i%p;
+            if(!j)val[i]=(1ULL<<63);
+            else if(!(val[i]>>63)){
+              if(na<21)val[i]+=W(t.sq[j])<<(20-na);
+              if(nb<12 && p%3==1){
+                W z=W(t.cu[j])<<21;
+                for(int k=0;k<11-nb;k++)z*=3;
+                val[i]+=z;
+              }
+            }
+          }
+        }
+        na++; if(p%3==1)nb++;
+      }
+    }
+    inline W get(W lo,W hi)const {return val[(lo+hi*((1ULL<<50)%M))%M];}
+};
+static Pack<1155> a0;
+static Pack<4199> a1;
+static Pack<667> a2;
+static Pack<1147> a3;
+static Pack<1763> a4;
+static Pack<2491> a5;
+static Pack<3599> a6;
+static Pack<4757> a7;
+static Pack<5767> a8;
+static Pack<7387> a9;
+static Pack<9797> a10;
+static Pack<11021> a11;
+static Pack<12317> a12;
+static Pack<127> a13;
+inline W probe(U z){
+  W lo=W(z)&((1ULL<<50)-1),hi=W(z>>50),r=0;
+  r+=a0.get(lo,hi);if(r>>63)return r;
+  r+=a1.get(lo,hi);if(r>>63)return r;
+  r+=a2.get(lo,hi);if(r>>63)return r;
+  r+=a3.get(lo,hi);if(r>>63)return r;
+  r+=a4.get(lo,hi);if(r>>63)return r;
+  r+=a5.get(lo,hi);if(r>>63)return r;
+  r+=a6.get(lo,hi);if(r>>63)return r;
+  r+=a7.get(lo,hi);if(r>>63)return r;
+  r+=a8.get(lo,hi);if(r>>63)return r;
+  r+=a9.get(lo,hi);if(r>>63)return r;
+  r+=a10.get(lo,hi);if(r>>63)return r;
+  r+=a11.get(lo,hi);if(r>>63)return r;
+  r+=a12.get(lo,hi);if(r>>63)return r;
+  r+=a13.get(lo,hi);if(r>>63)return r;
+  return r;
+}
+inline bool powerful(U z){
+  assert(z>0&& !(z&3));
+  if(!W(z))z>>=64;
+  z>>=__builtin_ctzll(W(z));
+  assert(z<lim);
+  W k=probe(z);
+  if(k>>63)return original(4*z);
+  unsigned a=k&mask,b=k>>21;
+  if(pres[a>>3]&(1<<(a&7))){
+    for(U v:sv[a]){
+      U d=v*v*v;if(d>z)break;
+      if(z%d==0&&power(z/d,2))return true;
+    }
+  }
+  if(prec[b>>3]&(1<<(b&7))){
+    for(U u:su[b]){
+      U d=u*u;if(d>z)break;
+      if(z%d==0&&power(z/d,3))return true;
+    }
+  }
+  return false;
+}
+
+struct Cell{int m,e,i,q,t,l,a,b;};
+constexpr int N=725,FIRST=600,Pmax=40000;
+int thr[2][795][774],lg[71010];
+U H[795];
+struct CC {U v; int score; bool pure;};
+vector<CC> cs[774];
+void generate(U n,int i,int s,bool pure){
+    if(n>=H[FIRST]){int j=upper_bound(H+FIRST,H+N+1,n)-H-1;cs[j].push_back({n,s,pure});}
+    for(int z=i;z<(int)primes.size();z++){
+        int p=primes[z];U v=n;
+        if(p>Pmax)break;
+        if(n>(H[N]-1)/(U(p)*p*p*p*p*p))break;
+        v*=U(p)*p*p*p*p*p;
+        for(int e=6;v<H[N];e++,v*=p){
+            int score=p==3?1075:e==6?0:((e==7?48:e==8?80:e==9?101:e<=11?117:137)*lg[p]*e/128);
+            generate(v,z+1,s+score,pure&&e==6&&p!=3);
+        }
+    }
+}
+struct Tot{long long na=0,nc=0,oriented=0,test=0,good=0,prim=0;};
+int main(){
+#ifdef NDEBUG
+#error Assertions must be enabled
+#endif
+for(int p=2;p<M;p++)if(!sieve[p]){
+ primes.push_back(p);
+ if(p>2&&p<=127)trial.emplace_back(p);
+ for(int j=2*p;j<M;j+=p)sieve[j]=true;
+ }
+ int n=0;
+ a0.init();a1.init();a2.init();a3.init();a4.init();a5.init();a6.init();a7.init();a8.init();a9.init();a10.init();a11.init();a12.init();a13.init();
+ for(U a=1;a<(1<<22);a+=2){
+     if(a*a*a*a*a>=lim)break;
+     bool ok=true;
+     for(const auto& t:trial)if(a%t.p==0)ok=false;
+     if(!ok)continue;
+     auto [v,w]=key(a);
+     assert(probe(a)==(W(v)+(W(w)<<21)));
+     pres[v>>3]|=1<<(v&7);
+     unsigned k=key(a*a).second;prec[k>>3]|=1<<(k&7);
+     sv[v].push_back(a);
+     su[key(a*a).second].push_back(a);
+     n++;
+ }
+ assert(powerful(4)&&powerful(4*49)&&powerful(4*U(131)*131*131*137*137));
+ assert(!powerful(4*U(131)*137*137));
+ mt19937_64 random(9819);
+ for(int j=0;j<10000;j++){
+   U q=(((U(random())<<64)+random())%(lim-1))+1;
+   bool ok=1;for(auto&t:trial)if(q%t.p==0)ok=false;
+   if(ok){
+      auto [v,w]=key(q);assert(probe(q)==(W(v)+(W(w)<<21)));
+   }else assert(probe(q)>>63);
+   assert(original(q*4)==powerful(q*4));
+ }
+
+ cout<<"Small factors "<<n<<endl;
+#ifdef CONTROL
+ // No character or root code is used to construct this trial-division oracle.
+ int hits=0;
+ for(unsigned j=1;j<100000;j+=2){
+   unsigned f=j;
+   bool oracle=true;
+   for(unsigned p=3;p*p<=f;p+=2){
+     int e=0;
+     while(f%p==0){f/=p;++e;}
+     if(e==1)oracle=false;
+   }
+   if(f>1)oracle=false;
+   assert(oracle==powerful(U(4)*j));hits+=oracle;
+ }
+ // Exercise both smaller-factor lists with controlled positive and negative examples.
+ for(int j=0;j<20000;j++){
+   U b=(random()%900000)|1, d=(random()%900000)|1;
+   if(j&1)b*=13;else d*=5;
+   while(b%131==0)b+=2;
+   while(d%131==0)d+=2;
+   U z=b*b*d*d*d;
+   while(z>=lim){if(b>d)b=(b/2)|1;else d=(d/2)|1;z=b*b*d*d*d;}
+   assert(powerful(4*z));
+   while(z*131>=lim||b%131==0||d%131==0){
+     if(b%131==0||(d%131!=0&&b>d))b=(b/2)|1;else d=(d/2)|1;
+     z=b*b*d*d*d;
+   }
+   assert(!powerful(4*z*131));
+ }
+ cout<<"Trial division 50000 odd inputs, powerful "<<hits<<endl;
+ cout<<"Constructed 20000 powerful and 20000 exact first orders at 131"<<endl;
+ return 0;
+#endif
+ vector<Cell>jobs;
+ char type;int np=1;
+ while(cin>>type){
+   if(type=='P'){int e,i,j,t;cin>>e>>i>>j>>t;thr[e][i][j]=t;}
+   if(type=='L'){int p,t;cin>>p>>t;assert(p==primes[np++]);lg[p]=t;}
+   if(type=='C'){int j;uint64_t a,b;cin>>j>>a>>b;H[j]=(U(a)<<64)+b;}
+   if(type=='A'){Cell g;cin>>g.m>>g.e>>g.i>>g.q>>g.t>>g.l>>g.a>>g.b;jobs.push_back(g);}
+ }
+ assert(!jobs.empty()&&cin.eof()&&primes[np]>=Pmax&&H[664]==(U(1)<<83));
+ assert(H[N]>0&&H[N+16]>0);
+ generate(1,1,0,true);
+ long long cnt=0;
+ for(int j=FIRST;j<N;j++)cnt+=cs[j].size();
+ cout<<"C "<<cnt<<" jobs "<<jobs.size()<<endl;
+ vector<Tot>ledger(jobs.size());
+ vector<bool>sf;
+ int maxX=1<<24;
+ sf.assign(maxX,true);
+ for(int p:primes){
+    if(p*p>=maxX)break;
+    for(int j=p*p;j<maxX;j+=p*p)sf[j]=false;
+ }
+ #pragma omp parallel for schedule(dynamic,1)
+ for(int k=0;k<(int)jobs.size();k++){
+    auto [m,e,i,q,t,l,a,b]=jobs[k];auto &T=ledger[k];
+    assert(m==5&&e==1&&i>=664&&i<751);
+    vector<U> vals;
+    for(int j=FIRST;j<=min(i,N-1);j++){
+      if(1000*H[j+1]<=l*H[i]||thr[e][i][j]==0)continue;
+      for(auto [z,s,pure]:cs[j]){
+        if(s>=thr[e][i][j]||1000*z<=l*H[i])continue;
+        vals.push_back(z);
+      }
+    }
+    T.nc=vals.size();
+    assert(b<maxX);
+    sort(vals.begin(),vals.end());
+    constexpr int ps[]={3,5,7,11,13,17,19,23};
+    constexpr int count=sizeof(ps)/sizeof(int);
+    int sz=(vals.size()+63)/64;
+    vector<vector<W>> masks;
+    for(int p:ps){
+      int d=p*p;
+      masks.emplace_back((p+d)*sz);
+      vector<W> &v=masks.back();
+      int i=0;
+      for(U z:vals){
+        int r=z%d;
+        v[(r%p)*sz+i/64]|=W(1)<<(i%64);
+        v[(p+r)*sz+i/64]|=W(1)<<(i%64);
+        ++i;
+      }
+    }
+    int d=1;
+    for(int p:primes){if(p>q)break;if(q%p==0)d*=p;}
+    for(int x=a|1;x<=b;x+=2){
+      if(!sf[x]||x%d!=0||(t!=2&&(x%3==0)!=t))continue;
+      U y=U(x)*x;U A=(y*y*q)<<m;
+      assert(A>=H[i]&&A<H[i+1]);
+      T.na++;
+      auto st=upper_bound(vals.begin(),vals.end(),A*l/1000);
+      auto ed=lower_bound(vals.begin(),vals.end(),A);
+      T.oriented+=ed-st;
+      if(st==ed)continue;
+      int lo=st-vals.begin(),hi=ed-vals.begin();
+      const W *u[count],*w[count]; W on[count];
+      for(int h=0;h<count;h++){
+        int p=ps[h],d=p*p,r=A%d;
+        if(e)r=(d-r)%d;
+        u[h]=masks[h].data()+(r%p)*sz;
+        w[h]=masks[h].data()+(p+r)*sz;
+        on[h]=r%p?~W(0):0;
+      }
+      int j1=(hi-1)/64;
+      for(int j=lo/64;j<=j1;j++){
+        W bits=~W(0);
+        if(j==lo/64)bits&=~W(0)<<(lo%64);
+        if(j==j1)bits&=~W(0)>>(63-((hi-1)%64));
+        for(int h=0;h<count;h++)bits &= ~u[h][j] | (w[h][j]&on[h]);
+        while(bits){
+          int k=__builtin_ctzll(bits);bits&=bits-1;
+          U z=vals[64*j+k];
+          U J=e?A+z:A-z;
+          T.test++;
+          if(J%3==0){
+             assert(J%9==0);
+             J/=9;
+             while(J%3==0)J/=3;
+          }
+          if(!powerful(4*J))continue;
+#ifdef WITNESS
+          cerr<<i<<" "<<q<<" "<<x<<" "<<W(z>>64)<<" "<<W(z)<<endl;
+#endif
+          T.good++;if(gcd128(A,z)==1)T.prim++;
+        }
+      }
+    }
+#ifdef TRACE
+    #pragma omp critical
+    cerr<<"job "<<k<<" "<<T.oriented<<" "<<T.test<<" "<<T.prim<<endl;
+#endif
+ }
+ long long cnts[4]={};
+ for(int k=0;k<(int)jobs.size();k++){
+    auto [m,e,i,q,t,l,a,b]=jobs[k];auto &T=ledger[k];
+    cout<<m<<" "<<e<<" "<<i<<" "<<q<<" "<<t<<" "<<T.na<<" "<<T.nc<<" "<<T.oriented<<" "<<T.test<<" "<<T.good<<" "<<T.prim<<"\n";
+    auto &g=cnts;g[0]+=T.oriented;g[1]+=T.test;g[2]+=T.good;g[3]+=T.prim;
+ }
+ cout<<"Total 5 1 "<<cnts[0]<<" "<<cnts[1]<<" "<<cnts[2]<<" "<<cnts[3]<<endl;
+ assert(!cnts[3]);
+}

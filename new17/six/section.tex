@@ -1,0 +1,554 @@
+\section{Even inputs in sums with a larger fourth-full term}
+\label{sx17:sec}
+
+\begin{thm}\label{sx17:sum}
+Let $A>C>0$ be coprime, $A$ fourth-full and $C$ six-full, with
+$J=A+C$ powerful. Assume the comparisons and local rules of
+Theorem~\ref{sx16:cut} and Proposition~\ref{sx16:five}, the
+averaged rule $S$, and the finite checks below. Put $a=\log_2 A$,
+$c=\log_2 C$, $m=v_2(A)$ and $n=v_2(C)$. Then $m=0$. If either
+input is even, the only possibility is
+\[
+        n=7,\qquad 83\le a<106,\qquad c<96.51 .
+\]
+\end{thm}
+
+\begin{proof}
+By Theorems~\ref{sx16:cut} and~\ref{hi11:bounds}, the two even
+cases left under $S$ are $(m,n)=(5,0),(0,7)$. Use
+$u=a-c$ and the functions $F_1,L_1$ of Theorem~\ref{ba14:cut}.
+By Corollary~\ref{sx16:top}, Proposition~\ref{sx16:five} and
+Theorem~\ref{ba14:cut}, it suffices to exclude the following
+two bands. The last four columns give the coefficients of
+\[
+ \rho a+P<V+F_1(u),\qquad \tau c+E<M+L_1(u).
+\]
+\[
+\begin{array}{cc|cr|rrrr}
+m&n&a&c<&\rho&V&\tau&M\\\hline
+5&0&[83,93.79)&90.54&.037203&.108193&.18080513&13.135115\\
+0&7&[106,109.12)&99.10&.036509&1.460&.1860427&11.177965
+\end{array}
+\]
+
+\smallskip\noindent\textit{Odd prime charges.}
+For $m=5$ keep the four charges at three from the calculation
+of Proposition~\ref{sx16:five} before taking their common
+minimum. At orders $4,5,6,\ge7$ in $A$ take $.237,.576,1.490,2.046$
+bits. At $p\ge5$ multiply $e\log_2p$ for $p^e\Vert A$ by
+the following rates, using the last row alone at $p=e=5$.
+\[
+\begin{array}{c|rrr}
+ e&w_0&w_1&\text{rate}\\\hline
+ 5&.407&.309&.0635\\
+ 6&.42&.31&.0906\\
+ \ge7&.44&.32&.1077\\
+ p=e=5&.51&.32&.1579
+\end{array}
+\]
+As in Theorem~\ref{sx16:cut}, use the derivative fractions
+$1-2/k$ at $k=5,6,7,10^6$ respectively. At $n=7$ we only
+need $.206$ bits whenever $A$ fails to be a fourth power of a
+squarefree integer prime to six. This follows from
+Lemma~\ref{hi11:cancel} and Proposition~\ref{hh10:forward}.
+
+In $E$ charge $1.075$ bits for $3\mid C$ at $m=5$ by row II
+of Theorem~\ref{integrated:uo12:sum}, and $1.077$ at $n=7$
+by $.68\log_2 3>1.077$ in Theorem~\ref{ba14:cut}. At odd
+$p\ge5$ multiply $e\log_2p$ on $C$ by the indicated rate.
+\[
+\begin{array}{cc|rr|rrrrr}
+m&n&w_0&w_1&7&8&9&10,11&\ge12\\\hline
+5&0&.4078&.2973&.048&.080&.101&.117&.137\\
+0&7&.423&.305&.046&.078&.099&.114&.134
+\end{array}
+\]
+These are lower bounds for the excesses over the respective
+order-six slopes, with $k=7,8,9,10,12$. All omitted charges
+are zero. The rational checks are in \texttt{new17/six/direct.py}.
+
+\smallskip\noindent\textit{Using the reverse bound first.}
+Write $i=\lfloor8a\rfloor$, $j=\lfloor8c\rfloor$. Take
+$D=1000,2^{20}$ in the two bands, respectively. Throughout
+each band the direct inequality gives $C/A>6/1000,477/2^{20}$
+respectively, by substitution at the lower endpoint of $a$.
+Thus $c>75,94$ in the two searches.
+For each $i$ consider the indices $j\le i$ in the resulting
+interval. An upper bound on the permitted charge is
+\[
+         B_{ij}=M+L_1((i+1-j)/8)-\tau j/8.
+\]
+Take an upper enclosure, multiply by $1000$, take the floor
+and add one. Omit nonpositive entries. For each $i$ with a
+remaining entry let $j_*$ be its greatest retained index.
+Since $C/A<2^{(j_*+1-i)/8}$, monotonicity gives
+\[
+ P<V+F_1\big(\max(0,i-j_*-1)/8\big)-\rho i/8
+ <\begin{cases}1.631&m=5,\\ .206&n=7.\end{cases}
+\]
+The last comparisons are checked at every index by rational
+enclosures of the eighth roots, cubics and logarithms.
+
+In the second band this forces $A=x^4$ with $x$ squarefree
+and prime to six. In the first band every odd order of $A$
+is at most six, since $7\cdot.1077\log_2 5>1.631$. At
+$p\ge37$ the cost of order five alone is too large.
+Write $A=32qx^4$ with $x$ odd and squarefree and
+$\operatorname{rad}(q)\mid x$. Adjoin $p^{e-4}$ for
+orders five and six at distinct increasing odd primes below
+$37$, stopping when the lower charge reaches $1.631$. The
+resulting list including one is
+\[
+ q\in\{1,3,7,9,11,13,17,19,21,23,25,29,31,49\}.
+\]
+When $3\nmid q$, split according to $3\mid x$ and charge
+$.237$ in the divisible case. This gives $21$ choices of
+multiplier and divisibility condition before the height test.
+
+\smallskip\noindent\textit{Exact search.}
+For each choice and $i$, with retained charge $P_0$, find an
+integer $l$ by bisection such that
+\[
+       V+F_1(\log_2(D/l))<\rho i/8+P_0 .
+\]
+This requires $DC>lA$. Put $H_i=\lceil2^{i/8}\rceil$.
+Generate $C$ starting at $2^n$ and adjoining odd prime powers
+with exponents at least six in increasing prime order. The
+primes below $40000,44000$ suffice respectively, since
+$40000^{48}>2^{725}$ and $44000^{48}>2^{793-56}$.
+Keep only $H_j\le C<H_{j+1}$ with $DC>lH_i$ and charge below
+the stored integer for $B_{ij}$. For the lower charge in
+thousandths replace $\log_2p$ by
+$\lfloor\log_2(p^{128})\rfloor/128$ and round each summand down.
+Enumerate the indicated $x$ with $H_i\le A<H_{i+1}$ by integer
+fourth roots and retain $lA<DC$ and $C<A$.
+
+Use the bit sets of Theorem~\ref{sx16:cut} at odd primes
+through $23$, rejecting a shared factor or an exact first
+order in $J$. If $3\mid J$, the test guarantees $9\mid J$,
+so remove the full power of three. Apply the same smaller-factor
+test with bounds $2^{95},2^{110}$ on $J$. After stripping
+primes through $127$, a powerful remainder $r$ is $v^3w^2$
+with $\min(v,w)^5\le r$. The lists of possible smaller
+factors have $59521,479241$ entries. The residue classes
+select the lists for exact division and integer root tests.
+The counts below refer to pairs, starting after the strict
+ratio and order tests.
+\[
+\begin{array}{cc|rrrr}
+m&n&\text{positions}&\text{after bit sets}&\text{powerful}&\text{primitive}\\\hline
+5&0&3750179236&1374882465&2&0\\
+0&7&28278744823&8249682854&0&0
+\end{array}
+\]
+The two powerful sums in the first row have $x=ry$ and $C=y^6$.
+In particular, each has a common factor between $A$ and $C$.
+Their exact identities are
+\[
+\begin{array}{rr|l}
+ r&y&J/y^4=32r^4+y^2\\\hline
+ 91&9353&3^2\cdot15923^2\\
+ 107&8867&3^2\cdot41^3\cdot83^2
+\end{array}
+\]
+A separate calculation writes $C=2^n d y^6$ with all positive
+orders in $d$ between seven and eleven. It agrees on both
+input counts and every ordered count in $519,25$ rows,
+respectively, using initial pools of $129826,85451$ values of $C$.
+The programs and ledgers are in \texttt{new17/six}.
+
+Finally, if $a<106$ and $c\ge96.51$, then $u<621937/65536$.
+The reverse inequality at this cut, even dropping $E$, gives
+$c<96.51$, a contradiction. This proves the theorem.
+\end{proof}
+
+\begin{thm}\label{sx17:odd}
+Under the hypotheses of Theorem~\ref{sx17:sum}, also allowing
+the local estimates of Section~\ref{oc13:sec} at the weights
+below and the following finite checks, both $A$ and $C$ are odd.
+In particular $4\mid A+C$.
+\end{thm}
+\begin{proof}
+It remains to treat $m=0,n=7$ with $83\le a<106$, $7\le c<96.51$.
+Use the second comparison row of Theorem~\ref{sx17:sum}
+throughout this larger calculation.
+
+\smallskip\noindent\textit{Local costs for the remaining interval.}
+On $A$ take profile $A$ of Section~\ref{oc13:sec}. Its parameters
+$5,1.134,2,.372,.2825$ agree with the direct profile at $n=7$.
+The local proofs at odd primes are independent of the real
+orientation and the order at two. At three charge $.523,1.400,2.378$
+bits for orders $4,5,\ge6$ in $A$. At $p\ge5$ multiply
+$e\log_2p$ by $.06313,.09109,.10714,.11751$ in orders
+$5,6,7,\ge8$, replacing these rates by $.15656$ if $p\mid e$.
+The lower charges for $C$ at primes $p\ge5$ are as in
+Theorem~\ref{sx17:sum}, except that at order eleven we
+use $.125$ and whenever $p\mid e$ we use $.180$. The same
+weights $.423,.305$ with $k=11,10^6$ give these rates.
+
+For $3^e\Vert C$ apply Lemma~\ref{oc13:pivot} to the active
+fibre, leaving the passive fibre unchanged. The reciprocal
+parameters at $n=7$ are
+$(L,\alpha,b,w_0,w_1)=(4.901,1.2362,3.7083,.41759,.27994)$,
+so $1<b/3<\alpha<L/3$ preserves the patterns $12,11,21$.
+Use the formula $(3+B_0-es+6U_0+6U_1)\log_2 3$ of that section
+at these parameters. Use its reciprocal weights through order
+twelve, and $.425,.323$ afterwards. For each contact
+$H=(e-3+2i)/2$ use $H-1/2$ for the derivative when $3\mid 2H$
+and $H-1$ otherwise. Integrate all three clipped bonuses.
+The resulting lower charges in bits are
+\[
+\begin{array}{c|rrrr}
+ e&6&7&8&\ge9\\\hline
+ &2.560&2.326&2.606&3.614 .
+\end{array}
+\]
+The rational enclosure in \texttt{lcost.py} checks orders
+through $68$ individually, enough even for the difference
+below. It also checks the direct orders at three through
+$66$ since $3^{67}>2^{106}$.
+
+\smallskip\noindent\textit{Coverage.}
+Take $664\le i<848$, $56\le j<773$, $j\le i$. Drop the
+reverse test when $i-j\ge120$. Otherwise use the same rounded
+upper bound for $E$ and downward charges as in
+Theorem~\ref{sx17:sum}. Using $j_*$ as there gives
+$P<1.930$ in every row, improving to $P<1.024$ for
+$i\ge752$. Thus at three only orders $0,4,5$ are possible.
+Other primes have orders at most seven, and every order
+above four occurs below $73$ since
+\[
+ 8\cdot.11751\log_2 5>1.930,\qquad
+ 5\cdot.06313\log_2 73>1.930 .
+\]
+As before write $A=qx^4$ with $x$ odd and squarefree,
+$\operatorname{rad}(q)\mid x$. Starting with the three
+choices at three and adjoining $p^{e-4}$ for $5\le p<73$,
+$5\le e\le7$ at increasing primes gives $30$ choices of
+$q$ and the condition at three. Retain the full charge for
+each choice. Use $D=2^{28}$ for the lower ratio test and
+permit $l=0$ when no positive lower cutoff is obtained.
+Primes below $40000$ suffice on $C$, since
+$40000^{48}>2^{773-56}$.
+
+From $i=752$ on, apply the additional exclusion
+\[
+         3\nmid AC,\qquad A\equiv8C\pmod{27}.
+\]
+Indeed this would give $1+A/C\equiv9\bmod27$, so that
+Lemma~\ref{hi11:cancel} adds at least $1.024$ bits to $P$.
+Enforce this by a bit set indexed by $-A$ modulo $27$.
+
+\smallskip\noindent\textit{Character tests on a sum.}
+For $i<720$ use the bit sets and smaller-factor test
+of Theorem~\ref{sx17:sum} with bound $2^{91}$. For the
+remaining ranges put $Z=A+C$. In the next test the trial
+primes are $5$ through $83$ together with $97,103,109$.
+Add $127$ from $i=752$ onwards. The first bit sets use
+the odd primes through $23$ below $i=752$, and three and
+all trial primes thereafter.
+
+The smaller-factor lists in this test allow factors of three.
+For each trial modulus $p$ precompute the two character
+classes for nonzero residues, quadratic and cubic, using
+the latter only for $p\equiv1\bmod3$. For each group of
+primes with product $b$ tabulate their contributions at
+residues modulo $b$ and repeat the array twice.
+Use the offset $A\bmod b$ into that array and index from
+there by $C\bmod b$. This gives the classes of $Z$ with
+no division in the inner loop. A zero residue at any prime
+instead sets a flag for its group. If a group is flagged,
+some member of that group must divide $Z$ to at least the
+second power. Reject if none does, and otherwise use the
+full trial and root test.
+
+With no flag, a powerful $Z=v^3w^2$ has the same square
+classes as $v$ and the same cube classes as $w^2$. Also
+$v\equiv Z\equiv q\bmod8$ since $x,w$ are odd and $128\mid C$.
+Test the two possible smaller factors using these restrictions.
+In the last two ranges, when a class contains a unique
+possible small factor, its divisibility is also necessary.
+For multiple entries keep the whole class. Verify the
+remaining cases by the full root test. For $Z<2^B$ the lists
+are cut off at $k^5<2^B$, using the following bounds and
+counts of positions. The two classes jointly give a union
+of possibilities for which factor is smaller.
+\[
+\begin{array}{c|rr|rrrr}
+ i&B&\text{list}&\text{positions}&\text{tested}&\text{powerful}&\text{primitive}\\\hline
+664\text{--}719&91&33916&16515153662&6792657894&0&0\\
+720\text{--}751&95&93623&36084061071&15306391294&0&0\\
+752\text{--}799&101&214121&109035014567&31647479723&0&0\\
+800\text{--}847&107&492508&88644981503&18572634797&0&0\\
+\end{array}
+\]
+The tested column counts positions remaining after bit sets.
+The independently enumerated $133869$ smaller inputs before
+the ratio and cost filters give matching counts of bases,
+smaller inputs and ordered positions for all $1196$ rows.
+These counts and the full search are recorded in
+\texttt{new17/six}. This completes the exclusion.
+\end{proof}
+
+\begin{prop}\label{sx17:shape}
+Take $C>A$ and the difference $J=C-A$ at $(2,4,6)$.
+Assume the hypotheses of Theorem~\ref{lo14:main} and the
+finite checks below. For $106\le c<109.50$ one must have
+$C=y^6$, with $y$ squarefree and coprime to six. This step
+is independent of $S$.
+\end{prop}
+
+\begin{proof}
+Both inputs are odd. By Theorem~\ref{oc13:shapes} a failure
+of the conclusion has $C=py^6$ with $y$ squarefree,
+$(y,6)=1$, $p\mid y$, and $p\in\{5,11,13,17,19\}$.
+For $106.8\le c<108.861$ only $5$ is possible and at
+$c\ge108.861$ no such prime remains.
+Take $t=A/C$, $D=65536$, and $K_1$ of Section~\ref{oc13:sec}.
+The two inequalities there give
+\[
+\begin{split}
+ .036509c+1.036509\log_2 t+P&<3.7951,\\
+ .17982055c+E+K_1(t)&<20.753219 .
+\end{split}
+\]
+Use $E\ge7\cdot.04864\log_2p$ at the indicated prime.
+For $p\ge17$ this is impossible already at $c=106$ since
+$K_1(t)>.35303$. For $p=11,13$, substitution at $c=106$
+gives the respective bounds
+\[
+\begin{array}{c|rr}
+ p&Dt>&P<\\\hline
+ 11&35389&.886\\
+ 13&49152&.523
+\end{array}
+\]
+At eleven, $4\mid C-A$ requires $A\equiv3\bmod4$. Some
+odd prime then has order at least five, costing at least
+$.886$ as above. At thirteen, $A=x^4$ with squarefree $x$
+prime to six is necessary, and $13\nmid x$ by coprimality.
+
+At five split at $106.8$. Below this cut let $E_0$ be
+$7\cdot.04864$ times the lower logarithm enclosure at five,
+and from the cut onwards use $E_0=.79049$. Use the respective lower
+endpoints $106,106.8$ to get $P<4.605,2.720$.
+In detail, find $r$ with
+$.17982055c+E_0+K_1(r/D)>20.753219$ at the endpoint.
+As $K_1$ decreases, $Dt>r$, giving the stated bounds by the
+first inequality. For each sixteenth-bit band repeat the
+calculation at its lower endpoint or the lower endpoint of
+the range, whichever is larger.
+
+Write $A=qx^4$ with $x$ odd and squarefree and
+$\operatorname{rad}(q)\mid x$. Require $q\equiv1\bmod4$,
+$5\nmid qx$. Generate $q$ by adjoining $s^{e-4}$ at distinct
+odd primes $s$ of orders $e\ge5$. Use the full lower costs
+of profile $A$ in Section~\ref{oc13:sec}, including the
+order-four charge at three. If $3^4\Vert A$ and $q\equiv1\bmod3$,
+then $A/81\equiv-C\bmod3$. The additional $1.016$ in $E$
+of that section rules this out already at $c=106$.
+
+For the budget $4.605$ it suffices to use primes below $25000$
+and orders through twelve away from three. Indeed
+$.31565\log_2 25000$ and $13\cdot.12985\log_2 7$ exceed
+the budget. At three the direct calculation in \texttt{lcost.py}
+gives a cost above $4.605$ at each order from $15$ through
+$67$ and $3^{68}>2^{107}$. For the budget $2.720$, primes
+below $421$ and orders through eight suffice, using
+$.31565\log_2 421$ and $9\cdot.12466\log_2 7$ and the
+order-nine and higher bounds at three.
+
+For each charge $P_0$ and band lower endpoint $H$, find an
+integer $h$ by bisection with
+\[
+       .036509H+1.036509\log_2(h/D)+P_0>3.7951 .
+\]
+Discard $h\le r$. Test the remaining intervals $rC<DA<hC$
+by increasing $x$, with the endpoints of the eligible list of
+$C$ moving in the same direction. Below $106.8$ enumerate the
+eligible $y$ in $[135000,174519)$ with the stated height
+bounds, and above it at five allow $[174517,221434)$.
+The integer-power checks on these endpoints are in
+\texttt{five\_shape.py} and \texttt{shape\_extra.py}.
+The bit sets use three and the full trial list of
+Theorem~\ref{sx17:odd}, including $127$. Since $4\mid J$
+and $J/4<2^{107}$ the same smaller-factor list suffices.
+For $q\equiv1\bmod8$, $J/4$ is odd. Use
+$\lfloor C/4\rfloor-\lfloor A/4\rfloor$ for the residue
+indices, with the second offset negated modulo the group
+product. Otherwise strip the full power of two first.
+The table counts all positions after the strict ratio test,
+then those remaining after the bit sets.
+\[
+\begin{array}{c|r|rrrr}
+ p&\#y&\text{positions}&\text{tested}&\text{powerful}&\text{primitive}\\\hline
+5&785&11233952619&5843977883&0&0\\
+13&285&107270202&21495904&0&0\\
+5&2373&13196529725&7033263674&0&0\\
+\end{array}
+\]
+The first two rows use $106\le c<106.8$ and the third uses
+the remaining range at five. A separate count in
+\texttt{audit\_shape.py} fixes $y$ first and takes the
+difference of two cumulative counts of allowable $x$.
+The row counts agree throughout. This proves the proposition.
+\end{proof}
+
+\begin{cor}\label{sx17:list}
+For $(2,4,6)$ assume $S$ and the comparison, local and finite
+hypotheses of Theorems~\ref{sx17:odd} and~\ref{lo14:main},
+Proposition~\ref{sx17:shape} and the preceding bounds on the
+two signs. The following preliminary upper counts of distinct
+$C$ use the height bounds available at this stage, before
+the subsequent results at seven and the later upper cut
+for $C>A$. In particular, the last row still uses $c<109.50$.
+The last column requires the additional condition that
+$A/2^m$ is not the fourth power of a squarefree integer.
+The counts in different rows may overlap.
+\[
+\begin{array}{rcc|rrr}
+ J&m&n&\text{initial}&\text{retained}&\text{additional condition}\\\hline
+ A-C&0&0&46369579&7181267&2519219\\
+ A+C&0&0&4368930&852773&338633\\
+ A-C&5&0&2034494&311357&190320\\
+ A-C&0&7&1174413&281011&81191\\
+ C-A&0&0&1433987&173029&\text{--}
+\end{array}
+\]
+\end{cor}
+
+\begin{proof}
+For $C>A$ the sum has already been excluded with $S$ as
+recorded on page~\pageref{front13}. For the difference use
+Theorem~\ref{lo14:main}, Proposition~\ref{sx17:shape} and profile III of Section~\ref{oc13:sec}.
+This gives $86\le c<109.50$ and
+$E<20.753219-.35303-.17982055c$ by the lower bound for $K_1$
+in Proposition~\ref{oc13:square}. From $c=106$ use only the
+zero-charge sixth powers by Proposition~\ref{sx17:shape}.
+
+For $A>C$ use Theorems~\ref{hi11:bounds}, \ref{ba14:cut},
+\ref{sx16:cut}, Proposition~\ref{sx15:reflection},
+Proposition~\ref{sx16:five} and Theorem~\ref{sx17:odd}.
+Use the comparisons of Theorem~\ref{sx17:sum} with
+$F_0,L_0$ for a difference and $F_1,L_1$ for a sum.
+When both inputs are odd, take the direct profile of
+Lemma~\ref{hi11:cancel} and reciprocal profile III of
+Section~\ref{oc13:sec}. At this last profile the deduction
+under $S$ for the sum exceeds $5.404795$ by
+Proposition~\ref{sx15:reflection}. Thus the required
+parameters and strict limits in the first four rows are
+\[
+\begin{array}{rcc|rr|rrrr}
+J&m&n&a<&c<&\rho&V&\tau&M\\\hline
+A-C&0&0&144.35&137.91&.036509&2.12610&.17982055&20.753219\\
+A+C&0&0&128&118.18&.036509&2.12610&.17982055&15.348424\\
+A-C&5&0&115.21&111.88&.037203&.108193&.18080513&18.541523\\
+A-C&0&7&121.54&114.36&.036509&1.460&.1860427&16.557904
+\end{array}
+\]
+For $n=7$ use $E$ from Theorem~\ref{sx17:odd}. For $n=0$
+use profiles III and II of Section~\ref{oc13:sec} at
+$m=0,5$ respectively. At three use their charges
+$2.47,2.26,2.59,3.50,3.84$ for orders $6,7,8,9$--$10,\ge11$.
+At $p\ge5$ take their displayed rates except that at $m=5$
+and orders from twelve on one may use $.137$ by the calculation
+in Theorem~\ref{sx17:sum}. Keep $.19052$ when $p\mid e$.
+
+When one input is even, take $P_0=0$ for the retained count.
+For the last column use $P_0=.576$ at $m=5$ and $.886$ at
+$n=7$, since some odd prime must have order at least five.
+These follow from the preceding proofs, using
+$5\cdot.06313\log_2 7>.886$ and the divisible-order rate at
+$5^5$.
+
+For two odd inputs, $4\mid J$ prescribes $A\bmod4$.
+If $A\equiv3\bmod4$ is required, use $.886$ for both counts.
+If $A\equiv1\bmod4$ is required, take $0$ and $1.168$
+respectively. Indeed two exceptional odd primes already
+cost at least $2\cdot.886$. A single order above four costs
+at least $1.400$ at three. At other odd primes order at
+least six costs at least $6\cdot.09109\log_2 5>1.168$.
+Order five at five costs at least $5\cdot.15656\log_2 5$.
+A single other order five preserving the residue one must
+occur at $p\ge13$, so costs at least
+$5\cdot.06313\log_2 13>1.168$.
+
+Round upper endpoints upwards to eighth bits. For $A>C$
+take $i\ge664$, with $j\ge600$ at $m=5$ by the lower
+ratio test, $j\ge56$ at $n=7$, and $j\ge0$ otherwise.
+For each $j$ keep the largest $i\ge j$ permitted by the
+height bound and
+\[
+ \rho i/8+P_0<V+F_\epsilon(\max(0,i-j-1)/8),
+\]
+using an upper enclosure on the right. Increasing $i$ tightens
+this condition and relaxes the reverse test. Thus this single
+index suffices to bound $E$ from above. Omit $j$ if no index
+survives. Use the same rounding for $E$ as before, dropping
+the reverse test when $i-j\ge120$.
+
+Enumerate the odd part of $C$ by increasing primes with
+orders from six on. The upper cutoff $2^{138}$ requires
+only primes below $2^{23}$. Independently write this odd
+part as $d y^6$ with $y$ the product of primes at least
+five having order exactly six. Thus $y$ is squarefree and
+coprime to $6d$. In $d$, permit three to any order at least
+six and other odd primes to orders at least seven.
+Both enumerations in \texttt{new17/six} give the stated
+counts. They do not decide existence of a partner $A$.
+\end{proof}
+
+\begin{cor}\label{sx17:upper}
+Under the hypotheses of Corollary~\ref{sx17:list} let $A>C$.
+In the table each pair is a strict upper bound on $(a,c)$.
+Let $\mathcal F$ consist of fourth powers of squarefree
+integers and let $\mathcal C$ be the family in the last
+column, where $y$ is squarefree and $(y,6)=1$. For the sum
+require also $11\mid y$.
+\[
+\begin{array}{rcc|ccc|r}
+ J&m&n&A/2^m\notin\mathcal F&3\mid A&C\notin\mathcal C&\mathcal C\\\hline
+ A-C&0&0&(134.69,130.07)&(138.43,133.10)&(142.16,135.38)&y^6\\
+ A+C&0&0&(117.31,110.39)&(119.34,110.95)&(127.48,117.50)&11y^6\\
+ A-C&5&0&(110.94,108.52)&(113.38,110.43)&(112.18,108.59)&y^6\\
+ A-C&0&7&(110.97,105.73)&(114.98,108.99)&(119.54,112)&128y^6
+\end{array}
+\]
+In particular, for a sum with $a\ge127.48$ or $c\ge117.50$
+one has $A=x^4$, $C=11y^6$, $(xy,6)=1$, $11\mid y$ and
+$x\equiv\pm2\bmod9$ with both bases squarefree.
+\end{cor}
+\begin{proof}
+Use $P\ge.886$ for the first column, with $.576$ in place
+of $.886$ at $m=5$. For the second use $.523$, replaced by
+$.237$ at $m=5$. For the third column in a difference, a
+failure of the stated form costs at least $.79057,.78436,
+.74766$ respectively in $E$. These follow from the order-seven
+rates at five, using the separate deduction of
+Proposition~\ref{sx16:five} for the middle value.
+
+For the sum the first column already deals with every input
+outside $A=x^4$ with $x$ squarefree. Otherwise $4\mid J$
+implies $C\equiv3\bmod4$. Some prime $p\equiv3\bmod4$
+has odd order, costing at least $1.177867$ by
+Proposition~\ref{sx15:reflection}. Use this in the second
+column. In the third, if the prime is at least $19$, the
+cost is at least $7\cdot.04864\log_2 19>1.44633$. This
+cost is also exceeded for $p=3$, $p=e=7$ or any $e\ge9$. If eleven has order seven, failure of
+the prescribed form adds at least $.79057$ at another prime.
+
+For each column use the following cut numerators over $65536$
+in table order, intersecting the two inequalities as in
+Theorem~\ref{ba14:cut}.
+\[
+\begin{array}{rrr}
+302987&348882&444513\\
+453403&549631&653999\\
+158618&192957&235556\\
+343182&392514&493766
+\end{array}
+\]
+The enclosures are in \texttt{upper.py}. In the upper sum
+interval $3\mid J$ forces $9\mid J$, and $C\equiv2\bmod9$.
+Thus $x^4\equiv7\bmod9$, as claimed.
+\end{proof}

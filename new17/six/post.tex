@@ -1,0 +1,130 @@
+\subsection{Intersecting the remaining six-full inputs}
+\label{sx17:post}
+
+\begin{cor}\label{sx17:joint}
+Assume the hypotheses of Corollaries~\ref{sx17:list},
+\ref{sx17:upper}, \ref{pa17:case} and~\ref{lp17:both} and
+Theorem~\ref{top17:cut}, including $S$, and the finite counts
+below. Write $\mathcal F$ for the fourth powers of squarefree
+integers. The following are upper counts of distinct $C$ per
+row, with overlap possible between rows. The first count
+imposes an order six after the new cut for $C>A$. The second
+also imposes the exact upper bounds on $c$.
+\[
+\begin{array}{rcc|rr|rrr}
+ J&m&n&\text{order six}&\text{retained}&
+ A/2^m\notin\mathcal F&C\text{ square}&\text{forced pair}\\\hline
+ A-C&0&0&6929994&6889490&2420874&4420012&3122914\\
+ A+C&0&0&751556&744892&307389&183597&0\\
+ A-C&5&0&301293&298686&180522&182894&66808\\
+ A-C&0&7&253946&253390&73296&0&0\\
+ C-A&0&0&165738&165738&\text{--}&112005&\text{--}
+\end{array}
+\]
+The third count permits the indicated exception. The fourth
+counts squares among the retained $C$. In the first four rows
+the last count is the number of those squares for which the
+test forces $A/2^m\in\mathcal F$. At $m=5$ this means
+$A=32x^4$. For $C>A$ all $112005$ square inputs instead
+require $A$ not a fourth power. Of the $165738$ values,
+$24774$ lie in $106\le c<108.861$ and all of these are
+sixth powers.
+\end{cor}
+
+\begin{proof}
+Begin with the retained counts of Corollary~\ref{sx17:list}.
+In the last row Theorem~\ref{top17:cut} removes $6745$
+sixth powers, leaving $166284$. By Corollary~\ref{lp17:both},
+a $C$ with no prime of order six is impossible, since then
+$C$ would be seven-full. Since $n=0$ or $7$, any prime of order
+six is odd. This removes a further
+$546$ values in the last row. Corollary~\ref{pa17:case}
+applies to its square inputs only in this orientation.
+
+In the first four rows use the strict limits on $c$ in the
+proof of Corollary~\ref{sx17:list}, reducing them to
+$135.38,117.50,108.59,112$ outside the respective families
+of Corollary~\ref{sx17:upper}. For the third count use
+also the exception test of Corollary~\ref{sx17:list}
+and the strict bounds $130.07,110.39,108.52,105.73$ on $c$.
+When $A\equiv3\bmod4$ is necessary, every retained value
+must pass this exception test. A square $C$ requires all
+orders even, including the order at two. The last column
+records a necessary form of $A$ for the indicated $C$.
+No existence of a partner or exclusion of these pairs
+for $A>C$ follows from the count.
+
+The two enumerations of Corollary~\ref{sx17:list} agree
+throughout. In the first, test orders while adjoining primes
+and compare the odd part of $C$ with
+$\lceil 2^{H-n}\rceil$ for a bound $c<H$. In the second
+write $C=2^n d y^6$ as in that proof. An odd order-six
+prime exists exactly when $y>1$ or $v_3(d)=6$. The families
+in Corollary~\ref{sx17:upper} require $d=1$ for a difference
+and $d=11^7$ for the sum. Test $d$ for squareness and
+compare the whole $C$ to
+$\lfloor(2^{1000H}-1)^{1/1000}\rfloor$.
+A further pass reads the exported integers and counts squares
+by integer square roots. The programs with option \texttt{-DPOST} and their logs
+are in \texttt{new17/six}.
+\end{proof}
+
+\begin{prop}\label{sx17:ratio}
+For the difference $C-A>0$ at $(2,4,6)$ assume the hypotheses
+of Proposition~\ref{sx17:shape}, Corollary~\ref{pa17:case},
+Theorem~\ref{top17:cut} and the following finite checks.
+If $c\ge106$ then $4A<C$. This conclusion is independent
+of $S$.
+\end{prop}
+\begin{proof}
+We have $106\le c<108.861$ and $C=y^6$, where $y$ is
+squarefree and coprime to six. The $24774$ possible bases
+follow directly from the integer-power bounds in
+\texttt{pure.py} and a squarefree sieve. In particular the
+exclusion at seven is unnecessary for this list. By
+Corollary~\ref{pa17:case}, $A$ cannot be a fourth power.
+Write $A=qx^4$, $x$ odd and squarefree,
+$\operatorname{rad}(q)\mid x$. Thus $q>1$, $q\equiv1\bmod4$.
+
+Put $t=A/C$ and $D=65536$. If $Dt>16383$, then
+\eqref{oc13:direct} at $c=106$ gives $P<2$. If $Dt>21845$,
+it even gives $P<1.570$. In the first budget a prime $p\ge5$
+of order above four satisfies $p<83$ and has order at most
+seven. This follows from $.31565\log_2 83>2$ and
+$8\cdot.11751\log_2 5>2$. At three an order at least
+six already costs $2.378$ or more. Order five would
+require a second exceptional prime to keep $q\equiv1\bmod4$,
+costing at least $1.400+.886>2$.
+
+Using the rates of Section~\ref{oc13:sec}, adjoin
+$p^{e-4}$ for $5\le e\le7$ at distinct increasing primes
+$5\le p<83$, with the extra $.523$ when $3\mid x$.
+Keep the stated constraints on $q$. At $P<2$ this gives
+\[
+\begin{array}{c|l}
+3\nmid x&5,13,17,25,29,37,41,49,53,61,73,77,121,125\\
+3\mid x&13,17,25
+\end{array}
+\]
+The smaller budget leaves only $13,17,25,29,49$ with
+$3\nmid x$.
+
+Generate the sixteenth-bit bands and the upper bound $h$
+on $Dt$ as in Proposition~\ref{sx17:shape}. For the first
+pass take $r=21845$ with the smaller budget. For the second
+take $r=16383$ and cap $h$ at $21845$. Equality
+$DA=21845C$ is impossible since $C$ is odd. Both passes
+use $rC<DA<hC$. Here $C\equiv1\bmod8$, so use the odd
+$J/4$ test at $q\equiv5\bmod8$ and strip all factors
+of two otherwise. The residue and root tests and the
+independent count with $y$ fixed are those of
+Proposition~\ref{sx17:shape}.
+\[
+\begin{array}{r|r|rrrr}
+r&\text{rows}&\text{positions}&\text{tested}&\text{powerful}&\text{primitive}\\\hline
+21845&169&4518695205&826897010&0&0\\
+16383&719&14193752080&3401699746&0&0\\
+\end{array}
+\]
+This eliminates $Dt>16383$ and in particular $4A\ge C$.
+\end{proof}
