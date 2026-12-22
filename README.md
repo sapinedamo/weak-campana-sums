@@ -27,19 +27,19 @@ $$
 Its log canonical degree is
 
 $$
-\deg(K_{\mathbb P^1}+\Delta)=1-\frac1{m_0}-\frac1{m_1}-\frac1{m_\infty}.
+\deg(K_{\mathbb{P}^1}+\Delta)=1-\frac1{m_0}-\frac1{m_1}-\frac1{m_\infty}.
 $$
 
 Positive degree is the hyperbolic (general type) case. The orbifold Mordell problem asks for finiteness of Campana points under the appropriate arithmetic conditions. See [Campana's foundational paper](https://doi.org/10.1007/s00229-005-0570-5) ([preprint](https://arxiv.org/abs/math/0410469)) and [Poonen's exposition on the projective line with three fractional points](https://math.mit.edu/~poonen/slides/campana_s.pdf).
 
-Here we use the **standard model over $\mathbb Z$**, over the rational field, and impose the weak (non-classical) multiplicity condition at every finite prime. A rational point outside the marks is represented by $t=a/b$, where $\gcd(a,b)=1$, $b>0$ and $a(a-b)\ne0$. At any prime $p$, the orders of contact with the three marked sections are precisely $v_p(a),v_p(a-b),v_p(b)$. For each mark a positive order must be at least its multiplicity. Thus the three positive integers $|a|,|a-b|,b$ are pairwise coprime, and one is the sum of the other two. Conversely, every such labelled triple determines a rational point satisfying the prescribed contact conditions. This dictionary, including all real placements, is Proposition 16.1 of the [manuscript](paper/Weak_Campana_Sums_R18.pdf).
+Here we use the **standard model over $\mathbb{Z}$**, over the rational field, and impose the weak (non-classical) multiplicity condition at every finite prime. A rational point outside the marks is represented by $t=a/b$, where $\gcd(a,b)=1$, $b>0$ and $a(a-b)\ne0$. At any prime $p$, the orders of contact with the three marked sections are precisely $v_p(a),v_p(a-b),v_p(b)$. For each mark a positive order must be at least its multiplicity. Thus the three positive integers $|a|,|a-b|,b$ are pairwise coprime, and one is the sum of the other two. Conversely, every such labelled triple determines a rational point satisfying the prescribed contact conditions. This dictionary, including all real placements, is Proposition 16.1 of the [manuscript](paper/Weak_Campana_Sums_R18.pdf).
 
 An integer $N$ is *$m$-full* if every prime dividing $N$ has exponent at least $m$. In particular, $2$-full integers are called powerful. The unit $1$ is $m$-full for every $m$ because it has no prime factors. The condition allows unequal orders. For example, $72=2^3 3^2$ is powerful. It is neither a square nor a cube. Likewise, $2^4 3^5$ is fourth-full.
 
-The family studied here asks for pairwise coprime positive $A,C,J$ with
+The family studied here asks for pairwise coprime positive $A,C,J$ satisfying one of the following two equations.
 
 $$
-J=A+C\quad\text{or}\quad J=|A-C|>0,
+J=A+C,\qquad J=|A-C|>0,
 $$
 
 where $J$ is powerful, $A$ is $k$-full and $C$ is $\ell$-full, with $2\le k\le\ell$. The sign and the ordering of the inputs account for all placements of the labelled entries. The unit remains allowed. For $(2,k,\ell)$ the hyperbolic threshold is $1/k+1/\ell<1/2$.
@@ -48,13 +48,13 @@ where $J$ is powerful, $A$ is $k$-full and $C$ is $\ell$-full, with $2\le k\le\e
 
 The classical generalized Fermat equation $x^r+y^s=z^t$ imposes perfect-power conditions. Requiring each positive contact order to be divisible by the prescribed multiplicity gives the classical orbifold condition. The weak Campana condition only requires the order to reach the threshold. Thus perfect-power solutions form a subfamily of the weak problem, and a proof for exact powers alone cannot exclude general full integers. For instance, excluding $(2,4,6)$ excludes primitive positive solutions to $x^4+y^6=z^2$ and to its difference variants, as well as all the corresponding mixed-order full-integer equations.
 
-The abc conjecture predicts finiteness in the hyperbolic region. To see the mechanism, write the positive primitive sum as $u+v=w$ with $w=M=\max(u,v,w)$ and thresholds $r,s,t$ assigned to the three entries. Then
+The abc conjecture predicts finiteness in the hyperbolic region. To see the mechanism, write the positive primitive sum as $u+v=w$ with $w=M=\max(u,v,w)$ and thresholds $r,s,t$ assigned to the three entries. Write $\mathrm{rad}(uvw)$ for the product of the distinct prime divisors of $uvw$. Then
 
 $$
-\operatorname{rad}(uvw)\le M^{1/r+1/s+1/t}.
+\mathrm{rad}(uvw)\le M^{1/r+1/s+1/t}.
 $$
 
-The usual abc inequality $M\le K_\varepsilon\operatorname{rad}(uvw)^{1+\varepsilon}$ would give an upper bound for $M$ when $1/r+1/s+1/t<1$, by choosing $\varepsilon>0$ sufficiently small. Such finiteness alone permits exceptional solutions. The present project seeks effective numerical bounds and, where possible, emptiness of the relevant Campana point sets.
+The usual abc inequality $M\le K_\varepsilon\mathrm{rad}(uvw)^{1+\varepsilon}$ would give an upper bound for $M$ when $1/r+1/s+1/t<1$, by choosing $\varepsilon>0$ sufficiently small. Such finiteness alone permits exceptional solutions. The present project seeks effective numerical bounds and, where possible, emptiness of the relevant Campana point sets.
 
 The surrounding literature includes [Browning and Verzobio, *Sums of three powerful numbers*](https://arxiv.org/abs/2608.24512), on counting primitive Campana points of bounded height, and [Dahmen and Siksek, *Perfect powers expressible as sums of two fifth or seventh powers*](https://doi.org/10.4064/aa164-1-5), on perfect-power equations. The analytic framework developed in this repository uses the [OpenAI absolute spectral-height inequalities](#what-the-comparison-hypotheses-mean), ramified covers and local arithmetic estimates to obtain explicit constraints on the more general full-integer problem.
 
@@ -79,14 +79,9 @@ The complementary region has just two minimal signatures.
 | $k=4$, $\ell\ge6$ | $(2,4,6)$ | Open. Some higher signatures, including $(2,4,7)$, are already excluded under the adopted framework. |
 | $\ell\ge k\ge5$ | $(2,5,5)$ | Open. Stronger signatures have separate exclusions. |
 
-Proposition 88.2 establishes the following **unconditional logical equivalence** (the exclusions themselves still need to be proved). If and only if both minimal signatures are empty, for every $3\le k\le\ell$,
+Proposition 88.2 establishes an **unconditional logical equivalence** (the exclusions themselves still need to be proved). Both minimal signatures are empty if and only if the following existence classification holds for every $3\le k\le\ell$.
 
-$$
-\begin{aligned}
-&\text{a primitive weak sum of signature }(2,k,\ell)\text{ exists}\\
-&\qquad\Longleftrightarrow\quad k=3\text{ or }(k=4\text{ and }\ell\le5).
-\end{aligned}
-$$
+A primitive weak sum of signature $(2,k,\ell)$ exists exactly when $k=3$, or when $k=4$ and $\ell\le5$.
 
 For $k=2$ the first witness already establishes existence. Thus, settling the two cases would complete the yes-or-no existence classification of the entire infinite family with first multiplicity two. The same proposition gives a sharp arithmetic formulation. Define
 
@@ -97,7 +92,7 @@ $$
 For every primitive weak sum with powerful output and both inputs fourth-full, the proposed sharp universal inequality is
 
 $$
-\boxed{\mu(A)+\mu(C)\le9.}
+\mu(A)+\mu(C)\le9.
 $$
 
 Indeed, if two minima of at least four sum to ten or more, their ordered pair dominates either $(4,6)$ or $(5,5)$. The two witnesses with minima $(4,5)$ attain equality. In particular, every surviving $(2,4,5)$ triple would have exact minimum orders four and five on the respective high inputs.
@@ -260,7 +255,7 @@ Reducing the exceptional exponents modulo five can identify several ordered pair
 R18 **accepts S** on the stated data. Theorem 148.3 derives it from the filtered volume theorem, local estimates and null-profile results cited there. The derivation uses one common real metric and a common order profile. For a constant nonrational mark P the reflected term is
 
 $$
-D_{\mathrm{av}}(a)=\left(1-2\frac{r_1(\mathbb Q(P))}{[\mathbb Q(P):\mathbb Q]}\right)D_+(a).
+D_{\mathrm{av}}(a)=\left(1-2\frac{r_1(\mathbb{Q}(P))}{[\mathbb{Q}(P):\mathbb{Q}]}\right)D_+(a).
 $$
 
 ### What the comparison hypotheses mean
