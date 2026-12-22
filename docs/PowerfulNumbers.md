@@ -101,6 +101,8 @@ This deduction already covers arbitrary perfect powers $X=a^m$ with $a\ge2$ and 
 
 [Erdős problem 366](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/366.lean) asks whether a positive powerful $n$ can have a cube-full successor $X=n+1$. The unit argument above reduces a hypothetical example to $\mu(X)=3$. The triple $(n,X,1)$ has thresholds $(2,3,\ell)$ for arbitrary $\ell$. An existence classification that allows all placements cannot distinguish the order of the neighbours.
 
+**R18.1 update.** The [new unit-gap section](../paper/Weak_Campana_Sums_R18_1.pdf) derives the required comparisons from ASH Theorem 3.3 and from Theorem 10.2 with Lemma 10.3. Both feed an independently reproduced finite check below $2^{88}$. See the [consolidated status](../README.md#erdos-366-unit-gap-classification). General gap estimates retain their stated inputs. The underlying ASH preprint is used as stated and is not independently certified here.
+
 Theorem K (p. 9) summarizes two separate arguments. Either route, with its stated hypotheses and finite tests, gives the complete list for cube-full $X>1$ and powerful $B$ at distance one.
 
 | Route | Reduction and finite input | Conclusion in R18 |
@@ -110,7 +112,7 @@ Theorem K (p. 9) summarizes two separate arguments. Either route, with its state
 
 The two resulting pairs $(X,B)$ are $(8,9)$ and $(12167,12168)$. Here $12167=23^3$ and $12168=2^3\cdot3^2\cdot13^2$. In each pair the powerful number is the **successor**. The question asks for a powerful **predecessor**. Under either route the answer is negative. In particular, two consecutive integers cannot both be cube-full, and every other consecutive pair of powerful numbers must have a prime of exponent two in each member.
 
-Lemma 27.2 (p. 98) reports a finite check of 1,238,588,366 cube-full inputs in both directions. That check alone has a height limit. The paragraph following Corollary 34.6 explicitly retains Hypothesis 34.1 as an input. Accepting averaged reflection S does not supply either of these two specializations by itself.
+Lemma 27.2 (p. 98) reports a finite check of 1,238,588,366 cube-full inputs in both directions. That check alone has a height limit. The paragraph following Corollary 34.6 explicitly retains Hypothesis 34.1 as an input. Accepting averaged reflection S does not supply either specialization by itself. R18.1 instead supplies each instance directly from the cited ASH results, with a common finite search.
 
 For related work see [Jain's search](https://doi.org/10.5281/zenodo.25139770), [DeLise's conditional classification](https://hexagonmath.org/2612.03010v1) and [the relative gap argument by justin](https://hexagonmath.org/2612.02830v1).
 

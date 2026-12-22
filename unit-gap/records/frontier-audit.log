@@ -1,0 +1,3 @@
+primes tested 22999, divisions 8072654, roots 2100263, capped powers 1800000, 88-bit last prime 198659, checked including 2 17878
+Direct kernel test hits 1, 43 for X=8,12167
+Checks passed.

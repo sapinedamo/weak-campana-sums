@@ -1,0 +1,5 @@
+statement	pdf_page	dependency	computational_evidence	status
+174.1	655	ASH Theorem 3.3 and Section 2	records/degree24.log	Derivation using cited external theorem
+174.2	656	ASH Theorem 10.2 and Lemma 10.3	records/degree48.log	Derivation using cited external theorem
+174.3	657	Unique enumeration; exact arithmetic	records/check88.txt; records/audit.log; records/upper.log; records/degree24.log	CPU and CUDA replay completed
+174.4	658	Either 174.1 or 174.2; 174.3	records/check88.txt	Classification using ASH as stated; independent specialist review pending

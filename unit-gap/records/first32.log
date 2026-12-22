@@ -1,0 +1,4 @@
+bits [0,88), all cube-full excluding 1=3127300176, noncubes=2450885214, bases=6986457
+h=88 tested=3127300176 signed=6254600352 after32=1697286421
+bits [0,84), all cube-full excluding 1=1238588366, noncubes=970152912, bases=3480490
+h=84 tested=1238588366 signed=2477176732 after32=671849814

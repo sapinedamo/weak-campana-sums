@@ -1,0 +1,15 @@
+CUDA NVIDIA GeForce RTX 3050 6GB Laptop GPU  h=84  fallback=false  runtime=12090
+bases=3480490 inputs=1238588366 signed=2477176732 checked_primes=10799 cutoff=114089
+hit X=0x00000000000002f87 sign=+1
+hit X=0x00000000000000008 sign=+1
+processed=1048576
+processed=135266304
+processed=269484032
+processed=403701760
+processed=537919488
+processed=672137216
+processed=806354944
+processed=940572672
+processed=1074790400
+processed=1209008128
+after32=671849814 root_failures=0 hits=2 batches=1182 block=1048576 seconds=59.229 PASS

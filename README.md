@@ -2,17 +2,17 @@
 
 [![Revision 18 signature tower and status of all three cases under averaged reflection](docs/campana-signature-status-r18.png)](paper/Campana_Map_R18.pdf)
 
-**Revision 18 · 22 December 2026 · Santiago Pineda Montoya**
+**Revision 18.1 · 22 December 2026 · Santiago Pineda Montoya**
 
-*Project overview expanded on 22 December 2026. The mathematical status and evidence remain those of R18.*
+*Unit-gap update. R18.1 adds the analytic deductions for Erdős 366 and the independently reproduced search below $2^{88}$. The signature tower and the two remaining Campana intervals retain their R18 status.*
 
-[Manuscript](paper/Weak_Campana_Sums_R18.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18.tex) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
+[Current manuscript](paper/Weak_Campana_Sums_R18_1.pdf) · [LaTeX](paper/Weak_Campana_Sums_R18_1.tex) · [R18 manuscript](paper/Weak_Campana_Sums_R18.pdf) · [Three-page map](paper/Campana_Map_R18.pdf) · [Map source](paper/Campana_Map_R18.tex) · [Interval table](data/intervals_R18.csv) · [Guide to the proofs](new18/audit/README.md) · [Proof index](new18/audit/results.tsv)
 
 ## The problem and the significance of the project
 
 **The main objective is an exact existence classification for primitive Campana points on the projective line with three marked points and signatures of the form $(2,k,\ell)$.** This is an infinite family of arithmetic problems. Proposition 88.2 of the manuscript shows that the proposed classification is equivalent to excluding two minimal cases, $(2,4,6)$ and $(2,5,5)$. R18 excludes the third former frontier case, $(2,4,7)$, under the comparison framework described below. The two minimal cases remain open. The distinction between [exact powers and full integers](docs/PowerfulNumbers.md#the-exact-power-cases) explains what remains.
 
-[Geometric background](#from-orbifold-geometry-to-integer-equations) · [The two decisive signatures](#why-two-signatures-decide-the-entire-family) · [Implications](#what-a-complete-resolution-would-establish) · [Erdős and powerful numbers](#powerful-numbers-and-consecutive-integers) · [Current bounds](#what-is-settled-under-s) · [Proof dependencies](#what-the-comparison-hypotheses-mean) · [Reproduction](#reproduce-the-evidence)
+[Geometric background](#from-orbifold-geometry-to-integer-equations) · [The two decisive signatures](#why-two-signatures-decide-the-entire-family) · [Consolidated implications](#consolidated-implications-and-dependencies) · [Erdős 366](#erdos-366-unit-gap-classification) · [Implications](#what-a-complete-resolution-would-establish) · [Erdős and powerful numbers](#powerful-numbers-and-consecutive-integers) · [Current bounds](#what-is-settled-under-s) · [Proof dependencies](#what-the-comparison-hypotheses-mean) · [Reproduction](#reproduce-the-evidence)
 
 ### From orbifold geometry to integer equations
 
@@ -97,6 +97,57 @@ $$
 
 Indeed, if two minima of at least four sum to ten or more, their ordered pair dominates either $(4,6)$ or $(5,5)$. The two witnesses with minima $(4,5)$ attain equality. In particular, every surviving $(2,4,5)$ triple would have exact minimum orders four and five on the respective high inputs.
 
+## Consolidated implications and dependencies
+
+Here **None** means that the result does not require the exclusion of either remaining signature. It does not remove the hypotheses of a cited theorem. The results are presented within the paper's comparison framework. The new unit-gap derivation in R18.1 discharges both specific comparison assumptions by applying statements from the pinned OpenAI spectral-height preprint (ASH). Its general theorems and the arithmetic proof still await independent human review.
+
+| Implication | Established in the manuscript or consequence of the proposed exclusion | Signature still needed |
+| --- | --- | --- |
+| **Averaged reflection S** | Theorem 148.3 derives the rule for the specified common metric and common order profile. Corollary 148.4 retains the other arithmetic hypotheses. | None |
+| **Erdős 366** | Negative answer using ASH as stated. R18.1 derives the required degree-24 and degree-48 comparisons separately and checks the common finite interval below $2^{88}$. No use of S. See the [unit-gap proof](#erdos-366-unit-gap-classification). | None |
+| Cube-full neighbours | The only pairs (cube-full, powerful) at distance one are $(8,9)$ and $(12167,12168)$ under the unit-gap theorem. In particular there are no consecutive cube-full integers. | None |
+| Neighbours of fourth-full integers $X>1$ | Each of $X-1$ and $X+1$ has a simple prime divisor, by Theorem 64.3 with its hypotheses. | None |
+| **Erdős 364** | Three consecutive powerful integers are excluded under Theorem 64.3. OpenAI supplies a separate proof of the Erdős–Mollin–Walsh conjecture. | None |
+| **Erdős 137, length three** | For $n\ge1$, the product $n(n+1)(n+2)$ cannot be powerful by Theorem 64.3. Longer products are outside this deduction. | None |
+| **Erdős 936, powers of two** | For $m\ge1$, the only powerful numbers among $2^m\pm1$ are 1 and 9, under Theorem 64.3. The factorial variants are separate. | None |
+| Fermat numbers | Every $2^{2^j}+1$ has a simple prime divisor under Theorem 64.3, giving infinitely many base-two non-Wieferich primes. | None |
+| Three powerful terms in arithmetic progression | Under Hypothesis 34.1 and the stated checks, the step satisfies $d\ge6$ and the centre satisfies $x<2^{34}d^{12.409}$. The unit-gap specialization in R18.1 does not remove the hypotheses for the general step. | None |
+| Higher signatures | Exclude $(2,4,7)$, $(2,5,6)$ and all signatures dominating either, under their respective rational and relative inputs. | None |
+| Exact powers with equal exponents | For coprime $a>b>0$ and $m\ge5$, each of $a^m\pm b^m$ has a simple prime divisor under Theorems 120.1 and 56.4. Both signs have fourth-power counterexamples. | None |
+| Exact powers with mixed exponents | For coprime positive bases and $4\le r\le s$, $r+s\ge10$, the proofs cover all sums. Only $a^4-b^6>0$ with odd bases and a powerful nonsquare output remains among the differences. | None for the reduction |
+| Generalized Fermat in that range | With all the relevant inputs, the result cannot be $z^t$ with $t\ge2$. In the outstanding orientation, Corollary 73.5 excludes squares and Theorem 92.1 excludes cube-full outputs. | None |
+| Separation with common factors | For distinct inputs of maximum $M$, the gap exceeds $M^{1/17}$ for fourth- and sixth-full inputs and $M^{1/14}$ for fifth-full inputs, under Theorem 105.4. | None |
+| Restrictions on possible witnesses | Exact minimum prime orders $(4,6)$ or $(5,5)$. In the latter case at least one input must fail to be a perfect power of any exponent greater than one. Uses the higher-signature and fifth-power exclusions. | None for the restrictions |
+| **Entire region $k=4,\ell\ge6$** | Every sum and positive absolute difference of coprime fourth- and sixth-full inputs would have a simple prime divisor. Includes the outstanding exact-power difference. | **$(2,4,6)$** |
+| Product of three terms in arithmetic progression | $(x-d)x(x+d)$ would have a simple prime divisor for coprime $x>d>0$ if the step is cube-full, or if the centre is cube-full and the step powerful. | **$(2,4,6)$** |
+| **Entire region $\ell\ge k\ge5$** | Every sum and positive absolute difference of coprime fifth-full inputs would have a simple prime divisor, allowing unequal prime orders within each input. | **$(2,5,5)$** |
+| **Complete existence classification $(2,k,\ell)$** | For $2\le k\le\ell$, existence would be equivalent to $k\le3$, or $k=4$ and $\ell\le5$, with the unit permitted. | **Both** |
+| **Sharp bound on orders** | If both inputs are fourth-full and the output is powerful, $\mu(A)+\mu(C)\le9$ would hold. Explicit examples attain nine. | **Both** |
+| Rigidity of $(2,4,5)$ | Every witness would have respective minimum orders exactly four and five. | **Both** |
+
+Here $\mu(N)$ is the least positive prime order of $N$, with $\mu(1)=+\infty$. A simple prime divisor has exponent one. See [the detailed implications and assumptions](docs/PowerfulNumbers.md) for proofs, theorem references and examples.
+
+## Erdos 366 unit-gap classification
+
+**R18.1: a negative answer derived from the cited OpenAI theorems, with the finite step independently reproduced.** The two specific comparison assumptions isolated in R18 are discharged for the unit-gap problem. The proof uses the external spectral statements as theorems. It does not require S, $(2,4,6)$ or $(2,5,5)$. It is not a claim that ASH has been independently established, formally verified or accepted by the mathematical community.
+
+| Route | Analytic deduction, with ASH as stated | Required finite endpoint |
+| --- | --- | --- |
+| Degree 24 over the rationals | ASH Theorem 3.3 and Section 2 (common Witt lattice, arbitrary interleavings and weights); $\log_2 X<87.351$. | $2^{88}$ |
+| Relative degree 48 over $\mathbb{Q}(\sqrt{3})$ | ASH Theorem 10.2 and Lemma 10.3, plus the elementary dominant-flag bound. Discarding the two extra simple-centre gains still gives $\log_2\max(X,B)<85$. | $2^{85}$ (covered by $2^{88}$) |
+
+An exact rational check reproduces the original 81-bit estimate with its two gains, and certifies a margin greater than 0.1267 for the simpler 85-bit alternative. The finite calculation covers the entire interval required by either route.
+
+| Upper endpoint (strict) | Cube-full inputs greater than one | Both signed neighbours | Powerful predecessors | Powerful successors |
+| --- | ---: | ---: | ---: | ---: |
+| $2^{84}$ | 1,238,588,366 | 2,477,176,732 | 0 | 2 |
+| $2^{88}$ | 3,127,300,176 | 6,254,600,352 | 0 | 2 |
+
+The only pairs with the cube-full entry first are $(8,9)$ and $(12167,12168)$, and in each pair the powerful entry is larger. Both searches ran on an RTX 3050 Laptop GPU (CUDA 12.9), without CPU fallback. An independent CPU enumeration and exact cube-factor test reproduce the classification throughout the 88-bit interval. Section 174 of the [revised paper](paper/Weak_Campana_Sums_R18_1.pdf) (pp. 655–658, Propositions 174.1–174.2, Lemma 174.3 and Theorem 174.4), the [reproducibility package](unit-gap/README.md) and the [88-bit execution record](unit-gap/records/check88.txt) contain the proof and evidence.
+
+The classification agrees with the earlier conditional results of DeLise and justin (see bibliography and the [audit notes](unit-gap/README.md)). OpenAI's [Lean scope statement](https://github.com/openai/math/blob/main/lean/docs/385.md) explicitly states that the formalization for this family does not cover the main spectral-height results used here. Peer review and independent verification of those analytic statements remain essential.
+
+
 ## What a complete resolution would establish
 
 If both frontier cases are proved empty and all proof dependencies are validated, the program would achieve the following.
@@ -125,7 +176,7 @@ A **powerful** number is 2-full. A **cube-full** number is 3-full. For example, 
 
 | Question | What follows and which assumptions it uses |
 | --- | --- |
-| **366** · Powerful predecessor of a cube-full integer | The manuscript gives a **conditional negative answer**. Corollaries 32.5 and 34.6 each leave only the two reverse pairs above, under separate comparisons and finite checks. Neither open signature is required. |
+| **366** · Powerful predecessor of a cube-full integer | R18.1 derives the two required comparisons from ASH on the actual unit-gap profiles and reproduces the finite classification through 88 bits. The negative answer uses the cited ASH theorems as stated. Neither open signature is required. |
 | **364** · Three consecutive powerful integers | Already excluded under the rational comparison, local rules and checks of Theorem 64.3. The [OpenAI paper on Erdős–Mollin–Walsh](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf) gives a separate proof. |
 | **137, length three** · Can the product of three consecutive positive integers be powerful? | The same Theorem 64.3 rules this out even when only the product is assumed powerful. Longer products require other arguments. |
 | **936, powers of two** · When are $2^m-1$ or $2^m+1$ powerful? | Under Theorem 64.3, for $m\ge1$ the only cases are $2^1-1=1$ and $2^3+1=9$. The factorial variants are separate. |
@@ -155,7 +206,7 @@ A proof can also close a signature by ruling out every remaining local branch di
 
 In the signature tower at the top of this README, a green check indicates a known witness, a star marks a first exclusion in an indicated comparison family, a cross marks an exclusion inherited or established in that family, and teal cells use averaged reflection. An amber H marks an effective height bound with a remaining search problem. For existence classification, the two amber cells at $(2,4,6)$ and $(2,5,5)$ are decisive. The comparison assumptions indicated by the colours must be retained when interpreting any exclusion.
 
-**Research status.** The project accepts the stated OpenAI comparisons and $S$ within their hypotheses. R18 is a cumulative AI-assisted research draft. The local derivations, domain coverage, numerical certificates and applicability of the global inputs remain subject to independent mathematical and computational review. The results reported below refer to the published R18 snapshot.
+**Research status.** The project accepts the stated OpenAI comparisons and $S$ within their hypotheses. R18.1 is a cumulative AI-assisted research draft. The local derivations, domain coverage, numerical certificates and applicability of the global inputs remain subject to independent mathematical and computational review. The results reported below refer to the published R18 snapshot.
 
 ## What is settled under S?
 
@@ -291,7 +342,7 @@ The main external source is OpenAI, [*Absolute spectral height inequalities on t
 | Averaged reflection S | R17 Theorem 148.3 and Corollary 148.4, using OpenAI Theorem 8.4, (6.3), Lemmas 6.18, 9.2, 9.6 and 3.2, together with Davenport's 1937 Möbius estimate | Derived in the manuscript for its stated data; accepted as a working input, not a separate conjecture |
 | Local gain estimates | Contact depths, derivative valuations, flag admissibility, exceptional primes (especially 2 and 3), nonrationality of the marks, and explicit Gaussian/dihedral profiles | Mathematical lemmas and specializations in this manuscript; external comparison results do not automatically certify them |
 | Finite exhaustion | Directed rounding, candidate-domain completeness, exact arithmetic and the CPU/CUDA searches and controls | Recorded computational evidence; a full independent reproduction is distinct from checking hashes and controls |
-| Cube-full neighbours | Degree 24 under Theorem 32.1, or relative degree 48 over $\mathbb{Q}(\sqrt{3})$ under Hypothesis 34.1 | Separate alternatives for problem 366, each with finite checks. Assuming averaged reflection S alone does not establish either route. |
+| Cube-full neighbours | Degree 24 under Theorem 32.1, or relative degree 48 over $\mathbb{Q}(\sqrt{3})$ under Hypothesis 34.1 | For problem 366 the specific instances follow from ASH in the new unit-gap section. The general variable-gap statements retain their own hypotheses. Neither route needs averaged reflection S. |
 | Relative comparison | OpenAI Theorem 10.2 specialized over the real quadratic field of discriminant 5 | Separate input for the relative route to (2,5,6) and its consequences, not an additional input to the (2,4,7) rational route |
 
 In particular, the (2,4,7) difference theorem (163.3) does not use S; the sum theorem (156.1) does, and their combination is Corollary 163.4. No separate unproved global conjecture is explicitly invoked in that rational route beyond accepting the cited comparisons. Independent review of the deduction of S, applicability, local arguments and finite exhaustion is pending. The [statement matrix](new18/audit/matrix.tsv) records dependencies and proof locations. The source parser checks document structure only. The historical R17 PDF and tag retain their original wording.

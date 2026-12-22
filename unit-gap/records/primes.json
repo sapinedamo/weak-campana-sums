@@ -1,0 +1,1 @@
+{"backend":"cuda","version":"2.0.0","command":"primes","method":"wheel","gpu":"NVIDIA GeForce RTX 3050 6GB Laptop GPU","lo":1,"hi":262144,"batches":1,"bucket_batches":0,"extension":"stream-1","profile_applied":false,"test_batches":0,"aux_limit":0,"compute_ms":19.3836,"verified":false,"fallback":false,"arguments":[]}

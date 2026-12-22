@@ -1,0 +1,10 @@
+bits [0,84), all cube-full excluding 1=1238588366, noncubes=970152912, bases=3480489
+bits [0,60), all cube-full excluding 1=4700067, noncubes=3651493, bases=52389
+primorial bits=5811, threads=7
+bits [0,60) noncubes tested=3651493 signs=7302986 after=2304102 coprime=1031369 hits=0 seconds=0.283
+bits [0,83), all cube-full excluding 1=982501837, noncubes=769444476, bases=2923834
+primorial bits=142836, threads=7
+bits [0,83) noncubes tested=769444476 signs=1538888952 after=487101172 coprime=158265436 hits=0 seconds=183.516
+bits [83,84), all cube-full excluding 1=256086529, noncubes=200708436, bases=2352603
+primorial bits=163981, threads=7
+bits [83,84) noncubes tested=200708436 signs=401416872 after=127102398 coprime=40805621 hits=0 seconds=51.663
