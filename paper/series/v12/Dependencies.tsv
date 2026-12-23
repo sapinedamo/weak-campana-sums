@@ -1,0 +1,60 @@
+Paper	Label	Result	Page	Uses paper	Uses label	Uses result	Uses page	Role	Scope
+I	fronte	E	3	I	record:laminar	9.16	29	used	The placement tests supplement the criterion for arbitrary prices.
+I	fronte	E	3	I	record:binary	9.17	29	used	The placement tests supplement the criterion for arbitrary prices.
+I	fronte	E	3	I	record:partialplane	9.18	29	used	The placement tests supplement the criterion for arbitrary prices.
+I	fronte	E	3	I	record:gram	9.19	30	used	The placement tests supplement the criterion for arbitrary prices.
+II	extra:five	2.1	7	V	fronta	A	2	used	Apply only the equal-exponent theorem with m = 5, including Liu and the finite tests.
+II	g10:pair	E.4	161	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	161	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	161	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	161	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	206	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	206	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	206	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	206	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	207	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	207	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	207	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	207	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	frontb	B	3	II	r6:eight	8.2	39	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	gpu16:main	9.1	40	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	lp17:diff	11.3	47	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	r6f:forward	13.5	55	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	r6:six	14.7	61	used	Use the indicated component of B for the corresponding threshold and sign.
+II	fronta	A	3	II	sg15:rule	5.3	19	used	Filtered volume and local rules with the specified common metric.
+II	frontk	K	5	II	ind:theorem	5.10	25	used	Independent orders require a mass test or an explicit correction.
+II	frontk	K	5	II	ind:any	5.11	27	used	Independent orders require a mass test or an explicit correction.
+II	frontk	K	5	II	ind:metric	5.12	27	used	Independent orders require a mass test or an explicit correction.
+II	gpu16:main	9.1	40	II	seven:floor	F.16	180	used	Orientation precedes the unsigned lists. For sums, orientation itself uses reflection.
+II	gpu16:main	9.1	40	II	sv16:project	F.14	178	used	Orientation precedes the unsigned lists. For sums, orientation itself uses reflection.
+II	seven:floor	F.16	180	II	orient:parity	G.13	197	used	Use the specified sign only. Mixed reflection enters the sum orientation.
+II	orient:parity	G.13	197	II	sg15:apply	5.4	20	sum only	For the sum only, both the orientation and the even cases use this correction.
+II	gpu16:main	9.1	40	II	v8:recip	5.5	21	sum only	Only the reflected column uses this saving.
+II	lp17:diff	11.3	47	II	lp17:cover	11.1	45	used	Use the unsigned row, the endpoint cover and both character tests.
+II	lp17:diff	11.3	47	II	lp17:rough	11.2	46	used	Use the unsigned row, the endpoint cover and both character tests.
+II	r6:eight	8.2	39	III	short:fourthfull	7.3	40	context	A separate route for the neighbour application with C = 1. It is not required by 8.2.
+III	g18:main	5.9	29	I	newco:jet	7.1	15	context	The coefficient is computed directly. The single-block first variation identifies it.
+III	fronth	H	4	III	w:uniform	8.5	43	used	One height threshold and common admissible indices for all bases. Primes may differ.
+III	frontd	D	3	III	short:fourthfull	7.3	40	alternative	Short route for the product, exact powers of exponent at least four and infinitude. Odd simple primes may require a separate parity argument.
+III	fronte	E	3	III	short:fourthfull	7.3	40	alternative	Short route for the product, exact powers of exponent at least four and infinitude. Odd simple primes may require a separate parity argument.
+III	frontf	F	4	III	short:fourthfull	7.3	40	alternative	Short route for the product, exact powers of exponent at least four and infinitude. Odd simple primes may require a separate parity argument.
+IV	front24	D	3	IV	thm:step24	9.3	24	used	Minimum and equality are separate conclusions.
+IV	front24	D	3	IV	thm:equality24	9.4	24	used	Minimum and equality are separate conclusions.
+IV	thm:step24height	8.6	19	IV	hyp:step24	8.1	11	local input	Real comparison and the integral certificate.
+IV	thm:step24height	8.6	19	IV	ap:affine	8.5	18	local input	Real comparison and the integral certificate.
+V	hyp:m	2.3	4	II	r6:eight	8.2	39	case ii	Only at thresholds (4,8).
+V	hyp:m	2.3	4	II	r6f:forward	13.5	55	case iii	At (5,6), use only the necessary orientation.
+V	hyp:m	2.3	4	II	r6:six	14.7	61	case iii	At (5,6), use only the necessary orientation.
+V	frontb	B	2	II	gpu16:main	9.1	40	used	For (4,7) use Theorems 9.1 and 11.3. For (4,6) use Lemma 2.2 restricted to exact powers.
+V	frontb	B	2	II	lp17:diff	11.3	47	used	For (4,7) use Theorems 9.1 and 11.3. For (4,6) use Lemma 2.2 restricted to exact powers.
+V	frontb	B	2	II	hyp:extra	2.2	7	used	For (4,7) use Theorems 9.1 and 11.3. For (4,6) use Lemma 2.2 restricted to exact powers.
+V	pw:split	9.1	30	III	short:fourthfull	7.3	40	used	Unit inputs need the fourth-full neighbour case.
+V	pw:split	9.1	30	III	frontc	C	3	alternative	The rational classification supplies an alternative for a unit input.
+V	pw:orders	8.1	29	III	fronth	H	4	context	Prescribed orders use the equal-power theorem. Density for varying rational bases is a separate claim.
+V	fronte	E	3	I	newco:jet	7.1	15	context	Comparison of marked columns and one-block determinants. The local calculation is explicit.
+V	fronte	E	3	I	app:marked	8.1	16	context	Comparison of marked columns and one-block determinants. The local calculation is explicit.
+I	app:marked	8.1	16	V	fronte	E	3	context	Motivation for the two versions of the defect.
+VI	fronta	A	2	VI	r8:imaginary	5.2	15	used	Use the rational result and the fixed imaginary quadratic corollary.
+VI	fronta	A	2	VI	d37:all	4.3	12	used	Use the rational result and the fixed imaginary quadratic corollary.
+VI	frontb	B	2	VI	r8:field	5.1	13	used	Bound with the smaller total archimedean contribution.
+VI	r8:field	5.1	13	VI	r8:dessin	3.6	10	used	In the exceptional case apply the rational result to the two coprime squares.

@@ -1,0 +1,7 @@
+archives: 66 packet groups, totals (4903870, 3297710960676, 1205843706681, 66542591076, 1004728, 82, 0)
+geometry: 256 tail lengths, 561 queue splits, padded limits 185217728 319435456
+masks: 138796 residues, 829136 representatives covering all local classes
+word arithmetic: 390 inverse-division boundary checks, limb-sum bound < 2^60
+rough support: count 5789596 maximum 50859007 integer endpoint 50859008
+characters: 205716 unit pairs across both lists, packed digits verified
+All invariant checks passed. No device search or candidate replay.

@@ -1,0 +1,12 @@
+upper domains 40 tested 225600096016 primitive 0
+grid domains 8 tested 23920949319 primitive 0
+reflect_gpu domains 7 tested 158782156180 primitive 0
+pure domains 7 tested 149538645817 primitive 0
+sweep domains 16 tested 207506668083 primitive 0
+combined 765348515415 includes 225600096016 upper screened out of 336618454865
+special domains 40 tested 317518727013 primitive 0
+oddpure domains 9 tested 171869618645 primitive 0
+otherpart domains 11 tested 1364799432107 primitive 0
+lastpure domains 6 tested 1443523182911 primitive 0
+difference domains, positions, returns, powerful, primitive 66 3297710960676 1004728 82 0
+positions replayed, counting each recorded task once and excluding controls 4063059476091

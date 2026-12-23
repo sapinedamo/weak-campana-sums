@@ -1,0 +1,49 @@
+C [-1.880892397354, -1.880892397310]
+D+ [0.436628755779, 0.436628755780]
+Scalar contact [0.700045929802, 0.700045929803]
+Phi [0.138871168317, 0.138871168336]
+Unstable margin R Phi - contact + BR/4 [0.518218487964, 0.518218487986]
+s [1.326946118904, 1.326946118905]
+s_3/4 [1.421048251316, 1.421048251317]
+simple at least 3 [1.480171413442, 1.480171413443]
+2 1 0 in 128ths 80 80 64
+2 3/4 0 in 128ths 80 72 56
+upper bounds [-4.693302457528, -4.693302457527] [-2.842131544731, -2.842131544730] [-2.872491206200, -2.872491206199]
+upper bounds [7.657471868387, 7.657471868388] [7.361161524500, 7.361161524501]
+2 1/4 1 in 128ths 76 60 80
+2 1/8 1 in 128ths 62 46 80
+2 1/2 1 in 128ths 88 80 80
+2 3/8 1 in 128ths 88 72 80
+upper bounds [-2.842131544731, -2.842131544730] [0.969138244920, 0.969138244921] [-1.568058076226, -1.568058076225]
+upper bounds [7.657471868387, 7.657471868388] [12.936479128856, 12.936479128857] [11.853581130886, 11.853581130887]
+pole2 {2: Fraction(-1480, 551), 4: Fraction(-2015, 551)} pole3 {2: Fraction(9688, 551), 4: Fraction(9176, 551)}
+d 1 g 1 H 45 upper on log2(u) 3066710 in 1e-5
+d 2 g 1 H 45 upper on log2(u) 3093777 in 1e-5
+d 3 g 1 H 50 upper on log2(u) 4910014 in 1e-5
+d 4 g 1 H 45 upper on log2(u) 2987663 in 1e-5
+d 4 g 4 H 45 upper on log2(u) 3519303 in 1e-5
+d 5 g 1 H 59 upper on log2(u) 5821191 in 1e-5
+d 6 g 1 H 50 upper on log2(u) 4935159 in 1e-5
+d 7 g 1 H 64 upper on log2(u) 6397384 in 1e-5
+d 8 g 1 H 54 upper on log2(u) 5300304 in 1e-5
+d 8 g 4 H 45 upper on log2(u) 3093777 in 1e-5
+d 9 g 1 H 48 upper on log2(u) 4761286 in 1e-5
+d 9 g 9 H 45 upper on log2(u) 4060305 in 1e-5
+d 10 g 1 H 59 upper on log2(u) 5843269 in 1e-5
+d 11 g 1 H 72 upper on log2(u) 7175288 in 1e-5
+d 12 g 1 H 49 upper on log2(u) 4834653 in 1e-5
+d 12 g 4 H 54 upper on log2(u) 5340631 in 1e-5
+d 13 g 1 H 75 upper on log2(u) 7464397 in 1e-5
+d 14 g 1 H 65 upper on log2(u) 6415921 in 1e-5
+d 15 g 1 H 77 upper on log2(u) 7657348 in 1e-5
+d 16 g 1 H 54 upper on log2(u) 5305744 in 1e-5
+d 16 g 4 H 45 upper on log2(u) 2987663 in 1e-5
+d 17 g 1 H 80 upper on log2(u) 7929833 in 1e-5
+d 18 g 1 H 48 upper on log2(u) 4788463 in 1e-5
+d 18 g 9 H 45 upper on log2(u) 4087372 in 1e-5
+d 19 g 1 H 82 upper on log2(u) 8123262 in 1e-5
+d 20 g 1 H 58 upper on log2(u) 5735906 in 1e-5
+d 20 g 4 H 63 upper on log2(u) 6262031 in 1e-5
+d 21 g 1 H 83 upper on log2(u) 8242190 in 1e-5
+d 22 g 1 H 72 upper on log2(u) 7195258 in 1e-5
+d 23 g 1 H 85 upper on log2(u) 8456157 in 1e-5

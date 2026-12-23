@@ -1,0 +1,3 @@
+cubes: 2 <= z < 2^27, sign -1 candidates 32343 hits (z) []
+cubes: 2 <= z < 2^27, sign 1 candidates 32343 hits (z) [2, 23]
+fourth-full: 1 < A < 2^68, inputs 1078601 signed tests 2157202 hits (A,sign) []

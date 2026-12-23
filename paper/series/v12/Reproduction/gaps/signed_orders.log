@@ -1,0 +1,17 @@
+lambda 0.430144528562
+J 0.112181693049
+Phi upper -0.447273721629
+axes lower 0.792013382056
+diagonals lower 0.419187785875
+even upper 9.359941079646
+odd upper 10.096063385401
+p, j, q upper, log margin 2 64 1 0.000259526282
+p, j, q upper, log margin 3 64 .009 0.028129644528
+p, j, q upper, log margin 2 92 .017 0.020831134104
+p, j, q upper, log margin 3 92 .000014 0.052808519276
+p, j, q upper, log margin 2 101 .0045 0.007981682707
+p, j, q upper, log margin 2 128 .000087 0.010916613253
+p, j, q upper, log margin 2 145 .0000072 0.005408457289
+conditional threshold, p, j, margin 2 145 0.224179170424
+conditional threshold, p, j, margin 3 92 0.172592305091
+All signed-sum inequalities passed.

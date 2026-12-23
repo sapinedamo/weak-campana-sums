@@ -1,0 +1,3 @@
+bits [0,81), all cube-full excluding 1=618159783, noncubes=483942057, bases=2063144
+primorial bits=108132, threads=4
+bits [0,81) noncubes tested=483942057 signs=967884114 after=306316612 coprime=101974119 hits=0 seconds=401.059
