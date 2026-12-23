@@ -1,0 +1,4 @@
+boxes 17 positions, sign tests, returned, powerful, primitive 158203995341 60489692309 219035 2320 0
+four 5 positions, sign tests, returned, powerful, primitive 91603113268 48230724033 34798 121 0
+all 22 249807108609 108720416342 253833 2441 0
+PASS integer enclosures against independent decimal evaluation

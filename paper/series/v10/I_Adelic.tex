@@ -1,0 +1,2293 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,
+ urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en}]{hyperref}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{introtheorem}{Theorem}
+\makeatletter
+\renewcommand{\theintrotheorem}{\ifnum\value{introtheorem}>78 C\@Alph{\numexpr\value{introtheorem}-78\relax}\else\ifnum\value{introtheorem}>52 B\@Alph{\numexpr\value{introtheorem}-52\relax}\else\ifnum\value{introtheorem}>26 A\@Alph{\numexpr\value{introtheorem}-26\relax}\else\Alph{introtheorem}\fi\fi\fi}
+\makeatother
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{hyp}[thm]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sp}{\mathsf S}
+\newcommand{\V}{\mathsf{Vect}_K^{\mathrm{fd}}}
+\newcommand{\gr}{\mathsf{Gr}^{b}_{\Gamma}}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\bp}{\boxtimes}
+\newcommand{\pow}[2]{#1^{\boxtimes #2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ch}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Bb}{\mathcal B}
+
+\newcommand{\ph}{\Phi_{f,\ell}}
+\newcommand{\prooflink}[1]{\unskip\nobreak\hfill\penalty50\hbox{}\nobreak\hfill\mbox{\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}\parfillskip=0pt\finalhyphendemerits=0\par}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=4000 \widowpenalty=4000
+
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introproposition}[introtheorem]{Proposition}
+\setlength{\emergencystretch}{3em}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\proofat}[1]{\hfil\penalty50\hbox{}\nobreak\hfill\mbox{\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}}
+
+\title[Adelic defects and integral gradings]{Adelic defects and integral gradings of matrix blocks at a prescribed mean}
+\author[S. Pineda Montoya]{Santiago Pineda Montoya}
+\address{Independent researcher, Medell\'in, Colombia}
+\email{sapinedamoscience@gmail.com}
+\dedicatory{Research manuscript}
+\date{December 23, 2026}
+\subjclass[2020]{11G50, 15A21, 94A17}
+\keywords{Adelic height, Smith normal form, determinantal ideal, entropy, integral grading}
+\hypersetup{pdfauthor={Santiago Pineda Montoya},pdftitle={Adelic defects and integral gradings of matrix blocks at a prescribed mean},pdfsubject={Number theory and arithmetic geometry}}
+
+\allowdisplaybreaks[2]
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.86}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+ \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}%
+ \setlength{\abovedisplayshortskip}{2pt plus 2pt}%
+ \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}%
+}
+
+\begin{document}
+\begin{abstract}
+For a direct sum of nonzero matrix blocks over a number field, we compute the sum of the largest local defects at a fixed mean degree. The same entropy maximizer determines every local supremum, even on the boundary of the feasible set. The remainder in the adelic identity separates minor heights, singular values and the choice of frequencies at infinity. For integral blocks we characterize the least number of degree coordinates that preserve all local prices by a rank over the rationals. A finite set of scales suffices. We determine the first nonzero term of the loss from discarding labels and give sharp precision bounds at one place. For normalized jets we identify the divisibility test used in a cyclic height estimate. For tensors with shared indices we characterize failure of the local price rules by finite systems of integer cancellations. The conversion theorem of Vrana and Christandl gives a necessary inequality for every weighted hypergraph. We construct prices for scaled cuts and use the planar comparison of OpenAI to realize prescribed widths on the supports used in the entropy bound whenever a finite test for a placement on a line succeeds.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Introduction}
+The valuation of a determinant gives the sum of the orders of the elementary divisors. At positive scale $t$, the corresponding local price uses the logarithm of the sum of their norms raised to $t$. Prescribing the mean degree of a collection of blocks generally leaves several possible distributions of the blocks. The distribution that maximizes the local price may then vary with the place and with $t$. We ask how much of the determinant estimate survives this freedom and how many integer coordinates of the degree suffice to remove it.
+
+The rank correction comes from the determinant argument in the work of Bost and Chen on tensor products of Hermitian bundles \cite{BC}. We use only its elementary matrix form, which we prove. To pass to a prescribed mean we use the method of types \cite[Chapter~11]{CT}. The entropy identity used to compare labels is a finite-dimensional instance of information projection \cite{KL,newco:CS}. The problem addressed here is to turn that classical identity into an arithmetic test, with integer labels, at all finite places at once.
+Two applications account for the distinction between a value and its
+vanishing. For the jet of an integer $N$, the first Smith defect detects
+which primes divide $N$ to an order prime to the residue characteristic.
+The calculation of \cite{powers} uses just this indicator when taking
+a root. In Section~\ref{apps} we derive the local estimate directly and
+show what additional data the higher jets retain.
+
+In a tensor with several observers, the same letter can appear at
+several sites. Its contribution depends on which sites receive it.
+The planar comparison of OpenAI \cite{Sim} supplies one family of
+prices. Duchet-Annez \cite{duchet} studies how placement affects
+a weighted three-site tensor. Here the combinatorial object is a
+sequence of choices with a prescribed mean. We treat both a common
+recording site and products of shared diagonals without such a site.
+
+\subsection{Notation and main results}
+All logarithms are natural, with $0\log0=0$. Sums indexed by $v$
+run over finite places. Write $m_v(Y)$ for the largest absolute value
+of an entry of the array $Y$. For nonzero rectangular blocks $W_1,\ldots,W_r$ over a number field $K$, let $d_i$ be their ranks. Let $B$ have integral columns $b_i$, and fix a probability vector $q$. On the fibre $Bu=Bq$, $\sum u_i=1$, $u_i\ge0$, maximize
+\[
+  \mathrm{H}_{\rm e}(u)+\sum_i u_i\log d_i,\qquad \mathrm{H}_{\rm e}(u)=-\sum_i u_i\log u_i.
+\]
+Write $H_0$ for the maximum and $u^*$ for its maximizer. At a finite place $v\mid p$ put $n_v=[K_v:\Q_p]/[K:\Q]$ and $|p|_v=p^{-1}$. The Smith norms are the absolute values of the diagonal entries after
+invertible integral row and column operations over the valuation ring,
+rescaling the diagonal back if denominators were cleared. Write $P_v(t)$ for the maximum after replacing $d_i$ by the sum of the $t$-powers of the nonzero Smith norms of $W_i$. Let $c_v$ be the maximum mean log entry norm, taking the largest entry in each block. At infinity use the log Frobenius norm with half the entropy and no rank term, giving maxima $J_\sigma$. Angle brackets denote the mean over all embeddings.
+
+The ordinary maximizer $u^*$ can be found before choosing a prime.
+Our first assertion identifies the slope at zero scale that lets
+this one vector determine all the local suprema. To state the
+remainder explicitly let $M_i$ list the $d_i$-minors and define
+\[
+ h(M_i)=\langle\log\|\sigma M_i\|_2\rangle+\sum_v n_v\log m_v(M_i).
+\]
+For $\sigma W_i$ let $g_{\sigma i}$ be the geometric mean of the
+positive singular values. Define
+\[
+ R=\left\langle J_\sigma-\tfrac12 H_0
+      -\sum_i u_i^*\log g_{\sigma i}\right\rangle
+       +\sum_i\frac{u_i^*}{d_i}h(M_i).
+\]
+The first contribution is nonnegative by evaluating at $u^*$ and
+comparing the quadratic and geometric means. The second is nonnegative
+by the product formula applied to any nonzero coordinate.
+
+\begin{introtheorem}[Adelic defect identity]\label{fronta}
+For every such collection and every mean, put $\mathcal B=\langle J_\sigma\rangle+\sum_v n_v c_v$. Then
+\begin{align*}
+ \sup_{t>0}\left(c_v+\frac{H_0-P_v(t)}t\right)
+   &=c_v-\sum_i\frac{u_i^*}{d_i}\log m_v(M_i),\\
+ \sum_v n_v\sup_{t>0}\left(c_v+\frac{H_0-P_v(t)}t\right)
+   &=\mathcal B-\tfrac12 H_0-R .
+\end{align*}
+The coefficient $1/2$ cannot be increased in the bound obtained by omitting $R$.
+\proofat{newdf:sec}
+\end{introtheorem}
+
+The identity uses the degrees to constrain the block frequencies.
+To tell which degrees are indispensable, compare the given fibre with
+the singleton obtained by labelling every block separately.
+
+Assume now that the blocks are integral. Use the all-ones row $\mathbf 1^t$ and write $\vord_f$ for the multiplicity
+of a polynomial factor $f$. The squarefree part of a nonzero polynomial
+is the product of its distinct monic irreducible factors.
+Write $\nu_{v,ij}$ for the finite Smith orders (uniformizer of order one), $Q_v$ for the residue cardinality and $P_{v,i}(X)=d_i^{-1}\sum_j X^{\nu_{v,ij}}$. With this convention $Q_v^{-s\nu_{v,ij}}$ is the corresponding
+Smith norm to the power $t=s[K_v:\Q_p]$. For positive weights $a_i$,
+let $D^a_{v,s}(B,q)$ denote the change in the above maximum, ordinary minus local, with weights $a_i d_i$ and $a_i d_i P_{v,i}(Q_v^{-s})$ respectively. The matrix $I$ fixes the full distribution. Write $D_{v,s}$ when $a_i=1$ throughout.
+\begin{introtheorem}[Integral labels at all scales]\label{frontb}
+Let $V_*$ consist of all nonzero rows $(\vord_f P_{v,i})_i$ for finite $v$ and monic irreducibles $f$ over $\Q$. The minimum number of rows of an integral $B$ such that
+\[
+ D^a_{v,s}(B,q)=D^a_{v,s}(I,q)
+ \quad(v\text{ finite},\ s>0,\ q\text{ arbitrary},\ a_i>0)
+\]
+is $\operatorname{rank}_{\Q}\binom{\mathbf 1^t}{V_*}-1$. It suffices to test the sum of the defects at $q_i=d_i/\sum_jd_j$, $a_i=1$, on any $D_*$ distinct positive scales, where $D_*$ is the maximum degree of the squarefree part of $\prod_iP_{v,i}$ over the places. When $D_*=0$, all the polynomials equal one and the
+test is vacuous.
+\proofat{sec:rank}
+\end{introtheorem}
+
+If one uses fewer labels, the linear term may still be correct.
+The first missed Taylor coefficient measures the displacement of the
+optimizer. The loss is quadratic in that displacement, which explains
+the doubling of the order below.
+
+\begin{introtheorem}[Order of the first loss]\label{frontc}
+For the integral blocks set $\pi_i=d_i/\sum_jd_j$, $E=\operatorname{row}_{\R}\binom{\mathbf1^t}{B}$ and $f_v(s)=(\log P_{v,i}(Q_v^{-s}))_i$. Suppose $m$ is the first positive integer for which $c_{v,m}=f_v^{(m)}(0)/m!$ lies outside $E$ at some place. Then $m\le D_*$ and, as $s\downarrow0$,
+\[
+ \sum_v\big(D_{v,s}(I,\pi)-D_{v,s}(B,\pi)\big)
+ =\frac{s^{2m}}{2}\sum_v\min_{y\in E}\sum_i\pi_i(c_{v,m,i}-y_i)^2
+ +O(s^{2m+1}).
+\]
+If no such $m$ exists, all scales are preserved.
+\proofat{sec:order}
+\end{introtheorem}
+The arguments so far concern matrices. For a record shared at several
+sites, the logarithmic price of a diagonal with $m$ labels on $A$ is
+prescribed to be $W(A)\log m$. We ask which choices of $W$ admit
+compatible prices for the operations that assemble the record.
+
+A cut partitions the sites into two nonempty parts. Its width on $A$
+equals one if $A$ meets both parts and zero otherwise. For distinct
+planar sites use half the perimeter of the convex hull, with width
+equal to length on segments and zero on singletons. Each construction
+uses at least two sites, and only sets of positive width are used
+for external direct sums.
+
+\begin{introproposition}[Realizations of the local rules]\label{frontd}
+On a finite set $S$ the rules of Definition~\ref{record:rules} hold for
+each positive multiple of a cut width and, by
+\cite[Theorem~1.3]{Sim}, for the planar half-perimeter width.
+Every realization on all nonzero arrays necessarily satisfies
+\[
+ A\cap B\ne\varnothing\quad\Longrightarrow\quad
+ W(A\cup B)\le W(A)+W(B).
+\]
+In particular, monotonicity alone is insufficient.
+\proofat{sec:prices}
+\end{introproposition}
+
+The converse problem asks which widths admit prices on all arrays.
+The following criterion tests a width without specifying the prices.
+A finite list can rule it out. Verifying existence by this criterion
+alone generally requires infinitely many tests.
+
+\begin{introtheorem}[Width tests]\label{fronte}
+Fix a number field $K$ and a finite site set $S$. Among nonnegative
+monotone widths with $W(\{0\})=0$ and $W(S)>0$, the widths admitting
+the local prices are a countable intersection of finite unions of
+closed polyhedra, relative to this domain. Failure is equivalent to
+a finite obstruction as in Definition~\ref{record:test}. Each
+individual test is decidable by integer arithmetic for rational widths.
+
+In particular, for $A\subseteq S$ with $|A|\ge2$ and nonnegative
+weights $\lambda_e$ on subsets $e\subseteq A$ of size at least two,
+every realization satisfies
+\[
+ W(A)\min_{\varnothing\ne B\subsetneq A}
+ \sum_{\substack{e\cap B\ne\varnothing\\ e\setminus B\ne\varnothing}}\lambda_e
+ \ \le\ \sum_e\lambda_e W(e).
+\]
+For prescribed widths on only some subsets, a separate finite
+cycle test characterizes extendibility by points on a line.
+Each such extension admits prices.
+\proofat{sec:widthtests}
+\end{introtheorem}
+
+\section{Proof strategy and dependencies}
+Proposition~\ref{prop:residual} also gives explicit two-sided error bounds for any one scale, using only the ordinary optimizer. The determinant calculation uses the same probability vector at all places. At rank proportions, the grading criterion asks when the finite-place optimization preserves that vector. The first variation links the two calculations through the ideal of maximal minors. Figure~\ref{fig:main} traces these arguments. For the tensor extension, Proposition~\ref{frontd} supplies examples of the prices in Figure~\ref{fig:records} and Theorem~\ref{fronte} tests widths prescribed in advance.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,text width=6.1cm,align=center,minimum height=11mm,inner sep=4pt},antecedent/.style={box,dashed,draw=citeblue},main/.style={box,fill=black!5,very thick},arr/.style={-{Stealth[length=1.8mm]},semithick}]
+\node[antecedent] (a) at (-3.55,0) {Determinant estimate \cite{BC}\\and the method of types \cite{CT}};
+\node[antecedent] (b) at (3.55,0) {Information projection\\\cite{KL,newco:CS}};
+\node[main] (c) at (-3.55,-1.8) {Theorem~\ref{fronta}\\Identity \ref{newdf:identity}};
+\node[box] (d) at (3.55,-1.8) {Lemma~\ref{newco:projection}\\Support and entropy loss};
+\node[box] (e) at (-3.55,-3.6) {Arbitrary cuts and first jets\\Corollaries~\ref{newdf:allcuts}, \ref{newdf:jet}};
+\node[main] (f) at (3.55,-3.6) {Theorem~\ref{frontb}\\Rank \ref{newco:joint} and finite test \ref{newco:finite}};
+\node[box] (g) at (-3.55,-5.4) {Determinantal variation \ref{newco:global}\\and precision \ref{newco:witt}};
+\node[main] (h) at (3.55,-5.4) {Theorem~\ref{frontc}\\First nonzero Taylor coefficient};
+\node[box] (i) at (0,-7.3) {Jet denominators and label counts\\Proposition~\ref{newco:jet} and Theorem~\ref{frontb}};
+\foreach \x/\y in {a/c,b/d,c/e,d/f,f/h,g/h,g/i} \draw[arr] (\x)--(\y);
+\draw[arr] (d.west) -- (0,-1.8) -- (0,-4.45) -| (g.north);
+\draw[arr] (f.east) -- ++(.40,0) |- (i.east);
+\end{tikzpicture}
+\caption{Dashed boxes indicate antecedents. Heavy borders indicate the main results. The precision estimate uses the local diagonal form independently of the Taylor expansion.}\label{fig:main}
+\end{figure}
+\section{An exact adelic identity at a prescribed mean}\label{newdf:sec}
+
+The determinant estimate for a rank-$d$ matrix contains a factor
+$\sqrt d$ at infinity. This is the rank correction in the argument
+of Bost and Chen \cite{BC}. We retain every difference in this
+estimate and in the passage to a mean degree. The resulting equality
+separates the contribution of the assignment of degrees from the
+arithmetic of the row and column spaces. It also specifies which
+quantity must be compared with a Diophantine height before any
+improvement in a local loss gives an improved bound on an integer.
+
+\subsection{Matrices and conventions}
+
+We normalize the finite and infinite norms together so that the
+contribution of a scalar cancels. This permits the later separation
+of the height of a minor vector from its choice of coordinates.
+
+Let $K$ be a number field of degree $D$. Write $\langle f_\sigma\rangle$
+for $D^{-1}\sum_{\sigma:K\hookrightarrow\mathbb C} f_\sigma$, counting
+both embeddings of a complex pair. At $v\mid p$ put
+$n_v=[K_v:\mathbb Q_p]/D$ and $|p|_v=p^{-1}$. In this section
+sums indexed by $v$ run over finite places. For a vector or matrix $Y$
+write $m_v(Y)$ for the maximum entry norm. For a nonzero vector $Y$
+put
+\[
+ h(Y)=\langle\log\|\sigma Y\|_2\rangle+\sum_v n_v\log m_v(Y).
+\]
+For $z\in K^\times$ the contribution of its embeddings is
+$D^{-1}\log|N_{K/\mathbb Q}z|$, while its finite contribution is
+the negative of this by factoring the principal fractional ideal.
+Comparing with any one nonzero coordinate therefore gives $h(Y)\ge0$.
+
+Take nonzero, possibly rectangular matrices $W_i$ over $K$,
+$1\le i\le r$, of ranks $d_i$. Give the two legs of $W_i$
+opposite integer vector degrees $b_i,-b_i$ in their direct sum.
+Fix any mean $x$ in the convex hull of the $b_i$ and put
+\[
+ \mathcal U=\{u\ge0:\textstyle\sum_i u_i=1,\ \sum_i u_i b_i=x\},
+ \qquad \mathrm{H}_{\rm e}(u)=-\sum_i u_i\log u_i.
+\]
+Use $0\log0=0$. Write $a_{v,ij}$ for the positive absolute values
+of the $d_i$ nonzero elementary divisors of $W_i$ over $K_v$.
+For $t>0$ define
+\begin{align*}
+ H_0&=\max_{u\in\mathcal U}\left(\mathrm{H}_{\rm e}(u)+\sum_i u_i\log d_i\right),&
+ c_v&=\max_{u\in\mathcal U}\sum_i u_i\log m_v(W_i),\\
+ P_v(t)&=\max_{u\in\mathcal U}
+    \left(\mathrm{H}_{\rm e}(u)+\sum_i u_i\log\sum_{j=1}^{d_i}a_{v,ij}^{t}\right),&
+ L_v(t)&=c_v+\frac{H_0-P_v(t)}{t}.
+\end{align*}
+If a cut assigns price $w\log d$ to a rank-$d$ diagonal and
+weights a scalar $z$ by $\lambda\log|z|_v$ with $w,\lambda>0$,
+the exponent in the normalized sum is $t=\lambda/w$. The entropy is strictly concave on the simplex, so the
+maximizer $u^*$ for $H_0$ is unique, including on a proper face.
+
+For completeness, the formulas are the exponential rates of the
+corresponding blocks. At length $n$, a list of counts $nu_i$ contributes
+$n!/\prod_i(nu_i)!$ copies of a Kronecker product of the $W_i$.
+After reordering rows and columns these form a direct sum since the
+ordered list of block labels is recorded on both sides. Ranks multiply
+in a Kronecker product and add in a direct sum. Local diagonalization
+gives the same rules for sums of $t$-powers of elementary divisor norms.
+For a fixed alphabet the log multinomial count differs from $n\mathrm{H}_{\rm e}(u)$
+by $O(\log(n+1))$ uniformly \cite[Chapter~11]{CT}, as follows by comparing
+$\sum_{j=1}^m\log j$ with the integral of $\log y$ from $1$ to $m$.
+There are at most $(n+1)^r$ count lists. Taking the largest contribution
+thus gives the rate up to $O(\log(n+1)/n)$. Along lists with mean
+tending to $x$, compactness gives the upper bounds. Rounding $nu_i$
+down and distributing the missing counts gives the reverse bounds
+at means tending to $x$. The finite maximum entry uses only the
+greatest product of entry norms. Squared Frobenius norms at infinity
+add over the lists. Accordingly the archimedean and total budgets are
+\[
+ J_\sigma=\max_{u\in\mathcal U}
+ \left(\tfrac12\mathrm{H}_{\rm e}(u)+\sum_i u_i\log\|\sigma W_i\|_{\rm F}\right),
+ \qquad \mathcal B=\langle J_\sigma\rangle+\sum_v n_v c_v.
+\]
+
+\subsection{All local scales and equality conditions}
+
+There are two possible losses at infinity. The frequencies can fail
+to maximize the Frobenius budget, and the singular values of an
+individual block can have unequal sizes. We keep these terms separate
+from the height of its minors.
+
+Let $M_i$ be the vector of all $d_i$-minors of $W_i$. Write
+$\xi_{\sigma,i}$ for the probability vector of the squared nonzero
+singular values of $\sigma W_i$ divided by $\|\sigma W_i\|_{\rm F}^2$,
+and let $U_i$ be uniform on $d_i$ letters. With relative entropy
+$D_{\rm KL}(u\Vert v)=\sum_{u_j>0}u_j\log(u_j/v_j)$ as in \cite{KL},
+put
+\begin{align*}
+ A_\sigma&=J_\sigma-\tfrac12\mathrm{H}_{\rm e}(u^*)-
+                    \sum_i u_i^*\log\|\sigma W_i\|_{\rm F},\\
+ R&=\langle A_\sigma\rangle+
+    \sum_i u_i^*\left(\frac{h(M_i)}{d_i}+
+           \frac12\langle D_{\rm KL}(U_i\Vert\xi_{\sigma,i})\rangle\right).
+\end{align*}
+All three contributions are nonnegative. For relative entropy this
+follows from $-\log z\ge 1-z$, with equality only at $z=1$.
+
+\begin{thm}[Exact sum of the largest normalized defects]\label{newdf:identity}
+At every mean, including every boundary mean, the function $L_v(t)$
+is nonnegative and nonincreasing in $t>0$, and
+\begin{align}
+ \sup_{t>0} L_v(t)
+   &= c_v-\sum_i\frac{u_i^*}{d_i}\log m_v(M_i),\label{newdf:local}\\
+ \sum_v n_v\sup_{t>0} L_v(t)
+   &=\mathcal B-\tfrac12H_0-R.\label{newdf:global}
+\end{align}
+Only finitely many summands can be nonzero. The upper bound obtained
+by dropping $R$ is attained exactly when $u^*$ maximizes every
+archimedean budget and, for each $i$ with $u_i^*>0$, the maximal-minor
+vector has height zero and all nonzero singular values at each
+embedding coincide. The coefficient $1/2$ is optimal.
+\end{thm}
+
+\begin{proof}
+At a finite place pivot on a largest entry, clear its row and column
+using integral operations with integral inverses, then repeat on the
+remaining rectangle. Each later pivot has size at most that of the
+preceding pivot by the ultrametric inequality. Every ideal of minors
+is unchanged by these operations, by the Cauchy--Binet formula in
+both directions. Thus
+\[
+ \max_j a_{v,ij}=m_v(W_i),\qquad
+ \prod_j a_{v,ij}=m_v(M_i).
+\]
+It follows that $P_v(t)\le H_0+t c_v$. The log sum of exponentials
+is convex since its second derivative is the variance of the
+exponents under the exponentially tilted probabilities. Maximization
+over $u$ preserves convexity. Extending by $P_v(0)=H_0$ shows the
+secant slopes from zero are nondecreasing.
+
+For each fixed $v$, Taylor expansion in the finite list of blocks gives
+\[
+ \log\sum_j a_{v,ij}^{t}
+ =\log d_i+\frac{t}{d_i}\log m_v(M_i)+O_v(t^2),
+\]
+uniformly in $i$. Put $\ell_{v,i}=d_i^{-1}\log m_v(M_i)$ and take an optimizer
+$u(t)$ for $P_v(t)$. The objective converges uniformly on the compact
+fibre to the strictly concave ordinary objective, hence
+$u(t)\to u^*$. Evaluation at $u^*$ and $u(t)$ gives
+\[
+ u^*\cdot \ell_v-O_v(t)
+ \le\frac{P_v(t)-H_0}{t}
+ \le u(t)\cdot \ell_v+O_v(t).
+\]
+Both endpoints tend to $u^*\cdot \ell_v$, proving
+\eqref{newdf:local}. Outside finitely many places all entries are
+integral and one selected maximal minor of each matrix is a unit.
+There every pivot has norm one and $L_v$ vanishes.
+
+At infinity the Euclidean norm of $\sigma M_i$ is the product of
+the nonzero singular values. Indeed the $d_i$th exterior power has
+matrix the maximal minors and rank one. In orthonormal singular
+bases its unique nonzero singular value is the indicated product,
+and its Frobenius norm is independent of these bases. Consequently
+\[
+ \frac{\log\|\sigma M_i\|_2}{d_i}
+ =\log\|\sigma W_i\|_{\rm F}-\tfrac12\log d_i
+          -\tfrac12D_{\rm KL}(U_i\Vert\xi_{\sigma,i}).
+\]
+Consequently, with $B_f=\sum_v n_v c_v$,
+\begin{align*}
+ \sum_v n_v\sup_{t>0}L_v(t)
+ &=B_f+\sum_i\frac{u_i^*}{d_i}
+ \left(\langle\log\|\sigma M_i\|_2\rangle-h(M_i)\right)\\
+ &=B_f+\langle J_\sigma\rangle
+ -\tfrac12\left(\mathrm{H}_{\rm e}(u^*)+\sum_i u_i^*\log d_i\right)-R.
+\end{align*}
+This is \eqref{newdf:global}. The equality conditions follow from
+nonnegativity and the equality case for relative entropy.
+A single identity block of size $d>1$ has $H_0=\log d$,
+$\mathcal B=\tfrac12\log d$ and zero losses, which excludes any
+larger constant. This proves Theorem~\ref{fronta}.
+\end{proof}
+
+\subsection{Arbitrary flattenings with a separate scale at each place}
+
+A tensor can be graded at several sites without inducing the
+opposite block labels used above on the two legs of a flattening.
+The determinant argument still controls the supremum over all
+positive scales at each finite place. It also retains any normalized
+minor height and singular-value correction witnessed along a single
+sequence approaching the rank rate.
+
+Take an arbitrary nonzero array $T$ over $K$ in fixed bases. Assign
+its nonzero coordinates integer vector degrees in any finite
+dimension. In a power, the degree of a word of coordinates is their
+sum. Group equal degrees by retaining just their coordinates in the
+original array, setting others to zero. Let $T_b$ be the nonzero
+degree arrays at length one. Use $J_\sigma,c_v,\mathcal B$ from
+Section~\ref{newdf:sec} with $W_i$ replaced by $T_b$, $b_i=b$,
+and $x$ in the convex hull of these degrees. A word coefficient
+in a power is a product of its entries, possibly multiplied by a
+root of unity in $K$. The ambient word basis retains distinct words as distinct coordinates, so there is no addition of coefficients at this stage.
+
+Fix any nontrivial partition of the sites into two sets. Flatten
+each degree block in each power across this partition. For any
+nonzero resulting matrix $Y$ of rank $r_Y$, write $M_Y$ for its
+maximal-minor vector, and $a_{v,j}(Y)$ for its elementary divisor
+norms. Put
+\[
+ R(Y)=\frac{h(M_Y)}{r_Y}+
+ \tfrac12\langle D_{\rm KL}(U_{r_Y}\Vert\xi_{\sigma,Y})\rangle,
+\]
+where $U_{r_Y}$ is uniform on $r_Y$ letters and $\xi_{\sigma,Y}$
+uses the squared singular values as above. Define $H_x$ and
+$P_{v,t,x}$ as the respective suprema of the limit superiors of
+\[
+ \frac{\log r_Y}{n},\qquad
+ \frac1n\log\sum_j a_{v,j}(Y)^t
+\]
+along sequences of lengths $n\to\infty$ with normalized degrees
+tending to $x$. These rates are finite. The rank is bounded by the
+exponential size of the format, and the largest local pivot is the
+largest entry norm, bounded between the $n$th powers of the smallest
+and largest nonzero entry norms of $T$ at the given place.
+
+\begin{cor}[Simultaneous scales on an arbitrary cut]\label{newdf:allcuts}
+For every sequence $Y_k$ of lengths $n_k\to\infty$ approaching $x$
+with $\log r_{Y_k}/n_k\to H_x$,
+\begin{align*}
+ 0&\le\sum_v n_v\sup_{t>0}
+     \left(c_v+\frac{H_x-P_{v,t,x}}{t}\right)\\
+  &\le \mathcal B-\tfrac12H_x-
+   \limsup_k\left(\langle J_\sigma\rangle-
+      \frac{\langle\log\|\sigma Y_k\|_{\rm F}\rangle}{n_k}
+      +\frac{R(Y_k)}{n_k}\right)
+  \le \mathcal B-\tfrac12H_x .
+\end{align*}
+Such a sequence always exists. There is no hypothesis on the
+incidence of degrees across the two sides of the cut.
+\end{cor}
+
+\begin{proof}
+Words of every prescribed count list occur. Rounding a feasible
+distribution therefore provides sequences approaching $x$.
+For each $k$ choose a sequence with limit superior of the rank
+rate within $1/k$ of $H_x$ and in that sequence a term of length
+at least $k$, degree error at most $1/k$ and rank rate above
+$H_x-2/k$. The resulting sequence has the required limit by the
+definition of $H_x$.
+
+The maximal finite entry norm of any block is the largest product
+over its coordinate words. A subsequence of maximizing degree
+frequencies converges to a feasible distribution, giving an upper
+limit of $c_v$ for the normalized log entry norm. Likewise squared
+Frobenius norms add over disjoint word sets, so the multinomial
+estimate gives an upper limit of $J_\sigma$ at each embedding.
+These upper limits hold for every sequence approaching $x$.
+The bound by rank times the $t$th power of the largest entry norm
+now gives $P_{v,t,x}\le H_x+t c_v$.
+
+Clear all denominators of $T$ by multiplying by a single nonzero
+integer. This shifts $c_v$ and $P_{v,t,x}/t$ by the same local log
+norm, leaves the total budget fixed by the product formula, and
+does not affect the displayed correction since minor heights are
+projectively invariant. For the integral array define
+\[
+ b_{v,k}=-\frac{\log m_v(M_{Y_k})}{n_kr_{Y_k}}\ge0 .
+\]
+For each $t>0$ the arithmetic--geometric mean inequality applied to
+the $t$-powers of the pivot norms gives
+\[
+ \frac{H_x-P_{v,t,x}}{t}
+ \le\liminf_k\frac{\log r_{Y_k}-\log\sum_j a_{v,j}(Y_k)^t}
+                       {n_kt}
+ \le\liminf_k b_{v,k}.
+\]
+The right side is independent of $t$. Take the supremum first.
+Since $c_v\le0$, the left side before adding $c_v$ is nonnegative.
+Fatou's inequality for nonnegative series bounds its weighted sum
+by $\liminf_k\sum_v n_v b_{v,k}$. For each $k$ the exterior-power
+identity in the proof of Theorem~\ref{newdf:identity} gives
+\[
+ \sum_v n_v b_{v,k}
+ =\frac{\langle\log\|\sigma Y_k\|_{\rm F}\rangle-
+          \tfrac12\log r_{Y_k}-R(Y_k)}{n_k}.
+\]
+Now add the finite sum of the $n_v c_v$ and take the indicated
+limit inferior. The archimedean upper limits and nonnegativity of
+$R(Y_k)$ prove the last inequality.
+\end{proof}
+
+\subsection{How to use the identity with jet matrices}
+
+For a first jet the maximal minor is a single denominator.
+The exact identity then distinguishes the cost of clearing it
+from the size of the numerator.
+
+For a rational $N\ne0$ put $e_p=v_p(N)$,
+$D_N=\prod_{p\nmid e_p}p$ and
+$R_N=D_N\sum_p e_p/p$. These are finite expressions since
+$p\mid0$ for every $p$. For each prime dividing $D_N$ the unique
+summand with denominator divisible by this prime contributes a
+unit to $R_N$ locally and the other summands contribute multiples
+of that prime. Thus $R_N$ is integral and $(R_N,D_N)=1$. This
+normalizes the first column of the first jet matrix over $\mathbb Q$.
+
+\begin{cor}[A common arithmetic reading at all scales]\label{newdf:jet}
+For the single integral block $W_N=\left(\begin{smallmatrix}
+D_N&0\\R_N&1\end{smallmatrix}\right)$,
+\[
+ L_p(t)=\frac1t\log\frac{2}{1+p^{-t\mathbf1_{\{p\nmid e_p\}}}},
+ \qquad \sum_p\sup_{t>0}L_p(t)=\tfrac12\log D_N .
+\]
+The exact part of the archimedean budget left after the rank and
+singular-value corrections is therefore independent of $R_N$.
+For a fully labelled family $W_{N_i}$ with prescribed frequencies
+$u_i$, the corresponding sum is $\frac12\sum_i u_i\log D_{N_i}$.
+\end{cor}
+
+\begin{proof}
+The entry 1 fixes the first Smith factor and the determinant fixes
+the second. This gives the first formula and \eqref{newdf:local}
+gives the sum. At the real place the squared Frobenius norm is
+$D_N^2+R_N^2+1$, and the product of singular values is $D_N$.
+The height of the single determinant coordinate is zero, so
+\eqref{newdf:global} cancels the $R_N$ dependence exactly. Full
+labelling makes $\mathcal U$ a singleton, and the local formula
+then takes the indicated weighted average.
+\end{proof}
+
+This distinguishes the first-order cost from the cost at a
+specified positive scale. In particular, using the height of
+$W_N$ alone to bound $\log D_N$ reproduces an identity once the
+two real corrections are retained. An improved height bound for
+a sum of integers needs an additional estimate relating its
+arithmetic model to this budget.
+
+\section{Integral degrees, finite precision and global determinantal ideals}
+\label{newco:sec}
+
+A derivative estimate may depend on the order of a single
+integer at a given prime. On an unlabelled direct sum the local
+price can average this order with those of unrelated integers. We first
+determine how many additive integer labels retain every local
+price difference, even when the prescribed mean is on a face.
+Then we give finite precision bounds and identify a global
+arithmetic invariant of the local prices. All statements here concern matrices and require no spectral height hypothesis.
+
+\subsection{Block prices and boundary means}
+The local prices in this part are parametrized by ideal norms.
+Converting the scale at each place first allows us to compare
+systems defined over different number fields.
+
+Write $n_K$ for the degree of $K$ over $\Q$,
+and write $\mathcal O_K$ for its ring of integers. For a nonzero
+prime ideal $v$ put $Q_v=\#(\mathcal O_K/v)$ and normalize
+$\operatorname{ord}_v$ to give a uniformizer order one. Thus our
+weight $Q_v^{-s\nu}$ records the ideal norm at scale $s>0$.
+Over $\mathbb Q$ this is $p^{-s\nu}$. With an absolute value
+extending $|p|_p=p^{-1}$ one obtains the same weight by using
+scale $s[K_v:\mathbb Q_p]$ at $v\mid p$.
+
+Take nonzero rectangular integral matrices $W_i$ for $1\le i\le r$
+and put $W=\bigoplus_i W_i$. Let $d_i$ be their ranks over $K$ and
+$\nu_{v,ij}$ their finite Smith exponents at $v$, with repetitions.
+We use
+\[
+ d=\sum_i d_i,\qquad \pi_i=d_i/d,\qquad
+ P_{v,i}(X)=d_i^{-1}\sum_{j=1}^{d_i}X^{\nu_{v,ij}},
+ \qquad t_{v,i}(s)=P_{v,i}(Q_v^{-s}).
+\]
+In this section $\pi$ is the vector of rank proportions.
+For completeness, over the local discrete valuation ring one
+interchanges rows and columns to put an entry of minimal order
+in the upper left corner. This entry divides all others, so integral
+row and column operations clear its column and row. The remaining
+entries are still divisible by that pivot. Continuing gives the
+diagonal form with powers of a uniformizer in increasing order
+after absorbing units. The ideal generated by the minors of each
+size is unchanged by these operations, by multilinearity and the
+inverse operations. For size $h\le d_i$ its order is therefore
+$\sum_{j\le h}\nu_{v,ij}$. A nonzero maximal minor in each block
+shows that all $P_{v,i}$ are identically one outside a finite set.
+
+Let $B$ be an integer matrix with columns $b_i$. Assign degrees
+$b_i$ and $-b_i$ to the rows and columns of block $i$ respectively.
+For a probability vector $q$ put
+\[
+ \mathcal U_B(q)=\{u\ge0:\ \textstyle\sum_i u_i=1,\ Bu=Bq\}.
+\]
+For $h_i>0$ let
+\[
+ \Phi_B(h,q)=\max_{u\in\mathcal U_B(q)}
+       \left(-\sum_i u_i\log u_i+\sum_i u_i\log h_i\right),
+ \qquad 0\log0=0.
+\]
+The ordinary and local prices use $h_i=d_i$ and
+$h_i=d_i t_{v,i}(s)$ respectively. Their difference will be
+denoted by $D_{v,s}(B,q)$. We also allow a common positive
+multiplier $a_i$ on both weights in block $i$ and write
+$D_{v,s}^{a}$ in this case.
+
+For $a_i=1$ the two normalizations are related exactly. With $t=s[K_v:\Q_p]$, $Q_v=p^{[K_v:\Q_p]/e_v}$ and ramification index $e_v$, one has
+\[
+  D_{v,s}(B,q)=H_0-P_v(t)=t(L_v(t)-c_v).
+\]
+Indeed a Smith order $\nu$ contributes $p^{-t\nu/e_v}=Q_v^{-s\nu}$. Thus the local normalized defect includes the entry term $c_v$ even when all the matrices are integral.
+
+These definitions agree with the rates of the block cuts.
+Indeed, a word of length $m$ with counts $k_i$ has ordinary rank
+$\prod_i d_i^{k_i}$ and local sum of powered Smith factors
+$\prod_i(d_i t_{v,i})^{k_i}$. Tensoring the diagonal forms proves
+both assertions. The direct sum at a given degree adds the
+contributions of its words. Multipliers add a factor
+$\prod_i a_i^{k_i}$ to each word. With $u_i=k_i/m$, the logarithm
+of the multinomial count equals
+$-m\sum_i u_i\log u_i+O_r(\log(m+1))$, by bounding the sum
+of $\log j$ between its adjacent integrals. There are at most
+$(m+1)^r$ types. Thus the maximum exponential rate as the normalized
+degree tends to $Bq$ is bounded above by $\Phi_B$ by compactness.
+Rounding the counts of any maximizing vector, correcting at most
+$r$ units to keep their sum $m$, attains the rate at degrees
+converging after normalization to $Bq$. For rational $q$, exact
+degrees along a subsequence also suffice. On the support of the
+maximizer the defining equations have rational coefficients and
+right hand sides. Gaussian elimination gives rational solutions
+arbitrarily close to that positive vector on its support. Clearing
+their denominators gives the required subsequence.
+
+The next identity uses the finite information projection of
+Kullback and Leibler divergence \cite{KL,newco:CS}. We include
+the argument to specify exactly which coordinates are lost at a
+boundary mean. Write $D(u\Vert w)=\sum_{u_i>0}u_i\log(u_i/w_i)$,
+assuming $w_i>0$ on the support of $u$. This quantity is nonnegative
+and vanishes only for $u=w$, by $-\log x\ge1-x$ on the support
+and the condition that the masses sum to one.
+
+\begin{lem}[Loss at an arbitrary mean]\label{newco:projection}
+Put $h_i=a_i d_i$ and $t_i=t_{v,i}(s)$. Write $u^0,u^s$ for
+the maximizers defining $\Phi_B(h,q),\Phi_B(ht,q)$, where products
+of vectors are coordinatewise. Both have support
+$S=\{i:\exists u\in\mathcal U_B(q),\ u_i>0\}$. Then
+\begin{align}
+ D_{v,s}^{a}(B,q)
+    &=-\sum_i u_i^0\log t_i-D(u^0\Vert u^s),\label{newco:loss}\\
+ D_{v,s}^{a}(I,q)-D_{v,s}^{a}(B,q)
+    &=\sum_i(u_i^0-q_i)\log t_i+D(u^0\Vert u^s).\nonumber
+\end{align}
+The divergence in these identities vanishes exactly when
+$(\log t_i)_{i\in S}$ belongs to the real row space of
+$M_S$, where $M=\binom{\mathbf1^t}{B}$ and the subscript
+restricts columns to $S$.
+\end{lem}
+\begin{proof}
+Compactness gives maxima and strict concavity gives uniqueness.
+Averaging one feasible witness for each coordinate in $S$ gives
+a feasible vector positive throughout $S$. Mixing this vector
+with a proposed maximizer having any zero there improves the
+objective for small mixing coefficient $\epsilon>0$. The
+positive term of order $-\epsilon\log\epsilon$ from those
+zeros exceeds all changes of order $\epsilon$ elsewhere.
+The first variation along the kernel of $M_S$ now shows that
+$\log(u^0/h)$ and $\log(u^s/(ht))$ on $S$ belong to its row
+space. For any feasible $u$, the scalar product of $u-u^s$ with
+the latter row is zero. Expanding this equation gives
+\[
+ \Phi_B(ht,q)+\sum_i u_i\log u_i-\sum_i u_i\log(h_i t_i)
+      =D(u\Vert u^s).
+\]
+Set $u=u^0$ and use $\mathcal U_I(q)=\{q\}$. If the two
+maximizers agree, subtracting the first variation conditions
+gives the asserted row condition. Conversely this condition
+makes $u\cdot\log t$ constant on the feasible set.
+\end{proof}
+
+At $q=\pi$ and $a_i=1$ one has $u^0=\pi$, since the ordinary
+objective is $\log d-D(u\Vert\pi)$. More generally, on the
+support of any prescribed positive prior $q$, the choice
+$a_i=q_i/d_i$ gives $u^0=q$. Zero prior probabilities can be
+handled by deleting those blocks before this reweighting.
+Without calibration the sign of the second line of the lemma
+can change. For the two scalar blocks $1,p$ with $B=0$ the
+coarse defect is $\log(2/(1+p^{-s}))$, strictly between the
+two fully labelled endpoint values $0$ and $s\log p$.
+
+\section{How many integral coordinates suffice?}\label{sec:rank}
+At arbitrary means the support of an optimizer can shrink. Rank
+proportions give a single interior test in which every block occurs,
+so the stationarity conditions detect the entire row space.
+We give two matrices of integer rows. For a single scale $s=1$
+let $V_1$ have rows
+\[
+  \big(v_\ell(P_{v,i}(Q_v^{-1}))\big)_{i=1}^r
+  \quad(v\text{ finite},\ \ell\text{ rational prime}).
+\]
+For all scales let $V_*$ have rows
+\[
+  \big(\operatorname{ord}_f P_{v,i}(X)\big)_{i=1}^r
+  \quad(v\text{ finite},\ f\in\mathbb Q[X]\text{ monic irreducible}).
+\]
+Here $\operatorname{ord}_f$ denotes polynomial factor multiplicity,
+including $f=X$. Omit all zero rows. Both matrices are finite.
+
+\begin{thm}[Simultaneous integral grading]\label{newco:joint}
+Choose either $s=1$ with $V=V_1$, or all $s>0$ with $V=V_*$.
+The following requirements on $B$ are equivalent.
+\begin{enumerate}
+\item At each chosen scale, the sum over finite places of
+$D_{v,s}(B,\pi)$ equals the corresponding fully labelled sum.
+\item At every finite place and chosen scale,
+$D_{v,s}^{a}(B,q)=D_{v,s}^{a}(I,q)$ for every distribution
+$q$ and every positive multiplier vector $a$.
+\item Every row of $V$ belongs to the rational row space of $M$.
+\end{enumerate}
+The minimum number of integer degree coordinates is therefore
+\begin{equation}\label{newco:minimum}
+ \operatorname{rank}_{\mathbb Q}\binom{\mathbf1^t}{V}-1.
+\end{equation}
+In the all-scale assertion it suffices to test the first
+requirement on any infinite collection of distinct positive scales.
+All equivalences hold with arbitrary strictly positive weights
+on the places in the first requirement.
+\end{thm}
+\begin{proof}
+At the rank proportions the full minus the coarse defect is a
+nonnegative divergence by Lemma~\ref{newco:projection}, and all
+indices are supported. Thus equality of the sums at a scale is
+equivalent to $\log t_v(s)$ belonging to the real row space of
+$M$ for every $v$. Such membership makes the difference of the
+two objectives constant on each fibre, with value determined by
+$q$, proving the second requirement. The converse follows by
+specialization.
+
+The kernel of $M$ has a basis of integral vectors after rational
+elimination and clearing denominators. For such a vector $c$ the
+row test is $\prod_i P_{v,i}(Q_v^{-s})^{c_i}=1$. At scale one, unique
+factorization of positive rational numbers gives the rows of
+$V_1$. At infinitely many scales the corresponding rational
+function in $X$ equals one identically, since the polynomial
+obtained after clearing denominators has infinitely many roots.
+Conversely vanishing of all irreducible multiplicities in the
+product makes it constant, and its value at $X=1$ is one.
+This proves the test using $V_*$. The rank lower bound follows
+by counting rows of $M$. Extend the constant row to a basis
+using actual rows of $V$ for the matching construction.
+\end{proof}
+
+There is also a finite test involving only positive scales.
+For each $v$ let $F_v$ be the product of the distinct monic
+irreducible factors occurring in any of the $P_{v,i}$, with empty
+product one. Put $D_*=\max_v\deg F_v$.
+
+\begin{cor}[A finite test for all scales]\label{newco:finite}
+Testing the first requirement of Theorem~\ref{newco:joint}
+at any $D_*$ distinct positive scales suffices for the all-scale
+conclusion. In particular the scales $1,\ldots,D_*$ yield a
+test with rational evaluations only.
+\end{cor}
+\begin{proof}
+If $D_*=0$ every polynomial equals one. Otherwise take a
+kernel vector $c$ of $M$ and a place $v$ with $\deg F_v>0$.
+The function $f(X)=\sum_i c_i\log P_{v,i}(X)$ on $(0,1]$
+vanishes at the $D_*$ tested arguments by the projection
+criterion, and at $1$ by normalization. Its derivative
+$\sum_i c_i P'_{v,i}/P_{v,i}$ has denominator dividing $F_v$
+and numerator, over that denominator, of degree at most
+$\deg F_v-1$. Indeed the logarithmic derivative of a product
+is the sum of its logarithmic derivatives, with multiplicities
+as coefficients. The denominator has no zero on $(0,1]$.
+Rolle's theorem gives at least $D_*$ distinct zeros of the
+derivative, so the numerator is zero. Thus $f$ vanishes
+identically, proving the full row criterion. At integer scales
+one can apply unique factorization to the positive rational
+values as in the proof of Theorem~\ref{newco:joint}. Together the two results prove Theorem~\ref{frontb}.
+\end{proof}
+
+A single grading can also serve several systems on the same ordered
+block index set. Stack their test matrices and use the rank proportions
+of each system in its own test.
+For additive labels on tensor powers, the defect at the
+multiplied mean is multiplied by the power. Indeed the objective
+on words is bounded above by the sum of its one-coordinate
+objectives, by nonnegativity of divergence from the product of
+the marginals. Concavity bounds the sum by the power times the
+objective at the average marginal, which is feasible. The product
+of maximizers gives equality. In particular any loss at the rank
+proportions persists linearly.
+
+Scale one alone need not suffice. At $2$ take diagonal blocks
+$(2,2,2)$ and $(1,4,4)$. The polynomials $X$ and $(1+2X^2)/3$
+both take value $1/2$ at $X=1/2$, and all other places are good.
+The minimum is zero for the single test and one for the family of all scales.
+For the first-order matrices below, however, both minima coincide.
+
+\subsection{Sharp precision without a decision procedure for valued fields}
+We now allow the blocks to vary independently while keeping their
+ranks fixed. A length $L$ observation at
+$v$ means reduction modulo the $L$th power of the maximal ideal.
+For unramified $v$ this is exactly length $L$ in Witt coordinates.
+Write $z_{v,i}=d_it_{v,i}(s)$ for the sum of the powered Smith
+factors, and fix $s>0$.
+
+\begin{thm}[Extremal precision for block prices]\label{newco:witt}
+At each $v$ in a fixed nonempty finite set $E$ observe block $i$
+to length $L_{v,i}\ge1$. Let $m_{v,i}$ be the number of its
+finite Smith exponents below that length, and put
+\[
+ l_{v,i}=\sum_{\nu_{v,ij}<L_{v,i}} Q_v^{-s\nu_{v,ij}},\qquad
+ h_{v,i}=l_{v,i}+(d_i-m_{v,i})Q_v^{-sL_{v,i}}.
+\]
+Assume the observations are consistent with the ranks.
+At each observed place the sharp upper and lower limits of $z_{v,i}$
+are $h_{v,i}$ and $l_{v,i}$. If all lower limits are positive, the
+supremum, over pairs of compatible integral lifts and all choices
+of $B,q,a$, of the absolute difference of the two sums
+$\sum_{v\in E}\gamma_v D^a_{v,s}(B,q)$, for fixed $\gamma_v>0$,
+lies between
+\begin{equation}\label{newco:envelopes}
+ \max_i\sum_{v\in E}\gamma_v\log\frac{h_{v,i}}{l_{v,i}}
+ \quad\text{and}\quad
+ \sum_{v\in E}\gamma_v\max_i\log\frac{h_{v,i}}{l_{v,i}} .
+\end{equation}
+For fully labelled means it equals the lower expression. For one
+place the expressions coincide, giving the exact uniform error
+diameter. A zero lower limit makes that diameter infinite when
+all means are allowed.
+\end{thm}
+\begin{proof}
+The length of the image of the matrix modulo the $j$th power
+of the maximal ideal is $\sum_k(j-\nu_{v,ik})_+$ in residue
+field units, by the diagonal form. Consecutive differences count
+the exponents less than $j$. Thus the entire visible list is
+determined from the observations. Every other finite exponent
+is at least $L_{v,i}$. In a fixed local diagonalization we can
+replace these hidden exponents simultaneously by $L_{v,i}$ for
+the upper bound or by an arbitrarily large common integer $H$
+for the lower limit, without changing the residue matrix.
+
+These local choices can be matched by global integral matrices of
+the stipulated ranks. Factor each chosen local matrix as a product
+with inner dimension $d_i$ using its diagonalization. Approximate
+the two integral factors entry by entry simultaneously at all
+$v\in E$ by the Chinese remainder theorem to length exceeding
+every prescribed exponent and observation length. Their product
+has rank at most $d_i$ and has the prescribed $d_i$ visible
+exponents at the increased precision, so its rank is exactly $d_i$.
+This argument applies to each finite $H$, with no restrictions
+imposed at places outside $E$.
+
+For two lifts the difference of the two local objectives at a
+given $u$ has absolute value at most
+$\sum_i u_i\log(h_{v,i}/l_{v,i})$. Taking maxima bounds the
+difference of the maxima by the largest of the logarithms.
+Sum over $E$ for the upper bound. With full labels the only
+admissible vector is $q$, so one can first sum over $v$ and then
+maximize over $q$. A point mass at the maximizing index and the
+two simultaneous extremal constructions attain the stated
+supremum. If a lower limit vanishes, the same point mass makes the
+objective difference arbitrarily large.
+\end{proof}
+
+At a single place and scale one the least common positive length
+giving diameter at most $\log C$ for a specified rational $C>1$
+can therefore be found by increasing the length until all
+$l_{v,i}>0$ and $h_{v,i}\le C l_{v,i}$. These are rational
+tests. For fixed matrices the procedure stops once all exponents
+are visible. If an independent upper bound $R_{v,i}$ on all
+finite exponents is known, the lower endpoint becomes
+$l_{v,i}+(d_i-m_{v,i})Q_v^{-sR_{v,i}}$ whenever there is a
+hidden exponent, by the same proof. In particular length $R_{v,i}$
+suffices for exact recovery when $R_{v,i}\ge1$. Exponents
+still hidden then equal the upper bound. Additional relations
+between lifts can only narrow these intervals.
+
+\section{First variation and higher-order loss}\label{sec:order}
+Let $\mathfrak d_i$ be the nonzero ideal generated by the
+$d_i$-rowed minors of $W_i$, and let $\mathrm N$ denote absolute
+ideal norm. A useful distinction is that exact preservation at
+a positive scale and preservation of the first derivative at
+scale zero have different costs. For the latter one can use
+ordinary determinantal ideals.
+
+\begin{thm}[Global first variation]\label{newco:global}
+At every prescribed mean, using $u^0$ of
+Lemma~\ref{newco:projection}, one has
+\[
+ \lim_{s\downarrow0}\frac1{n_Ks}\sum_v D_{v,s}^a(B,q)
+  =\frac1{n_K}\sum_i\frac{u_i^0}{d_i}\log\mathrm N\mathfrak d_i.
+\]
+In particular at rank proportions with unit multipliers the
+right side is independent of $B$. Put
+$g_{v,i}=(\log Q_v)\sum_j\nu_{v,ij}/d_i$. In this latter case
+the first possible loss from forgetting labels is
+\begin{align}
+ &\sum_v\big(D_{v,s}(I,\pi)-D_{v,s}(B,\pi)\big)\notag\\
+ &\hspace{12mm}=\frac{s^2}{2}\sum_v
+  \min_{y\in\operatorname{row}_{\mathbb R} M}
+       \sum_i\pi_i(g_{v,i}-y_i)^2+O(s^3).
+ \label{newco:quadratic}
+\end{align}
+\end{thm}
+\begin{proof}
+At each place set $f_i(s)=\log t_{v,i}(s)$. Differentiating
+the finite sums gives $f_i(0)=0$ and $f_i'(0)=-g_{v,i}$.
+The optimizer $u^s$ is smooth near zero. Indeed, on the support
+$S$ of the lemma use a basis of $\ker M_S$ as coordinates
+around $u^0$. The Hessian of the objective there is the
+restriction of $-\operatorname{diag}(1/u_i^0)$, negative
+definite. The implicit function theorem applied to the first
+derivatives gives a smooth positive critical point for small
+$s$ and strict concavity identifies it with the optimizer.
+With zero-dimensional kernel the optimizer is constant.
+Differentiating the objective at this point eliminates its
+tangent derivative by stationarity. Hence the defect has
+derivative $\sum_i u_i^0g_{v,i}$ at zero. There are only
+finitely many nonzero terms and
+$\sum_v(\log Q_v)\sum_j\nu_{v,ij}=\log\mathrm N\mathfrak d_i$
+by the determinantal ideal calculation. This proves the limit.
+
+For the expansion take $u^0=\pi$ and write
+$u_i^s=\pi_i(1+s z_i+O(s^2))$ at one place. Differentiating
+the constraints gives $\sum_i\pi_i z_i y_i=0$ for each
+$y\in\operatorname{row}_{\mathbb R} M$. Differentiating the
+stationarity condition $\log(u^s/(ht))\in\operatorname{row}_{\mathbb R} M$
+gives $z+g_v$ in that row space. Thus $-z$ is the weighted
+orthogonal residual of $g_v$ relative to the row space.
+By the lemma the lost amount is $D(\pi\Vert u^s)$. In its
+Taylor expansion the linear term in $u^s-\pi$ vanishes
+identically since both masses sum to one, and the quadratic
+term is $\frac12\sum_i (u_i^s-\pi_i)^2/\pi_i$. Summing the
+result gives \eqref{newco:quadratic}.
+\end{proof}
+
+The least number of integer degrees making the right side of
+\eqref{newco:quadratic} $O(s^3)$ is the rational rank of the
+constant row together with the rows $(\sum_j\nu_{v,ij}/d_i)_i$,
+less one. Each summand must vanish separately. Clearing
+denominators in a row basis attains the bound. This test can
+cost strictly less than all scales. The two diagonal blocks
+$(1,p^2)$ and $(p,p)$ have the same average exponent at $p$,
+but their polynomials $(1+X^2)/2$ and $X$ differ on $(0,1)$.
+
+\begin{proof}[Proof of Theorem~\ref{frontc}]
+Let $\Pi$ be orthogonal projection onto $E$ for the scalar product with weights $\pi_i$. Adding any $y\in E$ to the log weights adds the constant $\pi\cdot y$ on the whole fibre. It therefore changes neither the optimizer nor the loss. Replace $f_v$ by $r_v=(1-\Pi)f_v$. Only finitely many places have nonzero functions.
+
+At one such place consider the perturbation by an arbitrary small vector $r$ orthogonal to $E$. As in the proof of Theorem~\ref{newco:global}, stationarity gives a smooth solution $u(r)$ with $u(0)=\pi$. Write $u_i(r)=\pi_i(1+z_i)$. The constraints say $z\perp E$, while stationarity gives $\log(1+z)-r\in E$. Projecting onto $E^\perp$ and using smoothness gives $z=r+O(\|r\|^2)$. By Lemma~\ref{newco:projection} the loss is
+\[
+ -\sum_i\pi_i\log(1+z_i)=\tfrac12\|r\|_\pi^2+O(\|r\|^3).
+\]
+Substitute $r=r_v(s)=s^m(1-\Pi)c_{v,m}+O(s^{m+1})$ and sum. This gives the asserted expansion, including places with zero leading term.
+
+To see why the search for $m$ terminates, let $c$ range over an integral basis of the rational kernel used in Theorem~\ref{newco:joint}. If $c\cdot f_v(s)$ has order $m$ at zero, $\sum_i c_i\log P_{v,i}(X)$ has the same order at $X=1$ since $Q_v^{-s}$ has nonzero derivative there. Its derivative has numerator of degree at most $\deg F_v-1$ and denominator nonzero at one, as in Corollary~\ref{newco:finite}. A nonzero numerator cannot vanish to order greater than this degree. Hence $m\le\deg F_v$. If all coefficients through $D_*$ belong to $E$, every such derivative is identically zero. Normalization at one then gives the all-scale test. This proves Theorem~\ref{frontc}.
+\end{proof}
+
+\begin{ex}[A quartic loss]
+Remove the labels from the diagonal blocks $(1,p^2)$ and $(p,p)$. Write $u=s\log p$. Their normalized prices are $e^{-u}\cosh u$ and $e^{-u}$. At $\pi=(1/2,1/2)$ the difference between the log arithmetic and log geometric means is
+\[
+ \log\frac{1+\cosh u}{2\sqrt{\cosh u}}
+ =\log\cosh\big(\tfrac12\log\cosh u\big)
+ =u^4/32+O(u^6).
+\]
+Here the second log coefficients after projection are $\pm(\log p)^2/4$, giving the same coefficient by Theorem~\ref{frontc}.
+\end{ex}
+\subsection{A two-sided estimate at a fixed scale}
+For a specified scale the same projection bounds the full loss,
+including at a boundary mean. This tests the cost of omitting
+labels without solving the second optimization problem.
+
+\begin{prop}[Residual estimate]\label{prop:residual}
+In Lemma~\ref{newco:projection} restrict to $S$, write $w=u^0$
+and let $r$ be the orthogonal residual of $(\log t_i)_{i\in S}$
+from the row space of $M_S$ for weights $w$. Set
+$V=\sum_{i\in S}w_i r_i^2$ and $b=\max_{i\in S}|r_i|$. Then
+\[
+ \frac{V}{2(1+b)}
+ \le D(w\Vert u^s)
+ \le \log\sum_{i\in S}w_i e^{r_i}
+ \le \log\bigl(1+\tfrac12e^b V\bigr).
+\]
+The leading coefficient $1/2$ on both sides is sharp as $b\to0$.
+\end{prop}
+\begin{proof}
+By stationarity of $w$ on the fibre, the ordinary objective
+at $u$ is its value at $w$ minus $D(u\Vert w)$. Removing the
+row-space part of the perturbation subtracts the same constant
+at every feasible point. Since $\sum w_i r_i=0$, the improvement
+over evaluating the perturbed objective at $w$ is
+\[
+ D(w\Vert u^s)=
+ \max_{u\in\mathcal U_B(q)}\bigl(u\cdot r-D(u\Vert w)\bigr).
+\]
+The equality follows from \eqref{newco:loss}. Allowing
+all probabilities on $S$ gives the log sum in the assertion,
+by subtracting the divergence from the probability proportional
+to $w_i e^{r_i}$. The Taylor bound
+$e^z\le1+z+e^b z^2/2$ for $|z|\le b$ gives the last inequality.
+
+Conversely put $\tau=1/(1+b)$ and $u_i=w_i(1+\tau r_i)$ on $S$,
+zero elsewhere. Orthogonality gives $M u=Mw$, and the new
+coordinates on $S$ are at least $\tau w_i$. The function
+$(1+z)\log(1+z)-z$ has second derivative at most $1/\tau$
+on each segment from zero to $\tau r_i$. Consequently
+$D(u\Vert w)\le\tau V/2$, while $u\cdot r=\tau V$.
+This proves the lower estimate. For any nonzero residual
+scaled to zero the ratio to $V$ tends to $1/2$ by the bounds.
+The preceding two-block example realizes such a limit.
+\end{proof}
+For $q=\pi$ and unit multipliers this is the entire loss from
+forgetting labels. At a general mean the linear term in
+Lemma~\ref{newco:projection} must be added.
+
+\section{Normalized jets at finite precision}\label{sec:jets}
+We now specialize the matrix results to the arithmetic data used
+by the cyclic estimate. For $N\in\mathbb Q^\times$ let
+$e_p=v_p(N)$ and, for $b\ge1$, put
+\[
+ L_N(T)=\prod_{p:e_p\ne0}(1+T/p)^{e_p}
+        \pmod {T^{b+1}}.
+\]
+Let $V_b(N)$ be the matrix of multiplication by $L_N$ in
+ascending powers of $T$, indexed from $0$ to $b$.
+Let $c_j(N)$ be the least positive common denominator of the
+coefficients through degree $j$, so $c_0=1$. The matrix
+\[
+ W_b(N)=V_b(N)\operatorname{diag}(c_b,c_{b-1},\ldots,c_0)
+\]
+has primitive integral columns, since division of any column
+by a common factor would reduce its denominator. Its Smith
+price here uses the entire matrix as one block. A separate
+marked-column price is compared with it in Proposition~\ref{app:marked}.
+
+\begin{prop}[Global denominators and a uniform length]\label{newco:jet}
+Every finite Smith exponent of $W_b(N)$ belongs to $[0,b]$.
+Thus length $b$ suffices at each prime, for every $N$ and
+every scale. The upper bound on the exponents is attained.
+With one block the global first variation of its defect is
+\[
+ \lim_{s\downarrow0}\frac1s\sum_p D_{p,s}(I,1)
+   =\frac1{b+1}\sum_{j=1}^b\log c_j(N).
+\]
+At order one set
+$\rho_p(N)=\mathbf1_{\{p\nmid e_p\}}$ and
+$D_N=\prod_{p:\rho_p(N)=1}p$. Then
+\[
+ c_1(N)=D_N,\qquad
+ D_{p,s}(I,1)=\log\frac{2}{1+p^{-s\rho_p(N)}} .
+\]
+In particular the sum of these local derivatives at zero is
+$\frac12\log D_N$.
+\end{prop}
+\begin{proof}
+The coefficient of degree $k$ of $L_N$ or $L_N^{-1}=L_{1/N}$
+has $p$-order at least $-k$. Indeed the binomial coefficients
+for integer exponents are integral, including negative exponents
+by $\binom{-m}j=(-1)^j\binom{m+j-1}j$ for $m>0$. Only the factor
+at $p$ can lower the order. It follows that $v_p(c_j)\le j$.
+In row $i$ and column $k\le i$ of the inverse matrix one divides
+the degree $i-k$ coefficient of $L_{1/N}$ by $c_{b-i}$.
+Its order is at least $-(i-k)-(b-i)\ge-b$. Hence $p^bW_b^{-1}$
+is integral locally. By the diagonal form this is equivalent
+to the asserted upper bound. For $N=p$, the entry in position
+$(b,0)$ of the inverse is $(-1/p)^b$, showing sharpness of the
+exponent bound. The determinant is $\prod_{j=0}^b c_j$ since
+$V_b$ is unitriangular. Apply Theorem~\ref{newco:global}.
+
+At degree one the coefficient is $\sum_\ell e_\ell/\ell$.
+Every term except $e_p/p$ is $p$-integral, so its denominator
+at $p$ has exponent exactly $\rho_p(N)$. The last column of
+$W_1$ contains a unit, so its Smith orders are $0,\rho_p(N)$.
+Substitution proves the price formula and its derivative.
+\end{proof}
+
+For a list $N_i$, the minimum in \eqref{newco:minimum} for the
+blocks $W_1(N_i)$ at one or all scales is the rank of the
+constant row and the rows $(\rho_p(N_i))_i$, less one. Indeed
+$\log t_{p,i}(s)=\rho_p(N_i)\log((1+p^{-s})/2)$.
+Every minimum $m=0,\ldots,r-1$ occurs even for pairwise coprime
+positive integers all of whose prime orders are at least eight.
+Choose distinct primes $p_i>7$ and take $N_i=p_i^8$ for $i\le m$
+and $N_i=p_i^{p_i}$ otherwise. The nonzero rows are the first
+$m$ coordinate rows, independent together with the constant row.
+
+\section{Applications to powerful integers and local precision}\label{apps}
+
+Two questions about the same data lead to different tests. Root
+extraction needs only the first-order vanishing criterion. Recovering
+all local prices of a family requires enough degrees and precision
+to distinguish its blocks.
+
+\subsection{The test used in the cyclic estimate}
+The cyclic estimate in \cite{powers} treats the columns of
+$V_b(N)$ as separate marked points. Proposition~\ref{newco:jet}
+uses a single integral block. We identify exactly the vanishing
+test shared by these constructions.
+
+Fix $N\in\Q^\times$, a prime $p$ and $b\ge1$. For $n=b+1$ and the columns $v_i$ of $V_b(N)$, set
+$d_J=\|\bigwedge_{i\in J}v_i\|_p/\prod_{i\in J}\|v_i\|_p$
+for each nonempty subset $J$, with maximum norms. Choose
+$z_J\ge0$ with $\sum_{J\ni i}z_J=1/n$ and put
+$u_j=\sum_{|J|\ge j}z_J$ for $1\le j\le n$.
+Then $u$ is a probability vector and the marked defect is
+\[
+ \mathcal D_{p,b}(N)
+ =\log n-\max_z\left(\mathrm{H}_{\rm e}(u)+\sum_J z_J\log d_J\right).
+\]
+
+
+\begin{prop}[Comparison with the marked columns]\label{app:marked}
+Let $N\in\Q^\times$, $p$ be prime and $b\ge1$. Write
+$\mathcal D_{p,b}(N)$ for the uniform-mean column defect
+just defined. For every $s>0$,
+\[
+ D_{p,s}(I,1)=0
+ \ \Longleftrightarrow\ \mathcal D_{p,b}(N)=0
+ \ \Longleftrightarrow\
+ v_p(e_p)\ge\max_{1\le j\le b}\{j+v_p(j)\},
+\]
+where the block is $W_b(N)$ and $v_p(0)=+\infty$.
+At $b=1$ the values themselves agree at scale $s=1$.
+\end{prop}
+\begin{proof}
+Each $d_J$ lies in $(0,1]$.
+Entropy reaches $\log n$ only for uniform $u$, which forces
+all mass onto the full set, with weight $1/n$.
+Thus the marked defect vanishes precisely when the normalized
+determinant has norm one. The primitive columns of $W_b(N)$
+have local norm one and column rescaling preserves $d_J$.
+Hence that norm is $|\det W_b(N)|_p$. The Smith price has
+zero defect precisely when every exponent is zero, the same
+determinant condition.
+
+By the denominator formula this condition says that $L_N$
+is integral at $p$ through degree $b$. All factors away from $p$
+are units in the truncated integral series ring, so it is equivalent
+to $v_p\binom{e_p}{j}\ge j$ for $1\le j\le b$. If $e_p=0$ this
+holds automatically. Otherwise put $h=v_p(e_p)$. For
+$1\le j\le p^h$, extracting $e_p/j$ leaves a unit since
+$v_p(e_p-i)=v_p(i)$ for $1\le i<j$. The binomial valuation
+is therefore $h-v_p(j)$, also for negative $e_p$. When
+$b\ge p^h$ both tests fail at $j=p^h$. For $b<p^h$ the formula
+gives the asserted threshold directly.
+
+At $b=1$ the mass $a$ on the pair ranges over $[0,1/2]$.
+The objective is $\mathrm{H}_{\rm e}(1-a,a)-a\rho_p(N)\log p$, maximized at
+$a=1/(1+p^{\rho_p(N)})$. Substitution gives
+Proposition~\ref{newco:jet} at scale one.
+\end{proof}
+
+The next calculation isolates the use of the first jet in
+\cite{powers}. It gives a local bound without a global height
+inequality. Write $\nu=v_p$ on $\overline{\Q}_p$, with $\nu(p)=1$.
+
+\begin{lem}[Root extraction]\label{app:root}
+Let $\mathfrak{D}:\overline{\Q}_p\to\mathbb C_p$ satisfy
+\begin{align*}
+ \nu(\mathfrak{D}(x+y)-\mathfrak{D}x-\mathfrak{D}y)&\ge\min(\nu x,\nu y),\\
+ \nu(\mathfrak{D}(xy)-x\mathfrak{D}y-y\mathfrak{D}x)&\ge\nu x+\nu y .
+\end{align*}
+For $z^m=N\in\Q^\times$, $m\ge1$, we have
+\[
+ \nu(\mathfrak{D}z)\ge e_p/m-\rho_p(N)-v_p(m),\qquad
+ \rho_p(N)=\mathbf1_{\{D_{p,1}(I,1)>0\}},
+\]
+where the block is $W_1(N)$.
+\end{lem}
+\begin{proof}
+The product rule at $(0,0)$ and $(1,1)$ gives $\mathfrak{D}0=0$ and
+$\nu(\mathfrak{D}1)\ge0$. Repeated addition gives $\nu(\mathfrak{D}n)\ge0$ for $n>0$,
+and $n+(-n)=0$ gives the same assertion for $-n$. Applying the product rule to $u b=a$ for integers
+$a,b$ prime to $p$ shows $\nu(\mathfrak{D}u)\ge0$ for rational $p$-units.
+For $r\ge1$, induction gives
+\[
+ \nu(\mathfrak{D}(x^r)-r x^{r-1}\mathfrak{D}x)\ge r\nu x \qquad (x\ne0).
+\]
+For $r<0$ the same bound follows from $x^r x^{-r}=1$.
+Write $N=p^{e_p}u$. Then
+\begin{align*}
+ \nu(\mathfrak{D}N-u e_p p^{e_p-1}\mathfrak{D}p)&\ge e_p,\\
+ \nu(\mathfrak{D}N)&\ge e_p-\mathbf1_{\{p\nmid e_p\}},\\
+ \nu(mz^{m-1}\mathfrak{D}z)&\ge\min(\nu(\mathfrak{D}N),e_p).
+\end{align*}
+Subtract $v_p(m)+(m-1)e_p/m$ and use
+Proposition~\ref{newco:jet} to identify the indicator.
+\end{proof}
+
+For $p=m=2$ and $e_2=6$, the bound is $2$. Charging one order
+whenever $e_2\ne0$ would give only $1$. The gain uses just the
+vanishing of the first defect. The higher-order comparison, the
+optimal number of labels and the tensor estimate play no part in
+this inference. The global cyclic comparison in \cite{powers}
+is a separate input.
+
+\subsection{Choosing degree coordinates and precision}
+In contrast with root extraction, retaining the price of every
+distribution requires simultaneous information at several primes.
+A four-block family shows exactly how the rank test detects it.
+
+Take $(N_i)=(4,8,9,72)$. All four integers are powerful,
+meaning that each prime divisor occurs to order at least two.
+For their first jets the two nonzero rows of indicators are
+\[
+ (\rho_2(N_i))_i=(0,1,0,1),\qquad
+ (\rho_3(N_i))_i=(0,0,1,1).
+\]
+Together with the constant row they have rank three.
+Thus exactly two integer coordinates suffice for all scales
+and all distributions. The two means prescribe the masses of
+the integers with an active factor at $2$ and at $3$ separately.
+For example, at means $(1/2,1/2)$ the entire fibre consists of
+$(a,1/2-a,1/2-a,a)$ for $0\le a\le1/2$. Its defect at each
+$p\in\{2,3\}$ is $\tfrac12\log(2/(1+p^{-s}))$, independent of $a$. This is an application of the grading
+criterion to the family, independent of the cyclic estimate.
+
+Now consider a single integer $N=4$. Its first jet has zero
+defect at every prime. Its second jet comes from
+$L_4=1+T+T^2/4$, giving
+\[
+ W_2(4)=\begin{pmatrix}4&0&0\\4&1&0\\1&1&1\end{pmatrix},
+ \qquad D_{2,s}(I,1)=\log\frac{3}{2+2^{-2s}} .
+\]
+Indeed a unit minor of size two and the determinant give Smith
+orders $0,0,2$. Reduction modulo $2$ reveals the two units.
+For arbitrary rank-three lifts, Theorem~\ref{newco:witt} at
+$s=1$ gives lower and upper limits $2$ and $5/2$ for the sum
+of powered norms, hence a price diameter of $\log(5/4)$.
+Knowing that the matrix is a normalized second jet bounds the
+last order by two. Reduction modulo $4$ then determines it
+exactly. This example separates the uncertainty in the observed
+matrix from the extra information supplied by its construction.
+
+\section{A half correction for recursively assembled records}\label{newdf:netsec}
+
+In a tensor product of matrix blocks the two legs can store the
+same word. In a more general tensor, several observers may see one
+choice and then make independent choices of their own. Adding
+the entropies of the individual readings counts the common
+choice several times. We calculate its contribution by keeping
+the joint word at one site. A second argument handles products
+of shared indices without that extra site.
+
+For a fixed family of prices the argument uses only the rules
+below. Their existence for cuts follows by diagonalization. For
+planar sites we derive them from \cite{Sim}. Sections~\ref{newdf:sec}--\ref{apps}
+do not require either construction.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,
+ nodestep/.style={draw=black!70,rounded corners=1.4pt,align=center,text width=6.32cm,minimum height=1.04cm,inner sep=3pt},
+ main/.style={nodestep,fill=black!5,very thick},
+ outer/.style={nodestep,dashed,draw=citeblue},
+ cond/.style={nodestep,dashed,draw=BrickRed,fill=BrickRed!3},
+ arr/.style={-{Stealth[length=1.8mm]},semithick,draw=black!75}]
+\node[cond] (b00) at (-3.64,0) {Local rules, Definition~\ref{record:rules}\\Proposition~\ref{frontd} and Theorem~\ref{fronte}};
+\node[nodestep] (b01) at (-3.64,-1.78) {Type estimate, Lemma~\ref{newdf:type}};
+\draw[arr] (b00) -- (b01);
+\node[nodestep] (b10) at (3.64,-0.0) {Ordered column elimination};
+\node[nodestep] (b11) at (3.64,-1.78) {Heights of prefix minors};
+\draw[arr] (b10) -- (b11);
+\node[main] (join) at (0,-3.56) {Theorem~\ref{newdf:network}\\Correction for nested records};
+\draw[arr] (b01.south) -- ([xshift=-2cm]join.north);
+\draw[arr] (b11.south) -- ([xshift=2cm]join.north);
+\end{tikzpicture}
+\caption{The type estimate counts shared choices. Triangularization
+at each place supplies the same sequence of minors for the height
+correction. The dashed box records the price rules. They hold for cuts by
+Proposition~\ref{record:cut} and for planar sites by
+Proposition~\ref{record:planar} using \cite{Sim}.}
+\label{fig:records}
+\end{figure}
+
+\subsection{Local rules and the support}
+
+A price must count a shared choice only once, with a weight
+depending on the sites that read it. We specify the laws on all
+arrays first so that projections onto individual word types are
+legitimate operations.
+
+Let $S$ be a finite set of sites including a distinguished site $0$.
+Take a nonnegative, nondecreasing width $W(A)$ on subsets of
+sites with $W(\{0\})=0$. We require positive width on $S$,
+on the supports of all shared diagonals and on every set where
+the construction uses an external direct sum.
+For planar points one can use half the perimeter of the convex hull,
+taking a segment's width to be its length. Write $w=W(S)>0$.
+
+\begin{defn}[Local price rules]\label{record:rules}
+A width is \emph{realizable over $K$} if there are real-valued
+ungraded logarithmic prices $H$ and $P_{v,t}$, one geometric price
+and one local price for each $v$ and $t>0$, satisfying the following
+rules on all nonzero tensors over $K$ in finite formats on nonempty
+subsets of $S$. Maps act separately at the sites, over $K$.
+\begin{enumerate}
+\item Prices add under tensor products with common sites grouped.
+Adding a trivial one-dimensional leg leaves the price unchanged.
+The unit diagonal with $m$ labels on $A$, namely
+$\sum_{j=1}^m\bigotimes_{i\in A}e_j$, has price $W(A)\log m$.
+For either price $\Pi$ on $A$ with $W(A)>0$, the quantity
+$\exp(\Pi/W(A))$ adds on external direct sums taken at all sites in $A$.
+\item Applying local linear maps with nonzero result cannot increase
+$H$. The same holds for $P_{v,t}$ under maps integral at $v$.
+Scaling a tensor by $z\ne0$ leaves $H$ unchanged and adds
+$t\log|z|_v$ to $P_{v,t}$.
+\item For each array $Y\ne0$,
+$P_{v,t}(Y)\le H(Y)+t\log m_v(Y)$.
+\end{enumerate}
+\end{defn}
+If $W(A)>0$ and a nonzero array is a sum of $L$ nonzero arrays on $A$,
+its price is at most their largest price plus $W(A)\log L$.
+Indeed the local maps adding the summands of each leg give this
+array from the external direct sum and have integral coefficients.
+
+\subsection{Which widths admit the local prices?}\label{sec:prices}
+The three rules above impose a restriction on the geometry of the
+sites. We first construct prices by ordinary linear algebra, then give
+a second construction for planar sites. The distinction matters when
+a choice is visible at more than two sites.
+
+\begin{prop}[Cut widths]\label{record:cut}
+Fix a bipartition $S=L\sqcup R$ and $a>0$. Put $W(A)=a$ when $A$
+meets both parts and zero otherwise. On a tensor $Y$, flatten across
+the cut, denote the nonzero Smith norms by $s_{v,j}(Y)$, and set
+\[
+ H(Y)=a\log\rk Y,\qquad
+ P_{v,t}(Y)=a\log\sum_{j=1}^{\rk Y}s_{v,j}(Y)^{t/a}.
+\]
+These prices satisfy Definition~\ref{record:rules}. In particular
+the assertion for a cut is independent of any adelic comparison.
+\end{prop}
+\begin{proof}
+Tensor products multiply the lists of norms pairwise. External sums
+across the cut concatenate them, so for $Z=\bigoplus_\ell Y_\ell$
+we have
+\[
+ \rk Z=\sum_\ell\rk Y_\ell,\qquad
+ e^{P_{v,t}(Z)/a}=\sum_\ell e^{P_{v,t}(Y_\ell)/a}.
+\]
+A shared diagonal has $m$ unit factors across the cut and one on
+a single side. For the restriction inequality, list the norms in
+decreasing order and pad with zeros. The local diagonal form gives
+\[
+ s_{v,j}(Y)=\min_{\rk B<j}m_v(Y-B).
+\]
+Indeed, truncating after $j-1$ entries gives the upper bound. On
+the first $j$ coordinates any such $B$ kills a vector of maximum
+norm one, on which the diagonal matrix has image of norm at least
+$s_{v,j}(Y)$. Both changes of basis are integral isometries.
+For integral matrices $U,V$ it follows that
+\[
+ s_{v,j}(UYV)\le\min_{\rk B<j}m_v(U(Y-B)V)\le s_{v,j}(Y).
+\]
+Arbitrary maps cannot increase rank. Multiplying by a scalar $z$
+multiplies every norm by $|z|_v$, and
+$\sum_j s_{v,j}^{t/a}\le(\rk Y)m_v(Y)^{t/a}$. These are precisely
+the remaining requirements.
+\end{proof}
+
+The planar width does not generally come from a single cut. Here
+one needs the pointwise part of the simultaneous comparison. Its
+bound for the sum of expected losses plays no role.
+
+\begin{prop}[Planar sites]\label{record:planar}
+For distinct sites in $\R^2$ take $W(A)$ to be half the perimeter
+of their convex hull, counting a segment twice. The functionals
+of OpenAI \cite[Definition~1.2 and Theorem~1.3]{Sim} give prices
+satisfying Definition~\ref{record:rules} over every number field.
+\end{prop}
+\begin{proof}
+Fix $K\subset\overline{\Q}$. Restrict the geometric functional
+of \cite{Sim} to $K$. For each $v\mid p$ choose a point of the
+support of the local law above $v$. This is possible since the
+restriction to $K$ has mass $[K_v:\Q_p]/[K:\Q]>0$ at $v$ and the
+fibre is open and closed. Use the same realization at all scales,
+with $P_{v,t}(Y;x)=tP_{v,1}(Y;x/t)$ for the list of positions $x$.
+The product, scalar and restriction rules are those of the tensor
+functional with trivial valuation for $H$ and valuation
+$-t\log|\cdot|_v$ for $P_{v,t}$. Its direct sum law gives
+\[
+ \Pi\Big(\bigoplus_{j=1}^m Y_j\Big)
+ = W(A)\log\sum_{j=1}^m e^{\Pi(Y_j)/W(A)}
+ \qquad(W(A)>0).
+\]
+Taking all $Y_j=1$ recovers the diagonal rule. At a single site
+the sum law is a maximum and gives the same normalization.
+
+For arbitrary entries the third rule is exactly
+\cite[Eq.~(2.5)]{Sim}. We give the denominator argument to
+specify how the local norm enters.
+Choose an entry $y$ with $|y|_v=m_v(Y)$ and let $Z=Y/y$. All
+entries of $Z$ are integral at $v$. The ideal
+\[
+ \mathfrak a=\{b\in\mathcal O_K:bZ\text{ has entries in }\mathcal O_K\}
+\]
+is prime to $v$, since its order there is
+$\max(0,-\min_{Z_i\ne0}\operatorname{ord}_v Z_i)=0$.
+Choose $b\in\mathfrak a$ with $b\equiv1\bmod v$. Then
+\[
+ P_{v,t}(Y)-t\log m_v(Y)=P_{v,t}(bZ)
+ \le H(bZ)=H(Y).
+\]
+This proves the local domination for each selected realization.
+\end{proof}
+
+Monotonicity of $W$ by itself leaves the following obstruction.
+\begin{prop}[A necessary width inequality]\label{record:obstruction}
+If the rules apply to two shared diagonals on intersecting sets
+$A,B$ and to their joint restriction, then
+\[
+                 W(A\cup B)\le W(A)+W(B).
+\]
+In particular the rules cannot hold for every monotone width.
+\end{prop}
+\begin{proof}
+Write $\Delta_A(m)$ for the unit diagonal on $A$. At every site in
+$A\cap B$ apply the integral map $e_i\otimes e_j\mapsto
+\mathbf1_{i=j}e_i$. At the other sites use the identity. For $m>1$,
+\[
+ \Delta_A(m)\otimes\Delta_B(m)\longmapsto\Delta_{A\cup B}(m),
+ \qquad
+ W(A\cup B)\log m\le \big(W(A)+W(B)\big)\log m .
+\]
+On three sites take width zero on singletons, one on pairs and
+three on the full set. Two intersecting pairs violate the inequality. Together with
+Propositions~\ref{record:cut} and~\ref{record:planar}, this proves
+Proposition~\ref{frontd}.
+\end{proof}
+
+\subsection{Finite obstructions and realizations}\label{sec:widthtests}
+We first eliminate the nonlinear direct sum identity. The ordinary
+sum inequality immediately after Definition~\ref{record:rules}
+has a converse because external sums carry a label at every site.
+
+\begin{lem}[Recovering the direct sum law]\label{record:weak}
+Keep all the rules except addition on external sums. For each
+$\Pi$, each $A$ of positive width and every ordinary sum
+$Y=\sum_{j=1}^L Y_j$ with $Y,Y_j\ne0$, require only
+\[
+       \Pi(Y)\le \max_j\Pi(Y_j)+W(A)\log L .
+\]
+Then the full direct sum law holds.
+\end{lem}
+\begin{proof}
+Set $D=\bigoplus_{j=1}^L Y_j$ on $A$ and $a=W(A)$. In $D^{\otimes n}$
+group the words by count vectors $c=(c_1,\ldots,c_L)$ of sum $n$.
+The summand $D_c$ is obtained by coordinate projections. Up to
+coordinate permutations and insertion or removal of zero coordinates
+it is
+\[
+ \Delta_A\left(\frac{n!}{\prod_j c_j!}\right)
+       \otimes\bigotimes_{j:c_j>0}Y_j^{\otimes c_j}.
+\]
+Indeed, every site knows the word and can sort the factors within
+that word. All coordinate identifications admit integral inverses
+on the occupied spaces. Hence, with $M_n=\max_c\Pi(D_c)$, projection
+and the ordinary sum inequality give
+\[
+ M_n\le n\Pi(D)\le M_n+aL\log(n+1).
+\]
+By the diagonal and product rules,
+$\sum_c \exp(\Pi(D_c)/a)=(\sum_j\exp(\Pi(Y_j)/a))^n$.
+Its logarithm times $a$ lies in the same interval. Dividing by $n$
+and passing to the limit proves the claim.
+\end{proof}
+
+The following tests use rows with integer coefficients. They encode
+all places with a common geometric price. Choose a uniformizer
+$\pi_v$ and write $\ell_v=-\log|\pi_v|_v$. For a nonzero tensor $Y$
+let $N(Y)$ count its nonzero entries and let $d_v(Y)$ be the minimum
+order among them, with $\vord_v(\pi_v)=1$.
+
+\begin{defn}[Finite obstruction]\label{record:test}
+Use formal symbols $X(Y)$ indexed by the tensor, including its
+format, and by a tag. The tags are the geometric tag $*$ and the
+pairs $(v,q)$ with $q\in\Q_{>0}$. Denote the corresponding symbols
+by $X_*(Y)$ and $X_{v,q}(Y)$ when the tag matters. Set
+$b_*(Y)=0$ and $b_{v,q}(Y)=-q\,d_v(Y)\log 2$.
+
+Form any finite list of the following requirements, writing
+equalities as two opposite inequalities. Within each row an
+unspecified tag is the same throughout.
+\begin{enumerate}
+\item Impose the product, trivial leg, diagonal, restriction and
+scalar rules of Definition~\ref{record:rules} on the symbols, using
+scalar increment $b(z)$ for the one-entry array $z$.
+\item Include any of the rows
+\[
+ X_{v,q}(Y)-X_*(Y)\le b_{v,q}(Y),\qquad
+ b(Y)\le X(Y)\le b(Y)+W(S)\log N(Y).
+\]
+\item For an ordinary sum as in Lemma~\ref{record:weak}, require
+one of the $L$ rows
+\[
+              X(Y)-X(Y_j)\le W(A)\log L,\qquad 1\le j\le L .
+\]
+Here this last requirement is included for \emph{every} nonempty
+$A$, allowing $W(A)=0$.
+\end{enumerate}
+The list is an obstruction if, for every choice of one row at
+each alternative, some nonnegative integer combination of the
+resulting rows cancels all symbols and has strictly negative
+right hand side.
+\end{defn}
+
+There is a small point at zero width. Extending the ordinary sum
+inequality there is necessary for the same polyhedra to work on
+the boundary of the width domain.
+\begin{lem}[Zero width and bounds]\label{record:boxes}
+For every realization the rows above hold at
+$t=q\log 2/\ell_v$, including the alternatives at zero width.
+\end{lem}
+\begin{proof}
+Projection to an entry of maximal norm gives the lower bound
+$b(Y)$, since the one-entry unit has price zero. For $H$ any nonzero
+entry suffices. For an upper bound obtain $Y$ by restriction from
+$\Delta_A(N(Y))$, first dividing by an entry of maximal norm in
+the local case. At each site map the label of an entry to its
+basis vector, multiplying at one fixed site by the normalized
+coefficient. Those maps are integral at $v$. Restoring the scalar
+gives the upper bound $b(Y)+W(A)\log N(Y)$, which implies the stated
+box bound. Thus at zero width the price equals $b(Y)$, for which
+the ordinary sum inequality follows from the ultrametric inequality
+or from $b_*=0$. At positive width use the folding argument above.
+\end{proof}
+
+\begin{prop}[Exact criterion]\label{record:finite}
+A width is realizable if and only if there is no finite obstruction.
+In the relative width domain the locus of realizability has the
+polyhedral description of Theorem~\ref{fronte}.
+\end{prop}
+\begin{proof}
+Necessity follows from Lemma~\ref{record:boxes}. Conversely, fix a
+finite list and a selection of its alternatives. Eliminate one
+symbol by retaining the rows with zero coefficient and pairing
+each row having a positive coefficient with each row having a
+negative one. Multiply each row of a pair by the absolute value
+of the other coefficient and add. The new rows say exactly that
+each lower bound is at most each upper bound. A symbol constrained
+on just one side imposes no further condition. Induction shows that
+infeasibility produces a constant contradiction with nonnegative
+integer multipliers. In the absence of an obstruction some selection
+is therefore feasible for each finite list.
+
+The constant rows after elimination are affine inequalities in the
+widths. Taking the union over selections gives a finite union of
+closed polyhedra. At rational widths each constant comparison reduces,
+after clearing denominators and exponentiating, to a comparison of
+two products of integer powers of positive integers. There are only
+countably many lists, since $K$ is countable.
+
+Put every symbol in its closed bounded interval from
+Definition~\ref{record:test}. Every finite list can still be met,
+by adjoining the intervals of all its symbols to the list. Each
+requirement is closed, including each finite disjunction. Compactness
+of the product of the intervals now gives one simultaneous assignment.
+Lemma~\ref{record:weak} restores all the direct sum laws. For a given
+$v,t$ not yet covered, choose $q_j\in\Q_{>0}$ tending to
+$t\ell_v/\log 2$. The intervals for each fixed $Y$ are uniformly
+bounded along this sequence. A diagonal subsequence gives limits on
+all tensors simultaneously. Every rule passes to the limit with
+the same $X_*$, since each involves finitely many entries of the
+assignment. No rule relates two different local tags directly.
+This gives prices at every real scale.
+\end{proof}
+
+A hypergraph gives a family of obstructions involving only the
+widths. In particular the inequality for intersecting sets misses
+an obstruction even on three sites.
+
+\begin{prop}[Cuts of a hypergraph]\label{record:mincut}
+The weighted cut inequality of Theorem~\ref{fronte} is necessary
+even for the geometric price alone.
+\end{prop}
+\begin{proof}
+Suppose first that each $\lambda_e$ is an integer and let $h$ be
+the minimum cut weight in Theorem~\ref{fronte}. If $h=0$ there is
+nothing to show. Take $\lambda_e$ copies of each edge $e$ on $A$,
+and set $T=\bigotimes_{e:\lambda_e>0}\Delta_e(2)^{\otimes\lambda_e}$,
+grouped at the sites. Vrana and Christandl \cite[Theorem~1]{VC}
+give complex local linear maps sending $T^{\otimes n}$ to
+$\Delta_A(2)^{\otimes m}$ for a sequence with $m/n\to h$.
+Scalar normalizations can be absorbed in one of the maps.
+
+To apply $H$ over $K$, we show that if a complex restriction of a
+$K$-tensor $U$ gives a nonzero $K$-tensor $V$, then $H(V)\le H(U)$.
+Pad to $S$ and fix an embedding $K\hookrightarrow\C$. With $d$
+matrix entries as indeterminates, the $r$th tensor power of the
+output is polynomial of degree at most $r$ in each indeterminate.
+Interpolation on $\{0,\ldots,r\}^d$ puts $V^{\otimes r}$ in the
+complex span of at most $(r+1)^d$ outputs of $K$-maps on
+$U^{\otimes r}$. The same span over $K$ contains $V^{\otimes r}$,
+by row reduction. Discarding zero terms and using scalar invariance,
+\[
+        rH(V)\le rH(U)+W(S)d\log(r+1).
+\]
+Let $r$ tend to infinity for each fixed restriction. Now
+$mW(A)\le n\sum_e\lambda_e W(e)$, by the two diagonal evaluations
+after cancelling $\log 2$. Passage to the limit proves the result
+for integer weights. Homogeneity and continuity give all real
+nonnegative weights.
+\end{proof}
+
+On three sites take zero singleton widths, pair widths one and
+total width two. These satisfy Proposition~\ref{record:obstruction},
+but unit weights on the three edges give $2\cdot2\le3$, a
+contradiction. More generally, writing $d_{ij}=W(\{i,j\})$ for
+distinct sites and $d_{ii}=0$, every triple satisfies
+\[
+ W(\{i,j,k\})\le (d_{ij}+d_{jk}+d_{ki})/2 .
+\]
+The right hand side is attainable for every nonzero triple of
+nonnegative distances satisfying the triangle inequalities, by
+Proposition~\ref{record:collapse} below.
+
+A reverse test shows why the cut inequalities alone cannot
+characterize the widths. Write $D=d_{ij}+d_{jk}+d_{ki}$ and let
+$R_n$ denote the complex tensor rank of the $n$th power of the
+product of the three pair diagonals of size two. Thus $R_n$ is
+the least number of simple tensors summing to that power.
+A diagonal of size $R_n$ restricts to the power by sending each
+label to the corresponding three factors. The interpolation
+argument in Proposition~\ref{record:mincut} yields
+\[
+ nD\log 2\le W(\{i,j,k\})\log R_n .
+\]
+The product in question is
+$\sum_{a,b,c=1}^2 e_{ab}\otimes e_{bc}\otimes e_{ca}$ up to
+coordinate relabelling, the trilinear form $\mathrm{tr}(XYZ)$.
+Strassen's seven products for $XY$ \cite{Strassen} give $R_1\le7$
+by pairing the output with $Z$. Consequently on three sites
+the width equal to one on every nonsingleton and zero otherwise
+is impossible, since it would give $3\log 2\le\log 7$. Yet it
+passes every weighted cut test, as a cut counts at most the total
+edge weight. More generally, realizing a positive triple width
+strictly below $D/2$ would force
+$\inf_{n\ge1}n^{-1}\log_2 R_n>2$.
+
+\begin{prop}[Coincident sites]\label{record:collapse}
+In any realization $W$ vanishes on singletons, $d$ is a pseudometric,
+and $W$ factors through the quotient by $d_{ij}=0$. Conversely,
+pulling a realizable width back by any surjection of site sets
+preserves realizability. In particular planar points may coincide.
+\end{prop}
+\begin{proof}
+A one-site diagonal and the scalar unit are mutual restrictions by
+integral maps. Thus singleton widths vanish. The triangle inequality
+follows by monotonicity and Proposition~\ref{record:obstruction}.
+For $i\in A$ and $d_{ij}=0$, the same proposition gives
+$W(A\cup\{j\})=W(A)$. Adding all equivalent sites proves the
+factorization. Choosing representatives recovers prices on the
+quotient by restriction of the family.
+
+For a surjection $f:S\to S'$ and width $W'$ on $S'$, group the
+tensor legs in each fibre and use the prices on the resulting
+tensor. Products agree up to coordinate permutations, local maps
+group by tensor product, and the maximum entry norm is unchanged.
+In a grouped diagonal the vectors with equal labels in each fibre
+form a subset of the coordinate basis. Coordinate inclusion and
+projection identify it in both directions with the diagonal on
+$f(A)$. For an external sum, each occupied fibre likewise uses
+only coordinates with a common branch label within that fibre.
+Inclusion of these coordinates and projection onto them identify
+the grouped tensor with the external sum of the grouped tensors,
+up to unused coordinates. Both maps are integral at every place.
+This proves all rules with $W(A)=W'(f(A))$. Apply
+Proposition~\ref{record:planar} to the distinct points. Three
+distances satisfying the triangle inequalities give a possibly
+degenerate Euclidean triangle, whose half-perimeter is their half
+sum. For positive total width this gives the asserted attainment.
+\end{proof}
+
+For the entropy estimates below one often prescribes values on
+only the supports of the shared choices and on $S$. A completion
+can then be easier to construct than a realization of every entry
+of a proposed width table.
+
+\begin{prop}[Prescribed widths on a line]\label{record:line}
+Let $\mathcal A$ be a family of nonempty subsets of $S$ including
+$S$, with prescribed values $a_A\ge0$ and $a_S>0$. For each $A$
+choose an ordered pair $i_A,j_A\in A$. Put directed edges of cost
+$a_A$ from $i$ to $j$ for all $i,j\in A$ and one edge of cost
+$-a_A$ from $j_A$ to $i_A$. A placement on the line of diameter
+$a_A$ on each $A$ exists exactly when some choice has no negative
+directed cycle. Every such placement gives realizable widths on
+all subsets.
+\end{prop}
+\begin{proof}
+An edge $i\to j$ of cost $c$ imposes $x_j-x_i\le c$. Taking a
+leftmost and a rightmost site in each prescribed set proves
+necessity by summation around cycles. Conversely add a source with
+zero-cost edges to all sites. In the absence of negative cycles,
+shortest path lengths from the source are finite, since cycles can
+be removed without increasing cost. They satisfy all edge
+inequalities. Thus the diameter of $A$ is at most $a_A$ and
+$x_{j_A}-x_{i_A}\ge a_A$. Only finitely many choices and simple
+cycles occur. Apply Proposition~\ref{record:collapse} on the line.
+This completes the proof of Theorem~\ref{fronte}.
+\end{proof}
+
+When all $A$ contain $0$, there is a shorter test for a placement
+with $0$ leftmost. Set $x_0=0$ and
+$x_i=\min_{A\ni i}a_A$ for $i\ne0$. These are the largest possible
+coordinates under the upper bounds. Hence such a placement exists
+if and only if $\max_{i\in A}x_i=a_A$ for every prescribed set.
+For example, any chain of supports containing $0$ and having at
+least two sites admits arbitrary nondecreasing positive diameters.
+At each strict increase a newly added site attains the new value.
+
+\subsection{Constructing records with shared choices}
+The diagonal law charges each letter only at the sites that can read
+it. To use it repeatedly, we distinguish independent choices from
+a branch label visible at every participating site.
+
+For $0\in A\subseteq S$, a record on $A$ has an alphabet $E$ at $0$, and functions
+$f_i:E\to X_i$ for the observers $i\in A\setminus\{0\}$. With $e_z$ denoting a basis vector indexed by $z$, form the
+unit array
+\[
+ U_E=\sum_{e\in E} e_e\otimes\bigotimes_{i\ne0} e_{f_i(e)}.
+\]
+All alphabets are finite and nonempty. The following rules construct
+records together with a continuous function $F(p)$ on probability
+vectors on $E$.
+\begin{enumerate}
+\item A shared diagonal on $A$ has $f_i(e)=e$ at each observer.
+Set $F(p)=W(A)\mathrm{H}_{\rm e}(p)$.
+\item A product of records on $A_j$ containing $0$ has
+$A=\bigcup_j A_j$, alphabet $E=\prod_j E_j$ and tuple readings
+at any observer common to several children. Set
+$F(p)=\sum_j F_j(p_j)$ with $p_j$ the marginal on $E_j$.
+\item For a disjoint union on $A$, make all child records live on
+$A$ by adding constant readings as needed. Every site, including
+each added observer, reads the branch label $j$ as well as its
+child reading. For branch masses $u_j$ and conditional distributions
+$p^j$, put
+\[
+ F(p)=W(A)\mathrm{H}_{\rm e}(u)+\sum_{u_j>0}u_jF_j(p^j).
+\]
+A term with zero mass is defined to be zero. Boundedness on each
+child gives continuity there. Disjoint unions use $|A|\ge2$.
+\end{enumerate}
+A distribution is called factorized here if it is a product of
+its child marginals at each product node and, recursively, each
+positive-mass child distribution is factorized. There is no
+independence condition on the branch masses of a disjoint union.
+
+Give each occupied record an integer vector degree $a(e)$. For
+the tensor interpretation, this is its tuple of homogeneous site
+degrees. At each product require the tuple to be a sum of child
+degree functions, allowing a constant shift. At a disjoint union
+require the restriction to each branch to be its prescribed child
+degree, up to a branch-dependent constant. For a different degree assignment one may instead assume the
+existence of a factorized maximizer at the mean in question. The
+tensor comparison still requires compatible homogeneous site degrees
+and degree-preserving observer maps.
+
+\begin{lem}[Price of a record type]\label{newdf:type}
+Fix prices as in Definition~\ref{record:rules}. For a type $p$ of length $n$ let $U_{n,p}$ retain all words with
+exact counts $np_e$ in the $n$th power of the unit record. For
+either price,
+\[
+ \Pi(U_{n,p})\le nF(p)+O(\log(n+1)).
+\]
+For factorized types the reverse bound holds with the same order
+of error. The implied constants depend only on the finite construction
+and widths. At every feasible mean $x$, a maximizer of $F(p)$ subject
+to $\sum p_e a(e)=x$ can be chosen factorized under the degree
+conditions above. At such a maximizer
+$F(p)\le w \mathrm{H}_{\rm e}(p)$ on the full site set.
+\end{lem}
+
+\begin{proof}
+For a shared diagonal, the restricted tensor is again diagonal.
+The logarithm of its size is
+$\log(n!/\prod n_i!)=n \mathrm{H}_{\rm e}((n_i/n)_i)+O(\log(n+1))$ for a fixed
+alphabet, by integral bounds on log factorials.
+For a disjoint union, with branch counts
+$n_j=nu_j$, the power restricted to the type is the direct sum,
+over all words of branches, of a product of child type tensors
+of lengths $n_j$. Indeed the branch word is visible at every site.
+Each product differs only by position permutations. Therefore its
+price is the sum of the child prices, with an additional
+$W(A)\log(n!/\prod_j n_j!)$ for the direct sum.
+This proves both claims inductively, skipping zero counts.
+
+At a product node the joint type is obtained by projecting the
+recording leg of the product of marginal type tensors to the
+prescribed joint counts. This gives the upper bound. For the lower
+bound let $p=\bigotimes_j p_j$. Among the $M$ combinations of
+marginal words the chosen joint type has fraction
+\[
+ \delta=\frac{n!/\prod_e(np_e)!}
+                {\prod_j\big(n!/\prod_z(np_j(z))!\big)} .
+\]
+The multinomial estimate gives
+\[
+ -\log\delta=n\bigg(\sum_j \mathrm{H}_{\rm e}(p_j)-\mathrm{H}_{\rm e}(p)\bigg)+O(\log(n+1))
+             =O(\log(n+1)).
+\] The independent position
+permutations of each child act transitively on the $M$ combinations.
+They are local permutations even at a shared observer, by operating
+on its separate tuple components. With
+$L=\lceil(1+\log M)/\delta\rceil$ independent uniform translates,
+the expected number of missed combinations satisfies
+\[
+ \mathbb E[\#\text{ missed}]=M(1-\delta)^L\le M e^{-\delta L}\le e^{-1}.
+\] Fix a covering and assign each combination
+to the first translate containing it. Projection on the recording
+leg can discard all other combinations from that translate. Folding
+the resulting arrays recovers the whole product at price at most
+$\Pi(U_{n,p})+W(A)\log L$. Empty pieces can be discarded.
+Since $\log M=O(n)$ and $\log L=O(\log(n+1))$, the lower
+bound follows by induction. All product nodes have positive width, by monotonicity and the
+positive width of each active leaf.
+
+Finally replace a distribution at a product node by the product of
+its marginals. This preserves its objective and degree expectation.
+Proceed in the children, leaving branch masses fixed at disjoint
+unions. Each replacement preserves the ancestor objectives and
+the prescribed mean by the recursive formulas. Starting from any
+maximizer proves existence of a factorized one. At such distributions
+the entropy adds at products and obeys the conditional entropy
+identity at unions. Using monotonicity of $W$ in the recursion
+gives $F(p)\le W(A)\mathrm{H}_{\rm e}(p)$.
+\end{proof}
+
+\subsection{The comparison and observer flags}
+
+The frequency calculation controls sharing before any change of
+basis. We now order the observer columns by the induced frequencies.
+The heights of their successive minors measure the correction that
+survives after summing over all places.
+
+Give each site a coordinate basis with integer vector degrees,
+so that coordinate tuples have the prescribed degrees $a(e)$.
+For nonzero $c_e\in K$ and homogeneous injections $g_i$ at the
+observers put
+\[
+ T=\sum_e c_e e_e\otimes\bigotimes_{i\ne0}g_i e_{f_i(e)} .
+\]
+For a price $\Pi$ write $h_\Pi(x)$ for the supremum of
+$\limsup_n\Pi(Y_n)/n$ over sequences of nonzero degree blocks $Y_n$
+of powers of lengths tending to infinity, with normalized degrees
+tending to $x$. Here the symbol $n$ denotes the actual length along
+the sequence. A degree block retains one prescribed total degree at
+each site. We take ordinary tensor powers. If a graded permutation introduces
+a root of unity, the recording word determines that factor, which
+can be removed by an integral diagonal isometry on the recording
+site. Write $H_x=h_H(x)$ and
+$P_{v,t,x}=h_{P_{v,t}}(x)$.
+
+For the nonzero degree blocks $T_b$ of $T$, define $J_\sigma,c_v$
+and $\mathcal B$ by the same formulas as in Section~\ref{newdf:sec}
+using the blocks $T_b$ and degrees $b$. These norm formulas hold
+even though the rank decomposition for direct sums need not hold
+here. Indeed ordered block words occupy disjoint coordinate sets in
+a power. Their squared norms add and finite norms take maxima,
+so the same count estimate applies.
+
+Fix a factorized maximizing $p$ at $x$. At each observer let
+$\mu_i=(f_i)_*p$. Order columns of $g_i$ in each degree by decreasing
+$\mu_i$, with arbitrary ties. For a group of columns of one degree
+$h$ write $\mu_{ihj}$ for the $j$th weight, appending a final zero,
+and $G_{ihj}$ for the first $j$ columns. Let $\Delta(G)$ list the
+maximal minors of a full-column-rank matrix. The nonnegative flag
+contribution is
+\[
+ L_g(p)=\sum_{i,h,j}(\mu_{ihj}-\mu_{ih,j+1})h\big(\Delta(G_{ihj})\big),
+\]
+where $h(\cdot)$ denotes the height, distinct from the degree index.
+
+\begin{thm}[Half correction for nested records]\label{newdf:network}
+For prices as in Definition~\ref{record:rules} and every feasible mean
+$x$ of a record constructed above,
+$H_x=\max_{\sum p_e a(e)=x}F(p)$.
+For every factorized maximizer $p$ and every choice of the prescribed
+prices, including separate choices at different scales, one has
+\begin{align*}
+ 0&\le\sum_v n_v\sup_{t>0}
+       \left(c_v+\frac{H_x-P_{v,t,x}}{t}\right)\\
+ &\le \mathcal B-\tfrac12 \mathrm{H}_{\rm e}(p)-L_g(p)
+ \le \mathcal B-\frac{H_x}{2w}.
+\end{align*}
+The coefficient $1/2$ is sharp. The proof uses only the local
+rules and the product formula.
+\end{thm}
+
+\begin{proof}
+For $H$, the injections can be undone by left inverses in each
+degree.
+The recording leg removes arbitrary coefficients and projects
+onto each joint type. Conversely, folding the at most
+$(n+1)^{|E|}$ types in a degree block loses at most
+$w|E|\log(n+1)$. Lemma~\ref{newdf:type} and compactness give
+the upper bound on $H_x$. For the lower bound approximate the
+branch distributions and leaf laws of a factorized maximizer by
+rational distributions, retaining all zero masses. Apply the
+product and disjoint-union formulas to obtain factorized rational
+types tending to $p$. Multiples of the denominators give increasing
+lengths and the normalized degree tends to $x$. The lower estimate
+of the lemma proves equality.
+
+At each finite place perform row elimination on the ordered
+observer columns within each degree, always choosing a largest
+entry of the current column among the remaining rows. Row
+permutations and clearing below the pivot are integral isometries
+with integral inverses. At infinity use orthonormal triangularization
+in the same column order. Write $r_{ihj}^{\nu}$ for the nonzero
+diagonal pivots at the resulting place or embedding $\nu$.
+In the triangular form the first $j$ columns lie in the first $j$
+rows, so the product of the first $j$ pivot norms is exactly the norm
+of the vector $\Delta(G_{ihj})$, by invariance of exterior norms.
+Use the maximum norm at finite places and the Euclidean norm at
+infinity. Put
+\[
+ A_\nu(p)=\sum_e p_e\log|c_e|_\nu+
+      \sum_{i,h,j}\mu_{ihj}\log|r_{ihj}^\nu|_\nu.
+\]
+Within a column group set $\delta_{\nu,j}$ equal to the norm of
+the first $j$ columns wedged together, with $\delta_{\nu,0}=1$.
+For $\mu_j=\mu_{ihj}$, summation by parts gives
+\[
+ \sum_j\mu_j\log|r_{ihj}^\nu|_\nu
+ =\sum_j\mu_j\log\frac{\delta_{\nu,j}}{\delta_{\nu,j-1}}
+ =\sum_j(\mu_j-\mu_{j+1})\log\delta_{\nu,j}.
+\]
+The product formula cancels each $c_e$. Thus
+$\langle A_\sigma(p)\rangle+\sum_v n_v A_v(p)=L_g(p)$.
+
+Use the same rational types as above. Project the recording leg
+to the chosen full type, and after triangularization project each
+observer to its induced word counts in the pivot rows. A nonzero
+entry must have output row index at most the input column index
+within its degree. Equality of input and selected output counts
+makes the sums of these indices equal, forcing equality at every
+position. Thus every surviving coefficient has absolute value
+$\exp(nA_\nu(p^{(n)}))$, where $p^{(n)}$ denotes the chosen
+rational type and the column order remains fixed at $p$.
+All nonzero coefficients are the same product up to units removable
+on the recording leg. At a finite place the lower type estimate
+and integral restriction imply
+$P_{v,t,x}\ge H_x+tA_v(p)$.
+At infinity the operations are unitary followed by projections,
+and the number of orthogonal coordinates retained is the full
+multinomial count. Taking logarithms and dividing by the length
+yields $J_\sigma\ge\tfrac12\mathrm{H}_{\rm e}(p)+A_\sigma(p)$.
+
+Finally the domination rule on each block and the finite maximum
+entry bound imply $P_{v,t,x}\le H_x+t c_v$. Thus the summand
+before taking the supremum belongs to $[0,c_v-A_v(p)]$.
+This upper bound vanishes outside a finite set of places, since
+all nonzero coefficients and a chosen nonzero minor of each column
+prefix are units there and all entries are integral. Summation
+and the preceding identity for the flags give the result.
+A neutral shared diagonal on all sites with all coefficients one
+has $H_x=w\log|E|$, budget $\tfrac12\log|E|$ and zero local
+losses, proving sharpness.
+\end{proof}
+
+\subsection{A coupled support on a triangle}
+
+The planar realization in Proposition~\ref{record:planar} lets us
+compute the cost of a tag visible to two observers. Place the
+recorder and the observers at
+the vertices of a unit equilateral triangle. Both observers see a common binary tag.
+Conditional on the first tag value the two independent letters
+have alphabet sizes $2,3$, and conditional on the second these
+sizes are $3,2$. Use neutral degrees and arbitrary nonzero
+coefficients. The two branches each contribute $\log6$
+at their conditional optimum. The common tag contributes
+$\tfrac32\log2$ at equal branch masses. The geometric price and
+entropy correction in Theorem~\ref{newdf:network} are therefore
+\[
+ H_0=\log6+\tfrac32\log2,\qquad \tfrac12 \mathrm{H}_{\rm e}(p)=\tfrac12\log12 .
+\]
+The sum of the separate observer entropies has maximum
+$\log6+2\log2$, since each observer sees the tag. In the
+ordinary cut separating the recorder from both observers,
+Proposition~\ref{record:cut} with $a=1$ gives $H_0=\log12$.
+The three expressions differ only in how they charge for the tag.
+If both tag values have positive probability, the product of the
+observer laws assigns positive mass to pairs with inconsistent tags.
+The same proof works for nested tags because each direct sum
+is taken only when every participating site can read its branch.
+
+Theorem~\ref{newdf:network} requires the recording site to remain
+in a coordinate basis. Extending the estimate to an arbitrary
+planar tensor would require an argument that survives the removal
+of this site.
+
+\subsection{Shared indices without a distinguished coordinate}
+
+A separate argument permits arbitrary homogeneous injections at
+all sites on a product of shared diagonals. We state a finite
+criterion which can retain the height correction even when the
+chosen orders do not decrease in probability. The width rules
+are the same as above. Here we use ordinary tensor products,
+with no exchange signs.
+
+Take a hypergraph on $S$, allowing repeated edges $e$ of size
+at least two. Each edge carries a shared letter $z\in Z_e$ with
+degree tuple $a_e(z)$ supported on $e$. The site $i$ receives the
+tuple $y=(z_e)_{e\ni i}$ of degree $\sum_{e\ni i}a_{e,i}(z_e)$.
+Take the tensor product of the unit diagonals and apply homogeneous
+injections $g_i$ at all sites, obtaining $T$. The mean constraint
+is $\sum_{e,z}p_e(z)a_e(z)=x$ for a list of probability vectors
+$p_e$. It is assumed feasible. Choose the unique optimum
+\[
+ p=\arg\max \sum_e W(e)\mathrm{H}_{\rm e}(p_e)
+\]
+under this constraint. Uniqueness follows from strict concavity
+and positive widths. Put $\mu_i(y)=\prod_{e\ni i}p_e(z_e)$.
+
+Call an order within each homogeneous list admissible if there
+are real numbers $u_{ie}(z)$ with
+$\sum_{i\in e}u_{ie}(z)$ constant in $z$ on each edge, such that
+$\sum_{e\ni i}u_{ie}(z_e)$ is strictly increasing along every list.
+For a fixed order this is a finite system of linear equations and
+inequalities. Every strict gap can be replaced by a lower bound of
+one after a common rescaling. Admissible orders exist. Indeed,
+index the edges by distinct positive integers $j_e$, choose distinct
+integer labels $k_e(z)$ on each edge and nonzero integers $b_{ie}$
+summing to zero along each edge. The choices
+$u_{ie}(z)=b_{ie}k_e(z)N^{j_e}$ distinguish every pair of distinct
+site letters for an integer $N$ outside the roots of finitely many
+nonzero polynomials.
+
+For each admissible order $o$, let $L_o$ be the flag sum defined
+above with these weights and this order, now including all sites.
+The successive weight differences may be signed. Put
+$L_{\max}=\max_o L_o$. This is a maximum over finitely many orders.
+
+\begin{prop}[Optimization over the orders of the columns]\label{newdf:orders}
+Fix prices as in Definition~\ref{record:rules}. For the product of shared
+indices with positive edge widths described above,
+\begin{align*}
+ H_x&=\sum_e W(e)\mathrm{H}_{\rm e}(p_e),\\
+ \sum_v n_v\sup_{t>0}\left(c_v+\frac{H_x-P_{v,t,x}}t\right)
+ &\le \mathcal B-\tfrac12\sum_e \mathrm{H}_{\rm e}(p_e)-L_{\max}.
+\end{align*}
+In particular the half correction $\mathcal B-H_x/(2w)$ holds
+if $L_{\max}\ge-\frac12\sum_e (1-W(e)/w)\mathrm{H}_{\rm e}(p_e)$.
+One has $L_{\max}\ge0$ if uniform edge distributions are feasible
+or if $W(e)=\sum_{i\in e}b_i$ for some $b_i\ge0$ independent of $e$.
+\end{prop}
+
+\begin{proof}
+Before injection, projecting on the counts $np'_e(z)$ at every
+incident site gives exactly a product of diagonals with alphabet
+sizes $M_e=n!/\prod_z(np'_e(z))!$. The projected array has both
+prices $\sum_e W(e)\log M_e$. Folding polynomially many count lists
+gives an upper estimate on geometric prices and each projection
+gives a lower estimate. The injections have homogeneous left
+inverses over $K$. The multinomial estimate, compactness and
+rounding to nearby counts as above thus give the asserted $H_x$.
+
+Fix an admissible order and triangularize without changing its
+column order. Choose counts approaching $p$ and project to the
+corresponding edge counts in the pivot rows. In every input term,
+summing the numbers $u_{ie}(z)$ over all letters and positions
+gives $n$ times the sum of the edge constants. In every retained
+output row tuple the sum is the same, since counts on each edge
+agree at all its sites. Triangularity can only decrease a site's
+sum at each position and the order is strict within a degree.
+Consequently all pivots are diagonal. At each site the resulting
+weight on a word is the product of its individual pivots.
+
+We justify averaging these weights at a finite place. Let $V$ be
+the projected unit product of diagonals and let $r_{iy}$ be
+arbitrary nonzero diagonal weights on its local word alphabets
+$Y_i$. Permute the positions of the words on each edge independently
+and simultaneously at all sites incident to that edge. These
+permutations preserve $V$ and act transitively on each $Y_i$.
+In the $l$th power of $V$ over these fixed word alphabets, split
+by the counts $m_{iy}$ of every word at each site. By folding,
+some piece has price at least
+$lP_{v,t}(V)-w\sum_i|Y_i|\log(l+1)$. Every translate of this
+piece is obtained by projection, has the same price, and in the
+weighted power it acquires a scalar with log norm
+$\sum_{i,y}m_{iy}\log|r_{i,\gamma y}|_v$, for the permutation
+$\gamma$. Take the average over the finite group, divide by $l$
+and send $l$ to infinity with $n$ fixed. This gives
+\[
+ P_{v,t}\big((\bigotimes_i\operatorname{diag}(r_{iy}))V\big)
+ \ge P_{v,t}(V)+t\sum_i\frac{1}{|Y_i|}\sum_{y\in Y_i}\log|r_{iy}|_v .
+\]
+For a uniform word at a site each position has the product of
+the incident edge frequency laws. Thus after dividing by $n$
+and passing to the limit the added term becomes $tA_v(p)$
+with the pivot formula above, all sites included and $c_e=1$.
+At infinity use the arithmetic--geometric mean inequality on
+the squared moduli of the $\prod_e M_e$ retained coefficients.
+Their uniform distribution induces those same site marginals.
+This gives $J_\sigma\ge\frac12\sum_e \mathrm{H}_{\rm e}(p_e)+A_\sigma(p)$.
+Summation by parts yields exactly $L_o$ regardless of signs.
+The same local domination argument as for
+Theorem~\ref{newdf:network} gives the bound for each $o$.
+Taking the best order proves the first two assertions.
+
+If uniform frequencies are feasible they maximize each entropy
+and all the within-degree weights tie. Every flag sum is then
+nonnegative. Suppose next that the widths are additive as stated,
+first with $b_i>0$ and every optimal probability positive.
+The differential of the objective annihilates the kernel of
+the linear constraints. Thus there are constants $C_e$ and a
+linear form $\ell=\sum_i\ell_i$ on site degrees such that
+$W(e)\log p_e(z)=C_e+\ell(a_e(z))$. Take
+\[
+ u_{ie}(z)=-b_i\log p_e(z)+\ell_i(a_{e,i}(z)).
+\]
+The edge sums are constant and the site orders within degree
+are by decreasing probability. Break ties by a sufficiently
+small positive multiple of the polynomial construction above.
+This preserves all strict comparisons.
+
+Finally add $\epsilon>0$ to every $b_i$, adjust the objective
+widths accordingly, and mix the prescribed mean with a proportion
+$\epsilon$ of the uniform mean. Use these temporary data only
+for the order. They admit a positive feasible distribution.
+The optimum is positive, since moving toward that distribution
+from a boundary optimum gains a positive multiple of
+$-\delta\log\delta$ on its zero entries while changing the
+remaining terms by $O(\delta)$. Every limit point as
+$\epsilon\downarrow0$ is feasible at the original mean and
+attains the original objective by comparison with the mixture
+of $p$ and the uniform laws. Uniqueness gives convergence to $p$.
+Hence all strict probability comparisons at $p$ hold for a
+sufficiently small perturbation, and the perturbed order gives
+$L_o\ge0$ for the original weights as well.
+\end{proof}
+
+For a triangle with half-perimeter widths, the additive
+condition follows by taking $b_i$ equal to half the sum of the
+two distances incident to $i$ minus half the opposite distance. For more sites the
+signed criterion also covers injections with vanishing flag
+heights, regardless of additivity of the widths.
+
+To apply both estimates it suffices to complete the width table
+on a finite family of supports. This distinction matters when a
+proposed table has inconsistent values elsewhere.
+
+\begin{cor}[Completion on the supports in use]\label{record:use}
+Prescribe positive widths on $S$ and on the supports of every
+shared diagonal and every disjoint union in a nested record, or
+on $S$ and all edges in a product of shared indices. Suppose these
+values pass the cycle test of Proposition~\ref{record:line}. Then
+prices exist over every number field for which
+Theorem~\ref{newdf:network} or Proposition~\ref{newdf:orders},
+respectively, holds under its stated degree and map conditions.
+\end{cor}
+\begin{proof}
+Use the diameters of the resulting placement on all subsets.
+In the recursion for $F$ only diagonal and disjoint union supports
+carry coefficients. A product node contains a positive-width child
+and has positive width by monotonicity. For a product of shared
+indices only edge widths enter the objective. In both estimates
+the final normalization uses $W(S)$. Thus the prescribed data
+are preserved. The local prices are those of the completion and
+need not be independent of it.
+\end{proof}
+
+\section{Scope and limitations}
+The exact identity in Theorem~\ref{fronta} relies on a word
+decomposition on both legs. For an arbitrary flattening,
+Corollary~\ref{newdf:allcuts} retains the upper bound.
+For nested records, Theorem~\ref{newdf:network} and
+Proposition~\ref{newdf:orders} require the price laws in
+Definition~\ref{record:rules}. Theorem~\ref{fronte} gives an exact
+criterion for their existence. Its finite obstructions do not give
+a terminating decision procedure for every input. The cycle test in
+Proposition~\ref{record:line} does terminate and gives realizations
+via \cite[Theorem~1.3]{Sim} whenever it succeeds. Failure of that
+test alone excludes only placements on a line. The flag
+contribution for shared indices can have either sign before
+optimization.
+
+For integers, the local information used in the cyclic estimate
+of \cite{powers} is exactly the indicator in Lemma~\ref{app:root}.
+The first-order identity also interprets the corresponding prime
+weights in \cite{gaps}. Neither interpretation gives an inequality
+between local contributions and a global Diophantine height. Such
+a comparison is an independent input in each application.
+
+\section*{Provenance}
+ChatGPT and Codex assisted with the mathematical derivations, examples, editing and typesetting checks. The proofs use no exhaustive computer search. Independent specialist review remains pending.
+
+\begin{thebibliography}{99}
+\bibitem{BC} J.-B. Bost and H. Chen, Concerning the semistability of
+tensor products in Arakelov geometry, \emph{J. Math. Pures Appl.}
+\textbf{99} (2013), 436--488.
+\href{https://doi.org/10.1016/j.matpur.2012.09.009}{doi:10.1016/j.matpur.2012.09.009}.
+
+\bibitem{CT} T. M. Cover and J. A. Thomas, \emph{Elements of Information
+Theory}, 2nd ed., Wiley, Hoboken, NJ, 2006.
+\href{https://doi.org/10.1002/047174882X}{doi:10.1002/047174882X}.
+
+\bibitem{KL} S. Kullback and R. A. Leibler, On information and
+sufficiency, \emph{Ann. Math. Statist.} \textbf{22} (1951), 79--86.
+\href{https://doi.org/10.1214/aoms/1177729694}{doi:10.1214/aoms/1177729694}.
+
+\bibitem{newco:CS} I. Csisz\'ar and P. C. Shields,
+\href{https://www.renyi.hu/~csiszar/Publications/Information_Theory_and_Statistics\%3A_A_Tutorial.pdf}{Information theory and statistics: a tutorial},
+\emph{Found. Trends Commun. Inf. Theory} \textbf{1} (2004), 417--528, Theorem 3.2 and Remark 3.1.
+
+\bibitem{powers} S.~Pineda Montoya,
+\href{https://github.com/sapinedamo/weak-campana-sums/blob/main/paper/series/v10/V_Powers.pdf}{Simple prime divisors of equal powers and short orders in powerful sums},
+research manuscript, 2026.
+
+\bibitem{Sim} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry},
+14 December 2026, preprint.
+
+\bibitem{duchet} L.~Duchet-Annez,
+\href{https://hexagonmath.org/2612.04968v1}{Adelic comparison for a placed weighted $W$ tensor},
+Hexagon 2612.04968v1, 20 December 2026.
+
+\bibitem{gaps} S.~Pineda Montoya, \href{https://github.com/sapinedamo/weak-campana-sums/blob/main/paper/series/v9/III_Gaps.pdf}{Spectral gaps and powerful neighbours},
+research manuscript, 2026.
+
+\bibitem{VC} P.~Vrana and M.~Christandl, Entanglement distillation
+from Greenberger--Horne--Zeilinger shares,
+\emph{Comm. Math. Phys.} \textbf{352} (2017), 621--627.
+\href{https://doi.org/10.1007/s00220-017-2861-6}{doi:10.1007/s00220-017-2861-6}.
+\ax{1603.03964}.
+
+\bibitem{Strassen} V.~Strassen, Gaussian elimination is not optimal,
+\emph{Numer. Math.} \textbf{13} (1969), 354--356.
+\href{https://doi.org/10.1007/BF02165411}{doi:10.1007/BF02165411}.
+
+\end{thebibliography}
+\end{document}
