@@ -1,0 +1,2971 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,
+ urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en}]{hyperref}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{hyp}[thm]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sp}{\mathsf S}
+\newcommand{\V}{\mathsf{Vect}_K^{\mathrm{fd}}}
+\newcommand{\gr}{\mathsf{Gr}^{b}_{\Gamma}}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\bp}{\boxtimes}
+\newcommand{\pow}[2]{#1^{\boxtimes #2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ch}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Bb}{\mathcal B}
+
+\newcommand{\ph}{\Phi_{f,\ell}}
+\newcommand{\prooflink}[1]{\unskip\nobreak\hfill\penalty50\hbox{}\nobreak\hfill\mbox{\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}\parfillskip=0pt\finalhyphendemerits=0\par}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=4000 \widowpenalty=4000
+
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introproposition}[introtheorem]{Proposition}
+\setlength{\emergencystretch}{3em}
+\newcommand{\code}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/#1}{#2}}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\src}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex\#L#1}{\textup{[M, #2]}}}
+\newcommand{\proofat}[1]{\hfill\textup{\hyperref[#1]{See \S\ref*{#1}.}}}
+
+\title[Spectral gaps and powerful neighbours]{Spectral gaps and powerful neighbours}
+\author[S. Pineda Montoya]{Santiago Pineda Montoya}
+\address{Independent researcher, Medell\'in, Colombia}
+\email{sapinedamoscience@gmail.com}
+\date{December 22, 2026}
+\subjclass[2020]{11D75, 11A25, 11G50, 11Y50}
+\keywords{Powerful integer, cube-full integer, spectral height, first jet, non-Wieferich prime, consecutive product}
+\hypersetup{pdfauthor={Santiago Pineda Montoya},pdftitle={Spectral gaps and powerful neighbours},pdfsubject={Explicit bounds conditional on spectral comparisons}}
+\begin{document}
+\begin{abstract}
+Let $X$ be the larger of a cube-full positive integer and a powerful positive integer at distance $K>0$.
+Under an explicit relative spectral-height comparison with simultaneous local evaluations we obtain $X<2^{81}K^{32.12}$, allowing common factors.
+The proof propagates valuations on the common kernel of the readings over $\mathbb Q(\sqrt3)$. Higher multiplicities improve both constants.
+At unit distance a separate rational comparison gives a cutoff of $87.351$ bits for the cube-full entry. An enumeration below $2^{88}$ recovers the two pairs previously identified by DeLise and justin under their respective hypotheses.
+A separate fourth-power sieve and the relative comparison give an odd simple divisor of $a^{2^j}+1$ for all integer bases $a\ge2$ and all $j\ge2$. We derive consequences for consecutive products, exact powers and simple divisors of Fermat sequences, distinguishing the finite conclusions from those requiring the global comparisons.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Introduction}
+Which powerful integers can lie beside a cube-full integer?
+For $A>1$ cube-full, the equations $B=A-1$ and $B=A+1$ behave differently.
+The first is the orientation in Erd\H{o}s Problem~366.
+The second admits $8+1=3^2$ and $23^3+1=2^3 3^2 13^2$.
+For a variable gap there is a further distinction. A prime dividing both original entries can lower an order in one entry after the common factor is removed. A prime dividing only the gap contributes through a pole of the comparison map.
+
+\subsection{Antecedents and scope}
+The conditional classification at distance one was obtained earlier by
+Timothy DeLise \cite{prior17:delise} and justin \cite[Corollary~2]{prior17:justin}.
+DeLise's paired evaluations lead to a bound of $2^{98.65}$ on the cube-full integer. His Lean development checks the deduction in an abstract model. Concrete realization of the assumptions and verification of the search are separate questions.
+The two estimates of justin \cite[Theorem~1]{prior17:justin} are
+\[
+ X<\min\{2^{88}K^{31.702},2^{84}K^{32.113}\}.
+\]
+Jain \cite{prior17:jain} reports a computation to $10^{31}$, also crediting an independent search by Cameron.
+The computation used here has the smaller endpoint $2^{88}$ and a separate implementation.
+
+Our purpose is to compare two ways of reducing the analytic cutoff.
+We use the spectral-height inequalities of OpenAI \cite{ASH9},
+the quartic of Hotta \cite[Sections~8--9]{Hotta9} and the split coordinates of OpenAI \cite[Sections~15.2--15.4]{g18:emw}.
+On the rational cover we retain two Witt digits and allow positive weights in a joint dyadic test.
+On justin's quadratic cover we propagate information in both directions between the kernels.
+The second method decreases the prefactor at $K=1$ by a factor of eight relative to $2^{84}$.
+Its exponent of $K$ is larger. We compare the two ranges explicitly in Section~\ref{sec:limits}.
+
+Three earlier results clarify what the classification can contribute. OpenAI \cite[Theorem~1.1]{g18:emw} reports a proof of the Erd\H{o}s--Mollin--Walsh conjecture. DeLise \cite{prior17:delise} already deduces the length-three product exclusion from the predecessor problem. Pham \cite{shifts} treats all four families in Problem~936 under explicit spectral assumptions. We follow the simple prime through these reductions and track the precise ranges supported by the finite check. Section~\ref{sec:limits} compares the conclusions problem by problem.
+
+The calculations and execution records originate in the author's cumulative manuscript and archive \cite{project}. References marked M refer to that fixed source.
+
+\subsection{Notation and hypotheses}\label{short:unit}
+For $n\ge1$ write $v_p(n)$ for the exponent of the prime $p$ in $n$.
+We call $n$ \emph{$k$-full} if every positive prime exponent is at least $k$.
+The unit is $k$-full for every $k$. The cases $k=2,3$ are called powerful and cube-full, respectively. For instance, $432=2^4 3^3$ is cube-full although it is not a cube. In the two exceptional pairs only the smaller entry is cube-full. The exponents of $3$ in $9$ and $12168$ are both two. A simple prime divisor has exponent one.
+We use natural logarithms unless the base is indicated and put $t_+=\max(t,0)$.
+For $2<T\le\infty$ write $\mathcal U(T)$ for the implication
+\[
+ \left.
+ \begin{gathered}
+  1<A<T,\quad A\text{ cube-full},\\
+  B\text{ powerful},\quad |A-B|=1
+ \end{gathered}
+ \right\}\Longrightarrow (A,B)\in\{(8,9),(12167,12168)\}.
+\]
+All endpoints are positive integers. Retain only the pairs with $A<T$.
+
+We explicitly distinguish three assumptions. In each spectral hypothesis the stated frame, shifts, and valuation rules are required on the same local data as the comparison.
+\begin{itemize}
+\item $H_{24}$ is the constant-mark comparison \eqref{prior17:spec} with the rational local rules in Section~\ref{prior17:section}, for the unit gap and the profile in Theorem~\ref{d18:cut}. Its proposed specialization of \cite[Theorem~3.3]{ASH9} is detailed in Proposition~\ref{ug:q}.
+\item $H_{48}$ is Hypothesis~\ref{g18:input} on the fibres of Section~\ref{g18:sec}, with the relative coefficient change and the pivot rules there. We use $H_{48}(1)$ for its restriction to unit gaps. Proposition~\ref{ug:f} details the corresponding use of \cite[Theorem~10.2 and Lemma~10.3]{ASH9}.
+\item $F_{88}$ denotes acceptance of the reported exhaustive computation of Lemma~\ref{ug:finite}. Its coverage argument is elementary. The counts and hits are computational inputs.
+\end{itemize}
+The global statements below are conditional on the indicated spectral applications. In particular the variable-gap theorem needs $H_{48}$ throughout its domain. No exclusion of a boundary Campana signature is assumed.
+
+\subsection{Main results}
+\begin{introtheorem}[Gap at prescribed multiplicity]\label{fronta}
+Assume $H_{48}$. For distinct positive integers $A_0,B_0$ with $A_0$ cube-full and $B_0$ powerful put $X=\max(A_0,B_0)$ and $K=|A_0-B_0|$. Without any coprimality condition,
+\[
+ X<2^{81}K^{32.12},\qquad
+ X<2^{68}K^{25.946}\quad\text{if $A_0$ is fourth-full}.
+\]
+For coprime endpoints the first estimate strengthens to $X<2^{81}K$ if each positive gap order $\ell=v_p(K)$ has $\ell\ge15$ or satisfies $p\ge5$ and $p\mid\ell$.
+\hfill\textup{\hyperref[pf:A]{Proof at the end of Section~\ref*{g18:sec}.}}
+\end{introtheorem}
+\begin{introtheorem}[Two cutoffs at distance one]\label{frontb}
+Suppose $A>1$ is cube-full, $B$ is powerful and $|A-B|=1$.
+\hfill\textup{\hyperref[pf:B]{Proof in Section~\ref*{ug:sec}.}}
+\[
+ \begin{array}{c|cc}
+ &\text{general bound}&\text{if $A$ is a noncube}\\ \hline
+ H_{24}& A<2^{87.351}&A<2^{83}\\
+ H_{48}(1)&\max(A,B)<2^{81}&\max(A,B)<2^{80}
+ \end{array}
+\]
+\end{introtheorem}
+\begin{introcorollary}[Computational and global classification]\label{frontc}
+The recorded exhaustive test gives $\mathcal U(2^{88})$. The extension to arbitrary height is the implication
+\[
+ F_{88}\ \text{and}\ \big(H_{24}\ \text{or}\ H_{48}(1)\big)
+ \quad\Longrightarrow\quad \mathcal U(\infty).
+\]
+In particular there is then no powerful predecessor of a cube-full integer greater than one, and no two consecutive cube-full positive integers.
+\hfill\textup{\hyperref[pf:C]{Proof in Section~\ref*{ug:sec}.}}
+\end{introcorollary}
+
+\begin{introcorollary}[Products and exact powers]\label{frontd}
+Assume $\mathcal U(T)$.
+For integers $x>1$ with $x^2<T$, the product $(x-1)x(x+1)$ has a simple prime divisor. If $x$ is powerful there is an odd simple divisor of exactly one neighbour.
+For integers $a\ge2$, $m\ge3$ with $a^m<T$, the predecessor $a^m-1$ has a simple prime divisor, and
+\[
+ a^m+1\text{ is powerful}\quad\Longleftrightarrow\quad
+ (a,m)\in\{(2,3),(23,3)\}.
+\]
+\hfill\textup{\hyperref[pf:D]{Proof in Section~\ref*{short:triple}.}}
+\end{introcorollary}
+\begin{introcorollary}[Fermat sequences]\label{fronte}
+Assume $\mathcal U(T)$. Write $F_j(a)=a^{2^j}+1$ for $j\ge0$.
+For even $a\ge2$ and $j\ge2$ with $a^{2^j}<T$ there is an odd prime $p$ satisfying
+\[
+ v_p(F_j(a))=1,\qquad \operatorname{ord}_p(a)=2^{j+1},
+ \qquad v_p(a^{p-1}-1)=1 .
+\]
+For $a=2$ this holds also for $j=0,1$. If $T=\infty$, every fixed integer $a\ge2$ has infinitely many non-Wieferich primes.
+\hfill\textup{\hyperref[pf:E]{Proof in Section~\ref*{nw:order}.}}
+\end{introcorollary}
+
+
+\begin{introcorollary}[All bases]\label{frontf}
+Under $H_{48}(1)$ and the finite test of Lemma~\ref{lem:fourth},
+for every integer $a\ge2$ and $j\ge2$ there is an odd prime $p$ with
+\[
+ v_p(a^{2^j}+1)=1,\qquad \operatorname{ord}_p(a)=2^{j+1},
+ \qquad v_p(a^{p-1}-1)=1 .
+\]
+The finite conclusion holds without a height assumption whenever
+$a^{2^{j-2}}<2^{21}$.
+\proofat{nw:order}
+\end{introcorollary}
+
+\section{Proof strategy and dependencies}
+Corollary~\ref{frontf} uses the relative estimate of Theorem~\ref{h18:orders}, Proposition~\ref{prop:prod}, the independent fourth-power test and Lemma~\ref{nw:lift}. This path bypasses the unit-pair search. The first diagram separates the two comparisons. Each upper path uses its own hypotheses. The rational argument begins with the quartic identity and bounds simultaneous readings at two. In the quadratic argument, the relative change of coefficients precedes the propagation of valuations. The table of deficits feeds the variable-gap estimate and its refinements.
+
+\tikzset{proofstep/.style={draw=black!72,rounded corners=1.3pt,align=center,text width=6.35cm,minimum height=1.02cm,inner sep=3pt,font=\small},main/.style={proofstep,fill=black!5,very thick},outer/.style={proofstep,dashed,draw=citeblue},cond/.style={proofstep,dashed,draw=BrickRed,fill=BrickRed!3},arr/.style={-{Stealth[length=1.8mm]},semithick,draw=black!75}}
+\begin{center}
+\begin{tikzpicture}
+\node[outer] (l0) at (-3.65,0) {Hotta \cite{Hotta9}, DeLise \cite{prior17:delise}\\OpenAI \cite[Theorem~3.3]{ASH9}};
+\node[outer] (r0) at (3.65,0) {justin \cite{prior17:justin}, OpenAI \cite{g18:emw}\\OpenAI \cite[Theorem~10.2]{ASH9}};
+\node[cond] (l1) at (-3.65,-1.53) {$H_{24}$, comparison \eqref{prior17:spec}\\and its rational local rules};
+\node[cond] (r1) at (3.65,-1.53) {$H_{48}$, Hypothesis~\ref{g18:input}\\and coefficient change \cite[Lemma~10.3]{ASH9}};
+\node[proofstep] (l2) at (-3.65,-3.06) {Lemmas~\ref{prior17:pivot}, \ref{d18:digits}, \ref{d18:weighted}\\Third slot and two digits};
+\node[proofstep] (r2) at (3.65,-3.06) {Lemmas~\ref{g18:prop}, \ref{g18:word}\\Propagation and reading sequences};
+\node[proofstep] (l3) at (-3.65,-4.59) {Weighted cutoffs\\Theorem~\ref{d18:cut}};
+\node[proofstep] (r3) at (3.65,-4.59) {Deficits and gap inequality\\Proposition~\ref{g18:bad}, Theorem~\ref{g18:main}};
+\node[proofstep] (l4) at (-3.65,-6.12) {Unit comparison\\Proposition~\ref{ug:q}};
+\node[main] (r4) at (3.65,-6.12) {Theorems~\ref{r18:prime}, \ref{h18:orders}\\Theorem~\ref{fronta} and unit refinements};
+\node[main] (end) at (0,-7.73) {Theorem~\ref{frontb} at $K=1$\\Each column supplies its own row};
+\foreach \q in {l,r}{\foreach \i/\j in {0/1,1/2,2/3,3/4}\draw[arr](\q\i)--(\q\j);}
+\draw[arr](l4.south)--(end.north west);
+\draw[arr](r4.south)--(end.north east);
+\end{tikzpicture}
+\end{center}
+Blue dashed frames indicate sources. Red dashed frames indicate assumptions or computational inputs. Heavy frames identify main conclusions. Arrows run from premises to consequences.
+Corollary~\ref{g18:unit} is the special case of the second diagram in which Theorem~\ref{g18:main} supplies the cutoff. The relaxed $85$-bit argument in Proposition~\ref{ug:f} also reaches the finite interval without either extra gain at the simple centres.
+
+\begin{center}
+\begin{tikzpicture}
+\node[cond] (x) at (-3.65,0) {$F_{88}$, Lemma~\ref{ug:finite}\\Both signs tested};
+\node[proofstep] (y) at (3.65,0) {Either row of Theorem~\ref{frontb} or\\Proposition~\ref{ug:f} at distance one};
+\node[main] (z) at (0,-1.68) {Corollary~\ref{frontc}, via Theorem~\ref{ug:main}\\Finite test alone for finite scope};
+\node[main] (u) at (-3.65,-3.36) {Corollary~\ref{frontd}, Lemma~\ref{short:middle}\\Products and exact powers};
+\node[proofstep] (v) at (3.65,-3.36) {Simple divisors and lifting\\Lemma~\ref{nw:lift}};
+\node[proofstep] (w) at (-3.65,-5.04) {Powers of two\\Corollary~\ref{short:two}};
+\node[main] (t) at (3.65,-5.04) {Corollary~\ref{fronte}\\Orders and infinitude};
+\draw[arr](x.south)--(z.north west);\draw[arr](y.south)--(z.north east);
+\draw[arr](z.south west)--(u.north);\draw[arr](z.south east)--(v.north);
+\draw[arr](u)--(w);\draw[arr](v)--(t);
+\end{tikzpicture}
+\end{center}
+The lifting argument needs a simple prime. At an even base the successor supplies an odd one of prescribed order. For an odd base the predecessor instead allows a recursion avoiding previously chosen primes.
+
+
+\section{Rational comparison and local coordinates}\label{prior17:section}
+
+We first explain the local conventions shared by the two covers. The
+notation in this section is rational. We reset the field, target rows,
+order profile and constants at the start of Section~\ref{g18:sec}.
+The weighted argument below needs only $G=1$ and $k=3$. Keeping the
+parameter $G$ here exhibits the three branch values and explains the
+change to a signed variable gap.
+
+\subsection{The comparison and the height of the fibre}
+
+Let $A,J,G$ be positive pairwise coprime integers with one the sum of
+the other two. Take $y=A/G$ if $J=|A-G|$ and $y=-A/G$ if $J=A+G$.
+Thus $|y|=A/G$ and $|1-y|=J/G$, including $G=A+J$.
+Assume $A$ is $k$-full, $k\ge3$, and $J$ is powerful. Put
+$Y=Gy\in\{\pm A\}$ and consider
+\[
+ F(U)=G(T-1)(T-9)^3+64YT^3,\qquad T=U^6,\qquad
+ P_U=[1-U:\zeta-\zeta^2U],
+\]
+where $\zeta$ is a primitive cube root of unity. Write $\rho=\zeta-\zeta^2$.
+The roots are nonzero and simple. Indeed the derivative of
+$(T-1)(T-9)^3/T^3$ is $(T-9)^2(T^2+18T-27)/T^4$ and
+\[
+ (T-1)(T-9)^3+64T^3=(T^2+18T-27)^2.
+\]
+Thus the excluded finite critical parameters are $0,1$.
+
+Nonrationality works for every such $y$. A rational mark would give
+$U\in\mathbb Q(\zeta)$ by inversion. Conjugation sends $P_U$
+to $P_{1/\bar U}$, so $|U|=1$. Equating the rational function
+at $T$ and $1/T$ and clearing denominators gives
+\[
+ (T-1)(T+1)(27T^2-46T+27)(27T^2+10T+27)=0.
+\]
+The quadratic factors have discriminants $-800,-2816$ and neither
+splits in $\mathbb Q(\sqrt{-3})$. The root $1$ would give $y=0$.
+The root $-1$ would give a fourth root of unity of order four in
+that field by taking $U^3$.
+
+Fix a common finite Galois field containing the roots and $\zeta$.
+At $v\mid p$ use $\nu(p)=1$ and $n_v=[E_v:\mathbb Q_p]/[E:\mathbb Q]$.
+Use the metric with Gram matrix
+$2\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)/\sqrt3$
+of determinant one. Choose a real matrix of determinant one whose product with its transpose is this Gram matrix, for example its positive square root. The rows $(1,\zeta)$ and $(1,\zeta^2)$
+are orthogonal, of squared norm $\sqrt3$. At the six roots of unity
+$\omega^6=1$ the targets $P_\omega$ are rational, with three primitive
+rows of each height
+\[
+ S_0=\tfrac12\log2-\tfrac14\log3,\qquad S_1=S_0+\tfrac12\log3
+\]
+according as $\omega^3=1,-1$. The corresponding triples of rows, up to sign, are
+\[
+ (0,1),\ (1,-1),\ (1,0)\qquad\text{and}\qquad (2,-1),\ (1,1),\ (1,-2).
+\]
+Both heights are positive, so the charge cap in the cited theorem
+does not change them. The minimum of the two local valuations of
+the marked row is $\min(0,\nu U)+\delta_v(U)$, where
+$\delta_v(U)=\min(1/2,\nu(1-U))$ if $p=3$ and $U$ is integral
+and is zero otherwise. This follows by subtracting $\zeta^2$ times
+the first entry from the second.
+
+For $1<a<b<L<5$ take the measurement order
+$o(z)=\mathbf1_{[1,L)}(z)+\mathbf1_{[a,b)}(z)$ and put
+\[
+ R=1-1/L+1/a-1/b,\qquad \lambda=(1/a-1/b)/R.
+\]
+The measure is $dz/z^2$. At each place and mark choose a primitive
+rational target row, complete it to a unimodular basis and use
+a weight $w\log p$, $w\ge0$. We use only finitely many positive
+weights. Write $D_v^0$ for the joint pivot integral before
+subtracting scalar contacts, and put
+\[
+ H_v(U)=\delta_v(U)+\frac{D_v^0}{R\log p}-\frac{w S}{R},
+\]
+where $S$ is the target height. For order one or two and coordinate
+$t$ in this basis with $\nu(t)\ge c\ge0$ and $\nu(\partial t)\ge d$,
+$d\le c$, the isolated lower bounds in units of $\log p$ at $x=wz$ are
+\[
+ I_1(x;c,d)=\min(x/2,c-x/2),\qquad I_2(x;c,d)=\min(x,d,2c-x).
+\]
+These are the isolated-layer lemma in \cite[Section 2]{ASH9}.
+Integrating the corresponding bounds gives a lower bound on
+$D_v^0/\log p$, since imposing more kernels restricts the possible
+outputs. At zero weight this contributes at least $-\lambda(-d)_+$
+after division by $R$.
+
+The specialization of the cited spectral inequality after summing
+the marks is
+\begin{align}
+ \sum_{p,v\mid p}n_v\log p\sum_U H_v(U)
+ &\le \mathfrak m(F)-\log c_F+6\log3+24\Phi \notag\\
+ &\quad+\tfrac12\sum_U\log(1+\min(|T|,|T|^{-1})^{1/3}).
+ \label{prior17:spec}
+\end{align}
+Here $c_F$ is the positive content and $\mathfrak m$ is logarithmic
+Mahler measure. Each constant mark has mass $R$. Divide the
+comparison by $R$, move the scalar contact subtraction to the right
+and use the upper sign for reflection. Each embedding permutes
+the roots, so the infinite-place sum follows from
+$\|P_U\|^2=\sqrt3(1+|U|^2)$ for our representative.
+At finite places add $\delta_v(U)$ on the left.
+The sum of the ordinary heights of $U$ is
+$\mathfrak m(F)-\log c_F$, by factoring the primitive polynomial
+over the integers. This gives \eqref{prior17:spec} with the normalization stipulated in $H_{24}$.
+
+Write $f(x)=x\log x$ with $f(0)=0$ and use the intervals in
+reciprocal frequency with their orders
+\[
+ (l,h,i)\in\{(1/L,1/b,1),(1/b,1/a,2),(1/a,1,1)\}.
+\]
+For a second interval use $(r,t,j)$. With
+$\Gamma=\gamma+\log(2\pi)$ the upper cost $2R\Phi$ equals
+\begin{align*}
+ &\sum \tfrac{i^2}{2}\big[f(h)-f(l)-f(h-l)-(h-l)\Gamma\big]\\
+ &-\sum_{h\le r}\tfrac{ij}{2}
+   \big[f(t-l)-f(r-l)-f(t-h)+f(r-h)\big]\\
+ &+\sum \tfrac{ij}{4}
+   \big[f(h+t)-f(h+r)-f(l+t)+f(l+r)\big]\\
+ &+\sum ij\sum_{p^e\le L,\ e\ge1}\log p\,
+      \big[\min(h,t/p^e)-\max(l,r/p^e)\big]_+ .
+\end{align*}
+The last two sums run over ordered pairs. These expressions follow
+from the scalar contact and archimedean formulas of
+\cite[Section 2.1]{ASH9} as in \cite[Section 8.3]{Hotta9}.
+In reciprocal frequency the two cross kernels integrate by
+$f''(x)=1/x$ at the difference and the sum. The difference term
+has the minus sign because the mark is constant. The contact
+integral measures the overlap with the rescaled second interval.
+All contacts remain charged when we improve a pivot below.
+
+\subsection{Retaining the third reading}
+
+Use the conventions of \cite[Section 2]{ASH9}.
+In $W(\mathcal O_{\mathbb C_p^\flat})$ put $\theta_s=\theta\varphi^s$
+for Fontaine evaluation after Witt Frobenius, and
+$\xi=p-\langle p\rangle$ for a generator of $\ker\theta$.
+Brackets denote Teichm\"uller representatives from compatible roots.
+For algebraic integral $t$, let $\widetilde t$ be the algebraic lift
+modulo $\xi^2$ after inverting $p$, and set
+$\partial t=\theta((\widetilde t-\langle t\rangle)/\xi)$.
+For $t\ne0$ write $\mathcal L(t)=\partial t/t$, allowing ratios
+by multiplicative extension. Brackets of the same nonzero element
+differ by a unit with evaluation one. Thus $\mathcal L$ is well-defined
+modulo integral errors, and satisfies the logarithmic product rule
+there. For integral arguments the ordinary rules for sums and products
+hold modulo integral errors by lifting the relation and subtracting the
+bracket relation, whose error belongs to $\xi W(\mathcal O_{\mathbb C_p^\flat})$.
+This also treats division by units. Unramified integers have integral
+first coefficients by differentiating their separable residue equations
+and expanding in an integral unramified basis. In a tame field of
+ramification index $e$ the bounds for integral $t\ne0$ are
+\[
+ \nu(\mathcal L(t))\ge-1,\qquad
+ \nu(\partial t)\ge\max\{\nu(t)-1,1/e-1\}.
+\]
+Indeed, after unramified enlargement expand in powers of $p^{1/e}$.
+The logarithmic coefficient of this uniformizer has valuation at
+least $-1$ since $e$ is a unit. This gives the second lower bound
+$1/e-1$ in the expansion. Factoring out the uniformizer power
+gives the logarithmic bound and hence $\nu(t)-1$.
+
+Write a frequency as $p^s u$ with $1\le u<p$. The joint reading
+of a zero-weight row $(1,t)$ uses common integral Witt inputs $(V,W)$.
+At slot $s$, the first reading is $\theta_s V+t\theta_s W$.
+In its kernel transport by $\varphi^s$ to slot zero. The second
+reading is
+\[
+ \theta\big((\varphi^s V+\langle t\rangle\varphi^s W)/\xi\big)
+   +(\partial t)\theta_s W.
+\]
+This follows by lifting the row modulo $\xi^2$ and using uniqueness
+of the algebraic lift. The quotient inside $\theta$ is integral.
+A pivot is the infimum of the valuation of nonzero readings on the
+preceding kernel. The cited pivot lemma permits any interleaving
+preserving order within each slot. A pivot at slot $s$ has mass
+$p^{-s}du/u^2$ in the unnormalized integral.
+
+\begin{lem}[Joint readings at zero weight]\label{prior17:pivot}
+Put $c\le\nu(t)$, $c\ge0$, and $d=(-\nu(\partial t))_+\le D$.
+Relative to the isolated estimates $0,-D$ for layers one and two,
+two consecutive slots of orders $i,j$ save at least the following
+in units of the higher slot.
+\[
+\begin{array}{c|cccc}
+ ij&11&12&21&22\ (p=2,\ D\le1)\\ \hline
+ q_{ij}&\min(1,c)&\min(1,c+D)&\min(1,c+pD)&\min(1,c+2D)+D .
+\end{array}
+\]
+For $p=2$, the pattern $121$ saves at least $2q_{12}+1$ in
+units of its last slot.
+\end{lem}
+\begin{proof}
+For any integral input $Z$ the reduction modulo $p$ gives
+\[
+ \min(1,\nu(\theta_{s+1}Z))=\min(1,p\nu(\theta_s Z)).
+\]
+The first kernel imposes $\nu(\theta_s V)\ge c+\nu(\theta_s W)$.
+The second kernel additionally imposes $\nu(\theta_s W)\ge d$,
+since a term of negative valuation cannot cancel an integral term.
+For $11$ read the lower slot first to obtain the stated bound.
+For $12$ read the upper slot first. The lower first pivot,
+in upper units, is at least $\min(1,c+d,pc+\min(1,d))=\min(1,c+d)$.
+The upper second reading saves $D-d$. For $21$ read the lower
+slot first. The upper first pivot is at least $\min(1,c+pd)$ and
+the lower second reading saves $p(D-d)$. For $22$ in the same
+order the upper second pivot is nonnegative, because
+$\min(1,2d)\ge d$. This proves the pair bounds of
+\cite[Section 4]{prior17:delise}.
+
+For $121$ read the middle slot first and then the other two.
+The first pair contributes at least $2q_{12}$ in last-slot units.
+Modulo $p$, the vanishing of the first readings at consecutive
+slots zero and one imposes
+$(t-t^p)\theta_1 W\equiv0$, by raising the first equation to
+the $p$th power. Since $\min(1,\nu(\theta_2 W))\ge
+\min(1,\nu(\theta_1 W))$, the last reading is congruent to
+$(t-t^p)\theta_2 W\equiv0$. It saves a full unit. This argument
+works for the first reading at any subsequent consecutive slot,
+for arbitrary $p$ and integral $t$.
+\end{proof}
+
+\subsection{Local estimates for an arbitrary numerator}
+
+Choose positive parameters $w_0,w_1$. Define
+\[
+ g_i=\frac{\int_1^L I_{o(z)}(w_i z;1,1-1/k)\,dz/z^2-S_i w_i}{R},
+ \qquad s=3(g_0+g_1).
+\]
+We use profiles for which both $g_i$ are positive. A target of
+contact $c>0$ with first coefficient of valuation at least $c-1$
+contributes at least $c g_i-\lambda(1-c/k)_+$ beyond its content,
+using weight $c w_i$ and homogeneity. Only the second layer can lose
+from decreasing the coefficient bound from $c-c/k$ to $c-1$.
+The determinant of the rows at $U,\omega$ is, up to sign,
+$\rho(U-\omega)$. After dividing by both contents, positive
+determinant valuation gives the contact in an integral chart
+by the unimodular basis condition.
+
+Here and below $g_i(c;w)$ denotes the same integral with $k$ replaced by $c$ and $w_i$ by $w$. Thus $g_i=g_i(k;w_i)$. For the present purpose $G=1$, so no pole at $2$ or $3$ is needed.
+We record the local calculations, adapting
+\cite[Sections 8.2 and 9.5--9.6]{Hotta9}. Write $m=\nu(y)$.
+For $p\ge5$ the three branch values $0,1,\infty$ have disjoint
+centres by the factorizations above and the discriminant
+$432$ of $T^2+18T-27$. Above zero there are six simple and six
+triple centres. Above one there are twelve double centres and above
+infinity the indices are $6,18$. Each local parameter is a power
+of a local coordinate times a unit, with exponent prime to $p$.
+Over an unramified enlargement the unit has that root by Hensel's
+lemma. Thus a parameter of valuation $n$ yields coordinate depth
+$n/e$ in a tame extension at a centre of index $e$, using $1/U$
+at infinity if needed. The tame coefficient bound applies to
+the difference from the unramified centre. Outside the three
+branch values the roots are unramified by the derivative formula.
+Consequently the simple targets at $m>0$ give at least $s m$,
+and the other centres over zero and one incur no loss since
+$A,J$ are respectively $k$-full and powerful. At a pole of order
+$n$ the total loss is at most
+$\lambda((6-n)_++(18-n)_+)$, counting the $e$ roots at each centre.
+
+At $2$ and $m\ge0$ all $T$ are units. Put $V=T-1$.
+For $0\le m\le6$ one has $\nu(V)=\nu(V-8)=t_0=(6+m)/4$,
+by $\nu V+3\nu(V-8)=6+m$ and $\nu(8)=3$. For $3\le m\le6$
+logarithmically differentiate
+$y=-V^4(1-8/V)^3/(64(1+V)^3)$. The multiplier of $\mathcal L(V)$ is
+\[
+ \frac{V^2+20V-8}{V(1-8/V)(1+V)}.
+\]
+Its valuation is $3-t_0$. Other terms have valuation at least
+$-1$ by the integral rules and the rational coefficient bound.
+Thus $\nu(\mathcal L(V))\ge t_0-4$. Choose $Z=\pm U^3-1$ of
+valuation $t_0-1$ using $T-1=(U^3-1)(U^3+1)$.
+In $V=2Z(1+Z/2)$ the logarithmic multiplier
+$2(1+Z)/(2+Z)$ is a unit, with possible error of valuation
+at least $-1$ from the factor $2$. Hence
+$\nu(\partial U)\ge\min(0,2t_0-5)$ by cubing and reducing modulo
+integral errors. We can take $c=1$ at the nearest sixth root since
+the cube roots of each sign separate modulo two.
+
+If $m=0$, then $n=\nu(1-y)\ge2$. Set
+$P=V^2/8+5V/2-1$, so $P^2=(1-y)T^3$ and $\nu P=n/2$.
+Differentiate the two integral summands in $P$ by their logarithmic
+rules and compare with $\partial P=P(\mathcal L(1-y)+3\mathcal L(T))/2$.
+The multiplier of $\mathcal L(V)$ is
+$V^2/4+5V/2-3PV/(2T)$ of valuation $1/2$
+(the three valuations are $1,1/2,1/2+n/2$).
+Errors have valuation at least $\min(-1,n/2-2)\ge-1$.
+As $t_0=3/2$, this gives $\nu(\partial V)\ge0$ and
+$\nu(\partial U)\ge-1$ by $T=U^6$. Both factors $U^3\pm1$
+have valuation $3/4$ since their difference has valuation one.
+The target chart uses unramified integral coefficients with unit
+denominator, so $c=3/4,D=1$ work for the pivot lemma.
+
+If $m\ge7$, there is one root with $\nu(V)=m-3$ and three
+with $\nu(T-9)=1+m/3$. Indeed scaling $V=8W$ gives a unit
+times $W(W-1)^3$ of positive valuation $m-6$ and a simple
+residue root at $W=0$. The first root $T$ is rational locally
+and $T\equiv1\bmod 16$. Its square root near one is rational
+by Hensel lifting, and cubing is unramified. The six simple
+targets thus have contact $m-4$ and coefficient bound $m-5$.
+At the other roots put $Z=T-9$. In
+$y=-(8+Z)Z^3/(64(9+Z)^3)$ the logarithmic multiplier of $Z$ is
+$3+Z/(8+Z)-3Z/(9+Z)$, a unit. Factoring $8(1+Z/8)$ gives
+$\nu\mathcal L(Z)\ge-1$ and then $\nu\mathcal L(V)\ge-1$.
+As $\nu V=3$, the preceding signed cube argument gives
+$\nu(\partial U)\ge0$ and we take $c=1$ for these eighteen roots.
+
+At $3$ write $y=(1-T)(1-9/T)^3/64$.
+When $U$ does not reduce to one and is integral we can use
+$t=(\zeta-\zeta^2 U)/(1-U)-1$. Here $c=1/2$ works as a lower bound,
+and
+\[
+ \nu(\partial t)\ge\min(-1/2,1/2+\nu(\partial U)).
+\]
+Indeed the coefficients involving $\zeta$ are tame and the multiplier
+of $\partial U$ is $\rho/(1-U)^2$. The reciprocal chart for
+nonintegral $U$ has the same bound with $1/U$.
+
+If $m\ge k$, one root $T$ is near one and three have
+$T=9W$, $\nu(W-1)=m/3$. This follows by reduction of the quartic,
+Hensel lifting at one and inspection of the displayed expression
+for $y$ when $T$ is a nonunit. For the first root
+$\nu(1-T)=m$. It has a sixth root near one in $\mathbb Q_3$
+of depth $m-1$ by Hensel's lemma applied at one, since $m>2$.
+Multiply by the six roots of unity. Division of the row determinant
+by the two contents now gives contacts $m-u_i$, with
+$u_0=3/2,u_1=1/2$. Indeed both rows have content $1/2$ for
+the short targets and zero for the long ones. The coefficients
+satisfy the tame bounds. For the other roots, set $Z=W-1$.
+Differentiating $y=(1-9W)Z^3/(64W^3)$ gives multiplier
+$3-3Z/W-9Z/(1-9W)$ of valuation one for $\mathcal L(Z)$.
+Hence $\nu\mathcal L(Z)\ge-2$,
+$\nu\mathcal L(W)\ge\min(0,m/3-2)\ge-1$ and
+$\nu\mathcal L(U)\ge-2$ by $U^6=9W$.
+Since $\nu U=1/3$, we may take $D=7/6$.
+
+If $y\equiv-1\bmod3$, the simple unit root $T$ reduces to $2$.
+It is rational locally, so $\nu(\partial U)\ge-1$ and $D=1/2$
+suffices. The other three roots give $T=9W$ with $W,W-1$ units,
+since $0<\nu T<2$ would force $y\equiv1$ and $\nu T>2$
+would force a pole. The multiplier of $\mathcal L(W)$ is
+$3/(W-1)-9W/(1-9W)$ of valuation one. Now $\mathcal L(y)$
+is integral, giving $\nu\mathcal L(W)\ge-1$ and again $D=7/6$.
+
+If $y\equiv1\bmod3$ then $n=\nu(1-y)\ge2$.
+All roots $T$ reduce to zero. The square identity for $1-y$
+gives $n=\nu T$ for $\nu T<3/2$ and $n=6-3\nu T$ for
+$\nu T>3/2$, both impossible. Hence $\nu T=3/2$.
+Its ramification index is even and at most four. Adjoining
+$\sqrt{27}$ still gives a tame field of index at most four,
+because the valuation of $27$ in the integer normalization
+there is even and square roots of units give unramified extensions.
+Now $T/\sqrt{27}$ is a unit, so the tame bound gives
+$\nu\mathcal L(T/\sqrt{27})\ge-3/4$. Since
+$2\mathcal L(\sqrt{27})=3\mathcal L(3)$ modulo integral errors,
+we get $\nu\mathcal L(T)\ge-3/4$. Thus
+$\nu U=1/4$ and $\nu(\partial U)\ge-3/2$, giving $D=1$.
+
+
+\subsection{Tame logarithmic coefficients}\label{sec:tame}
+The variable-gap calculation will also need the following observation. For a rational argument $r\ne0$, put $\rho_p(r)=0$ when $p\mid v_p(r)$ and $\rho_p(r)=1$ otherwise.
+Let $p\ge5$. For a rational number $r=p^e u$ with $u$ a
+$p$-unit, $\mathcal L(r)=e\mathcal L(p)+\mathcal L(u)$
+modulo integral errors. The second term is integral and
+$\nu(\mathcal L(p))\ge-1$, so the lower bound is $-\rho_p(r)$.
+This uses the Witt logarithmic coefficient defined in
+Section~\ref{prior17:section}. No identification with a choice
+of approximate derivation is required.
+
+Suppose locally that a rational parameter $r$ is of the form
+$z^a h(z)$ with $\nu z>0$, $p\nmid a$ and $h$ a rational
+function over the unramified integers having unit numerator and
+denominator at zero. The rules for products, sums and division
+by units give, modulo integral errors,
+\[
+ \mathcal L(r)=\left(a+z\,h'(z)/h(z)\right)\mathcal L(z).
+\]
+Indeed the coefficient of $\partial z$ in $\partial h(z)$ is
+$h'(z)$, and all coefficients of $h$ contribute integral terms.
+The multiplier is a unit. Hence
+$\nu(\partial z)\ge\nu z-\rho_p(r)$.
+
+
+In particular, at a simple centre any other parameter obtained by multiplying $z$ by a unit rational function of this kind has the same bound. At a pole of order divisible by $p$ the coefficient of $z$ is integral.
+
+\subsection{Masses and integration}\label{sec:masses}
+For the profile of the next section, the intervals determining adjacent orders can be read off directly.
+At $2$ the first two slots have orders $12,22,21$ on the
+intervals cut by $1,a,b/2,2$. The third is present exactly
+on $[1,L/4)$ and has order one, so the triple is $121$.
+At $3$ the pairs have orders $12,11,21$ on the intervals cut by
+$1,b/3,a,L/3$. Define
+\begin{align*}
+ B_2&=6/R,&E_2&=\frac{24}R\left(\frac1{2a}-\frac1b\right),&
+ D_2&=\frac{24}R\left(\frac14-\frac1L\right),\\
+ B_3&=\frac{24}R\left(\frac13-\frac1L-
+             \frac12\left(\frac1b-\frac1{3a}\right)\right).
+\end{align*}
+These are the normalized masses on all twenty-four marks with
+one unit at the second dyadic slot, one extra on pattern $22$,
+one at the third dyadic slot, and one on ternary pairs with
+half on $11$, respectively. This follows by integrating
+$p^{-i}du/u^2$ at slot $i$. In particular $D_2$ counts only
+the gain omitted in the two-slot calculation.
+
+All decimal parameters are rational. For an interval $[u,v)$
+of order $i$, put $d=1$ for $i=1$ and $d=1-1/k$ otherwise.
+Clip $d/w$ and $(2-d)/w$ to $[u,v]$, obtaining $x,z$.
+Integrating the three affine pieces against the reciprocal-square
+density gives
+\[
+ \tfrac i2\left(w\log(x/u)+d(1/x-1/z)+2(1/z-1/v)-w\log(v/z)\right).
+\]
+This computes the gains without quadrature. In $\Phi$ use
+$\Gamma>2.41509$, obtained from
+$\gamma\ge\sum_{i=1}^{300000}1/i-\log300000-1/300000$
+by integral comparison and $\pi>3.1415926535$ by Machin's formula
+and alternating series. For $1\le x\le2$ sum
+$2\sum_{j=1,3,\ldots,83} z^j/j$, $z=(x-1)/(x+1)$,
+with error at most $2z^{85}/(85(1-z^2))$. Binary scaling places
+all logarithm arguments in this interval, using fewer than
+$25$ shifts. Thus individual errors are below $10^{-35}$.
+
+\section{Two Witt digits and a weighted test on the degree twenty-four cover}
+\label{d18:section}
+
+The last slot of a dyadic triple still carries information after
+the first congruence has been imposed. Two earlier evaluations
+can force divisibility in the second Witt digit. To use this
+observation, we also have to keep a positive weight on the short
+dyadic flag. This changes all the readings in the orbit, including
+the readings whose kernels supply the congruences.
+
+We retain the degree twenty-four map of Hotta
+\cite[Sections 8 and 9]{Hotta9}, the pair method of DeLise
+\cite[Section 4]{prior17:delise} and the comparison of OpenAI
+\cite[Theorem 3.3 and Section 2]{ASH9}. The calculation below
+uses a single order function for every mark and embedding. It does
+not use either the different cover of \cite{prior17:justin} or the
+finite search of \cite{prior17:jain}.
+
+\begin{thm}[A cutoff from the degree twenty-four comparison]
+\label{d18:cut}
+Assume (\ref{prior17:spec}) with the Witt readings and arbitrary
+nonnegative weights of Section~\ref{prior17:section} for the profile
+specified below. Let $A>1$ be cube-full and suppose that either
+$A-1$ or $A+1$ is powerful. Then
+\[
+       \log_2 A<87.351,\qquad
+       \log_2 A<83\quad\text{if $A$ is not a cube}.
+\]
+\end{thm}
+
+We prove the two inequalities together. The noncube improvement
+will use a discrete fact about the factorization of $A$. In the
+orders where the exceptional primes give the weakest bounds,
+a noncube must have some prime $p\ge5$ occurring at least four
+times. We account for this before rounding the final height.
+
+\subsection{A two-digit estimate}
+
+Use the normalization $\nu(2)=1$, and set $\nu(0)=+\infty$.
+Write $\mathcal W=W(\mathcal O_{\mathbb C_2^\flat})$ and
+$\theta_i=\theta\varphi^i$ as in Section~\ref{prior17:section}.
+All estimates in this subsection are local.
+
+\begin{lem}\label{d18:digits}
+Let $Z\in\mathcal W$ satisfy $\nu(\theta_0 Z)\ge h_0$ and
+$\nu(\theta_1 Z)\ge h_1$, with $h_i\ge0$. Put
+$r=\min(1,h_0)$ and $q=\min(2r,h_1)$. Then
+\[
+ \nu(\theta_2 Z)\ge\min(2,4r,2q-1).
+\]
+In particular $h_0,h_1\ge2$ imply $\nu(\theta_2 Z)\ge2$.
+\end{lem}
+\begin{proof}
+Write $Z=[z_0]+2[z_1]+4Z'$ with $Z'\in\mathcal W$.
+If $a_i=\nu(z_i^\sharp)$, the first evaluation implies $a_0\ge r$.
+In the next evaluation the first summand has valuation at least
+$2r$ and the last at least two. Thus $1+2a_1\ge q$.
+Evaluating once more gives the three lower bounds
+$4r,1+4a_1\ge2q-1,2$ on the respective summands. The minimum
+is a lower bound even when cancellations occur.
+\end{proof}
+
+\subsection{Weighted simultaneous readings}
+
+For an orbit based at $1\le u<2$ put $x=uw$, where the flag
+weight is $w\log2$. For rational $x$ take a bracket $T_x$ of
+valuation $x$. Then $\nu(\theta_i T_x)=2^ix$. In the integral
+basis consisting of the flag and its complement write the
+primitive mark as $(1,t)$ up to a local unit. Before shifting
+both coordinates down by $x/2$, the inputs are $(T_x V,W)$
+with $V,W\in\mathcal W$. At each layer of slot $i$ we must
+therefore subtract $2^ix/2$ from the pivot. Indeed multiplication
+by the common bracket preserves the preceding kernels and
+multiplies the output on each such kernel by its evaluation.
+This includes the second layer since the first reading there
+already vanishes.
+
+For a pattern $ij$ or $ijk$ of orders at consecutive slots
+starting at zero, let $S_{ij}$ or $S_{ijk}$ denote the sum of
+the shifted pivots in units of slot one. Thus the coefficients
+of the pivot sums at slots zero, one and two are $2,1,1/2$.
+In the integral these expressions are multiplied by
+$du/(2u^2)$ and by $\log2$. The pivot lemma of
+\cite[Section 2]{ASH9} permits interleaving and extends
+the estimates from rational shifts to real ones by continuity.
+
+\begin{lem}[Weighted pair and triple bounds]\label{d18:weighted}
+Suppose $C=\nu(t)\ge c$ and $\nu(\partial t)\ge-D$, for one
+of the three rows below. Suppose $0\le 2x\le c$. For the pattern
+$22$ in the middle row require also $2x\le1/2$.
+For $121$ require $x\le c-1/2$. The entries are lower bounds.
+\[
+\begin{array}{cc|cccc}
+c&D&S_{12}&S_{21}&S_{22}&S_{121}\\\hline
+3/4&1&x&x-1&-1&7/8\\
+1&1/2&x+1/2&x&2x&3/2\\
+1&0&x+1&x+1&1+x&3/2
+\end{array}
+\]
+In the last row, if $\nu(t-t_*)\ge h$ for some $t_*\in\mathbb Z_2$
+and $3/2\le h\le2$, then $S_{121}\ge1+h/2$.
+\end{lem}
+\begin{proof}
+Put $d=-\nu(\partial t)$, allowing $-\infty$.
+Read first the two layers of a slot $i=0$ or $1$ of order two,
+and put $y=2^ix$, $r=\max(-y,d)$. The unshifted first pivot
+is $y$ since $y\le c$. In the first kernel the unshifted second
+reading is
+\[
+ \theta\left(\frac{\varphi^i(T_xV)+\langle t\rangle
+                      \varphi^i W}{\xi}\right)
+       +(\partial t)\theta_i W .
+\]
+The quotient is divisible in $\mathcal W$ by $\varphi^i(T_x)$.
+In fact $\langle t\rangle$ is divisible by that bracket, and
+after factoring it out the remaining numerator still has zero
+evaluation. The two shifted pivots together are consequently
+at least $y+\min(y,-d)-y=-r$.
+On the kernel of both layers we have
+\begin{equation}\label{d18:k}
+ \nu(\theta_i W)\ge y+r,\qquad
+ \nu(\theta_i V)\ge C+r.
+\end{equation}
+The first inequality follows by cancellation against the
+divisible quotient and integrality of $W$. The second follows
+from the first reading. A zero $t$ may be treated directly by
+the same inequalities with $V$ in the first kernel.
+
+For $12$ start at slot one. By reduction modulo two, an integral
+input with valuation at least $z$ at slot one has valuation
+at least $\min(1,z)/2$ at zero. Hence the remaining shifted
+first reading in slot-one units is at least
+\[
+ \min\{2x+\min(1,c+r),\ 2c+\min(1,2x+r)\}-x
+       = x+\min(1,c+r).
+\]
+Here $c\ge2x$ and the truncated function has slope at most one.
+Adding the two earlier pivots gives $x+\min(c,1-r)$.
+For $21$ start at slot zero and use the forward bound
+$\min(1,2z)$ at slot one. The shifted first reading is at least
+\[
+ \min\{2x+\min(1,2c+2r),\ c+\min(1,2x+2r)\}-x
+       =x+\min(1,c+2r).
+\]
+Since the earlier cost in slot-one units is at least $-2r$,
+we get $x+\min(c,1-2r)$. Both bounds imply the table since
+$r\le D$.
+
+For $22$ continue in the same order as for $21$.
+After imposing the upper first reading the quotient in the
+upper second reading has valuation at least $2x$.
+The other summand has valuation at least
+$\min(1,2x+2r)-d$. After subtracting $x$ the resulting bound
+for the complete pattern is
+\[
+ S_{22}\ge-2r+\min(1,c+2r)+\min(2x,1-r,2x+r).
+\]
+This concave expression on $[-x,D]$ is bounded below by the
+smaller endpoint value. Those values are $c+x$ and
+$1-2D+\min(2x,1-D)$, which imply the three claimed bounds.
+
+For $121$ read both middle layers and then the lower first
+reading, as for $12$. To estimate the last pivot consider
+any input in their joint kernel. Set $n=\nu(\theta_1W)$.
+By \eqref{d18:k}, $n\ge2x+r$. The first kernels at zero and
+one give
+\[
+ \nu(\theta_0 V)\ge c-x+\tfrac12\min(1,n),\qquad
+ \nu(\theta_1 V)\ge c-2x+n .
+\]
+Twice the first lower bound is at least $\min(2,c-2x+n)$.
+For $n\le1$ this follows by subtraction, and for $n\ge1$
+it uses $x\le c-1/2$. Thus Lemma~\ref{d18:digits} gives
+\[
+ \nu(\theta_2(T_xV))\ge\min(2+4x,2c+2n-1).
+\]
+Also $\nu(t\theta_2 W)\ge c+\min(1,2n)$.
+The sum of the two terms has valuation at least one by the
+first-kernel congruence in Lemma~\ref{prior17:pivot}, applied
+to the integral inputs $T_x V,W$. Subtracting the common shift
+at slot two costs $x$ in slot-one units. This cancels the $x$
+in the bound for $12$. In particular
+\[
+ S_{121}\ge \min(c,1-r)
+     +\tfrac12\max\{1,\min(2,2c+2r-1,c+1,c+2r)\}.
+\]
+Here we used $n\ge r$. If $r\le1-c$ the right side is at
+least $c+1/2$. Above $1-c$ the first term decreases with
+slope one in absolute value, and the second term increases
+with slope at most one. Substitution of $r=D$ on the latter
+interval gives the entries in the table.
+
+Finally, suppose $D=0,c=1$ and $t_*$ is as stated. The scalar
+$t_*$ gives an element of $W(\mathbb F_2)=\mathbb Z_2$ fixed
+by Frobenius. Thus $Z=T_xV+t_* W$ has both first evaluations
+of valuation at least $h$. Lemma~\ref{d18:digits} gives
+$\nu(\theta_2Z)\ge2$ since $2h-1\ge2$. Replacing $t_*$ by
+$t$ at that slot retains at least $h$. The previous $12$
+bound was $1+x$, so $S_{121}\ge1+h/2$ as required.
+\end{proof}
+
+\subsection{The choice of flags and the two exceptional primes}
+
+Take $G=1$ in Section~\ref{prior17:section} and use $y=A$ for
+the powerful predecessor and $y=-A$ for the powerful successor.
+Choose
+\[
+    (L,a,b,w_0,w_1)=(4.999,1.49,3.60,.4005,.2645)
+\]
+in the order function and the ordinary unit-depth gains.
+Write $s=3(g_0+g_1)$ for $k=3$ at these weights. Use the formulas
+for $R,\lambda,\Phi,B_2,E_2,D_2,B_3$ of
+Section~\ref{prior17:section} with these new parameters.
+The patterns in Section~\ref{sec:masses} persist since
+\[
+ 1<L/4<a<b/2<2,\qquad 1<b/3<a<L/3<3,\qquad 4<L<5.
+\]
+At $p=2,3$ we call the difference
+$s v_p(A)-\sum_U H_v(U)$ the loss, at each place $v\mid p$.
+Its upper bound may be negative.
+
+At two put $m=v_2(A)$. For $m\le6$ give all twenty-four marks
+a short flag. For $m\ge7$ do this only for the eighteen marks
+above $T$ close to nine. Choose the unique $\omega^3=1$ with
+$U\equiv\omega$ in the residue field. The rational primitive
+target $P_\omega$ has height $S_0$. In the integral basis
+completed from this target, the coordinate $t$ has valuation
+$\nu(U-\omega)$ by the determinant identity of
+Section~\ref{prior17:section}. This also equals $\nu(U^3-1)$,
+since the three cube roots separate modulo two. The derivative
+estimates there apply to this chart because the denominator is a
+unit and the coefficients are unramified.
+
+For $m=0$ both signs of $U^3\pm1$ have depth $3/4$.
+For $3\le m\le6$ the two depths are one and $(m+2)/4$.
+For the eighteen indicated marks at $m\ge7$ the depths are one
+and two. When the deeper root has cube $-1$, its rational mark
+has coordinate $t_*\in\mathbb Z_2$ in the same basis since the two
+marked rows agree projectively in the residue field. When it
+has cube one take $t_*=0$. The determinant of the rows at $U$
+and the deeper root gives $\nu(t-t_*)$ equal to the larger depth.
+In particular the final clause of Lemma~\ref{d18:weighted}
+applies for $m\ge4$ on these marks.
+
+The following table gives the parameters in that lemma, the
+dyadic weight $w$ and two coefficients for the integral.
+In the last row $z=1$ when $m\ge6$.
+\[
+\begin{array}{c|cc|ccc}
+ m&c&D&w&\kappa&z\\\hline
+ 0&3/4&1&3/16&0&3/4\\
+ 3&1&1/2&1/(2b)&1/2&1\\
+ 4,5,6,\ge7&1&0&1/4&1/4&\min(1,(m-2)/4)
+\end{array}
+\]
+Indeed $2uw\le c$ throughout $1\le u<2$, and
+$2uw\le1/2$ for the middle row on $u<b/2$.
+On $121$ the additional condition is $uw\le c-1/2$,
+which follows by using $u<L/4$. For each row put
+\begin{equation}\label{d18:boost}
+ U_m=zD_2+\frac{24w}{R}\left(
+        \tfrac12\log\frac{16a}{Lb}
+        +\kappa\log\frac{b}{2a}-S_0\right).
+\end{equation}
+This is a lower bound for the extra contribution on a full set
+of twenty-four marks compared with the zero-weight estimates
+of Lemma~\ref{prior17:pivot} with the masses of Section~\ref{sec:masses}. To see this, on the intervals
+$[L/4,a)$ and $[b/2,2)$ the patterns $12,21$ gain $x$ each
+in slot-one units. On $[a,b/2)$ the pattern $22$ gains at least
+$2\kappa x$. On $[1,L/4)$ the pattern $121$ gains $z/2$.
+For example, at $m=0$ its previous bound was $1/2$ in these
+units, and $7/8-1/2=3/8$. Integrating against $du/(2u^2)$,
+dividing by $R$ and charging $w S_0/R$ per mark yields
+\eqref{d18:boost}. The scalar contacts in $\Phi$ are unchanged.
+
+Writing $P_m$ for the resulting upper bounds for the loss at two,
+we have
+\begin{align*}
+ P_0&=24\lambda-B_2-E_2-D_2-U_0,\\
+ P_3&=3s+12\lambda-B_2-E_2/2-D_2-U_3,\\
+ P_m&=ms-B_2-D_2-U_m &&(4\le m\le6),\\
+ P_m&=4s-3(B_2+D_2+U_m)/4 &&(m\ge7).
+\end{align*}
+In the last line the six remaining simple targets use contact
+$m-4\ge3$ with the ordinary weights $(m-4)w_i$. They contribute
+at least $(m-4)s$. Only eighteen marks carry the new weight.
+
+At three let $n=v_3(A)$ and write $f_i(c)$ for the unit-depth
+integral as in Section~\src{8087}{27}, now with the new bands and
+the following normalized weights. Thus the coefficient at depth
+$c$ is $1-1/c$ and the actual weight is $c$ times the displayed
+weight divided by $10^5$.
+\[
+\begin{array}{c|rrrr}
+ n&3&4&5&6\\\hline
+ c_0=n-3/2&1.5&2.5&3.5&4.5\\
+ 10^5w_0(c_0)&26777&38818&40626&41333\\
+ c_1=n-1/2&2.5&3.5&4.5&5.5\\
+ 10^5w_1(c_1)&24951&27224&29052&30561
+\end{array}
+\]
+Lemma~\ref{prior17:pivot} and the masses in Section~\ref{sec:masses} give the following upper bounds $Q_n$. At $n=0$, either $6$ marks have $D=1/2$ and $18$ have $D=7/6$ or all $24$ have $D=1$. Both choices have total $24$. The ternary pairs save $B_3$ across those marks. At $n>0$ the $18$ unweighted marks cost $21\lambda$ before the pair gain $3B_3/4$. Each of the three short targets credits $1/2$ in content. This recovers the calculation of \src{8130}{27.1} with the present profile.
+\begin{align*}
+ Q_0&=24\lambda-B_3,\\
+ Q_n&=21\lambda+ns-3(c_0 f_0(c_0)+c_1 f_1(c_1))-3/2-3B_3/4
+       &&(3\le n\le6).
+\end{align*}
+For $n>6$ freeze the normalized weights at six. Monotonicity in
+the second coefficient and $3(f_0(4.5)+f_1(5.5))>s$ give the
+same upper bound $Q_6$. Both possibilities for a unit $y$ at three
+are included in $Q_0$.
+
+\subsection{The ordinary primes and the large root}
+
+For $p\ge5$ keep the earlier choices at orders zero and three.
+When $v_p(A)=m'\ge4$, on its six simple targets use the normalized
+weights $.41046,.28014$ multiplied by $m'$. At these targets the
+first coefficient has valuation at least $m'-1$, so its normalized
+bound is at least $3/4$. In the notation for the unit-depth gains
+let
+\[
+ e=3\big(g_0(4;.41046)+g_1(4;.28014)\big)-s,
+ \qquad
+ V(A)=\sum_{\substack{p^{m'}\parallel A\\p\ge5,\ m'\ge4}}m'\log p .
+\]
+The ordinary primes therefore contribute at least
+\[
+ s\big(\log A-m\log2-n\log3\big)+eV(A).
+\]
+This uses the order-size part of the improvement in
+Theorem~\src{7733}{26.1}. We can discard the additional gain at
+$p\mid m'$.
+
+The infinite-place estimate needs a small refinement. Suppose
+$A\ge2^{82}$ and set $r=2000/(64\cdot 2^{82})$.
+The Mahler measure bound remains $\log(64A)+r$.
+On $|T|=1$ the term $64yT^3$ dominates $(T-1)(T-9)^3$,
+whose absolute value is at most $2000$. By Rouch\'e's theorem
+exactly three roots of the quartic lie inside, leaving one
+outside. For a small root $|T|^3\le r<10^{-18}$, so
+\[
+ |(T-1)(T-9)^3|
+    \le(1+10^{-6})(9+10^{-6})^3<730 .
+\]
+Hence $|T|^3\le730/(64\cdot2^{82})$ there. At the large
+root $|T|^{-1}\le r$ as before. Counting six choices of $U$
+per root, the last sum of (\ref{prior17:spec}) with its
+prefactor, together with the Mahler error, is bounded by
+\[
+ r+9\left(\frac{730}{64\cdot2^{82}}\right)^{1/9}+3r^{1/3}
+                  < .0214 .
+\]
+For the last comparison one may replace $r^{1/3}$ by $10^{-6}$
+and take ninth powers after transposition.
+
+\begin{proof}[Proof of Theorem~\ref{d18:cut}]
+The case $A<2^{82}$ is immediate. Otherwise summing the estimates
+and applying (\ref{prior17:spec}) gives
+\begin{equation}\label{d18:main}
+ (s-1)\log A+eV(A)
+ \le6\log2+6\log3+24\Phi+.0214+P_m\log2+Q_n\log3 .
+\end{equation}
+Here are outward bounds for all the constants. The first two
+coefficients are bounded from below. All remaining entries are
+upper bounds, including the negative numbers.
+\[
+ s>1.162262,\qquad e>.076278,\qquad\Phi<-.295238 .
+\]
+\[
+\begin{array}{c|rrrrrr}
+ m&0&3&4&5&6&\ge7\\\hline
+ P_m&-.29637&-.63210&-2.1&-1.55793&-.64686&-1.06628
+\end{array}
+\qquad
+\]
+\[
+\begin{array}{c|rrrrr}
+ n&0&3&4&5&\ge6\\\hline
+ Q_n&5.77417&5.72489&5.30299&4.96399&4.68870
+\end{array}
+\]
+The clipped integrals and rational logarithm bounds of
+Section~\ref{prior17:section} give these inequalities directly.
+The verifier \texttt{degree24.py} uses $2.41509$ in the
+upper estimate of $\Phi$ and the same odd series through degree
+$83$ for the logarithms. The margins in the affine comparisons
+exceed $10^{-20}$, while the sum of the absolute coefficients
+is below $10^9$ and the individual logarithm errors are below
+$10^{-35}$. No floating point value is used for a decision.
+
+For the first bound discard $eV(A)$ and take the maxima at
+$m=n=0$. For the second, if $m\in\{0,3,6\}$ and
+$n\in\{0,3\}$, a noncube has at least one positive prime order
+outside two and three which is not a multiple of three.
+Cube-fullness makes this order at least four. Thus $V(A)\ge4\log5$.
+In all other cases it suffices to use $V(A)\ge0$. Substituting
+the printed bounds, the largest upper estimates for $\log_2 A$
+are strictly below the following entries.
+\[
+\begin{array}{l|r}
+ \text{Condition}&\text{upper bound}\\\hline
+ \text{All orders, discarding the correction}&87.351\\
+ \text{Noncube, }m\in\{0,3,6\},\ n\in\{0,3\}&82.985\\
+ m\notin\{0,3,6\}&82.62\\
+ n\notin\{0,3\}&82.76
+\end{array}
+\]
+For the last two rows take respectively $P_m\le-1.06628$
+and $Q_n\le5.30299$, retaining the other maximum.
+These comparisons prove both assertions.
+\end{proof}
+
+\section{Relative first jets and an eighty-one-bit bound}\label{g18:sec}
+
+An alternative way to reach the verified interval is to use a
+relative coefficient field. The starting point is the degree
+forty-eight argument of justin \cite[Theorem 1 and Sections 3--7]{prior17:justin}.
+That paper gives two bounds, with binary constants $88$ and $84$
+and respective outward gap exponents $31.702$ and $32.113$.
+The twelve target directions over the real quadratic field trace
+back to the split coordinates of OpenAI
+\cite[Sections 15.2--15.4]{g18:emw}. The quartic is the one in
+Hotta's construction \cite[Sections 8--9]{Hotta9}. We retain
+justin's cover, the selected embedding, the subtraction of
+the different and the isolated estimates. We change the bands and
+propagate the two column valuations in both directions after each
+vanishing. The resulting bound has binary constant $81$. The
+exponent $32.12$ used below is slightly larger than either of
+the two earlier exponents. We also retain a gain from divisibility
+of the individual orders. The argument requires a separate spectral
+input from the one used on the degree twenty-four cover.
+
+\subsection{Normalization over the quadratic field}
+
+Use the independent orders inequality of OpenAI
+\cite[Theorem 10.2, Lemma 10.3 and Sections 2 and 10]{ASH9}.
+To specify the scope of our conditional results, we formulate
+the required specialization, including the frame and pivot rules,
+before applying it. We follow the normalization of
+\cite[Sections 3--4 and Appendix A]{prior17:justin}.
+
+Put $F=\mathbb Q(\sqrt3)$ and $\zeta=\exp(\pi\mathrm i/6)$.
+Take a finite Galois extension $E$ of $\mathbb Q$ containing
+$\zeta$ and all marked points. As before, write $\nu(p)=1$ at
+$v\mid p$ and average using the weights $n_v$. Use the squared
+norm of Gram matrix
+$\left(\begin{smallmatrix}2&\sigma(\sqrt3)\\
+ \sigma(\sqrt3)&2\end{smallmatrix}\right)$
+at $\sigma:E\hookrightarrow\mathbb C$.
+It is positive with determinant one. The height of a row is its
+mean log norm minus the finite sum of its minimum valuations
+weighted by $n_v\log p$.
+
+Set $o=1$ on $[1,11)$, raised to two on $[12/5,48/5)$, and
+zero off the support. With $dR(z)=dz/z^2$, put
+\[
+ R=\int o\,dR=\frac{215}{176},\qquad
+ \lambda=\frac{1}{R}\int_{o=2}dR=\frac{11}{43},\qquad
+ L_o=\int o(z)\frac{dz}{z}.
+\]
+Use the reciprocal intervals $(l,h,i)$ from the three bands
+as in Section~\ref{prior17:section}. Write $C$ and $D_+$ for
+the first two sums together and the third sum, respectively,
+in that section's formula for $2R\Phi$, evaluated on the present
+bands. Thus $C$ includes the negative difference kernel and
+$D_+$ the positive reflection. For this section put
+\begin{align*}
+ S&=\frac12\sum_{(l,h,i),(r,t,j)}ij
+ \sum_{(p,q)\in\mathcal P}\log p\,
+ [\min(h,t/q)-\max(l,r/q)]_+,\\
+ \mathcal P&=\{(2,2),(2,4),(2,8),(3,3),(3,9)\},\\
+ \Phi&=\frac{C+D_++S}{2R}+\frac{1+2\lambda}{8}\log12 .
+\end{align*}
+The two interval indices in $S$ are ordered, with repetitions.
+
+Use $W(\mathcal O_{\mathbb C_p^\flat})\otimes_{\mathbb Z}\mathcal O_F$
+and the identity embedding of $F$ at $v$. Its evaluations
+$\theta_i$ act by $\theta\varphi^i$ on the first factor. Denote
+the generator at slot $i$ by $\xi_i$ and the bracket transported
+to that slot by $[t]_i$. For $p=2,3$ all slots use one component.
+Writing $v_j(X)=\nu(\theta_j X)$ and $r=1/2$ there, the frame rules
+give
+\begin{equation}\label{g18:rule}
+ v_j(\xi_i)=r\min(1,p^{j-i})\quad(i\ne j),\qquad
+ v_j([t]_i)=p^{j-i}\nu(t).
+\end{equation}
+For an integral coordinate $t$, denote by $\partial_Ft$ the
+coefficient of $\xi_i$ evaluated at $i$ in the difference
+between the algebraic lift and $[t]_i$. We fix compatible brackets.
+For a primitive flag in $\mathbb P^1(F)$ use a local unimodular
+basis beginning with its row. In this basis a marked row in the
+first chart has the form $(1,t)$, up to a unit.
+
+At base frequency $u\in[1,p)$, request $o(p^i u)$ layers at
+slot $i$. With weight $w\log p$, the two integral input
+coordinates are shifted by brackets of valuations $\pm uw/2$,
+so at $i$ the shifts have valuations $\pm p^iuw/2$.
+The first reading is evaluation of the marked row on this
+column. For a second reading divide the lifted expression by
+$\xi_i$ on the first kernel and evaluate. A pivot is the minimum
+valuation on the kernel of all previous readings. As in
+Section~\ref{prior17:section}, interleavings may be chosen freely
+subject to layer order within each slot. Write $V_v(P)$ for the
+integral of the pivot sum with factors $p^{-i}$ against $dR(u)$,
+in valuation units before the two relative corrections.
+The shifts at irrational arguments are interpreted by continuity.
+
+\begin{hyp}[Independent orders in the selected frame]\label{g18:input}
+Assume the stated frame rules and the independent orders
+inequality with relative change of coefficients. More precisely,
+for the metric above, a point $P\notin\mathbb P^1(F)$ and flags
+$\alpha_v\in\mathbb P^1(F)$ of height $(\log2)/2$ whenever the
+weight is positive, we use
+\begin{equation}\label{g18:comparison}
+ \sum_{p,v\mid p} n_v\log p\,
+      (V_v(P)-w_v\log2)\ \le\ R(h(P)+\Phi).
+\end{equation}
+The weights are nonnegative and finitely supported. We also use
+the first-coefficient rules for this frame explained below.
+We require the inequality on the actual marked points and weights used in the proof, as well as the stable auxiliary test with coordinate flags used to control instability. No assumption on a common metric across the two embeddings of $F$ is made.
+\end{hyp}
+
+Here are the details of the specialization, including the issue
+of stability. In the notation of \cite[Section 10.1]{ASH9} use
+profile $o$ on automorphisms $g$ fixing $F$ and zero elsewhere.
+The line for stability there is $g^{-1}P$, giving one evaluated
+point. Complex conjugations fix $F$ pointwise, so these profiles
+are admissible envelopes. Put the pieces of each active
+automorphism into one class. The same-automorphism terms yield
+$C$ and reflection costs at most $D_+$. The metric is unchanged
+under reindexing by automorphisms fixing $F$. Half the
+automorphisms are active. After doubling, the relative change of
+coefficients leaves the pivot integral with factor one and the
+flag charge with factor two. The normalized different valuations
+at $2,3$ are $1,1/2$, from the generator $2\sqrt3$ of the
+different of $\mathbb Z[\sqrt3]$. This gives the last term of
+$\Phi$ since $\int o^2\,dR=R(1+2\lambda)$.
+Slots at distance $j$ share a component if the residue degree
+divides $j$. The primes $5,7$ are inert since $3$ is a
+nonsquare in both residue fields. The primes $2,3$ have residue
+degree one, with contact $1/2$ in the higher slot's units.
+This gives precisely $S$. These substitutions give
+\eqref{g18:comparison} for stable data.
+
+For clarity, the extension to unstable data is the argument of
+\cite[Lemma 5]{prior17:justin}. The marked mass $R/2$ is
+distributed equally over at least two conjugate lines, disjoint
+from every flag. Instability thus requires a flag $\alpha$ with
+weight mass $W_1$ greater than the mass $W_2$ on the other flags
+by more than $R/2$, where the mass at $v$ is $n_vw_v\log p$.
+With identity metrics test one coordinate line against the other
+of flag mass $R/2$ and the same orders. This auxiliary test is
+stable with both heights zero. The single coordinate contributes
+the scalar contact minus $RL_o/4$ by the negative shift,
+so $S-RL_o/4\le R\Phi$.
+For the original test, at flags $\alpha$ take the column dual to
+the second basis row. Its evaluated coefficient has valuation
+equal to the determinant contact between primitive rows for
+$P,\alpha$. Elsewhere take a column with a unit coefficient.
+For each pivot multiply this column by the preceding kernel
+generators, one for each earlier layer. The factors at that slot
+cancel under division, and the other factors cost at most the
+scalar contact $S$ in total by \eqref{g18:rule} and the component
+rule. This furnishes upper bounds, since the resulting column is
+admissible for the pivot. The product formula for the nonzero
+determinant and the determinant-one metrics bound the weighted
+determinant contacts by $h(P)+h(\alpha)$. The pivot sum is
+therefore at most
+\[
+ R(h(P)+h(\alpha))+S-(W_1-W_2)L_o/2 .
+\]
+The doubled flag charge exceeds $Rh(\alpha)$ and the last
+subtraction exceeds $RL_o/4$. This proves the required extension.
+The spectral inequality used in this argument remains an input.
+
+\subsection{A fibre with a large ratio}
+
+Let $A,B$ be relatively prime distinct positive integers and put
+$C_0=A-B$, $K'=|C_0|$, $M=\max(A,B)$. No multiplicity restriction
+is imposed yet. Assume $M\ge2^{81}K'$. Set
+\[
+ y=A/C_0,\qquad Y=2^{81}-1,\qquad
+ f(U)=C_0(T-1)(T-9)^3+64AT^3,\qquad T=U^{12}.
+\]
+Then $|y|\ge Y$ and $\log A\ge\log M-1/Y$.
+The derivative and square identities of
+Section~\ref{prior17:section} apply unchanged to $T$. They
+give forty-eight distinct nonzero roots. Since the leading
+coefficient is $C_0$ and $\gcd(A,C_0)=1$, the content is
+$c_f=\gcd(C_0,64)>0$.
+
+For these roots and the twelfth roots of unity use respectively
+the marks and targets
+\[
+ P_U=[\zeta-\zeta^{-1}U:U-1],\qquad
+ P_\omega=[\zeta-\zeta^{-1}\omega:\omega-1].
+\]
+The determinant of the change of coordinates is a unit since
+$\zeta-\zeta^{-1}=\mathrm i$. Conjugation sends the parameter
+$U$ to $1/\bar U$ in these coordinates. Thus the targets belong
+to $\mathbb P^1(F)$, and the marks do not, as $|U|=1$ would
+give $64|y|\le 2000$. The norm squared at an embedding is
+the sum of squared moduli of the images of $x+\zeta z$ and
+$x+\zeta^{-1}z$ on a row $(x,z)$. This gives $1+|\sigma U|^2$
+and $2$ on the respective representatives. The target heights
+are $(\log2)/2$ because their finite sup norms are one.
+
+Write $G_v(U)=(V_v(P_U)-w_v\log2)/R$, choosing weights separately
+for each mark. The sum of the ordinary parameter heights is
+$\mathfrak m(f)-\log c_f$ by Gauss's lemma, where
+$\mathfrak m$ denotes logarithmic Mahler measure. The archimedean
+correction per mark is
+$\tfrac12\log(1+\min(|T|,|T|^{-1})^{1/6})$ after averaging
+over embeddings and summing the fibre. On $|T|=1$ the term
+$64AT^3$ dominates the remaining summand, whose modulus is at
+most $2000K'$. By Rouch\'e there are three inner roots in $T$
+and one outer. Each inner root satisfies
+$|T|^3\le 2000/(64Y)<10^{-18}$. Substituting $|T|<10^{-6}$
+gives $|T|^3\le 11.4/Y$ because
+$(1+10^{-6})(9+10^{-6})^3<64\cdot11.4$.
+The outer root has $|T|^{-1}\le32/Y$ by division by $|T|^4$.
+Also $\mathfrak m(f)\le\log(64M)+32/2^{81}$ by the unit-circle
+bound. Summing \eqref{g18:comparison} gives
+\begin{align}
+ \sum_{p,v\mid p} n_v\log p\sum_U G_v(U)+\log c_f
+ &\le \log M+6\log2+48\Phi+E_\infty,\label{g18:height}\\
+ E_\infty&=18\log(1+(11.4/Y)^{1/18})+
+       6(32/Y)^{1/6}+32/2^{81}.\notag
+\end{align}
+Retaining the logarithm on the inner roots matters near the
+final integer cutoff.
+
+\subsection{Interpolation of simultaneous kernels}
+
+The dyadic gain used below comes from a finite recursion. Even
+when the absolute contacts are known, the column valuations
+after a vanishing can carry more information than the separate
+lower bounds for the two coordinates. The following construction
+propagates that information and gives a lower bound for a
+prescribed order of readings. It works with arbitrary finite
+lists of first and second layers in a single component with
+\eqref{g18:rule}, allowing any positive $r$ for which that rule holds.
+
+\begin{lem}[Propagation between arbitrary slots]\label{g18:prop}
+Suppose $X$ is an integral input with $v_i(X)\ge x_i\ge0$ on
+a finite set of slots. Put $a_{ih}=p^{i-h}$,
+$b_{ih}=r\min(1,a_{ih})$ and define recursively
+\[
+ P_j(x)=\max\left(\{x_j\}\cup
+ \left\{\min(a_{jh}x_h,b_{jh}+P_j(z^{(h)})):
+                  h\ne j,\ x_h>0\right\}\right),
+\]
+where $z^{(h)}_h=z^{(h)}_j=0$ and
+$z^{(h)}_i=[\min(x_i,a_{ih}x_h)-b_{ih}]_+$ at every other
+index. Then $v_j(X)\ge P_j(x)$.
+\end{lem}
+\begin{proof}
+The number of positive off-target bounds decreases at each call.
+If there are none, the assertion is the given bound. Otherwise
+subtract $[\theta_h X]_h$ and divide by $\xi_h$, obtaining an
+integral input $Z$. At the other slots its valuations are at
+least $z^{(h)}_i$ by \eqref{g18:rule}. Induction gives
+$v_j(Z)\ge P_j(z^{(h)})$. Substitute in
+$X=[\theta_h X]_h+\xi_h Z$ and take the largest of the resulting
+lower bounds and the original bound.
+\end{proof}
+
+For zero weight write the two column entries as $X_1,X_2$.
+Assume the flag coordinate satisfies $\nu(t)=c$ exactly with
+$c\ge0$, and $e=(-\nu(\partial_Ft))_+\le D$. We set $e=0$
+when the coefficient vanishes. A word of orders $j_i=1,2$
+is read according to a sequence in which $i$ occurs $j_i$ times.
+Its first occurrence requests layer one.
+
+\begin{lem}[A certificate for a fixed reading sequence]\label{g18:word}
+Suppose $0\le a\le e\le b\le D$. The following rule returns a
+lower bound for the saving over the isolated sum
+$-D\sum_{j_i=2}p^{-i}$.
+At each request let $s_i$ be the number of preceding occurrences
+of $i$. Start two arrays with
+\[
+ (x_i,y_i)=
+ \begin{cases}
+ (0,0)&s_i=0,\\
+ (c,0)&s_i=1,\\
+ (c+a,a)&s_i=2 .
+ \end{cases}
+\]
+Replace the arrays simultaneously by $(P_i(x),P_i(y))_i$, then
+at every $s_i>0$ replace the pair simultaneously by
+\[
+             (\max(x_i,c+y_i),\ \max(y_i,x_i-c)).
+\]
+Repeat this pair of operations any finite number of times.
+For a first request at $i$ add $p^{-i}\min(x_i,c+y_i)$.
+For a second request form
+\[
+ z_h=\begin{cases}
+ [y_h+\min(1,p^{h-i})(c-r)]_+&s_h>0,\ h\ne i,\\
+ 0&\text{otherwise},
+ \end{cases}
+\]
+and add $p^{-i}\big(D-b+\min(P_i(z)+a,y_i)\big)$.
+The sum over requests is a certified saving.
+\end{lem}
+\begin{proof}
+A vanished first layer imposes
+$v_i(X_1)=c+v_i(X_2)$, including simultaneous zeros. In its
+kernel $Z=(X_1+[t]_iX_2)/\xi_i$ is integral and the next
+reading equals $\theta_i Z+(\partial_Ft)\theta_i X_2$.
+If this also vanishes, integrality forces $v_i(X_2)\ge e$.
+This proves the initial bounds. Lemma~\ref{g18:prop} and the
+equality after the first vanishing justify every replacement.
+
+For a first request the valuation bound follows by addition.
+For a second request, at another slot $h$ with first reading zero,
+\[
+ \theta_h(\xi_i)\theta_h Z=
+                  (\theta_h[t]_i-t)\theta_h X_2 .
+\]
+Thus $v_h(Z)\ge z_h$ and the second pivot is at least
+$\min(P_i(z),y_i-e)$. Relative to $-D$ the saving is at least
+$D-e+\min(P_i(z)+e,y_i)$, which dominates the stated expression.
+Each lower bound applies on the kernel of the entire preceding
+sequence, so there is no double counting.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,
+   head/.style={anchor=west,font=\sffamily\footnotesize\bfseries,text=black!65},
+   e/.style={circle,inner sep=0pt,minimum size=5.7mm,fill=citeblue!8,draw=citeblue!65,text=citeblue},
+   d/.style={e,fill=urlgreen!8,draw=urlgreen!75,text=urlgreen},
+   link/.style={-{Stealth[length=1.55mm]},line width=.65pt,draw=black!55,shorten <=1pt,shorten >=1pt}]
+\node[head] at (0,0){SLOTS OF THE WORD $1122$};
+\node[head] at (6.6,0){PIVOTS IN THE COMMON KERNEL};
+\draw[black!20] (0,-.29)--(5.85,-.29) (6.6,-.29)--(15,-.29);
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro{\xx}{2+.98*\i}
+ \node at (\xx,-.66) {$2^{\i}u$};
+ \node[e] at (\xx,-1.36) {\i};
+ \ifnum\i>1 \node[d] at (\xx,-2.31) {\i};\fi
+}
+\node[anchor=west] at (0,-1.36){Layer 1};
+\node[anchor=west] at (0,-2.31){Layer 2};
+\draw[black!20] (6.24,-.25)--(6.24,-2.88);
+\foreach \i/\s/\y/\sty in {1/3/1.36/e,2/2/1.36/e,3/2/2.31/d,4/1/1.36/e,5/0/1.36/e,6/3/2.31/d}{
+ \node[font=\sffamily\scriptsize,text=black!62] at (5.68+\i*1.45,-.66){Step \i};
+ \node[\sty] (a\i) at (5.68+\i*1.45,-\y) {\s};
+}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}\draw[link](a\i)--(a\j);
+\draw[black!20] (0,-2.93)--(15,-2.93);
+\node[anchor=west] at (0,-3.3){The second reading at slot $3$ uses the kernels at slots $0$, $1$ and $2$.};
+\end{tikzpicture}
+
+\end{center}
+
+For the numerical certificate take $p=2$, $r=1/2$, three
+replacement rounds and eight bins
+$[kD/8,(k+1)D/8]$, $0\le k<8$. A bin of width zero is allowed.
+For each word use the minimum over the eight returned sums.
+When $c>0$ take the sequences $322103,322110,22110$ for
+$1122,1221,122$ respectively. For $c=0$ take
+$223301,112203,11220$. The word masses after division by $R$ are
+$88/645,56/645,8/43$, by splitting $1\le u<2$ at $6/5,11/8$.
+Write $L_2(c,D)$ for $\lambda D$ minus the sum of the three
+savings multiplied by these masses. Each zero-weight mark then
+contributes at least $-L_2(c,D)$. The table gives all inputs
+and outputs needed here. The middle columns are in units of $1/128$.
+\[
+\begin{array}{cc|rrr|r}
+ c&D&1122&1221&122&L_2(c,D)\\\hline
+3/8&3/2&88&102&80&539/5160\\
+3/8&1&88&102&80&-121/5160\\
+7/16&3/2&88&103&80&357/3440\\
+1/2&1&88&104&80&-16/645\\
+5/8&1/2&90&96&78&-63/430\\
+3/4&0&80&76&56&-563/2580\\
+7/8&0&80&78&60&-1163/5160\\
+1&0&80&80&64&-10/43\\
+5/16&2&81&101&80&1241/5160\\
+1/4&2&76&100&80&53/215\\
+3/16&2&69&97&80&1321/5160\\
+1/8&2&62&94&80&137/516\\
+1/16&2&54&87&80&959/3440\\
+0&3/2&63&96&80&93/688\\
+0&7/6&49&96&80&223/3440
+\end{array}
+\]
+For instance, at $c=3/8$, $D=1$, word $1122$ and $a=b=1$,
+the unweighted savings in reading order are
+$0,3/16,1/16,11/32,21/64,1$. Multiplying by the respective
+slot weights gives $11/16$. The bin test also covers all
+intermediate values of $e$. If the only available upper bound
+on $e$ is $D+\delta$ with $\delta\ge0$, use the same table
+and allow loss $\lambda\delta$ in addition. Indeed for $e>D$
+the input inequalities hold at $a=D$, and each second reading
+can lose at most $\delta$ more than its bound at $e=D$.
+The last bin's bound at $e=D$ is valid here, with $a=7D/8$.
+
+\subsection{Ternary readings and positive shifts}
+
+At $3$ it suffices to use lower bounds on the coordinate depth.
+We give the calculation because the rule with the exact $c$ in
+Lemma~\ref{g18:word} cannot be used with an arbitrary lower bound
+in the reverse inequality. Let $D\ge1/2$ bound $e$ from above.
+The four words $122,121,12,22$ have normalized masses
+$11/215,21/215,212/645,44/645$ respectively. These follow by
+cutting $[1,3)$ at $16/15,11/9,12/5$.
+Put $f(t)=\min(t,1/2+(t-1/2)/3,2/3)$.
+Valid savings in that order are
+\[
+ \min(4D/9,1/9+f(D)/3),\quad
+ \min(D/3,2/9),\quad 1/6,\quad1/3 .
+\]
+Indeed, read the first double slot $h$ twice, giving column
+depths at least $e$ there. On a subsequent slot $h+1$ each depth
+is at least $\min(1/2,3e)$ by \eqref{g18:rule}. This is a lower
+bound on the first pivot, and the second, when present, saves
+at least $\min(1/2,e)$ over $-e$. At slot zero when $h=1$
+the first pivot is at least $\min(1/2,e)/3$. In the word $122$
+read slot two twice before zero. Then both columns have depths
+at least $e$ at slots one and two, giving $f(e)/3$ at zero
+by Lemma~\ref{g18:prop} with $h=1$ and then $h=2$.
+Add $(D-e)\sum_{j_i=2}3^{-i}$ and the indicated gains with
+slot weights. The resulting functions are concave in $e$.
+The smaller of the two values at $0,D$ gives each stated bound.
+This is the ternary case of the procedure in
+\cite[Lemmas 7--8]{prior17:justin}.
+Let $L_3(D)$ be $\lambda D$ minus their mass-weighted sum.
+The loss with exceptional excess $\delta$ is at most
+$L_3(D)+\lambda\delta$ as before. The arithmetic gives
+\[
+\begin{array}{c|rrrrrrr}
+ D&1/2&4/3&9/8&2&5/3&17/12&61/36\\\hline
+ L_3(D)&44/1935&29/129&59/344&17/43&40/129&127/516&491/1548 .
+\end{array}
+\]
+
+For positive weights use the isolated minima $I_1,I_2$ defined
+in Section~\ref{prior17:section}. In the present frame the same
+formulas follow by pivoting on the entry of smaller evaluation
+valuation $a=\min(x/2,\nu(t)-x/2)$ at shift $x=zw$.
+The ratio of the two leading brackets in that order is integral,
+so eliminating the second entry gives, on the first kernel,
+one generator from the pivot times $\xi_i$ and the other from
+the eliminated column. Their second readings have valuations
+$a$ and $\nu(\partial_Ft)-a$. Thus the two-layer sum is bounded
+below by $\min(2a,\nu(\partial_Ft))$. Define
+\[
+ s_d=\frac{12}{R}\left(\int I_{o(z)}(z/6;1,d)\,dR(z)
+                            -\frac{\log2}{6}\right),\qquad s=s_{2/3},
+\]
+where the integral is over the support. For twelve marks with
+contact $c$ and coefficient valuation at least $cd$, weight
+$c/6$ gives total at least $cs_d$. Reducing the coefficient
+bound by $b\ge0$ costs at most $\lambda b$ per mark, since
+only the double layer is affected.
+
+We will use the following extra amounts on twelve marks at
+a ramified prime, as in \cite[Lemma 6]{prior17:justin}.
+Suppose $c=\nu(t)\ge1$, $\nu(\partial_Ft)\ge c-1/2$.
+Use the first two slots, the lower of order one and the upper
+at $z\in[2,4)$ for $p=2$ or $[3,6)$ for $p=3$. Set $x=cz/6$.
+The lower kernel forces depth at least $c-x/p$ on the first
+unshifted input. Its depth at the upper slot is at least $1/2$
+since $p(c-x/p)\ge1/2$. The first pivot improves by at least
+$\min(1/2,c-x)$ over $x/2$. If this is the only upper layer,
+then $z<12/5$, so $c-x\ge1/2$.
+If the upper slot is double, vanishing there forces the second
+input to depth at least $[1/2-c+x]_+$. After eliminating using
+the first column, the quotient term has valuation at least $x/2$
+and the coefficient term has valuation at least
+$c-1/2-x/2+[1/2-c+x]_+\ge x/2$.
+The joint upper contribution is therefore at least
+$x+\min(1/2,c-x)=I_2(x;c,c-1/2)+1/2$.
+The second slot at $3$ is always double on the stated range.
+Integration gives additional amounts
+\[
+ J_2=6(1/2-1/4)/R,\qquad J_3=6(1/3-1/6)/R.
+\]
+All other readings keep their isolated estimates. In particular,
+when $c\ge2$ the twelve-mark contribution is at least
+$cs_{3/4}+J_p$, by monotonicity of $I_2$ in the coefficient.
+
+\subsection{The arithmetic estimates at the two bad primes}
+
+Use $m=v_p(A)$, $n=v_p(B)$ and $\ell=v_p(K')$, of which at most
+one is positive. Define the nonnegative weight
+\[
+ W_p=\begin{cases}
+ 16(3-m)_+&m>0,\\
+ 24(2-n)_+&n>0,\\
+ \eta_p\big((12-\ell)_++(36-\ell)_+\big)&\ell>0,\\
+ 0&\text{otherwise},
+ \end{cases}
+\qquad
+ \eta_p=\begin{cases}
+ 0&p\ge5,\ p\mid\ell,\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+The last choice removes the loss at a tame pole detected by the
+first jet. We first control the bad primes, where no such removal
+is assumed. The valuations of the quartic and the
+coefficient estimates are adapted from
+\cite[Sections 8--9]{Hotta9} and \cite[Section 5]{prior17:justin}.
+The change in the dyadic losses below depends on the exact
+contacts and the preceding kernel calculation.
+
+\begin{prop}[Two local deficits]\label{g18:bad}
+Under the local rules of Hypothesis~\ref{g18:input} one can
+choose weights so that
+\[
+ sm-\sum_U G_v(U)-\nu(c_f)-\lambda W_p
+   \le \begin{cases}-1.1255&p=2,\\8.4665&p=3.\end{cases}
+\]
+\end{prop}
+\begin{proof}
+We first detail passage between the two coefficient systems.
+Write $\partial$ for the absolute coefficient and
+$\mathcal L(x)=\partial x/x$ as in Section~\ref{prior17:section}.
+In a local field of absolute ramification index $e_0$,
+\begin{equation}\label{g18:ram}
+ \nu(\mathcal L(x))\ge-1-v_p(e_0),\qquad x\ne0.
+\end{equation}
+Indeed, for a uniformizer $\pi$ with Eisenstein equation
+$P(\pi)=0$ over the unramified subfield, nonzero summands in
+$P'(\pi)$ have distinct fractional parts of valuations. The
+term of highest degree bounds $\nu(P'(\pi))$ above by
+$v_p(e_0)+1-1/e_0$. Differentiating the equation modulo integral
+errors gives $\nu(\partial\pi)\ge-\nu(P'(\pi))$.
+The expansion of a unit in powers of $\pi$ gives the same lower
+bound for its derivative. Separating off powers of $\pi$ now
+gives \eqref{g18:ram}.
+
+The relative coefficient multiplies the absolute one by the
+evaluated quotient of kernel generators, of valuation
+$\delta_2=1,\delta_3=1/2,\delta_p=0$ otherwise
+\cite[Section 10.2, proof of Lemma 10.3]{ASH9}.
+The basis $1,\zeta$ over $F$ has discriminant $-1$, so the
+coordinate matrix is unramified over the local coefficient field.
+The same holds for the roots of unity used as targets. A unit
+denominator and integral chart coefficients unramified over $F_v$
+preserve all nonpositive bounds on the relative coefficient.
+Indeed integral unramified elements have integral coefficient
+by the simple-root equation, and differentiation of a quotient
+by a unit preserves the bound. Thus for $U_*$ the integral
+choice of $U$ or $1/U$ it suffices to take
+\[
+                 D=[-\nu(\partial U_*)-\delta_p]_+ .
+\]
+For a coordinate unramified over $F_v$ of valuation $c>0$ at a
+ramified prime, the lower bound $c-1/2$ holds on its relative
+coefficient. Factor the coordinate into an integral power of
+a uniformizer of $F_v$ and an unramified unit. The uniformizer
+has an integral lift in the coefficient factor, so its relative
+coefficient is integral. Division by it loses at most $1/2$
+in the logarithmic coefficient. This proves the claim.
+
+\smallskip\noindent\emph{The dyadic place.}
+Set $V=T-1$, $t_0=\nu V$. For $\ell=0$ all $T$ are units by
+reduction, and $m$ or $n$ is positive. If $m\le6$, then
+$t_0=\nu(V-8)=(6+m)/4$, as unequal valuations with smaller
+value three would give $\nu V+3\nu(V-8)>12$.
+For $1\le\ell<6$ divide the quartic by $C_0$ and use the same
+argument with $-\ell$ in place of $m$.
+
+In the residue class of $U$ there are four twelfth roots of
+unity, at pairwise distances of valuations $1/2$ or $1$.
+A nearest one gives contact $c$ equal to the valuation of the
+difference since the coordinate determinant is a unit. The sum of
+the four depths is $t_0$. If $c\le1/2$ all depths equal $c$.
+For $1/2<c\le1$ there are two depths $c$ and two depths $1/2$.
+A larger $c$ would give $t_0>3$. Thus for the range $t_0\le3$
+\[
+ c=\begin{cases}t_0/4&t_0\le2,\\ (t_0-1)/2&2\le t_0\le3.\end{cases}
+\]
+A complementary local row gives a unit denominator in the chart.
+
+For $1\le m\le6$, logarithmically differentiate
+$y=-V^4(1-8/V)^3/(64(1+V)^3)$. The multiplier of
+$\mathcal L(V)$ is
+\[
+ \frac{V^2+20V-8}{V(1-8/V)(1+V)} .
+\]
+The other terms have valuations at least $-1$ by the integral
+rules in Section~\ref{prior17:section}. The numerator has
+valuation three, giving $\nu\mathcal L(V)\ge t_0-4$.
+For $m=1,2$, passage to $T=1+V$, division by $12$ for
+$U$ and addition of $\delta_2$ give $D=3/2,1$, respectively.
+For $3\le m\le6$ choose the sign of $U^6$ with
+$Z=\pm U^6-1$ of depth $t_0-1>1$. Indeed the two factors of
+$T-1$ differ by two, so the smaller depth is one.
+In $V=2Z(1+Z/2)$ the logarithmic multiplier
+$2(1+Z)/(2+Z)$ is a unit. The remaining terms have valuation
+at least $-1$, so $\nu\mathcal L(Z)\ge t_0-4$.
+The derivative of $1+Z$ is therefore bounded below by
+$\min(0,2t_0-5)$. Passing to $U$ costs one, restored by
+$\delta_2$. We take $D=[5-2t_0]_+$.
+
+For $m\ge7$ one $T$ has $\nu V=m-3$ and is rational locally.
+Indeed substituting $V=2^{m-3}u$ into $V(V-8)^3+64y(1+V)^3=0$
+and dividing by $2^{m+6}$ leaves a simple unit root modulo two.
+The other roots have $\nu V=3$, $\nu(T-9)=1+m/3>3$, by
+the valuation identity and uniqueness of that simple root.
+At them put $Z'=T-9$. The expression
+$y=-(8+Z')Z'^3/(64(9+Z')^3)$ has multiplier
+$3+Z'/(8+Z')-3Z'/(9+Z')$ of valuation zero.
+After factoring out eight from $8+Z'$ all other logarithmic
+terms have valuation at least $-1$. Thus
+$\nu\mathcal L(Z'),\nu\mathcal L(V)\ge-1$. The signed sixth
+power argument just used gives $D=0$, and the contact formula
+gives $c=1$. At the simple root the substitution
+$U=1+2^{m-5}u$ followed by division of $U^{12}-T$ by
+$2^{m-3}$ gives a simple linear reduction. The terms of degree
+two and higher vanish in the reduction, using
+$v_2\binom{12}{2}=1$ and $m-5\ge2$.
+All twelve roots are obtained by multiplying a rational local
+root by twelfth roots of unity. The flag coordinates are
+unramified over $F_v$ with contact $m-5$, so their contribution
+is at least $(m-5)s_{3/4}+J_2$.
+
+When $n\ge1$, $t_0=3/2$. To allow $n=1$ as well as powerful
+$B$, use $Z_0=V^2/8+5V/2-1$ so $Z_0^2=(1-y)T^3$.
+Its depth is $n/2$. The integral sum defining $Z_0$ and the
+logarithmic derivative of its square give multiplier
+$V^2/4+5V/2-3Z_0V/(2T)$ on $\mathcal L(V)$.
+The three valuations are $1,1/2,1/2+n/2$.
+The other terms have valuation at least $\min(-1,n/2-2)$
+by the product rule and the factor $Z_0/2$ on the logarithmic
+side. Hence $\nu(\partial V)\ge\min(0,n/2-1)$. Division by
+$12$ and transfer give $D=3/2$ for $n=1$ and $D=1$ otherwise.
+
+At a pole with $1\le\ell<6$ the multiplier displayed for
+$\mathcal L(V)$ has valuation $t_0$, since $2t_0<3$.
+Consequently $\nu(\partial V)\ge-1$ and $D=2$ suffices.
+At $\ell=6$ the reduced polynomial $T^4+T^3+1$ is separable
+and again $D=2$ suffices. When $\ell>6$ the valuations of $T$
+are $6-\ell$ once and $(\ell-6)/3$ three times. Indeed there
+can be no unit root and the two valuations follow by dominance,
+with multiplicities fixed by the unit product. The multiplier
+$T/(T-1)+3T/(T-9)-3$ is a unit, as seen directly at a small
+root and after factoring $T$ out of both differences at a large
+root. Thus $\nu\mathcal L(T)\ge-1$ and for $j=12,36$ on the
+respective groups of $j$ roots we can take
+\[
+ D=[2-(\ell-6)/j]_+\le
+ \begin{cases}3/2+(12-\ell)_+/12&j=12,\\
+ 7/6+(36-\ell)_+/36&j=36.\end{cases}
+\]
+This includes $\ell=6$. Here choose a weight-zero chart of
+exact contact zero. The reductions of the three distinct
+twelfth-root residue directions remain distinct by the unit
+determinant. Choose a flag direction different from that of
+the marked point and a complementary row avoiding both.
+
+For explicit verification the resulting upper bounds on the
+deficit after subtracting $\lambda W_2$ are given below with
+$L=L_2$. For $m\le6$ write $(c_m,D_m)$ for the pairs just proved,
+and for $m\ge7$ use $s_{3/4}\ge s$. The content subtracts
+$\min(6,\ell)$.
+\[
+\begin{array}{c|l|r}
+ &\text{bound}&\text{upper value}\\\hline
+ n=1&48L(3/8,3/2)-24\lambda&-1.1255\\
+ n\ge2&48L(3/8,1)&-1.1255\\
+ 1\le m\le6&ms+48L(c_m,D_m)-16\lambda(3-m)_+&-1.8382\\
+ m\ge7&7s-2s_{3/4}+36L(1,0)-J_2&-2.9425\\
+ 1\le\ell\le5&48L((6-\ell)/16,2)-\ell-\lambda W_2&-1.2232\\
+ \ell\ge6&12L(0,3/2)+36L(0,7/6)-6&-2.0441
+\end{array}
+\]
+
+\smallskip\noindent\emph{The ternary place.}
+At zero weight take any integral chart, using a unit coordinate
+for the denominator. Write $y=(1-T)(1-9/T)^3/64$.
+For $m>0$ there is a rational local simple root near one with
+$\nu(T-1)=m$ by Hensel's lemma. The other three satisfy
+$T=9(1+Z)$, $\nu Z=m/3$, by the equation. Indeed a valuation
+strictly between zero and two would give residue $y=1$, and a
+valuation greater than two would give a pole. At these roots
+the logarithmic multiplier of $Z$ is
+$3-3Z/(1+Z)-9Z/(1-9(1+Z))$, of valuation one.
+It follows that $\nu\mathcal L(Z)\ge-2$ and
+$\nu\mathcal L(T)\ge\min(-1,m/3-2)$.
+Adding $\nu U=1/6$, subtracting one for division by $12$ and
+adding $\delta_3$ gives $D=2,5/3,4/3$ for $m=1,2,\ge3$.
+The simple unit root permits $D=1/2$ for $m=1$. For $m\ge2$
+substituting $U=1+3^{m-1}u$ and dividing $U^{12}-T$ by
+$3^m$ gives a linear reduction with unit slope. At $m=2$ use
+$3\mid\binom{12}{2}$ for the quadratic term.
+Thus all twelve coordinates are unramified over $F_v$ with
+contact $m-1$. They contribute at least $s_{1/2}+J_3$ for $m=2$
+and $(m-1)s_{3/4}+J_3$ for $m\ge3$.
+
+If $m=n=\ell=0$, then $y\equiv-1\bmod 3$.
+The unique simple unit root reducing to $-1$ permits $D=1/2$.
+The others have $T=9W$ with $W,W-1$ units. The multiplier of
+$\mathcal L(W)$ is $3/(W-1)-9W/(1-9W)$ of valuation one.
+As $y$ is a rational unit, $\nu\mathcal L(W)\ge-1$, giving
+$D=4/3$ on these roots.
+
+For $n\ge1$ all $T$ reduce to zero by the square identity
+\[
+ 1-y=(T^2+18T-27)^2/(64T^3).
+\]
+Set $t_1=\nu T$. For $t_1<3/2$ we get $n=t_1$, and for
+$t_1>3/2$ we get $n=6-3t_1$. At equality $n\ge3/2$.
+If $n\ge2$ then $t_1=3/2$ throughout. The local field of $T$
+has even ramification index at most four and is tame. Adjoining
+$\sqrt{27}$ does not change the index since the valuation of
+$27$ in the integer normalization is even and a square root of a
+unit is unramified at three. Apply the tame unit bound of
+Section~\ref{prior17:section} to $T/\sqrt{27}$, whose absolute
+coefficient has valuation at least $-3/4$. Since
+$2\mathcal L(\sqrt{27})=3\mathcal L(3)$ modulo integral terms,
+we obtain $\nu\mathcal L(T)\ge-3/4$.
+Now $\nu U=1/8$ gives $D=9/8$.
+
+If $n=1$ the valuations are $1$ once and $5/3$ three times
+by the preceding alternatives and their sum six. At the first
+use $64(1-y)=T(1+18/T-27/T^2)^2$, with both corrections
+of positive valuation. The unit logarithmic multiplier gives
+$\nu\mathcal L(T)\ge-1$. At the others factor out $-27$
+and put $u=T^2/27$, $v'=2T/3$, of valuations $1/3,2/3$.
+The multiplier $-3-2(2u+v')/(1-u-v')$ has valuation $1/3$,
+so $\nu\mathcal L(T)\ge-4/3$. Passing to $U$ and the relative
+frame gives $D=17/12,61/36$.
+
+Finally at a pole, the reciprocal equation for $1/y$ has a
+simple zero at $1/T=0$, giving one rational local root of
+valuation $-\ell$. The other three roots have valuation
+$2+\ell/3$ by the defining equation and degree at most three.
+By \eqref{g18:ram} their logarithmic bounds are respectively
+$-1,-2$. Thus the relative values of $D$ are bounded by
+\[
+ [3/2-\ell/12]_+\le1/2+(12-\ell)_+/12,\qquad
+ [5/2-(2+\ell/3)/12]_+\le4/3+(36-\ell)_+/36 .
+\]
+Use the excess-loss rule. Writing $L=L_3$, the bounds on
+the deficit with $\lambda W_3$ already subtracted are
+\[
+\begin{array}{c|l|r}
+ &\text{bound}&\text{upper value}\\\hline
+ m=n=\ell=0\text{ or }\ell>0&12L(1/2)+36L(4/3)&8.3659\\
+ n\ge2&48L(9/8)&8.2326\\
+ m\ge3&3s-2s_{3/4}+36L(4/3)-J_3&8.4665\\
+ m=1&s+12L(1/2)+36L(2)-32\lambda&7.6858\\
+ m=2&2s-s_{1/2}+36L(5/3)-J_3-16\lambda&7.8957\\
+ n=1&12L(17/12)+36L(61/36)-24\lambda&8.2326 .
+\end{array}
+\]
+The rational verification below supplies the rounded entries in
+both tables. This proves the proposition.
+\end{proof}
+
+\subsection{The signed gap and the unit classification}
+
+For arbitrary reduced endpoints $A,B$ as above define
+\[
+ \mathcal W=\sum_p W_p\log p,\qquad
+ \mathcal E=\sum_{\substack{p^m\parallel A\\p\ge5,\ m\ge3}}
+       m\big(s_{1-\rho_p(A)/m}-s\big)\log p.
+\]
+Here $\rho_p(A)=0$ if $p\mid v_p(A)$ and $\rho_p(A)=1$
+otherwise. Each summand of $\mathcal E$ is nonnegative.
+
+\begin{thm}[A relative gap estimate]\label{g18:main}
+Assume Hypothesis~\ref{g18:input}. Let $A_0,B_0$ be distinct
+positive integers. Write $g=\gcd(A_0,B_0)$, $A=A_0/g$,
+$B=B_0/g$, $K=|A_0-B_0|$ and $X=\max(A_0,B_0)$. Then
+\begin{equation}\label{g18:general}
+ X<2^{81}\max\left\{K,\,
+        g\exp\left(\frac{\lambda\mathcal W-\mathcal E}{s-1}\right)
+       \right\}.
+\end{equation}
+In particular, for $A_0$ cube-full and $B_0$ powerful,
+\[
+                         X<2^{81} K^{32.12}.
+\]
+For coprime such endpoints, $X<2^{81} K$ holds whenever
+$\lambda\mathcal W-\mathcal E\le(s-1)\log K$. This includes
+gaps all of whose prime orders $\ell>0$ satisfy either
+$\ell\ge15$ or $p\ge5$ and $p\mid\ell$.
+\end{thm}
+
+\begin{proof}
+It suffices to treat $M\ge2^{81}K'$. At $p\ge5$, the quartic
+identity and derivative in Section~\ref{prior17:section}
+give the same branch values for the present map. The twelfth
+power is tame. Over zero there are twelve simple and twelve
+triple centres, over one there are twenty-four double centres,
+and over infinity two centres of indices $12,36$.
+All local factors have unramified unit leading term at the
+corresponding centre since $2,3$ are the only primes dividing
+the indices, the fixed nonzero branch differences or the
+discriminant $432$ of $T^2+18T-27$. At an unbranched residue,
+the roots are unramified by Hensel's lemma.
+
+For a parameter of depth $a>0$ at a centre of index $d$ the
+$d$ roots have depth $a/d$ in the local coordinate, as in
+Section~\ref{prior17:section}. Apply the logarithmic rule in Section~\ref{sec:tame} to this coordinate.
+At zero weight, even without the divisibility test, the total
+loss there is at most $\lambda(d-a)_+$. If the parameter is
+$1/y$ and $p\mid\ell$, that proof instead gives integral
+coefficients, eliminating this loss. For $n>0$ the loss is
+therefore at most $24\lambda(2-n)_+$, and for $\ell>0$ it
+is at most $\lambda W_p$.
+
+For $m>0$ the triple centres cost at most $12\lambda(3-m)_+$.
+On the twelve simple centres use the flag at $P_\omega$,
+weight $m/6$ and contact $m$. The first coefficient has valuation
+at least $m-\rho_p(A)$ by the same logarithmic rule. The flag
+coordinate is the difference from $\omega$ times a unit rational
+function in an unramified chart, so its logarithmic bound is
+unchanged. For $m\ge3$ this gives
+$ms_{1-\rho_p(A)/m}$ in total. For $m<3$ the loss from $ms$
+is at most $12\lambda(1-m/3)$ across the simple points.
+Combining it with the triple-centre loss gives
+$16\lambda(3-m)$, as required. These choices use positive
+weights only at finitely many places.
+
+The contribution of the first jet can now be read off before
+summing. Relative to using $\rho=1$ at every good prime, the
+two lists of savings have coefficients
+\[
+ m(s_1-s_{1-1/m})\quad (p^m\parallel A,\ m\ge3),\qquad
+ \lambda\big((12-\ell)_++(36-\ell)_+\big)
+                          \quad(p^\ell\parallel K').
+\]
+Each coefficient multiplies $\log p$ exactly when $p\ge5$
+divides that prime order. Thus
+Corollary~\src{2412}{5.7} realizes their sum as a weighted
+first variation. The estimate also follows from the stated
+ordinary valuations when the factorization is supplied.
+
+Adding the good-prime bounds and Proposition~\ref{g18:bad} in
+\eqref{g18:height} cancels the content and yields
+\[
+ (s-1)\log M
+ \le C_{81}+\lambda\mathcal W-\mathcal E ,
+\qquad
+ C_{81}=(6-1.1255)\log2+8.4665\log3+
+ 48\Phi+E_\infty+s/Y .
+\]
+Here $\log A\ge\log M-1/Y$ and $\sum_{v\mid p}n_v=1$
+were used. The verification below gives
+$C_{81}<81(s-1)\log2$ and $s>1$. Multiplication by $g$ after
+exponentiation proves \eqref{g18:general}.
+
+When the original endpoints have the claimed multiplicities,
+every prime carrying positive $W_p$ divides $K$. Indeed outside
+$K$ reduction removes no prime factors and all required orders
+are preserved. Each $W_p\le46$. Write
+$\beta=46\lambda/(s-1)<32.12$, which is greater than two.
+If $p\mid g$, then $v_p(K)\ge v_p(g)\ge2$, and
+$v_p(g)+\beta\le\beta v_p(K)$. This proves
+$g(\operatorname{rad} K)^\beta\le K^\beta$ and gives the
+second assertion. In the coprime case only the pole weight
+remains. For $\ell\ge15$ its ratio to $\ell$ is at most
+$21/15$, less than $(s-1)/\lambda$ by the same numerical
+bounds. The other indicated pole weights vanish.
+\end{proof}
+
+The uniform bound in \eqref{g18:general} retains the full
+prime-order correction. For instance at a gap factor $5^{10}$
+the earlier index weight is $2+26=28$ and the first jet removes
+it. If the gap has no other prime factors the linear bound
+$X<2^{81}K$ already applies to coprime endpoints of the stated
+multiplicities. The example concerns the criterion and does
+not require that such endpoints exist. At $K=1$ the cut
+correction can vanish everywhere. The uniform reduction there
+uses the simultaneous relative kernels.
+
+\begin{cor}[Reduction at unit distance]\label{g18:unit}
+Under Hypothesis~\ref{g18:input} at $K=1$ and the computation $F_{88}$, if $A_0>1$ is cube-full and
+$B_0=A_0\pm1$ is powerful, the list of ordered pairs is exactly
+\[
+                       (8,9),\qquad(12167,12168).
+\]
+\end{cor}
+\begin{proof}
+For $K=1$ Theorem~\ref{g18:main} gives $X<2^{81}$.
+Lemma~\ref{ug:finite} checks the larger interval
+$1<A_0<2^{88}$ in both directions and verifies the two hits.
+In each hit the powerful endpoint is the larger one. Neither
+has a powerful predecessor. A positive powerful integer with a
+cube-full successor would give precisely the missing orientation.
+\end{proof}
+
+The conditional classification was previously obtained by
+DeLise \cite{prior17:delise} and justin
+\cite[Corollary 2]{prior17:justin}. The latter proof already uses
+an independent-orders inequality. The change here concerns the
+numerical bound, the method of bounding the dyadic kernels and
+the finite verification used in the implication. In this section the comparison is taken as an input.
+For stable data compare \src{13985}{37.5}. Proposition~\ref{ug:f} below explains the unit specialization, including unstable data.
+
+\subsection{Numerical verification and the size of the gain}
+
+The verifier \texttt{gap\_profiles.py} uses the exact fractions and interval arithmetic of \texttt{degree48.py}. For the
+finite recursion one may check each table entry by the following
+loop, which fixes the number of iterations even when all inputs
+are zero. For each of the fifteen pairs $(c,D)$, for each of the
+three words and for each of the eight bins, initialize the kernel
+state to zero. At each digit compute the three rounds in
+Lemma~\ref{g18:word}, add the specified increment and increase
+the count of that digit by one. Retain the smallest of the eight
+totals and then sum against the masses. The computation uses
+$360$ word and bin combinations. The ternary fractions follow
+by direct substitution. The recursion uses only exact contacts
+where it invokes the equality of two column valuations.
+
+For $s_d$ use the clipped formula from
+Section~\ref{prior17:section} with weight $1/6$, order one on
+the two exterior intervals and order two on the middle
+interval. The bounds on logarithms and on $\Gamma$ given there
+apply to all the terms of $\Phi$ and $s_d$. In particular
+\[
+\begin{array}{c|rr}
+ &\text{lower}&\text{upper}\\\hline
+ s_{1/2}&1.0882065&1.0882066\\
+ s&1.3663667&1.3663668\\
+ s_{3/4}&1.4535392&1.4535393\\
+ s_1&1.5592022&1.5592023
+\end{array}
+\qquad
+ \Phi<.145624,\qquad E_\infty+s/Y<.889292 .
+\]
+The last bound uses the least multiples of $10^{-15}$ whose
+eighteenth and sixth powers dominate $11.4/Y$ and $32/Y$,
+respectively. The logarithm of one plus the first upper endpoint
+is evaluated by the same series. All series arguments after
+binary scaling are in $[1,2]$. Fewer than $10^4$ terms with
+absolute multipliers below $10^6$ in the expanded affine
+expressions, each of error below $10^{-35}$, give error below
+$10^{-25}$. The verifier uses a margin $10^{-20}$ for the
+final comparisons. In particular
+\[
+ C_{81}<20.560,\qquad
+ 81(s-1)\log2>20.569,\qquad
+ \frac{46\lambda}{s-1}<32.12 .
+\]
+The threshold assumption $M\ge2^{81}K'$ entered the real-place
+estimate. Dividing the computed numerator by $(s-1)\log2$
+gives a value below $80.97$, but that calculation alone does
+not permit an initial threshold below $81$.
+
+We can isolate one part of the improvement with the bands,
+cover and charges fixed. At $n\ge2$ and $p=2$, use the same
+$c=3/8$ and $D=1$ throughout. In the two-slot rule
+\cite[equations (20)--(21) and Lemma 8]{prior17:justin} the
+auxiliary function is
+$f_2(y)=\min(y,1/2+(y-1/2)/2,3/4)$.
+The minima are found at $a=0$ or $1$ by concavity. In order
+$1122,1221,122$, substitution at zero gives
+$3/8+c/4+c/2+c/8,\ 3/4+c/2+c/4+c/8,\ 3/4+c/2+c/4$.
+At one it gives
+$3/16+1/4+1/8,\ 3/8+1/4+1/8,\ 3/8+1/4$,
+the smaller values. The new row therefore lowers the total
+dyadic deficit for these marks by
+\[
+ 48\left(\frac{88}{645}\left(\frac{11}{16}-\frac{9}{16}\right)
+       +\frac{56}{645}\left(\frac{51}{64}-\frac34\right)\right)
+ =\frac{218}{215}.
+\]
+The corresponding difference in the binary quotient is
+$218/(215(s-1))$, between $2.76$ and $2.77$. This comparison
+concerns one local estimate. It does not establish optimality
+among all uses of the independent orders inequality.
+In particular the change uses simultaneous kernels and elementary
+valuation propagation in that frame. No theorem about the abstract
+tensor spectrum is required to obtain it.
+
+
+\subsection{Shorter bounds from the orders of the numerator}\label{r18:ordersec}
+
+The worst loss at two in Proposition~\ref{g18:bad} occurs on
+the second endpoint. The worst loss at three occurs on the
+first endpoint at order three. Thus a lower bound on the
+order of a single prime of the first endpoint can move the
+cutoff even if none of the orders is divisible by the prime.
+We state the refinement before setting the gap equal to one.
+
+Use reduced endpoints $A,B$ and the notation of
+Theorem~\ref{g18:main}. Write
+\begin{align*}
+ \Delta_2&=1.8079\log2\ \mathbf1_{\{v_2(A)\ge3\}},\\
+ \Delta_3&=\big(3s_{5/6}-2s_{3/4}-s\big)\log3\
+                                  \mathbf1_{\{v_3(A)\ge4\}},\\
+ D&=\mathcal E+\Delta_2+\Delta_3 .
+\end{align*}
+The positive quantities in this sum come from disjoint sets
+of primes. In particular $\mathcal E$ uses only $p\ge5$.
+
+\begin{thm}[Prime-order cutoffs]\label{r18:prime}
+Under Hypothesis~\ref{g18:input}, for any $h$ in the following table
+and its corresponding $r_h$ one has
+\[
+ X<2^h\max\left\{K,\,
+        g\exp\left(\frac{\lambda\mathcal W+r_h-D}{s-1}\right)
+                                                    \right\}.
+ \qquad
+ \begin{array}{c|c}
+ h&r_h\\\hline
+ 80&.278\\79&.568\\77&1.150
+ \end{array}
+\]
+In particular, for a cube-full $A>1$ and a powerful neighbour $B$,
+the following are strict upper bounds for $\log_2\max(A,B)$.
+\[
+\begin{array}{l|r}
+ \text{Condition on }A&\text{bound}\\\hline
+ \text{Some prime occurs to order at least four}&80\\
+ \text{Some }p\ge7\text{ occurs to order at least four, or }5^5\mid A&79\\
+ 2\mid A&77
+\end{array}
+\]
+Thus the first row applies to every noncube. The $81$-bit
+estimate before the finite search is needed only for odd
+cubes of squarefree integers.
+\end{thm}
+
+\begin{proof}
+In the dyadic table of Proposition~\ref{g18:bad} at $m=3,4,5,6$
+one may take the respective upper bounds
+$-2.9334,-5.0089,-3.9867,-2.9645$ by substitution.
+For $m\ge7$ the table gives $-2.9425$. In all these cases the
+gain relative to $-1.1255$ is at least $1.8079$.
+
+At three suppose $m\ge4$. The twelve simple contacts have depth
+$c=m-1\ge3$ and coefficient depth at least $c-1/2\ge5c/6$.
+The extra $J_3$ was obtained relative to the isolated integral
+at the actual lower bound $c-1/2$. We may therefore keep
+$cs_{5/6}+J_3$ on these twelve marks. The thirty-six
+other contributions are unchanged. The loss is now at most
+\[
+ ms-(m-1)s_{5/6}+36L_3(4/3)-J_3 .
+\]
+Subtracting this from the former upper expression
+$3s-2s_{3/4}+36L_3(4/3)-J_3$ gives at least
+$3s_{5/6}-2s_{3/4}-s$, since $s_{5/6}\ge s$.
+This proves the two extra terms independently of the size
+of the gap.
+
+For each $h$ it remains to consider $M\ge2^hK'$. Apply the
+height argument again with $Y=2^h-1$. The root separation
+requires only $2000/(64Y)<10^{-18}$, true already for $h=77$.
+With $E_\infty(Y)$ given by \eqref{g18:height} and the expression
+following it, put
+\[
+ C_h=(6-1.1255)\log2+8.4665\log3+
+     48\Phi+E_\infty(Y)+s/Y.
+\]
+The same outward rounding as before gives
+\[
+\begin{array}{c|r}
+ h&C_h-h(s-1)\log 2\quad\text{upper bound}\\\hline
+ 80&.27781\\79&.56715\\77&1.14985
+\end{array}
+\]
+using the rational upper evaluation of $\Phi$, before its
+short decimal rounding. Specifically round the eighteenth and
+sixth roots up in steps of $10^{-15}$, then apply the odd
+logarithm series through degree $83$. These operations are
+checked in \texttt{gap\_profiles.py} with an enclosing grid of mesh $10^{-20}$ and the odd logarithm series through degree $49$ with a geometric tail. Since
+$(s-1)\log M\le C_h+\lambda\mathcal W-D$, the first assertion
+follows after multiplication of the endpoint bound by $g$.
+
+At a unit gap we have $g=1$, $\mathcal W=0$.
+The same integral evaluation gives $s_{5/6}>1.5130806$, so
+the two nonzero savings at two and three exceed $1.25$ and
+$.291$ respectively. At $p\ge5$ and $m\ge4$ the gain in
+$\mathcal E$ is at least $4(s_{3/4}-s)\log5>.560$.
+For $p\ge7$ the latter lower bound with $\log7$ exceeds
+$.678$. If $m\ge5$ the lower bound
+$5(s_{4/5}-s)\log5$ also exceeds $.678$.
+These lower bounds exceed the indicated $r_h$, proving the
+three rows. Finally, a cube-full integer with no order above
+three is a cube of a squarefree integer. If it is even the
+third row still applies.
+\end{proof}
+
+This argument provides a second way to reduce the finite part
+of the relative comparison. One may check noncubes only below
+$2^{80}$ and use a separate cube calculation up to bases
+$2^{27}$. The larger recorded computation in
+Lemma~\ref{ug:finite} covers both sets.
+
+
+\subsection{Higher multiplicities and gaps of arbitrary size}\label{h18:sec}
+
+The coefficient of $\log A$ in the preceding proof came from the
+smallest permitted order of the numerator. We can vary that order
+without changing the cover. Reduction by the common divisor needs
+care. A prime left to small order after reduction must be paid
+for, even when the two original orders were large.
+
+For an integer $k\ge4$ put
+\begin{align*}
+ \sigma&=s_{1-1/k},\quad \delta=\sigma-s,\quad e=s_{3/4}-s,\\
+ b_k&=\left[\delta+2e-(k-1)
+            \left(s_{1-1/(2(k-1))}-\sigma\right)\right]_+,\\
+ \Lambda_p&=\lambda W_p+.579\,\mathbf1_{\{0<v_p(A)<k\}},\qquad
+ L_k=\sum_p\Lambda_p\log p .
+\end{align*}
+Use the notation of Theorems~\ref{g18:main} and~\ref{r18:prime},
+including $Y=2^h-1$ and $C_h$, with $32/2^h$ in the expression
+for $E_\infty$. Separate treatment of $b_k$ avoids charging a
+full order defect at the prime three.
+
+\begin{thm}[A family of relative gap inequalities]\label{h18:orders}
+Assume Hypothesis~\ref{g18:input}. For arbitrary distinct positive
+endpoints, $h\ge58$ an integer and $M\ge2^hK'$, one has
+\begin{equation}\label{h18:basic}
+  (\sigma-1)\log M\le C_h+\delta/Y+b_k\log3+L_k .
+\end{equation}
+For every integer $k\ge4$, define
+\[
+ h(k)=\begin{cases}
+ 68,64,62& k=4,5,6\text{ respectively},\\
+ 60&7\le k\le8,\\
+ 59&9\le k\le14,\\
+ 58&k\ge15.
+ \end{cases}
+\]
+With $h=h(k)$ one has
+\begin{equation}\label{h18:strong}
+ X<2^h\max\{K,\,g\exp(L_k/(\sigma-1))\}.
+\end{equation}
+If $A_0$ is $k$-full and $B_0$ is powerful, then
+$X<2^hK^{\beta_k}$ with $\beta_k=46\lambda/(\sigma-1)$.
+The column $b$ is a strict upper bound on $\beta_k$.
+\[
+\begin{array}{r|rr@{\qquad}r|rr}
+ k&h&b&k&h&b\\\hline
+4&68&25.946&11&59&21.568\\
+5&64&23.900&12&59&21.482\\
+6&62&22.935&15&58&21.322\\
+7&60&22.396&20&58&21.199\\
+8&60&22.061&30&58&21.112\\
+9&59&21.838&50&58&21.068\\
+10&59&21.682&100&58&21.050
+\end{array}
+\]
+In the coprime case a linear bound $X<2^h K$ holds if every
+positive gap order $\ell$ satisfies $\lambda W_p\le
+(\sigma-1)\ell$. For $k=4,5,6$ it suffices respectively to
+have gap orders at least $14,13,12$, with arbitrary orders
+divisible by their prime allowed at $p\ge5$.
+\end{thm}
+
+\begin{proof}
+The function $d\mapsto s_d$ is nondecreasing and concave on
+$[2/3,1]$. Indeed in the double band the integrand depends on
+$d$ through $\min(z/6,d,2-z/6)$ with positive weight, and off
+that band it is independent of $d$. Consequently for
+$0<t\le t_0\le1/3$,
+\[
+  \frac{s_1-s_{1-t}}{t}\le\frac{s_1-s_{1-t_0}}{t_0}.
+\]
+Write $D=s_1-s<.192836$. We repeat the proof of
+Theorem~\ref{g18:main} asking for $\sigma\log A$ on its
+left. All local weights and all tests at $m=0$ are unchanged.
+
+At $p\ge5$ the simple centres at $m\ge k$ give at least
+$m\sigma$. At $m=1,2$ the increase $m\delta$ over the earlier
+demand is at most $2D$. For $3\le m<k$ the deficit from the
+simple centres is at most
+$m(s_1-s_{1-1/m})\le3D<.579$. This proves the claimed charge
+at every good prime, retaining the zero pole costs when $p\mid\ell$.
+
+At $p=2$ and $1\le m\le6$ the individual margins below
+$-1.1255$ in the dyadic table are at least $.7127$ for $m=1$,
+$1.4254$ for $m=2$ and $1.8079$ thereafter. They cover $mD$.
+For $m\ge7$ put $c=m-5$. In the simultaneous calculation
+leading to $J_2$ the increment was measured relative to the
+isolated estimate at coefficient depth $c-1/2$. We may keep
+$c s_{1-1/(2c)}+J_2$. Relative to the expression at $m=7$
+in the table the extra loss is at most
+\[
+  5\delta+2e+c(\sigma-s_{1-1/(2c)})
+  \le 5\delta+2e+2(s_1-s_{3/4})\le7D<1.351 .
+\]
+This is below the available margin $1.8170$.
+
+At three the margins $8.4665-7.6858$ and $8.4665-7.8957$
+cover $mD$ for $m=1,2$. When $m\ge3$, put $c=m-1$ and
+retain $c s_{1-1/(2c)}+J_3$ on the simple contacts. The excess
+over the former expression at $m=3$ is at most
+\[
+ \delta+2e+c(\sigma-s_{1-1/(2c)}).
+\]
+For $m\ge k$ the difference in parentheses is nonpositive
+and nonincreasing in $c$. Hence the expression is bounded by
+$b_k$. For $3\le m<k$ the secant estimate gives an upper
+bound $\delta+2e+2(s_1-s_{3/4})\le3D<.579$.
+
+At infinity the initial separation is valid since
+$2000/(64Y)<10^{-15}$ for $h\ge58$ and
+$(1+10^{-5})(9+10^{-5})^3<64\cdot11.4$.
+The bound $\log A\ge\log M-1/Y$ contributes $\sigma/Y$
+in place of $s/Y$. This proves \eqref{h18:basic}.
+For each of the fourteen rows the rational upper evaluation
+in \texttt{gap\_profiles.py} gives
+\[
+ C_h+\delta/Y+b_k\log3-h(\sigma-1)\log2<-.016 .
+\]
+The closest row is $k=7$, with upper bound $-.0167$ using
+the same rounding as in Theorem~\ref{r18:prime}.
+For completeness we cover every unlisted $k$. Replace $b_k$
+by the larger $\delta+2e$. The resulting expression is affine
+in $\delta$, with slope $1/Y+\log3-h\log2<0$.
+At $(k,h)=(12,59)$ and $(15,58)$ its upper values are
+$-.3214$ and $-.0267$ respectively. Since $\delta$ is
+nondecreasing, the first check covers $13$ and $14$ and the
+second covers the entire tail. Exponentiation gives \eqref{h18:strong}, including the range
+$M<2^hK'$ by the first entry of the maximum.
+
+Under the multiplicity assumptions only primes of $K$ can be
+charged. At a short positive numerator order the largest
+charge is $32\lambda+.579<46\lambda$, and otherwise the
+bound $46\lambda$ is immediate. At $p\mid g$ use
+$v_p(K)\ge v_p(g)\ge2$ and $\beta_k>2$ as before.
+For $g=1$ only poles remain. Their weight divided by $\ell$
+is bounded by a decreasing function, and at the three
+specified thresholds one has
+$\lambda(36-\ell)<(\sigma-1)\ell$ by the tabulated integrals.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{fronta}]\phantomsection\label{pf:A}
+Apply Theorem~\ref{g18:main} for the first and the coprime estimates. For the fourth-full case, Theorem~\ref{h18:orders} with $k=4$ gives $h=68$ and $\beta_4<25.946$. Since $K\ge1$, replacing $\beta_4$ by its upper bound preserves the strict inequality. This proves Theorem~\ref{fronta}.
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=.023cm,font=\footnotesize]
+\node[anchor=west] at (-.60,351) {Upper bound on $\log_2 X$};
+\foreach \v in {60,120,180,240,300}{
+  \draw[black!14] (0,\v)--(7,\v);
+  \node[left] at (0,\v){$\v$};
+}
+\draw[black!60](0,330)--(0,42)--(7,42);
+\foreach \i in {0,1,2,3,4,5,6,7}{
+  \draw(\i,42)--(\i,38); \node[below] at (\i,38){$\i$};}
+\node at (3.5,0){Binary gap size $\log_2 K$};
+\foreach \k/\h/\b/\c/\p in {3/81/32.12/citeblue/0,4/68/25.946/urlgreen/0,6/62/22.935/BrickRed/4,15/58/21.322/black/-4}{
+  \draw[\c,very thick](0,\h)--(7,{\h+7*\b});
+  \node[anchor=west,text=\c] at (7,{\h+7*\b+\p}) {$k=\k$};
+}
+\node[anchor=north west] at (8.47,342) {
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$&$h$&$b$\\\midrule
+3&81&32.120\\4&68&25.946\\5&64&23.900\\
+6&62&22.935\\7&60&22.396\\8&60&22.061\\9&59&21.838\\
+10&59&21.682\\12&59&21.482\\15&58&21.322\\\bottomrule
+\end{tabular}};
+\end{tikzpicture}
+\caption{Selected bounds $\log_2 X<h+b\log_2 K$ under $H_{48}$ for one $k$-full and one powerful endpoint. The plotted coefficients are the outward bounds in Theorems~\ref{g18:main} and~\ref{h18:orders}.}
+\label{h18:plot}
+\end{figure}
+\newpage\section{A cube-full integer and a powerful neighbour}\label{ug:sec}
+
+Let $A>1$ be cube-full and $B$ powerful with $|A-B|=1$. The common finite interval below
+also permits a weaker estimate on the relative cover.
+The analytic theorems we cite are those of the 14 December
+preprint \cite{ASH9}. We have not independently established
+those general theorems.
+
+\subsection{The rational comparison}
+\begin{prop}[The required rational instance]\label{ug:q}
+Adopt the rational spectral theorem and simultaneous local model of \cite[Sections~2--3]{ASH9}. For $G=1$, $y=A/(A-B)$ and
+$(L,a,b)=(4.999,1.49,3.60)$, the hypotheses on the comparison
+and the joint readings in Theorem~\ref{d18:cut} follow from
+\cite[Section~2 and Theorem~3.3]{ASH9}. In particular
+\[
+                      \log_2 A<87.351 .
+\]
+\end{prop}
+\begin{proof}
+We can suppose $A\ge 2^{82}$. Then $y=A$ or $-A$ and
+$|1-y|=B$. Take a common Galois splitting field containing the
+cube roots of unity. Use the twenty-four roots of the monic
+polynomial of Section~\ref{prior17:section}, with $T=U^6$.
+Its critical parameters $0,1$ are absent. For this range
+there is a short nonrationality test. If $P_U$ were rational,
+conjugation and injectivity of the fractional linear coordinate
+would give $U=1/\overline U$. On the unit circle the quartic
+equation gives $64|y|\le 2\cdot10^3$, a contradiction.
+
+The positive square root of the real Gram matrix in
+Section~\ref{prior17:section} has determinant one. Each of the
+six target rows there extends to an integral unimodular basis.
+Their heights are $S_0=\tfrac14\log(4/3)>0$ and
+$S_1=S_0+\tfrac12\log3$. Apply \cite[(3.8)]{ASH9}
+separately for each constant mark, with weights $w\log p$.
+The cap on the flag charge leaves both heights unchanged.
+No stability test is needed. Only primes dividing $6A$ need
+positive weight.
+
+To identify the joint kernels, put $x=uw$ and write the column
+of \cite[(2.1)]{ASH9} in the chosen flag coordinates as
+$T_{-x/2}(T_xV,W)$ with $V,W$ in the same Witt ring.
+Choose compatible brackets. On the kernel of the preceding
+layers, multiplication by the common factor multiplies the
+next value by its evaluation. The valuation shift at slot $i$
+is $-p^ix/2$ in units with $\nu(p)=1$. If the chart row is
+$(1,t)$ and the first layer vanishes, the next unshifted
+value is
+\[
+ \theta\left(\frac{\varphi^i(T_xV)+\langle t\rangle\varphi^i W}
+                         {\xi}\right)+(\partial t)\theta_i W .
+\]
+Indeed the algebraic lift after transport by $\varphi^i$ is
+unique, and its difference from $\langle t\rangle$ gives
+the displayed first coefficient. Scaling a primitive row by a
+unit preserves the kernels and the pivot valuations. These are
+precisely the inputs of Lemmas~\ref{prior17:pivot},
+\ref{d18:digits} and~\ref{d18:weighted}. The interleavings and
+passage to real shifts are covered by \cite[Section~2.1 and
+Lemma~2.2]{ASH9}. The isolated lower bounds use
+\cite[(2.7) and Lemma~2.4]{ASH9}.
+
+For completeness, $2R\Phi=C+D_++\sum_p C_p^0$ in the
+logarithmic convention of \cite[(2.2)--(2.4)]{ASH9}. The
+difference term counts unordered interval pairs, the positive
+reflection uses the entire square, and $C_p^0$ counts each
+scalar contact at its higher frequency. Only the prime powers
+$2,3,4$ can occur. Thus dividing by $R$ and adding the
+finite row correction gives
+\[
+ \sum_{p,v\mid p} n_v(\log p)H_v(U)
+ \le h(P_U)+\sum_{p,v\mid p}n_v(\log p)\delta_v(U)+\Phi.
+\]
+The finite correction cancels the excess in the minimum row
+valuation. The roots are algebraic integers, and the squared
+real norm is $\sqrt3(1+|U|^2)$. Summing gives
+(\ref{prior17:spec}), with $c_F=1$, real constant $6\log3$
+and cost $24\Phi$. This also follows from the rational part
+of Corollary~\src{13985}{37.5}. In \eqref{d18:main} we can
+discard $eV(A)\ge0$. The worst exceptional losses give
+\[
+ .162262\log A <
+ (6-.29637)\log2+(6+5.77417)\log3-24(.295238)+.0214 .
+\]
+Division by $.162262\log2$ on the right gives a number
+below $87.351$. No noncube refinement or twist calculation is
+needed for this conclusion.
+\end{proof}
+
+\subsection{The relative comparison}
+\begin{prop}[The required quadratic instance]\label{ug:f}
+Adopt the independent orders theorem and relative frame rules of \cite[Section~10]{ASH9}. For $F=\Q(\sqrt3)$ and $M=\max(A,B)\ge2^{81}$, the
+specialization of Hypothesis~\ref{g18:input} on the actual
+marks follows from \cite[Theorem~10.2 and Lemma~10.3]{ASH9}.
+Even omitting both extra simple-centre gains $J_2,J_3$ in
+Proposition~\ref{g18:bad}, one obtains
+\[
+                              M<2^{85}.
+\]
+\end{prop}
+\begin{proof}
+Take $C_0=A-B=\pm1$ and $T=U^{12}$. Now $|y|\ge2^{81}-1$.
+The twelve targets have height $H_0=(\log2)/2$ and lie over
+$F$. The marks do not, by the same unit-circle test.
+For a totally imaginary Galois splitting field $E$ containing
+$\zeta_{12}$ let $H=\mathrm{Gal}(E/F)$ and $d=|H|$.
+Use $o=\one_{[1,11)}+\one_{[12/5,48/5)}$ on $H$ and zero
+elsewhere. The evaluated line is constant because
+$g(g^{-1}P)=P$ at each active slot. The two determinant-one
+Gram matrices depend only on the restriction to $F$, so that
+$H$ preserves the metric family. The matrices need not be equal.
+
+Write $R=215/176$, $R_2=\int o^2\,dR$ and $B_o=\log44$.
+Denote the scalar contact of Section~\ref{g18:sec} by $S_c$,
+and write $V_v^F$ for the pivot integral $V_v(P)$ in that section. The pair contact sum $C_v^F$ is in valuation units and $\delta_{F,v}$ denotes the valuation of the different. Put
+\[
+ \mathcal V=\sum_{p,v\mid p}n_v(\log p)V_v^F,\qquad
+ W=\sum_{p,v\mid p} n_v w_v\log p.
+\]
+Write $W_\alpha$ for the part of $W$ at a given target. On stable data take the envelope
+equal to the order itself. Conjugations preserve $H$, so
+the clipping correction of \cite[(10.4)]{ASH9} vanishes.
+Use one class for the positive pieces at each active $g$.
+The $d$ active automorphisms and the $d/2$ unordered
+conjugate pairs contribute $dC$ and $dD_+$, respectively,
+as in Corollary~\src{13985}{37.5}.
+
+For the local normalization, Lemma~\src{13856}{37.3} and
+\cite[(10.6)--(10.8)]{ASH9} give the gain at $v$ as
+\[
+ \frac{\log p}{2}
+ \left(V_v^F-\frac12 C_v^F-\frac14\delta_{F,v}R_2\right).
+\]
+The evaluated row may lie outside $F$.
+After inverting $p$, uniqueness of the lifted row identifies
+the first coefficients on changing the generator. For compatible
+brackets the coefficient in the relative frame equals the
+absolute coefficient times the evaluation of
+$\xi_{\rm abs}/\xi_F$. Its valuation changes by
+$\delta_{F,v}$, equal to $1$ at two and $1/2$ at three.
+At a new slot of the same component the earlier generator has
+valuation $e_v^{-1}\min(1,p^{j-i})$ for indices $i\ne j$,
+by (\ref{g18:rule}). These facts give the generator and
+contact conventions of Lemmas~\ref{g18:prop} and~\ref{g18:word}.
+Only $2,4,8,3,9$ contribute to $S_c$, each with ramification
+factor $1/2$. The primes five and seven are inert and neither
+square occurs within the support. Doubling
+\cite[(10.5)]{ASH9} and using the discriminant $12$ gives
+\[
+ \mathcal V-2WH_0\le Rh(P)+
+ \tfrac12(C+D_++S_c)+\tfrac18R_2\log12=R(h(P)+\Phi).
+\]
+
+There is a short check for unstable data. Every conjugate
+of the marked line has mass $R/(2[F(P):F])\le R/4$.
+It cannot coincide with a flag. Hence some flag has
+$2W_\alpha-W>R/2$, which also implies $W>R/2$.
+Apply the single-column argument following Hypothesis~\ref{g18:input}, as in \src{13943}{37.4}. At the places assigned to $\alpha$ the target contact is
+\[
+ c_v=\nu(\det(\alpha,P))-\min_i\nu(\alpha_i)-\min_i\nu(P_i)\ge0 .
+\]
+Extending the contact sum to all places and applying the determinant inequality gives $\sum_{p,v\mid p}n_v(\log p)c_v\le h(P)+H_0$. The negative shift on that target and the positive upper estimate elsewhere give a net shift $-B_o(2W_\alpha-W)/2$. Integration thus gives
+\begin{align*}
+ \mathcal V-2WH_0
+ &\le Rh(P)+(R-2W)H_0+S_c-\tfrac12 B_o(2W_\alpha-W)\\
+ &<Rh(P)+S_c-B_oR/4.
+\end{align*}
+Direct evaluation on these three bands gives
+$R\Phi-S_c+B_oR/4>.55799$. This proves the specific
+comparison, without any unrestricted relative theorem.
+
+To see how much precision is needed, use the proof of
+Theorem~\ref{g18:main} with $\mathcal W=0$ and discard
+$\mathcal E\ge0$. In the dyadic table the only affected row
+after omitting $J_2$ is $m\ge7$. Its loss is bounded by
+\[
+ 7s-2s_{3/4}+36(-10/43)<-1.71460<-1.1255.
+\]
+At three the only affected unit-gap row has $m\ge3$.
+Omitting $J_3=1/R$ increases the upper bound by at most
+$1/R$. Thus, even keeping the archimedean error at 81 bits,
+\[
+ (s-1)\log M\le C_{81}+\frac{\log3}{R}
+             <21.46<85(s-1)\log2 .
+\]
+The last gap between $85(s-1)\log2$ and
+$C_{81}+(\log3)/R$ exceeds $.1267$. In particular the
+unit classification does not require the two extra gains.
+The sharper estimate with them is Theorem~\ref{g18:main}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{frontb}]\phantomsection\label{pf:B}
+In the rational frame Theorem~\ref{d18:cut} gives both entries of the first row, using the specialization of Proposition~\ref{ug:q}.
+In the relative frame Theorem~\ref{g18:main} gives the second row at $K=1$, with the noncube refinement from Theorem~\ref{r18:prime}.
+Indeed a noncube with all orders at least three has an order of at least four.
+This proves Theorem~\ref{frontb}. Proposition~\ref{ug:f} gives the separate relaxed cutoff.
+\end{proof}
+
+\subsection{The common finite interval}
+\begin{lem}[Finite classification through 88 bits]\label{ug:finite}
+For $1<A<2^{88}$ cube-full, the pairs $(A,\varepsilon)$
+with $\varepsilon\in\{-1,1\}$ and $A+\varepsilon$ powerful
+are precisely $(8,1)$ and $(12167,1)$.
+\end{lem}
+\begin{proof}
+Every cube-full integer has exactly one decomposition
+$A=z^3u^4v^5$, where $u,v$ are positive, squarefree and
+coprime to each other. A prime exponent congruent to $1$
+or $2$ modulo three contributes once to $u$ or $v$
+respectively, leaving a nonnegative multiple of three.
+There is no coprimality requirement on $z$.
+For each $v^5<2^{88}$ and $u^4v^5<2^{88}$ satisfying these
+conditions, enumerate exactly
+\[
+ 1\le z\le
+ \left\lfloor\sqrt[3]{\left\lfloor(2^{88}-1)/(u^4v^5)
+                              \right\rfloor}\right\rfloor.
+\]
+Omit $A=1$. The bound and the enumeration use integer tests.
+Set $J=A+\varepsilon$. For every prime $p\le 2^{88/5}$,
+reject if its valuation in $J$ equals one, and otherwise
+remove its entire contribution. Write $J'$ for the residue.
+All primes dividing $J'$ exceed $2^{88/5}$, so there can
+be at most four factors counted with multiplicity.
+The partitions of a positive multiplicity total at most
+four into parts of size at least two are $2,3,4,2+2$.
+Including $J'=1$, the exact remaining test is whether
+$J'$ is a square or cube.
+
+The code accompanies the manuscript in \texttt{unit-gap}.
+The CUDA implementation uses radix $b=2^{32}$ and three
+limbs. For odd $p$ reconstruct the two low quotient limbs
+$\ell,m$ with the inverse of $p$ modulo $b$. If the input
+is $a_0+a_1b+a_2b^2$, write
+$p(\ell+mb)=a_0+a_1b+kb^2$, where $0\le k<p$.
+Then $1\le a_2+p-k<b$ throughout this domain.
+The integer $p$ divides the input exactly when
+$(a_2+p-k)p^{-1}\bmod b\le\lfloor(b-1)/p\rfloor$.
+The remaining quotient limb is that residue minus one.
+The even prime is tested separately. Approximate square
+and cube roots only select initial candidates. Both
+adjacent integer inequalities must hold or the run aborts.
+The GPU enumerates consecutive disjoint batches of global
+indices with 64-bit offsets. The ranges and the two signs
+cover the set above exactly.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$h$ & Inputs $1<A<2^h$ & After first 32 primes (both signs)
+ & Hits\\\midrule
+84 & 1,238,588,366 & 671,849,814 & 2\\
+88 & 3,127,300,176 & 1,697,286,421 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows returned positive sign at $8,12167$ and zero
+root-certification failures. The first row reproduces
+Lemma~\src{8202}{27.2}. The independent CPU enumeration
+adopts the same unique factorization but uses 128-bit
+integers and a product and remainder tree for the
+primorial. It checks $970,152,912$ noncubes below $2^{84}$
+and $1,480,732,302$ in the subsequent band up to $2^{88}$.
+There are no hits among these noncubes in either direction.
+The exact factorization test of Proposition~\src{8023}{26.6}
+was independently replayed for $2\le z<2^{30}$, sufficient
+for every cube $A<2^{88}$. It tests $92,269$ candidates per
+sign after the reduction to powerful factors, and gives
+the same two positive signs. These are actual hits since
+$8+1=3^2$ and $12167+1=2^3 3^2 13^2$.
+\end{proof}
+
+
+For clarity, the separate test on cubes uses
+\[
+ z^3+\varepsilon=(z+\varepsilon)(z^2-\varepsilon z+1)=tq,\qquad
+ \gcd(t,q)=\gcd(t,3).
+\]
+Indeed $q=t^2-3\varepsilon t+3$. If $3\mid t$ then $q\equiv3\pmod 9$.
+Consequently $tq$ is powerful exactly when $t$ is powerful away from three and $q/\gcd(t,3)$ is powerful. The first condition enumerates $t=u^2v^3$ with $v$ squarefree, together with $t=3u^2v^3$ when $3\nmid uv$. Every exponent $e\ge2$ is uniquely $2u'+3v'$ with $v'\in\{0,1\}$ by parity. The two lists are disjoint because the second has 3-adic order one. Testing the second condition by the preceding square-or-cube rule completes this independent check.
+
+\begin{thm}[Classification of cube-full integers with a powerful neighbour]
+\label{ug:main}
+Under $F_{88}$ and either $H_{24}$ or $H_{48}(1)$,
+the only ordered pairs of positive integers $(A,B)$ with
+$A>1$ cube-full, $B$ powerful and $|A-B|=1$ are
+\[
+                      (8,9),\quad(12167,12168).
+\]
+\end{thm}
+\begin{proof}
+Proposition~\ref{ug:q} gives $A<2^{87.351}<2^{88}$.
+Alternatively, Proposition~\ref{ug:f} gives $A<2^{85}$
+when $M\ge2^{81}$, and the complementary case already
+lies below the finite endpoint.
+Apply Lemma~\ref{ug:finite}. In both pairs the powerful
+integer is the larger entry, hence it cannot be a predecessor.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{frontc}]\phantomsection\label{pf:C}
+Lemma~\ref{ug:finite} gives the finite statement. Theorem~\ref{ug:main} extends it under either comparison. Both neighbours are successors, and $v_3(9)=v_3(12168)=2$, so neither is cube-full. A pair involving $1$ would require $2$ to be cube-full. This proves Corollary~\ref{frontc}.
+\end{proof}
+\subsection{How the cutoffs compare}
+The two panels below record the role of the measured prime orders and the size of the interval needed at $K=1$.
+For the first panel we recall the earlier rational profile
+$(L,a,b,w_0,w_1)=(4.84,1.37,3.55,.413,.272)$
+of \cite[Sections~25--27]{project}. Put
+\[
+ \alpha(A)=\frac{1}{\log A}
+     \sum_{\substack{p^m\parallel A\\p\ge5,\ p\mid m}}m\log p.
+\]
+This lies in $[0,1]$. The first panel uses as a separate historical input the estimate of \src{8130}{27.1},
+\[
+ (.17557+.1575\alpha(A))\log A\le
+ 7.384\log2+12.648\log3-24(.31802)-.098\log2+\epsilon,
+\]
+valid there for $A\ge2^h$, $r=2000/(64\cdot2^h)$ and $r+12r^{1/9}<\epsilon$.
+For instance $h=84$ and $\epsilon=.028$ suffice to force $A<2^{84}$ when $\alpha(A)\ge .122$.
+The previous cutoffs and twist test shown for comparison are independent of the deductions in Theorem~\ref{frontb}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.29cm,y=.078cm,font=\footnotesize]
+\node[anchor=west] at (0,112) {\textbf{A}\quad Earlier profile at degree $24$\quad $\log_2 A$};
+\foreach \v in {50,60,70,80,90,100}{
+ \draw[black!15](0,\v)--(10,\v); \node[left] at (0,\v){$\v$};}
+\draw[black!65] (0,102)--(0,44)--(10,44);
+\draw[BrickRed,dashed](0,98.65)--(10,98.65) node[above left]{DeLise $98.65$};
+\draw[black!55,dashed](0,84)--(10,84) node[above left]{Earlier search $84$};
+\foreach \i/\q in {0/93.1,1/85.6,2/79.2,3/73.7,4/69.0,5/65.0,6/61.3,7/58.2,8/55.4,9/52.9,10/50.7}{
+\ifnum\i<10\draw[citeblue,thick](\i,\q)--({\i+1},\q);\fi
+\fill[citeblue](\i,\q)circle(1.25pt);
+\node[above,text=citeblue] at (\i,\q){$\q$};
+\node[below] at (\i,44){$\ifnum\i=0 0\else\i 0\fi\%$};}
+\node at (5,32){Lower bound on $\alpha(A)$};
+\end{tikzpicture}
+\par\medskip
+\begin{tikzpicture}[x=.392cm,y=.55cm,font=\footnotesize]
+\node[anchor=west] at (62,1.1) {\textbf{B}\quad Thresholds at unit distance};
+\fill[urlgreen!8] (75,.5) rectangle (88,-10.55);
+\draw[urlgreen,dashed] (88,.5) -- (88,-10.55);
+\node[above,text=urlgreen] at (88,.5){$88$-bit search};
+\foreach \t in {76,80,84,88,92,96,100}{
+  \draw[black!16] (\t,.4)--(\t,-10.55);\node[below] at (\t,-10.55){$\t$};}
+\node[rotate=90] at (62.6,-2.5){Degree $24$};
+\node[rotate=90] at (62.6,-8){Degree $48$};
+\draw[black!35](63.6,-5.55)--(101,-5.55);
+\foreach \i/\t/\lab/\col/\bg in {
+0/98.65/DeLise/citeblue/white,1/93.7/Third slot/citeblue/white,
+2/93.1/Local orders/citeblue/white,3/87.351/Two digits/citeblue/citeblue,
+4/83/Noncubes/citeblue/citeblue,5/82/Three twists/citeblue/white,
+6.2/84/justin/urlgreen/white,7.2/85/No extra gains/urlgreen/urlgreen,
+8.2/81/Joint kernels/urlgreen/urlgreen,9.2/80/Noncubes/urlgreen/urlgreen,
+10.2/77/Even entry/urlgreen/urlgreen}{
+\node[anchor=east] at (74.6,-\i){\lab};
+\draw[\col,line width=.7pt](75,-\i)--(\t,-\i);
+\draw[\col,fill=\bg] (\t,-\i)circle(1.6pt);
+\node[anchor=west,text=\col] at (\t,-\i){$\t$};}
+\node at (88,-11.9){Binary exponent of the upper bound};
+\end{tikzpicture}
+\caption{A. Each step uses the last certified column to its left in \src{8186}{Section~27}. B. The degree-$24$ rows bound $\log_2 A$ and the degree-$48$ rows bound $\log_2\max(A,B)$. Open points record DeLise \cite{prior17:delise}, justin \cite{prior17:justin} and earlier source estimates \src{7597}{25.4}, \src{8130}{27.1}, \src{10515}{three twists}. The latter concerns noncubes. The last row requires $A$ even.}
+\label{gapfig}
+\end{figure}
+\section{Consecutive products and exact powers}\label{short:triple}
+\begin{lem}\label{short:middle}
+Let $x>1$. The product $(x-1)x(x+1)$ is powerful exactly when both $x$ and $x^2-1$ are powerful.
+\end{lem}
+\begin{proof}
+The factors $x$ and $x^2-1$ have gcd one. A prime in their product therefore has its full multiplicity in just one of them.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{frontd}, product assertion]\phantomsection\label{pf:D}
+A prime of order one in $x$ survives in the product. Otherwise $x$ is powerful. Then $X=x^2$ is fourth-full and in particular cube-full. Since each allowed pair has its powerful entry equal to $X+1$, the predecessor $x^2-1$ cannot be powerful. Take a prime $p$ with $v_p(x^2-1)=1$. For even $x$ the predecessor is odd. For odd $x$ it is divisible by eight. Thus $p$ is odd in either case. Since $\gcd(x-1,x+1)\mid2$, exactly one of the two neighbours contains $p$, to order one. Lemma~\ref{short:middle} finishes the product assertion. If all three terms were powerful their product would be powerful as well. The finite test applies for $1<x<2^{44}$.
+\end{proof}
+The distinction between an endpoint and the endpoint product matters. At $x=17$ the two neighbours are $16$ and $18$. Their product is $2^5 3^2$ although $18$ has a simple factor at two. At the powerful centre $x=9$, the odd simple prime supplied by the argument is $5$ in $10$.
+
+\subsection{Resolving the possible bases}\label{short:base}
+\begin{proof}[Proof of Corollary~\ref{frontd}, exact powers]
+Put $X=a^m$. Every prime order in $X$ is a positive multiple of $m$, so $X$ is cube-full when $m\ge3$. The list in Section~\ref{short:unit} contains no predecessor. Its two first coordinates have the form $p^3$ with $p$ prime. If $a^m=p^3$, the support of $a$ is $\{p\}$ and $m v_p(a)=3$. Since $m\ge3$, necessarily $m=3$ and $a=p$. Both exceptions give powerful successors by the factorizations in the introduction. This proves Corollary~\ref{frontd}.
+\end{proof}
+\subsection{The powers of two}
+\begin{cor}\label{short:two}
+For $1\le m\le87$ the only powerful values among $2^m-1,2^m+1$ are $1$ and $9$, using the finite check. Under $\mathcal U(\infty)$ the same holds for every $m\ge1$.
+\end{cor}
+\begin{proof}
+For $m\ge3$ apply Corollary~\ref{frontd} with $a=2$, observing that $2^{87}<2^{88}$. The small cases are
+\[
+\begin{array}{c|rr}
+ m&2^m-1&2^m+1\\\hline
+ 1&1&3\\
+ 2&3&5\\
+ 3&7&9
+\end{array}
+\]
+The unit is powerful by the empty-support convention. Each of $3,5,7$ is prime.
+\end{proof}
+The condition $m\ge3$ in the general-base statement matters. At exponent two the base three has the powerful predecessor $3^2-1=8$.
+
+\section{Fermat sequences and non-Wieferich primes}\label{nw:order}
+Call an odd prime $p\nmid a$ non-Wieferich to base $a$ if $v_p(a^{p-1}-1)=1$.
+\begin{lem}\label{nw:lift}
+If $p$ is odd and $v_p(a^n-1)=1$ then $p$ is non-Wieferich to base $a$.
+\end{lem}
+\begin{proof}
+Put $f=\operatorname{ord}_p(a)$. Then $f\mid n$ and $f\mid p-1$. Hence $v_p(a^f-1)=1$. For $b=(p-1)/f$ the quotient of $a^{fb}-1$ by $a^f-1$ is congruent to $b$ modulo $p$, which is nonzero.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{fronte}, prescribed orders]\phantomsection\label{pf:E}
+Let $a$ be even and $j\ge2$. Then $a^{2^j}$ is fourth-full, so neither first coordinate in Section~\ref{short:unit} can equal it. Under the stated size condition choose a simple prime $p$ of $a^{2^j}+1$. It is odd, and $a^{2^j}\equiv-1\bmod p$ forces $f=2^{j+1}$. The other factor $a^{2^j}-1$ is prime to $p$, so Lemma~\ref{nw:lift} applies with $n=2^{j+1}$. Distinct indices give distinct orders. For base two, $F_0=3$ and $F_1=5$ give orders two and four directly.
+\end{proof}
+\subsection{Removing the parity restriction for infinitude}\label{nw:all}
+\begin{proof}[Proof of Corollary~\ref{fronte}, infinitude]
+Start with $m_0=4$. After choosing $p_0,\ldots,p_{j-1}$ let $m_j=4\prod_{i<j}p_i$. Since $a^{m_j}$ is fourth-full, its predecessor has a simple prime $p_j$ under $\mathcal U(\infty)$. This prime is odd since for odd $a$ the predecessor is divisible by eight and for even $a$ it is odd. For each $i<j$ the quotient $m_j/m_i$ is a multiple of $p_i$. The factorization of $a^{m_i p_i}-1$ as $(a^{m_i}-1)$ times a geometric sum shows that $p_i^2$ divides it. This divisibility persists at $m_j$, so $p_j$ is new. Apply Lemma~\ref{nw:lift} at every step. This proves Corollary~\ref{fronte}.
+\end{proof}
+For $a=2$ the finite interval $2^{2^j}<2^{88}$ covers $0\le j\le6$. The last argument gives distinct primes without prescribing their orders. At an odd base the plus sign alone could give the simple prime two at every index.
+
+
+\subsection{Odd simple divisors at every base}
+The order argument for an even base can be made uniform in
+the base by controlling the odd part of $x^4+1$. For a positive
+integer $b$ write $S(b)=\prod_{v_p(b)=1}p$. A useful feature
+of Theorem~\ref{h18:orders} is that its first inequality is valid
+even when the second endpoint fails to be powerful.
+
+\begin{prop}\label{prop:prod}
+Assume $H_{48}(1)$. If $A>1$ is $k$-full, $k\ge4$, then for
+$B=A\pm1$,
+\[
+ \max(A,B)<2^{h(k)} S(B)^{24\beta_k/46}.
+\]
+In particular $a^n<2^{58}S(a^n\pm1)^{11.125}$ for every
+integer $a\ge2$ and $n\ge15$.
+\end{prop}
+\begin{proof}
+There is no pole prime, since the gap is one. Each positive
+order of $A$ is at least $k$, so its two charges vanish.
+The only positive weights are $W_p=24$ for the simple primes
+of $B$. Thus $L_k=24\lambda\log S(B)$, also at two and three
+with the conventions of \eqref{h18:strong}. This proves the
+first claim. Take $k=15$ and use $24(21.322)/46<11.125$.
+\end{proof}
+
+\begin{lem}[Finite fourth-power test]\label{lem:fourth}
+If $2\le x<2^{21}$, the odd part of $x^4+1$ has a simple prime.
+\end{lem}
+\begin{proof}
+For odd $x$ the exact order at two is one. Every odd prime
+dividing $x^4+1$ gives order eight for $x$ modulo that prime,
+hence lies in $1\bmod8$. Remove powers of the $3043$ primes
+in this class through $132000$, rejecting an exact exponent one
+as soon as it occurs. Since $132000^5>2^{84}$, at most four
+prime factors counted with multiplicity remain in a cofactor
+that passes this test. Such a cofactor is powerful if and only
+if it is a square or a cube, by partitioning the total multiplicity
+into parts at least two. This includes the unit.
+\[
+\begin{array}{c|r|r|r}
+ x&\text{tested}&\text{passed prime removal}&
+       \text{powerful odd parts}\\\hline
+ \text{even}&1\,048\,575&273\,868&0\\
+ \text{odd}&1\,048\,575&273\,554&0
+\end{array}
+\]
+The counts agree in two traversals. The first tests each input
+by multiplying by the inverse of the prime modulo $2^{128}$.
+A residue at most $\lfloor(2^{128}-1)/p\rfloor$ is the exact
+quotient, since multiplication back by $p$ has no wrap in that
+range. Adjacent integer comparisons correct both roots.
+The second traversal solves $r^4=-1$ modulo each prime by
+enumeration, visits each resulting progression and uses exact
+division and integer roots in GMP.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frontf}]
+If $x^4+1$ has no odd simple divisor, then $S(x^4+1)\le2$.
+Proposition~\ref{prop:prod} at $k=4$ gives
+\[
+ 4\log_2 x<68+24(25.946)/46<82 .
+\]
+This contradicts Lemma~\ref{lem:fourth}. For $j\ge2$ take
+$x=a^{2^{j-2}}$. An odd simple divisor of $x^4+1$ divides
+$a^{2^{j+1}}-1$ simply and has order $2^{j+1}$.
+Lemma~\ref{nw:lift} proves the last assertion. A uniform
+conclusion at $j=1$ fails since $7^2+1=2\cdot5^2$.
+This proves Corollary~\ref{frontf}.
+\end{proof}
+
+
+\section{Comparison with related work and limitations}\label{sec:limits}
+\subsection{Uniform estimates and the range of improvement}
+The conclusion at unit distance was obtained in the earlier preprints of DeLise \cite{prior17:delise} and justin \cite{prior17:justin}. The estimate $2^{81}$ reduces the earlier $2^{84}$ bound by a factor of eight. For general $K$, the bound $2^{81}K^{32.12}$ improves $2^{84}K^{32.113}$ when $K^{.007}<8$ and improves $2^{88}K^{31.702}$ when $K^{.418}<128$. For comparison with both earlier bounds one must impose both inequalities. At sufficiently large $K$ the earlier exponent is preferable. The refinement and its application to finite progression searches are the focus here. The local comparisons require verification in the stated arithmetic setting.
+
+The relative comparison is a hypothesis for the variable-gap application. Checking its specialization at distance one would not by itself justify the full family. A bound on size at fixed gap does not imply an empty interval.
+
+\subsection{Which questions does the classification answer?}
+\paragraph{Powerful predecessors and triples.}
+Problem~366 asks about the orientation $B+1=A$ with $B$ powerful and $A$ cube-full. DeLise \cite{prior17:delise} and justin \cite{prior17:justin} already give the conditional negative answer and the two exceptional pairs in the reverse direction. For Problem~364 the earlier manuscript of OpenAI \cite[Theorems~1.1--1.2]{g18:emw} reports exclusions at both steps one and two. Only step one follows from the product argument above.
+
+\paragraph{Products of consecutive integers.}
+Problem~137 concerns products of length at least three. Our argument covers precisely length three. This case occurs in DeLise \cite{prior17:delise}, Pham \cite[Theorem~1.1]{pham26} and the author's earlier work \cite{w15:simple}. Plymesser \cite{ply} and the latter paper give conditional treatments of arbitrary lengths. For a powerful centre the useful extra information in the proof of Corollary~\ref{frontd} is the position of a simple odd prime. Once more distant factors are allowed, that prime can divide another term.
+
+\paragraph{The four families in Problem~936.}
+The question asks for finiteness in the families $2^m\pm1$ and $m!\pm1$. Pham \cite{shifts} gives a conditional classification for all four using Theorem~3.5 and local estimates from \cite{g18:emw}. Here Corollary~\ref{short:two} covers the two exponential families. Its only powerful values are $1$ and $9$. The argument gives no bound for factorials. The same exponential lists already appear in \cite[Theorem~A]{w15:simple}, whose finite certificates reach exponent $1082$. Our direct check reaches exponent $87$ at base two and works simultaneously for all bases with $a^m<2^{88}$, $m\ge3$.
+
+\paragraph{Non-Wieferich primes.}
+The connection with simple prime divisors goes back at least to Silverman's argument under the $abc$ conjecture \cite{silverman}. For base two, Bachmann \cite{bachmann} reports a proof of infinitude by a determinant method. For every fixed integer base $a\ge2$, Ercan \cite[Theorems~8--9]{ercan} obtains quantitative lower bounds from spectral estimates, including an asymptotic coefficient $\zeta(2)\zeta(3)/\zeta(6)$. Our recursion only proves the implication from $\mathcal U(\infty)$ to infinitude. A finite list of Fermat numbers cannot replace that assumption.
+
+The prescribed orders in Corollary~\ref{fronte} allow a closer comparison. Ercan \cite[Theorem~5]{ercan} supplies an odd simple divisor of $a^{2^j}+1$ for $j\ge8$ and every $a\ge2$, and for $j\ge2$ at even bases up to $20$. Theorem~B(b) of \cite{w15:simple} treats both signs for exponents at least eleven, hence all $j\ge4$ at even bases. Among even bases the range left by these two comparisons is $a\ge22$ at $j=2,3$. It follows here from the same unit-gap classification. Theorem~H(a) of \cite{w15:simple} gives a quantitative order criterion at general exponents. Corollary~\ref{frontf} instead treats every power of two from four onwards without a lower bound on the base. It uses a different comparison and an exhaustive fourth-power check. We make no claim of absolute priority.
+
+\subsection{What remains to be checked}
+Both paths at unit distance use the same spectral framework and the same final list. The rational path depends on compatibility of the weighted Witt kernels with the spectral input. The relative path additionally depends on the normalization of the different and the generator changes. The propositions above specify those specializations so that the analytical and computational requirements can be assessed separately. The open comparison question for variable gaps is whether a profile can simultaneously attain the small unit cutoff and the smaller exponent of justin.
+
+\section{A signed sum with two cube-full terms}\label{gap:orders}
+A gap of one also occurs as a boundary case of a different question. Suppose $A=B+C$ with coprime nonzero signed integers, $|B|,|C|$ cube-full and $|A|$ $j$-full, $j\ge4$. Write $M=\max(|A|,|B|,|C|)$, $H=\log M$ and $q=|A|/M$. When $|A|=1$ the last two terms have opposite signs and their absolute values are consecutive. Corollary~\ref{frontc} rules this out under its global assumptions. For $|A|>1$ a bound on $q$ can restrict the prime support of $A$.
+
+\paragraph{Additional assumptions.}
+We use the following results of \cite[Section~24]{project} as inputs. They require the \src{6750}{twelve-mark comparison} with its local readings, the \src{6886}{forty-mark inequalities} including both parity cases, and the separate finite exclusion below $2^{68}$ for primitive sums of this signature. We assume their conclusions in the form
+\[
+ 2^{68}\le M,\qquad H<112.129,\qquad
+ q<t_j\quad\text{at each indicated order in Figure~\ref{fig:ratio}} .
+\]
+The last inequality uses the \src{7020}{second choice of bands}. A row at order $j$ applies at every larger order. These estimates are independent inputs to the argument below. They do not follow from the spectral assumptions for one gap.
+
+\begin{prop}[Orders in a primitive sum]\label{sum:orders}
+Assume the preceding bounds and $\mathcal U(\infty)$. If $|A|$ is $101$-full, then
+\[
+ |A|=2^e,\qquad 101\le e\le158 .
+\]
+In particular no such sum has a $159$-full term $|A|$.
+\end{prop}
+\begin{proof}
+The unit case was excluded above. If $A$ is odd, then $|A|\ge3^{101}$. The odd row at order $64$ gives $|A|<.130\exp(112.129)<3^{101}$. If $A$ is even and has an odd prime divisor, $|A|\ge6^{101}>\exp(112.129)$. Thus $|A|=2^e$. For $e\ge128$ the even row at order $128$ gives $2^e<.078\exp(112.129)<2^{159}$. For smaller $e$ the asserted upper bound already holds.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1.15cm,y=4.1cm]
+\foreach \y in {0,.25,.5,.75,1}{
+ \draw[black!15](.4,\y)--(10.6,\y);
+ \node[left] at (.4,\y){\pgfmathprintnumber{\y}};}
+\foreach \x/\j/\o/\e in {1/7/922/585,2/8/561/343,3/9/400/244,4/10/317/193,5/12/237/144,6/16/179/109,7/20/158/96,8/32/139/84,9/64/130/79,10/128/128/78}{
+ \fill[citeblue] (\x-.31,0) rectangle (\x-.02,\o/1000);
+ \fill[urlgreen] (\x+.02,0) rectangle (\x+.31,\e/1000);
+ \node[rotate=90,anchor=west,font=\scriptsize] at (\x-.165,\o/1000+.018){\o};
+ \node[rotate=90,anchor=west,font=\scriptsize] at (\x+.165,\e/1000+.018){\e};
+ \node[below] at (\x,0){\j};}
+\node[citeblue] at (5,.86){Odd $A$ (left)};
+\node[urlgreen] at (8,.86){Even $A$ (right)};
+\node at (5.5,-.19){Required order $j$ on $|A|$};
+\end{tikzpicture}
+\caption{Strict upper bounds $t_j$ on $q$ from \src{7020}{Section~24}. Bar labels give $1000t_j$. The bars compare discrete orders. The argument uses the odd bound $130/1000$ at $64$ and the even bound $78/1000$ at $128$.}\label{fig:ratio}
+\end{figure}
+
+\paragraph{Why the small ratios remain difficult.}
+Take $B$ odd by interchanging the summands if necessary. Put $D(X)=\sum_{p\mid X}(v_p(|X|)-3)_+\log p$. For $q\le.03$ the \src{6984}{small-ratio estimate} under the same cover hypotheses is
+\[
+ .249865H+.10055D(B)+.08455D(C)<28.104788 .
+\]
+The lower bound on $M$ forces the left side above $11.77713$. These inequalities are compatible. The preceding proposition restricts high orders and leaves the general $(3,3,4)$ question open.
+
+
+\section{Code and reproducibility}
+For Lemma~\ref{lem:fourth} we ran \path{fourth.cpp} and
+\path{sieve.cpp} in \path{paper/series/v6/Reproduction/ferm/}.
+The programs use different traversals and integer root tests.
+Their parity counts agree. The two logs and build commands are
+included there.
+
+The \code{unit-gap}{\nolinkurl{unit-gap/}} directory of the repository provides \texttt{frontier.cu}, \texttt{audit.cpp}, and the original run records. The $88$-bit run on an NVIDIA GeForce RTX 3050 Laptop GPU with CUDA 12.9 used a prime table generated by the prime sieve documented in the \code{unit-gap}{archived run record}. It tested $3\,127\,300\,176$ inputs in both directions, or $6\,254\,600\,352$ signed positions. These are archived GPU results.
+
+For this manuscript we executed the Python verifiers
+\texttt{degree24.py}, \texttt{degree48.py}, \texttt{cutoffs.py} and \nolinkurl{check_records.py}. The first program also reruns the exact cube test. We built \texttt{audit.cpp} with GCC, GMP and OpenMP and ran \texttt{controls.py} at $16,19,21$ bits. A fresh CPU replay of the noncube search used \texttt{audit 81},
+\texttt{audit 84 81} and \texttt{audit 88 84}. The three disjoint bands
+contained $483\,942\,057$, $486\,210\,855$ and $1\,480\,732\,302$ noncubes.
+The combined $4\,901\,770\,428$ signed tests on $2\,450\,885\,214$ noncubes
+gave no powerful neighbour. Together with the separate cube check of
+Lemma~\ref{ug:finite}, this reproduces the finite input $F_{88}$ on CPU.
+The companion calculations are in \href{https://github.com/sapinedamo/weak-campana-sums/tree/main/paper/series/v2/Reproduction/III}{\nolinkurl{paper/series/v2/Reproduction/III/}}. The first script, \nolinkurl{gap_profiles.py}, takes the directory containing \texttt{degree48.py} as its optional argument. With assertions enabled, it checks the $360$ dyadic cases, seven ternary losses, exceptional-prime bounds, refined cutoffs and higher-order rows using rational intervals. The verifier uses the odd series through degree $49$ with a rigorous tail, and the separate rational check uses degree $83$. The second, \nolinkurl{sum_orders.py}, checks the final logarithmic comparisons of Section~\ref{gap:orders} by rational arithmetic. Logs are in \nolinkurl{III/checks/}. The estimates imported from M and its bounded exclusion are separate inputs. No numerical check establishes a general spectral inequality.
+
+
+For a direct check of the CPU method, let $P$ be the primorial through $\lfloor2^{h/5}\rfloor$. A surviving input $J$ is first tested against $d=\gcd(J,P)$. If $d^2\nmid J$, some prime in the support of $d$ is simple. Otherwise divide by $d^2$ and remove all remaining factors of $d$ by repeated gcd. This gives exactly the cofactor $J'$ used in Lemma~\ref{ug:finite}. The implementation evaluates $P$ modulo products of candidates down a binary tree. If a node has modulus $m$ and its child has modulus $n$, then $n\mid m$, so $(P\bmod m)\bmod n=P\bmod n$. This accounts for the entire batch without any independence assumption on the candidates.
+
+\section*{Provenance statement}
+This article consolidates the author's earlier calculations on the rational and quadratic covers and their arithmetic applications \cite{project}. ChatGPT and Codex assisted in the mathematical analysis, implementation, exposition and checks. The article awaits independent specialist review. The general spectral-height theorems have not been independently proved here. No priority for the unit classification or end-to-end formal verification is claimed.
+\newpage
+\begin{thebibliography}{99}
+\bibitem{prior17:delise} T.~DeLise,
+\href{https://hexagonmath.org/2612.03010v1}{A conditional negative answer to Erd\H{o}s problem 366},
+Hexagon 2612.03010v1 (2026). See also the
+\href{https://github.com/jefferythewind/erdos-problems/blob/0ec43b0e436143d741d8ef05740eee43591cfd76/papers/powerful-neighbours/PowerfulNeighbours.tex}{source manuscript}, Sections 3--8.
+
+\bibitem{prior17:justin} justin (contributor),
+\href{https://hexagonmath.org/pdf/2612.02830v1}{Explicit gaps between cube-full and powerful integers},
+Hexagon 2612.02830v1, 16 December 2026, Theorem~1,
+Corollary~2, Sections~3--7 and Appendix~A.
+
+\bibitem{prior17:jain} B.~Jain,
+\href{https://doi.org/10.5281/zenodo.25139770}{Cube-full numbers with a powerful neighbour up to $10^{31}$},
+2026. See also the
+\href{https://github.com/BhavJain07/open-problems-results/tree/96c49cfcace68f46eaf6119cbee754f3dd96fb5c/results/erdos-366}{search records}.
+Jain also credits B.~T.~Cameron with an independent search to the same limit.
+
+\bibitem{ASH9} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2}.
+
+\bibitem{Hotta9} K.~Zen-U Hotta,
+\href{https://hexagonmath.org/2612.02415v1}{Beal's conjecture,
+Pillai's equation and the strong Fermat--Catalan conjecture},
+HexagonMath 2612.02415v1, December 2026.
+
+\bibitem{g18:emw} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2},
+Theorems~1.1, 1.2, 3.5 and Sections~15.2--15.4.
+
+\bibitem{shifts} M.~K. Pham, \href{https://hexagonmath.org/2612.03202v1}{Spectral height bounds for Kummer shifts: Brocard's problem, Erd\H{o}s problems \#936 and \#977, and powerful neighbours}, Hexagon 2612.03202v1, 17 December 2026.
+
+\bibitem{project} S. Pineda Montoya, \href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex}{Weak Campana sums and powerful neighbours}, cumulative exploratory manuscript, December 2026. \href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc}{Source and computation archive, snapshot 6d09ecc}.
+
+\bibitem{pham26} M. K. Pham, \href{https://hexagonmath.org/pdf/2612.04745v1}{Erd\H{o}s's conjecture on powerful consecutive products, powerful binomial coefficients, and sharp spectral exponents for powerful progressions}, Hexagon 2612.04745v1 (2026).
+
+\bibitem{w15:simple} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.03045v2}{Simple prime divisors of power sums, binary recurrences and consecutive products},
+Hexagon 2612.03045v2, 2026, Theorems~A, B and H and the finite checks.
+
+\bibitem{ply} D.~Plymesser, \href{https://hexagonmath.org/2612.02795v1}{Simple prime factors of products of consecutive integers}, Hexagon 2612.02795v1, December 16, 2026.
+
+\bibitem{silverman} J.~H. Silverman, \href{https://doi.org/10.1016/0022-314X(88)90019-4}{Wieferich's criterion and the $abc$-conjecture}, J. Number Theory \textbf{30} (1988), 226--237.
+
+\bibitem{bachmann} H.~Bachmann, \mbox{arXiv:2612.09531v1} (6 December 2026), \href{https://arxiv.org/abs/2612.09531v1}{There are infinitely many non-Wolstenholme and non-Wieferich primes}.
+
+\bibitem{ercan} E.~Ercan, \href{https://hexagonmath.org/pdf/2612.05401v1}{Powerful Fibonacci, Lucas and Pell numbers, non-Wieferich primes and arithmetic counting}, Hexagon 2612.05401v1, December 21, 2026.
+\end{thebibliography}
+\end{document}

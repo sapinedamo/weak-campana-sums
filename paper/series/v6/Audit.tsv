@@ -1,0 +1,198 @@
+Paper	Environment	Number	Page	Source line	Label	Text since previous edition	Scope of selected results
+I	introtheorem	A	2	102	fronta	unchanged	See statement and cross-references
+I	introtheorem	B	2	115	frontb	unchanged	See statement and cross-references
+I	introtheorem	C	2	125	frontc	unchanged	See statement and cross-references
+I	thm	3.1	4	245	newdf:identity	unchanged	See statement and cross-references
+I	cor	3.2	6	355	newdf:allcuts	unchanged	See statement and cross-references
+I	cor	3.3	7	432	newdf:jet	unchanged	See statement and cross-references
+I	lem	4.1	8	559	newco:projection	unchanged	See statement and cross-references
+I	thm	5.1	9	623	newco:joint	unchanged	See statement and cross-references
+I	cor	5.2	10	672	newco:finite	unchanged	See statement and cross-references
+I	thm	5.3	10	722	newco:witt	unchanged	See statement and cross-references
+I	thm	6.1	11	802	newco:global	unchanged	See statement and cross-references
+I	prop	6.3	12	889	prop:residual	new or edited	Direct variational argument
+I	prop	7.1	13	952	newco:jet	unchanged	See statement and cross-references
+I	prop	8.1	14	1011	app:marked	unchanged	See statement and cross-references
+I	hyp	9.1	16	1159	record:rules	unchanged	See statement and cross-references
+I	lem	9.3	17	1250	newdf:type	unchanged	See statement and cross-references
+I	thm	9.4	18	1356	newdf:network	unchanged	See statement and cross-references
+I	prop	9.5	20	1511	newdf:orders	unchanged	See statement and cross-references
+II	introtheorem	A	3	120	fronta	unchanged	See statement and cross-references
+II	introtheorem	B	3	130	frontb	unchanged	See statement and cross-references
+II	introtheorem	C	3	141	frontc	unchanged	See statement and cross-references
+II	introcorollary	D	3	153	frontd	unchanged	See statement and cross-references
+II	introcorollary	E	3	163	fronte	unchanged	See statement and cross-references
+II	introproposition	F	3	178	frontf	new or edited	See statement and cross-references
+II	introtheorem	G	4	188	frontg	unchanged	See statement and cross-references
+II	introtheorem	H	4	193	fronth	unchanged	See statement and cross-references
+II	introtheorem	I	4	207	fronti	new or edited	See statement and cross-references
+II	introcorollary	J	4	223	frontj	new or edited	See statement and cross-references
+II	hyp	2.1	5	254	hyp:extra	unchanged	See statement and cross-references
+II	lem	4.1	8	376	lo15:sym	unchanged	See statement and cross-references
+II	lem	4.2	9	496	lo15:common	unchanged	See statement and cross-references
+II	lem	4.3	10	528	lo15:majorant	unchanged	See statement and cross-references
+II	lem	4.4	10	610	lo15:cyclo	unchanged	See statement and cross-references
+II	lem	5.1	13	823	sg15:finite	unchanged	See statement and cross-references
+II	lem	5.2	14	970	sg15:vanishing	unchanged	See statement and cross-references
+II	thm	5.3	16	1131	sg15:rule	unchanged	See statement and cross-references
+II	cor	5.4	17	1257	sg15:apply	unchanged	See statement and cross-references
+II	lem	5.6	18	1323	radius19:permlemma	unchanged	See statement and cross-references
+II	thm	7.1	21	1574	r6l:frame	unchanged	See statement and cross-references
+II	thm	7.2	24	1849	r6l:mass	unchanged	See statement and cross-references
+II	cor	7.3	25	1945	r6l:wild	unchanged	See statement and cross-references
+II	lem	8.1	26	2019	r6:join	unchanged	See statement and cross-references
+II	thm	8.2	27	2090	r6:eight	unchanged	See statement and cross-references
+II	thm	9.1	28	2162	gpu16:main	unchanged	See statement and cross-references
+II	cor	9.2	30	2347	gpu16:list	unchanged	See statement and cross-references
+II	lem	10.1	31	2413	sv17:descent	unchanged	See statement and cross-references
+II	prop	10.2	32	2531	sv17:projection	unchanged	See statement and cross-references
+II	lem	11.1	33	2609	lp17:cover	unchanged	See statement and cross-references
+II	lem	11.2	34	2712	lp17:rough	unchanged	See statement and cross-references
+II	thm	11.3	34	2742	lp17:diff	unchanged	See statement and cross-references
+II	cor	11.4	35	2857	lp17:both	unchanged	See statement and cross-references
+II	lem	12.1	36	2880	r6a:reflection	unchanged	See statement and cross-references
+II	lem	12.2	36	2947	r6a:rational	unchanged	See statement and cross-references
+II	lem	13.1	38	3127	r6f:positive	unchanged	See statement and cross-references
+II	lem	13.2	39	3204	r6f:short	unchanged	See statement and cross-references
+II	prop	13.3	40	3253	r6f:budget	unchanged	See statement and cross-references
+II	lem	13.4	41	3358	r6f:test	unchanged	See statement and cross-references
+II	thm	13.5	42	3445	r6f:forward	unchanged	See statement and cross-references
+II	thm	13.6	42	3466	r6f:spacing	unchanged	See statement and cross-references
+II	prop	14.1	44	3602	r6s:bounds	unchanged	See statement and cross-references
+II	lem	14.2	47	3845	r6s:diffbox	unchanged	See statement and cross-references
+II	thm	14.3	47	3875	r6s:diff	unchanged	See statement and cross-references
+II	lem	14.4	47	3894	r6s:sums	unchanged	See statement and cross-references
+II	cor	14.5	47	3929	r6s:residual	unchanged	See statement and cross-references
+II	lem	14.6	48	3951	r6:gpu	unchanged	See statement and cross-references
+II	thm	14.7	49	4051	r6:six	unchanged	See statement and cross-references
+II	lem	15.1	50	4152	prod10:lemma	unchanged	See statement and cross-references
+II	thm	15.2	53	4405	prod10:powerthm	unchanged	See statement and cross-references
+II	cor	15.3	54	4461	prod10:both	unchanged	See statement and cross-references
+II	lem	15.4	54	4485	gap:finite	unchanged	See statement and cross-references
+II	thm	15.5	54	4501	prod10:spacing	unchanged	See statement and cross-references
+II	prop	18.1	58	4773	prop:signed-witt	new or edited	External counted comparison and two-column bounds
+II	prop	19.1	62	5125	rev:band	unchanged	See statement and cross-references
+II	prop	19.2	63	5213	branch35	unchanged	See statement and cross-references
+II	lem	19.3	64	5305	lem:q246-slice	unchanged	See statement and cross-references
+II	lem	20.1	65	5392	rev:withoutS	unchanged	See statement and cross-references
+II	thm	20.2	65	5462	rev:done	unchanged	See statement and cross-references
+II	cor	20.3	67	5587	rev:no-relative	unchanged	See statement and cross-references
+II	cor	20.4	67	5612	rev:simple	unchanged	See statement and cross-references
+II	prop	21.1	68	5756	prop:fifth-output	unchanged	See statement and cross-references
+II	prop	21.2	70	5840	prop:third-output	unchanged	See statement and cross-references
+II	lem	21.3	71	5924	lem:pole255	unchanged	See statement and cross-references
+II	prop	21.4	71	5947	prop:pole255	unchanged	See statement and cross-references
+II	cor	21.5	72	6018	cor:pole255	unchanged	See statement and cross-references
+II	lem	21.6	72	6058	lem:ratio255	unchanged	See statement and cross-references
+II	thm	21.7	73	6098	thm:upper255	unchanged	See statement and cross-references
+II	cor	21.8	74	6199	cor:order255	unchanged	See statement and cross-references
+II	lem	22.1	74	6267	lem:ternary-integral	unchanged	See statement and cross-references
+II	prop	22.2	75	6318	prop:odd-refined	unchanged	See statement and cross-references
+II	lem	22.3	77	6453	lem:even5exception	unchanged	See statement and cross-references
+II	lem	22.4	78	6558	lem:evenpole121	unchanged	See statement and cross-references
+II	prop	22.5	78	6596	prop:evenpole121	unchanged	See statement and cross-references
+II	cor	22.6	79	6679	cor:evenpole-extension	unchanged	See statement and cross-references
+II	cor	22.7	79	6699	cor:even-ternary	unchanged	See statement and cross-references
+II	lem	22.8	80	6747	lem:split5	unchanged	See statement and cross-references
+II	thm	22.9	80	6758	thm:evens5	unchanged	See statement and cross-references
+II	lem	22.10	81	6833	lem:odd-sum-rows	unchanged	See statement and cross-references
+II	cor	22.11	81	6910	cor:odd-sum-rows	unchanged	See statement and cross-references
+II	cor	22.12	82	6936	cor:odd-diff5	unchanged	See statement and cross-references
+II	prop	23.1	82	6979	prop:six-at-three	unchanged	See statement and cross-references
+II	thm	23.2	83	7043	thm:v5upper	unchanged	See statement and cross-references
+II	prop	24.1	84	7125	prop:even6coeff	new or edited	See statement and cross-references
+II	lem	24.2	85	7247	lem:even6rates	new or edited	See statement and cross-references
+II	thm	24.3	86	7315	thm:even6	new or edited	Direct and reciprocal comparisons, orientation bounds and finite checks without S
+II	cor	24.4	88	7485	cor:even6cuts	new or edited	See statement and cross-references
+II	lem	24.5	88	7536	lem:unr5	new or edited	See statement and cross-references
+II	prop	24.6	89	7570	prop:ternary5	new or edited	Additional local estimates at three
+II	cor	24.7	89	7653	cor:both5	new or edited	See statement and cross-references
+II	prop	24.8	90	7678	prop:shape0	new or edited	See statement and cross-references
+II	thm	24.9	90	7712	thm:residual6	new or edited	Signed estimates including S, earlier local refinements and signed searches
+III	introtheorem	A	2	144	fronta	unchanged	See statement and cross-references
+III	introtheorem	B	3	153	frontb	unchanged	See statement and cross-references
+III	introcorollary	C	3	164	frontc	unchanged	See statement and cross-references
+III	introcorollary	D	3	174	frontd	unchanged	See statement and cross-references
+III	introcorollary	E	3	184	fronte	unchanged	See statement and cross-references
+III	introcorollary	F	3	196	frontf	new or edited	See statement and cross-references
+III	lem	3.1	7	428	prior17:pivot	unchanged	See statement and cross-references
+III	thm	4.1	10	691	d18:cut	unchanged	See statement and cross-references
+III	lem	4.2	10	716	d18:digits	unchanged	See statement and cross-references
+III	lem	4.3	10	759	d18:weighted	unchanged	See statement and cross-references
+III	hyp	5.1	15	1180	g18:input	unchanged	See statement and cross-references
+III	lem	5.2	17	1316	g18:prop	unchanged	See statement and cross-references
+III	lem	5.3	17	1347	g18:word	unchanged	See statement and cross-references
+III	prop	5.4	20	1582	g18:bad	unchanged	See statement and cross-references
+III	thm	5.5	22	1840	g18:main	unchanged	See statement and cross-references
+III	cor	5.6	24	1947	g18:unit	unchanged	See statement and cross-references
+III	thm	5.7	25	2068	r18:prime	unchanged	See statement and cross-references
+III	thm	5.8	26	2184	h18:orders	unchanged	See statement and cross-references
+III	prop	6.1	29	2344	ug:q	unchanged	See statement and cross-references
+III	prop	6.2	30	2425	ug:f	unchanged	See statement and cross-references
+III	lem	6.3	31	2535	ug:finite	unchanged	See statement and cross-references
+III	thm	6.4	32	2619	ug:main	unchanged	See statement and cross-references
+III	lem	7.1	32	2703	short:middle	unchanged	See statement and cross-references
+III	cor	7.2	34	2719	short:two	unchanged	See statement and cross-references
+III	lem	8.1	34	2738	nw:lift	unchanged	See statement and cross-references
+III	prop	8.2	34	2761	prop:prod	new or edited	H48(1)
+III	lem	8.3	35	2779	lem:fourth	new or edited	Finite computation only
+III	prop	10.1	36	2860	sum:orders	unchanged	See statement and cross-references
+IV	introtheorem	A	2	138	front0	unchanged	See statement and cross-references
+IV	introproposition	B	2	149	fronta	unchanged	See statement and cross-references
+IV	introcorollary	C	2	161	frontb	unchanged	See statement and cross-references
+IV	introtheorem	D	2	169	front24	new or edited	See statement and cross-references
+IV	hyp	3.1	4	263	g18:input	unchanged	See statement and cross-references
+IV	thm	4.1	5	305	h18:ap	unchanged	See statement and cross-references
+IV	thm	5.1	6	380	h18:steps	unchanged	See statement and cross-references
+IV	hyp	8.1	10	743	hyp:step24	new or edited	See statement and cross-references
+IV	lem	8.2	10	776	lem:squarepole	new or edited	See statement and cross-references
+IV	thm	8.3	11	818	thm:step24height	new or edited	See statement and cross-references
+IV	lem	9.1	13	1032	lem:cf24	new or edited	See statement and cross-references
+IV	thm	9.2	15	1182	thm:step24finite	new or edited	Finite computation only
+IV	thm	9.3	15	1211	thm:step24	new or edited	Relative comparison, local rules and finite checks
+IV	thm	9.4	15	1227	thm:equality24	new or edited	Finite below 2^64, conditional above
+V	introtheorem	A	2	151	fronta	new or edited	See statement and cross-references
+V	introcorollary	B	2	166	frontb	unchanged	See statement and cross-references
+V	introtheorem	C	2	184	frontc	unchanged	See statement and cross-references
+V	introtheorem	D	2	196	frontd	unchanged	See statement and cross-references
+V	introproposition	E	3	214	fronte	unchanged	See statement and cross-references
+V	introtheorem	F	3	227	frontf	unchanged	See statement and cross-references
+V	hyp	2.1	3	248	hyp:f	unchanged	See statement and cross-references
+V	hyp	2.2	3	273	hyp:d	unchanged	See statement and cross-references
+V	hyp	2.3	3	285	hyp:m	unchanged	See statement and cross-references
+V	hyp	2.4	4	313	hyp:c	unchanged	See statement and cross-references
+V	lem	4.1	5	395	integrated:factor	unchanged	See statement and cross-references
+V	lem	6.1	9	780	hot19:pair	unchanged	See statement and cross-references
+V	prop	6.2	11	896	dh:prop	unchanged	See statement and cross-references
+V	thm	6.3	13	1098	dh:height	unchanged	See statement and cross-references
+V	lem	9.1	15	1324	lem:r5box	unchanged	See statement and cross-references
+V	thm	9.2	18	1519	r5:six	unchanged	See statement and cross-references
+V	thm	9.3	19	1648	r5:bsix	unchanged	See statement and cross-references
+V	lem	10.1	21	1743	glob18:descent	unchanged	See statement and cross-references
+V	prop	10.2	21	1817	glob18:six	unchanged	See statement and cross-references
+V	prop	10.3	22	1890	glob18:torsion	unchanged	See statement and cross-references
+V	thm	10.4	23	1959	glob18:rankzero	unchanged	See statement and cross-references
+V	cor	10.5	23	1999	glob18:cubes	unchanged	See statement and cross-references
+V	thm	11.1	24	2069	cb16:cut	unchanged	See statement and cross-references
+V	lem	11.2	26	2192	cb16:jet	unchanged	See statement and cross-references
+V	thm	11.3	26	2259	cb16:local	unchanged	See statement and cross-references
+V	cor	11.4	27	2351	cb16:tame	unchanged	See statement and cross-references
+V	prop	11.5	29	2479	glob18:wild	unchanged	See statement and cross-references
+V	cor	11.6	30	2600	glob18:opt	unchanged	See statement and cross-references
+V	lem	11.7	31	2695	cb16:table	unchanged	See statement and cross-references
+V	cor	11.8	31	2734	cb16:even	unchanged	See statement and cross-references
+V	thm	12.1	32	2847	cb16:derivative	unchanged	See statement and cross-references
+VI	introtheorem	A	2	134	fronta	unchanged	See statement and cross-references
+VI	introtheorem	B	2	143	frontb	unchanged	See statement and cross-references
+VI	hyp	3.1	4	274	hyp:gauss	unchanged	See statement and cross-references
+VI	lem	3.2	5	330	r8:different	unchanged	See statement and cross-references
+VI	lem	3.3	5	375	r8:bad	unchanged	See statement and cross-references
+VI	prop	3.4	6	444	r8:propagate	unchanged	See statement and cross-references
+VI	lem	3.5	7	531	r8:leaves	unchanged	See statement and cross-references
+VI	thm	3.6	8	638	r8:dessin	unchanged	See statement and cross-references
+VI	lem	4.1	9	713	d37:score	unchanged	See statement and cross-references
+VI	thm	4.2	10	736	d37:thm	unchanged	See statement and cross-references
+VI	cor	4.3	11	869	d37:all	unchanged	See statement and cross-references
+VI	thm	5.1	12	923	r8:field	unchanged	See statement and cross-references
+VI	cor	5.2	13	1017	r8:imaginary	unchanged	See statement and cross-references
+VI	cor	5.3	13	1052	cor:moving	new or edited	Comparison, degree bound and archimedean margin

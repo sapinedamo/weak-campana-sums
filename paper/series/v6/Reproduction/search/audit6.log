@@ -1,0 +1,21 @@
+tail pairs 201 slices 38 matched 7283 omitted 355
+mixed pairs 21 slices 38 matched 761 omitted 37
+retained 2143 [1, 729, 2187, 3125, 6561, 15625, 19683, 59049, 78125, 117649, 177147, 390625]
+mixed prime to three 298
+multiple pairs 292 slices 38 matched 10886 omitted 210
+higher pairs 71 slices 38 matched 2595 omitted 103
+kept 2143 both 1040 A even 158 max X 12384271322498881
+joint shapes [(5,), (5, 6), (6,), (6, 6), (6, 6, 6), (6, 7), (6, 8), (7,), (7, 6), (8,), (8, 6), (9,)]
+joint Y [729, 2187, 3125, 6561, 15625, 19683, 59049, 78125, 117649, 177147, 390625]
+joint away from 3 298
+joint max prime 479
+kept 1851 both 748 A even 138 max X 12078502137213121
+joint shapes [(5,), (6,), (7,), (8,), (9,)]
+joint Y [729, 2187, 3125, 6561, 15625, 19683, 59049, 78125, 117649, 177147, 390625]
+joint away from 3 250
+joint max prime 479
+kept 1780 both 677 A even 126 max X 12078502137213121
+joint shapes [(6,)]
+joint Y [729, 2187, 3125, 6561, 15625, 19683, 59049, 78125, 117649, 177147, 390625]
+joint away from 3 250
+joint max prime 479

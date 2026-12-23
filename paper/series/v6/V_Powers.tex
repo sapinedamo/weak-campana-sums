@@ -1,0 +1,3128 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,
+ urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en}]{hyperref}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{introtheorem}{Theorem}
+\makeatletter
+\renewcommand{\theintrotheorem}{\ifnum\value{introtheorem}>78 C\@Alph{\numexpr\value{introtheorem}-78\relax}\else\ifnum\value{introtheorem}>52 B\@Alph{\numexpr\value{introtheorem}-52\relax}\else\ifnum\value{introtheorem}>26 A\@Alph{\numexpr\value{introtheorem}-26\relax}\else\Alph{introtheorem}\fi\fi\fi}
+\makeatother
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{hyp}[thm]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sp}{\mathsf S}
+\newcommand{\V}{\mathsf{Vect}_K^{\mathrm{fd}}}
+\newcommand{\gr}{\mathsf{Gr}^{b}_{\Gamma}}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\bp}{\boxtimes}
+\newcommand{\pow}[2]{#1^{\boxtimes #2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ch}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Bb}{\mathcal B}
+
+\newcommand{\ph}{\Phi_{f,\ell}}
+\newcommand{\prooflink}[1]{\unskip\nobreak\hfill\penalty50\hbox{}\nobreak\hfill\mbox{\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}\parfillskip=0pt\finalhyphendemerits=0\par}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\clubpenalty=4000 \widowpenalty=4000
+
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem{introproposition}[introtheorem]{Proposition}
+\setlength{\emergencystretch}{3em}
+\newcommand{\code}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/#1}{#2}}
+\newcommand{\vord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\src}[2]{\href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex\#L#1}{\textup{[M, #2]}}}
+\newcommand{\proofat}[1]{\hfill\textup{\hyperref[#1]{Proof in \S\ref*{#1}.}}}
+
+
+\title[Simple prime divisors of equal powers]{Simple prime divisors of equal powers\\ and short orders in powerful sums}
+\author[S. Pineda Montoya]{Santiago Pineda Montoya}
+\address{Independent researcher, Medell\'in, Colombia}
+\email{sapinedamoscience@gmail.com}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 11D61, 11D75. Secondary 11A25, 11G50, 11Y50}
+\keywords{Powerful number, multiplicity one, spectral height, arithmetic derivative, fifth powers}
+\hypersetup{pdfauthor={Santiago Pineda Montoya},pdftitle={Simple prime divisors of equal powers and short orders in powerful sums},pdfsubject={Conditional height estimates and exact finite computations}}
+\begin{document}
+\begin{abstract}
+Let $a>b\ge1$ be coprime integers. We ask whether each of
+$a^m+b^m$ and $a^m-b^m$ has a prime divisor of multiplicity one
+for every $m\ge5$. At $m=5$ our conditional argument combines
+a cyclotomic factorization, two congruence searches and a
+recomputed sieve for $a<2^{24}$. For $m\ge6$ a dihedral height
+estimate reduces the question to a finite range that we check
+directly. We state the hypotheses for each reduction separately.
+Under additional signature hypotheses, for $4\le r\le s$ with
+$r+s\ge10$ only $a^4-b^6>0$ with odd coprime bases can remain
+powerful among the positive signed values of $a^r$ and $b^s$. Independently of the height estimates,
+two-isogeny descent gives restrictions on the squarefree parts of
+sums and differences of cubes and sixth powers. A local determinant
+test detects the divisibility of $v_p(N)$ by $p$ and yields a
+conditional application to the arithmetic derivative.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+For a positive integer $N$ define its simple part and minimum order by
+\[
+ \operatorname{sp}(N)=\prod_{v_p(N)=1}p,\qquad
+ \mu(N)=\min_{p\mid N}v_p(N),\qquad \mu(1)=+\infty .
+\]
+The empty product is one. An integer is $k$-full if $\mu(N)\ge k$.
+Thus $\operatorname{sp}(N)=1$ characterizes powerful integers, those
+that are $2$-full. A primitive weak sum with thresholds
+$(2,k,\ell)$ consists of coprime $k$-full $A$ and $\ell$-full $C$
+whose sum or positive absolute difference $J$ is powerful. All three
+entries are positive, and any two are coprime.
+
+Can a sum or difference of two coprime fifth powers be powerful?
+The positive-base sum occurs in
+\href{https://mathoverflow.net/questions/151126}{MathOverflow question 151126}.
+At exponent four, both signs admit examples. The first identity
+in Section~\ref{fifth:large} was studied by Elkies and Goel
+\cite{eg}. The second appears in \cite[Proposition~5.4]{w15:simple}.
+In that preprint the author proves the assertion for both signs
+when $m\ge11$ and reports an unconditional finite verification
+for $m\ge5$ and $a^m\le 2^{105}$ \cite[Theorems~B(b) and V(a)]{w15:simple}.
+Theorem~V(b) there also gives a conditional argument at all heights
+under a proposed truncated-radical inequality.
+For $m\ge140$ Ercan \cite[Theorem~5]{ercan} gives the stronger
+quantitative conclusion
+\[
+ \prod_{\substack{p\parallel a^m\pm b^m\\p\nmid6ab(a^2-b^2)}}p
+ \ \ge\ a^{m/2000}
+\]
+for coprime integers $a>b\ge1$. The main question here is how far the spectral
+estimates take us for $5\le m\le10$. At five the signed sieve
+reaches $a^5<2^{120}$. From six onwards our direct check stays
+within the earlier finite range and covers the uniform bound
+needed for the dihedral argument.
+
+We develop the arguments of \cite[Sections 11, 12, 28, 35, 56 and
+120--124]{project}, denoted by M below. Links labelled M refer to
+the numbered results at that fixed revision. Our treatment separates
+the height assumptions from the arithmetic tests and gives a second
+verification of several finite deductions. An odd order can be
+three, whereas a simple order must equal one. Likewise, a five-full
+integer such as $64$ need not be a fifth power.
+
+\subsection{Main results}
+The assumptions below are stated in the precise numerical or local
+forms needed in Section~\ref{inputs}. The finite assertions are
+separate from the infinite implications.
+
+\begin{introtheorem}[Equal powers]\label{fronta}
+Assume the fifth-power estimates and the signed search of
+Hypothesis~\ref{hyp:f} for $m=5$. For $m\ge6$ assume the rational
+comparison and local rules of Hypothesis~\ref{hyp:d}. For all
+coprime integers $a>b\ge1$ and each such exponent, the corresponding
+assumptions imply
+\[
+ \operatorname{sp}(a^m+b^m)>1,\qquad
+ \operatorname{sp}(a^m-b^m)>1 .
+\]
+Without height estimates, the finite ranges used here are $a<2^{24}$
+for $m=5$ and $a^m<2^{67}$ for $m\ge6$. Both finite tests have been run separately from the analytic estimates.
+\proofat{fifth:large}
+\end{introtheorem}
+
+\begin{introcorollary}[Mixed powers]\label{frontb}
+Let $a,b$ be coprime positive integers and $4\le r\le s$ integers
+with $r+s\ge10$. Assume the fifth-power clause of
+Theorem~\ref{fronta} and the signature inputs in
+Hypothesis~\ref{hyp:m}. Then
+\[
+ \operatorname{sp}(a^r+b^s)>1 .
+\]
+For $J=|a^r-b^s|>0$, if $\operatorname{sp}(J)=1$, necessarily
+\[
+ (r,s)=(4,6),\quad J=a^4-b^6>0,\quad 2\nmid ab,
+ \qquad J\text{ is neither a square nor cube-full}.
+\]
+In particular neither positive signed value can be a perfect power of
+exponent at least two.
+\proofat{mixed}
+\end{introcorollary}
+
+\begin{introtheorem}[Odd valuations at six]\label{frontc}
+For distinct coprime positive $u,v$, without height comparisons or
+large searches, there are primes $p,q$ with
+\[
+ \begin{aligned}
+ p&\equiv1\pmod{12}, & v_p(u^6+v^6)&\equiv1\pmod 2,\\
+ q&\equiv1\pmod3, & v_q(|u^6-v^6|)&\equiv1\pmod 2 .
+ \end{aligned}
+\]
+\proofat{six:sec}
+\end{introtheorem}
+
+\begin{introtheorem}[Orders divisible by their primes]\label{frontd}
+Under Hypothesis~\ref{hyp:d} and the extended finite tests in
+Section~\ref{extra:six}, let $A,C$ be coprime positive integers
+satisfying
+\[
+ p^e\parallel AC,\ e>0\quad\Longrightarrow\quad e\ge6\ \text{or}\ p\mid e.
+\]
+Then
+\[
+ J\in\{A+C,|A-C|\},\ J>0\quad\Longrightarrow\quad
+ \operatorname{sp}(J)>1 .
+\]
+In particular this holds when both logarithmic arithmetic derivatives
+$\partial A/A,\partial C/C$ are integral, where
+$\partial N=N\sum_{p\mid N}v_p(N)/p$.
+\proofat{extra:six}
+\end{introtheorem}
+
+\begin{introproposition}[A local test at every depth]\label{fronte}
+For $N\in\Q^\times$, an integer $b\ge1$ and a prime $p$, the
+normalized exterior defect of truncated multiplication at the
+uniform mean, defined in Section~\ref{cb16:sec}, satisfies
+\[
+ \mathcal D_{p,b}(N)=0\quad\Longleftrightarrow\quad
+ v_p(v_p(N))\ge\max_{1\le i\le b}(i+v_p(i)),
+ \qquad v_p(0)=+\infty .
+\]
+This equivalence is unconditional.
+\proofat{cb16:sec}
+\end{introproposition}
+
+\begin{introtheorem}[A cyclic alternative]\label{frontf}
+Assume the cyclic comparison and local tests in
+Hypothesis~\ref{hyp:c}. For coprime integers $A>C\ge1$ with
+$A\mid\partial A$, suppose either $C\mid\partial C$ or
+$\gcd(A,6)=1$ and every $p^e\parallel C$ with $e>0$ satisfies
+$e\ge6$ or $p\mid e$. Then the finite check of
+Section~\ref{cb16:extra} gives
+\[
+ \operatorname{sp}(A+C)>1,\qquad \operatorname{sp}(A-C)>1.
+\]
+\proofat{cb16:extra}
+\end{introtheorem}
+
+\section{Notation and hypotheses}\label{inputs}
+We take $\log$ natural and write $\log_2$ for the binary logarithm.
+Finite decimals in inequalities denote rational numbers. For any
+statement $P$ write $[P]$ for its indicator, and set $u_+=\max(u,0)$.
+The letters $x,y$ denote signed fifth-power bases in the first
+argument and local coordinates in the last argument. Heights and
+order parameters are local to the section in which they occur.
+
+\begin{hyp}[Fifth powers]\label{hyp:f}
+For coprime integers $x>|y|>0$ with $J=x^5+y^5$ powerful assume the
+following estimates of M. Write $h=5\log_2 x$ and let $q$ be the
+squarefree part of the cyclotomic factor after its possible factor
+five is removed.
+\begin{enumerate}
+\item The height and odd-order estimates of
+\src{39872}{Corollary 110.4} and \src{39225}{Theorem 108.1}
+give $h<133.81$, hence $x<2^{27}$, and $q\ge211$.
+The latter estimate in its bounded version requires $x<2^{256}$,
+already ensured here.
+\item Assume the forward and reverse estimates in
+\src{43151}{Section 123} from the Gaussian real bound of
+\src{35480}{Proposition 97.2}, the comparisons of
+\src{38449}{Section 106} and \src{39225}{Sections 107--108}
+and their joint local estimates. We state the numerical inequalities
+used in Section~\ref{integrated:bridge}. The refinement of M,
+Section~115 is used only in the first version there.
+\item Assume the correctness and exhaustion of the signed run at
+$B=24$ in Section~\ref{integrated:fifth}, including its final root
+tests. The option using the separate $B=23$ run is indicated where
+it enters.
+\end{enumerate}
+\end{hyp}
+
+\begin{hyp}[Dihedral comparison]\label{hyp:d}
+Use the unrestricted-weight spectral comparison of
+OpenAI \cite[Theorem~3.3]{ASH9}, specialized to nonrational constant
+marks, with the isolated layer, coefficient and joint local rules
+specified in Section~\ref{dh:sec}. In particular assume
+\eqref{dh:ash} with the profile and rational targets there and
+the slot estimates of \src{7282}{Lemma 25.1} used in Lemma~\ref{hot19:pair}.
+The input concerns one common metric and one common order profile
+at all conjugates. The measured marks, weights and nonrationality
+are checked below.
+\end{hyp}
+
+\begin{hyp}[Mixed signatures]\label{hyp:m}
+For primitive weak sums take the following consequences of M with
+their stated analytic and finite premises.
+\begin{enumerate}
+\item The comparison over $\Q(\sqrt5)$ with its rational and
+local inputs and finite tests excludes $(2,5,6)$
+\src{27579}{Theorem 68.7}. The rational difference comparison
+and the sum comparison using averaged reflection S, including the
+finite tests, exclude $(2,4,7)$ \src{54351}{Corollary 163.4}.
+Here S is the common-profile rule with reflection factor
+$1-2r_1(\Q(P))/[\Q(P):\Q]$, where $r_1$ counts real embeddings of
+the field of the mark $P$.
+\item At $(2,4,6)$ assume the dyadic restrictions of
+\src{56405}{Corollary 172.1}, including S. A sum requires two odd
+inputs. A difference permits only the pairs
+$(0,0),(5,0),(0,7)$ for $(v_2(A),v_2(C))$. For $C>A$
+assume also the earlier bound and finite cube-full calculation of
+\src{53805}{Corollary 161.2}, excluding $A$ a fourth power and
+$C$ a square together.
+\item Assume the rational square descent and its local rules
+\src{29769}{Corollary 73.5} excluding simultaneous squares $A,J$,
+and the rational double comparison and finite lower bounds
+\src{34278}{Theorem 92.1} giving an odd prime of order two in $J$
+at $(2,4,6)$.
+\end{enumerate}
+These assumptions leave both $(2,4,6)$ and $(2,5,5)$ open.
+\end{hyp}
+
+\begin{hyp}[Cyclic comparison]\label{hyp:c}
+Use the cyclic global inequality and local flag tests of
+\cite{w15:oai,w15:full} in the two-root normalization of
+Section~\ref{cyclic:frame}, including the direct flag criterion for
+the tame correction of Corollary~\ref{cb16:tame}. Use the explicit
+real bounds of \src{3319}{Proposition 10.3}. This assumption
+is separate from the unrestricted comparison in
+Hypothesis~\ref{hyp:d}.
+\end{hyp}
+
+\section{Proof strategy and dependencies}
+The signed fifth-power search works only after the linear factor
+has been restricted. Above exponent five the valuations of both
+inputs are large enough to use a single height estimate. The two
+routes meet only at the statement on equal powers.
+
+\tikzset{nodebox/.style={draw=black!70,rounded corners=1.5pt,align=center,text width=6.3cm,minimum height=1.03cm,inner sep=3pt},
+ main/.style={nodebox,fill=black!5,very thick},
+ ext/.style={nodebox,dashed,draw=citeblue},
+ cond/.style={nodebox,dashed,draw=BrickRed,fill=BrickRed!3},
+ arr/.style={-{Stealth[length=1.8mm]},semithick,draw=black!75}}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[cond] (a) at (-3.65,0) {Hypothesis~\ref{hyp:f}, bounds\\and signed search};
+\node[nodebox] (b) at (-3.65,-1.65) {Lemma~\ref{integrated:factor}, congruences\\and Section~\ref{integrated:bridge}};
+\node[cond] (c) at (3.65,0) {Hypothesis~\ref{hyp:d} from \cite{ASH9}\\and Lemma~\ref{hot19:pair}};
+\node[nodebox] (d) at (3.65,-1.65) {Proposition~\ref{dh:prop}, Theorem~\ref{dh:height}\\and the $67$-bit test};
+\node[main] (e) at (0,-3.42) {Theorem~\ref{fronta} for $m=5$ and $m\ge6$};
+\node[cond] (f) at (-3.65,-5.1) {Mixed inputs from M\\Hypothesis~\ref{hyp:m}};
+\node[main] (g) at (3.65,-5.1) {Corollary~\ref{frontb}\\one residual direction};
+\draw[arr](a)--(b);\draw[arr](c)--(d);
+\draw[arr](b)--(e);\draw[arr](d)--(e);
+\draw[arr](e)--(g);\draw[arr](f)--(g);
+\end{tikzpicture}
+\end{center}
+
+The following deductions complement the equal-power result.
+The descent in Lemma~\ref{glob18:descent} also gives an independent
+test for cube pairs in Corollary~\ref{glob18:cubes}.
+The two routes to divisible orders have different premises. The
+cyclic one needs stronger conditions on the input support, but
+uses smaller finite sets.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[ext] (a) at (-3.65,0) {Two-isogeny descent\\and Nagell--Lutz \cite{glob18:st}};
+\node[nodebox] (b) at (-3.65,-1.6) {Lemma~\ref{glob18:descent} and\\Proposition~\ref{glob18:six}};
+\node[main] (c) at (-3.65,-3.2) {Theorem~\ref{frontc}\\a prime of odd order};
+\node[cond] (d) at (3.65,0) {Hypothesis~\ref{hyp:d}, Theorem~\ref{dh:height}\\and Lemma~\ref{lem:r5box} with extended tests};
+\node[nodebox] (e) at (3.65,-1.6) {Theorems~\ref{r5:six} and~\ref{r5:bsix}\\four short orders};
+\node[main] (f) at (3.65,-3.2) {Theorem~\ref{frontd}\\symmetric exclusion};
+\node[main] (g) at (-3.65,-5) {Theorem~\ref{cb16:cut} proves\\Proposition~\ref{fronte}};
+\node[cond] (h) at (3.65,-5) {Hypothesis~\ref{hyp:c} and the tests\\of Section~\ref{cb16:extra}};
+\node[nodebox] (i) at (-3.65,-6.7) {Lemma~\ref{cb16:jet}, Theorem~\ref{cb16:local}\\and Corollary~\ref{cb16:tame}};
+\node[main] (j) at (3.65,-6.7) {Theorem~\ref{cb16:derivative} proves\\Theorem~\ref{frontf}};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](d)--(e);\draw[arr](e)--(f);
+\draw[arr](g)--(i);\draw[arr](h)--(j);\draw[arr](i)--(j);
+\draw[arr](h.south west)--(i.north east);
+\end{tikzpicture}
+\end{center}
+\noindent\small Heavy borders mark introductory results. Thin borders
+mark intermediate arguments. Dashed blue borders denote external
+theorems and dashed red borders identify hypotheses. Arrows point
+to consequences. Lemma~\ref{cb16:table} and Theorem~\ref{cb16:local}
+also imply Corollary~\ref{cb16:even}. Proposition~\ref{glob18:wild}
+and Corollary~\ref{glob18:opt} refine the latter local calculation
+independently of Theorem~\ref{frontf}.\normalsize
+
+\section{A finite test for both signs at exponent five}\label{integrated:fifth}
+
+We begin with the arithmetic test at exponent five. We give both the historical counts and a new execution at the largest endpoint. For the test fix $B\in\{7,8,23,24\}$. Let $N=2^B$ and $0<|y|<x<N$. Put
+\[
+ d=x+y,\qquad D=x^4-x^3y+x^2y^2-xy^3+y^4,\qquad
+ W=D/5^{[5\mid d]}.
+\]
+For a primitive pair, $D\equiv5x^4\pmod d$ and $x$ is a unit
+modulo $d$. If $5\mid d$, expansion at $y=d-x$ gives
+$D\equiv5x^4\pmod{25}$, so $v_5(D)=1$. Otherwise
+$D\equiv d^4\not\equiv0\pmod5$. Thus $(d,W)=1$ and $5\nmid W$.
+Every prime $p\mid W$ is prime to $xy$ and the order of $-x/y$
+modulo $p$ is exactly five. Consequently $p\equiv1\pmod5$.
+
+\begin{lem}\label{integrated:factor}
+For a primitive pair the positive integer $x^5+y^5$ is powerful if and only if $W$
+is powerful and $d$ is powerful away from five. In that case
+\[
+ d=f a^2 b^3,\quad f\in\{1,5\},\qquad
+ W=s^2t^3,\quad p\mid st\Longrightarrow p\equiv1\pmod5 .
+\]
+\end{lem}
+\begin{proof}
+The two factors $d$ and $D$ have disjoint support except for
+five. At five their product has order either zero or at least two.
+For each remaining positive exponent, put one cube aside if the
+order is odd and split the rest into a square. A single factor
+five on $d$ can be assigned to $f$ if its order is one.
+This proves both directions.
+\end{proof}
+
+Generate and deduplicate the values of $d$ with $1\le d<2N-1$
+by the displayed representation. Since $2N\le 2^{25}$, $b<512$
+suffices. The exact search interval for $x$ is
+\[
+       1+\lfloor d/2\rfloor\le x<N,\qquad x\ne d .
+\]
+The signed second input is recovered as $y=d-x$. In particular
+a single pass covers both signs and both orders after normalization.
+The omissions for common factors $2,3,5$ are safe before the full
+coprimality check. Put $r=x(x-d)$, which can have either sign.
+Expansion gives the particularly useful formula
+\[
+ W=\begin{cases}
+ d^4+5r(r+d^2),&5\nmid d,\\
+ d^2(d^2/5)+r(r+d^2),&5\mid d .
+ \end{cases}
+\]
+Even in the second case no division of a multiword value is needed.
+The second factor $r+d^2$ is positive, since $r\ge-d^2/4$.
+Each product is formed in two unsigned limbs of 64 bits, with
+explicit carry or borrow. Both operands fit in one limb since
+$d<2^{25}$, $|r|<2^{48}$ and $r+d^2<2^{51}$.
+
+\subsection{A necessary character test followed by exact roots}
+If $W=s^2t^3$ then $\min(s,t)^5\le W<5N^4$.
+For $B=23$ take $L=2^{19}$ and for $B=24$ take $L=2^{20}$,
+so that $5N^4<L^5$ in each case. List all integers in $[1,L)$
+supported on primes $1$ modulo five, including one. This can be
+done by striking the multiples of every prime outside this class.
+The two lists have $15115$ and $29048$ entries.
+
+For the small $t$ alternative, at each test prime $p$ compare
+$W^{(p-1)/2}$ and $t^{(p-1)/2}$ modulo $p$. For small $s$ compare
+$W^{(p-1)/3}$ and $(s^2)^{(p-1)/3}$ at $p\equiv1\bmod3$.
+All test primes are odd, at most $127$, and outside the classes
+$0,1$ modulo five, so all arguments are units on primitive pairs.
+The equalities follow by raising $W=s^2t^3$ to these powers.
+Use all 23 eligible quadratic and 12 eligible cubic primes in
+the first run, in decreasing order. In the second use the 22 eligible
+quadratic primes below 127 and the same 12 cubic primes, both
+in increasing order.
+
+Sort the lists by their vectors of character values. In each
+matching block require divisibility by the proposed small factor.
+A necessary hit is retained if either block passes. On the host
+recompute the gcd and $W$ from the original powers. In the first
+block check exact division by $t^3$ and an exact square root.
+In the second check exact division by $s^2$ and an exact cube root.
+Integer square root and integer bisection are sufficient. A
+passing primitive pair would contradict the reported exclusion.
+No factorization heuristic enters the decision.
+
+\subsection{Execution and boundary checks}
+The following counts are reported in \cite[Section~122]{project} for \texttt{cyclo.py} and \texttt{wide.py}.
+The positions column counts the integer intervals before the gcd
+filters. These intervals overlap between the two runs.
+\[
+\begin{array}{r|r|r|r|r|r}
+ B&\#d&\text{positions}&\text{returned}&\text{coprime}&
+ \text{powerful}\\\hline
+7&34&2649&191&185&0\\
+8&49&8019&303&262&0\\
+23&11325&62964531059&300404&241634&0\\
+24&16091&179066769394&891652&757618&0
+\end{array}
+\]
+The second full count splits as $53137684274$ positions with
+$y>0$ and $125929085120$ with $y<0$. The independent count
+generates $d$ by increasing primes, permitting every positive
+exponent at five and every exponent at least two elsewhere.
+The original controls at seven and eight bits used a direct loop over
+coprime pairs with trial division of $x^5+y^5$. On the full runs,
+the outputs were inspected in blocks of at most $256\cdot 2^{23}$
+or $128\cdot 2^{24}$ possible positions between counter checks.
+Thus a 32-bit counter cannot silently wrap below either allocation
+limit of two or six million. A separate error counter checks parity
+and the bounds $2^{95},2^{99}$ on $W$. Both error counters end at
+zero. The two smaller control runs can use different character
+tables and hence have different intermediate counts.
+
+\paragraph{Independent execution at the full endpoint.}
+We regenerated the support using the CUDA wheel and compared
+the whole prime array through $2^{20}$ with a CPU sieve.
+For $B=7,8,24$ we used the \emph{same} $29048$ multipliers
+and the increasing-order tables of the second run. The first
+two tests returned $243,303$ candidates and $237,262$ primitive
+candidates. Direct trial division of the signed sums on both
+small boxes gave the same empty final list. At $B=24$ we
+recovered all the counts in the last row above, including
+the $757618$ primitive candidates. We reconstructed their
+quotients $W$ by exact division of the original signed powers
+and checked both root conditions. None passed. The new run
+uses groups of at most $96$ values of $d$. Thus fewer than
+$96\cdot2^{24}<2^{31}$ threads can report a hit in one group.
+The two-million-entry buffer and the arithmetic error counter
+were checked after every group. This also covers the $B=23$
+box by inclusion, independently of its earlier intermediate counts.
+This proves the finite assertion of Theorem~\ref{fronta} subject to correctness
+of the elementary computation.
+
+\section{Progressions from the linear factor}\label{integrated:bridge}
+Assume the first two parts of Hypothesis~\ref{hyp:f} and suppose $J=x^5+y^5$ is powerful for $x>|y|>0$, $\gcd(x,y)=1$. Put $A=x^5$, $C=|y|^5$, $h=5\log_2 x$, $g=2$ for even $J$ and $g=1$ otherwise, $N=J^2/g^2$, $P=4AC/g^2$ and $R_*=J^2/(4AC)$. The forward and reverse height formulas, including the definitions of $E_N,T_4$ and the real recurrence, are those of Section~\src{43151}{123} of M.
+Use M, Corollary 110.4 for $x<2^{27}$ and Theorem 108.1 for
+$q\ge211$, where
+\[
+ u=x+y,\qquad D=x^4-x^3y+x^2y^2-xy^3+y^4,
+ \qquad D=5^{[5\mid u]} q w^2.
+\]
+Here $q$ is squarefree and supported on primes congruent to one
+modulo five. Because $\gcd(u,D)\mid5$, every prime of $q$
+has order at least three in $D$, and $u$ is powerful outside five.
+Consequently $D/(5^{[5\mid u]}q^3)$ is a square and
+$u=f a^2 b^3$ with $f=1$ or $5$ and positive $a,b$.
+
+For each $p\mid q$, the element $-x/y$ is a nontrivial fifth root
+$t$ modulo $p^3$. Conversely the necessary congruence for $x$ at
+such a root is
+\[
+ x\equiv u t/(t-1)\pmod{p^3}.
+\]
+Generate the four roots by taking a nontrivial fifth root modulo $p$,
+raising it to $p^2$ modulo $p^3$ and taking powers one through four.
+Combine the residues of $t/(t-1)$ by the Chinese remainder theorem.
+For each $0<u<2^{b_0+1}$ of the displayed form and each such residue,
+enumerate the progression in $u/2<x<2^{b_0}$, skipping $x=u$.
+Form $D$ and test the square cofactor by exact integer bisection.
+We use all $211\le q<2^k$ with $q$ squarefree on these primes,
+without preliminary coprimality restrictions. To see that the lift is correct,
+a nontrivial root $t_0$ modulo $p$ has $t_0^5=1+pz$.
+The binomial expansion gives $(1+pz)^{p^2}\equiv1\pmod{p^3}$ and
+$t_0^{p^2}\equiv t_0\pmod p$. The derivative $5t_0^4$ is a unit,
+so these lifts exhaust the nontrivial roots. The factor $t-1$
+is invertible and $-x=t(u-x)$ gives the stated residue. Enumerating
+the progressions and allowing nonprimitive pairs explains the
+nonzero square counts. The complete counts are
+\[
+\begin{array}{rr|rrr|rrr}
+ b_0&q< &\#u&\#q&\#\text{residues}&\#D&\#\text{squares}&
+ \#\text{primitive}\\\hline
+ 27&2^{17}&46029&4019&29588&11610336&369&0\\
+ 24&2^{19}&16091&14834&118664&506289&73&0
+\end{array}
+\]
+The congruence modulus is below $2^{57}$, and modular products
+fit in unsigned 128 bits. The quartic is positive and below
+$5\cdot2^{108}$, so the root lies below $2^{57}$. No filtering
+of nonprimitive entries precedes the square test.
+
+
+
+The two numerical bounds used below deserve an explicit statement.
+For $R_*\ge X>1$, the forward comparison with the indicated admissible
+charges $B,D,E$ and parity parameter $e=[J\text{ odd}]$ gives
+\[
+ h<\frac{B+24(1-.644029093)+D-E-1.693\log_2 5}{2\cdot.088577030}
+     +1-e+\log_2\frac{4X}{4X-1}.
+\]
+For $R_*\le X$ the reverse comparison in the two rows used here gives
+\[
+ h<\tfrac12\left(\frac{K(13.472,T,10)+\log_2 X}{.126446215}
+             +\log_2(4X+2)-2e\right).
+\]
+The constants and local admissibility of these comparisons are the
+second part of Hypothesis~\ref{hyp:f}. The first inequality uses a
+downward rounding from $1.69303$. In the second, the ratio bound
+uses $r+1/r\le4X+2$ for $r=\min(A,C)/\max(A,C)$.
+
+In the notation of M we have $T_4=1$ since
+no odd prime has order four in $P$. For $q\ge 2^k$ we save at least
+$6\cdot.06204\,k$ in $E_N$ since $q^3\mid J$ and all these
+primes are at least eleven. Use the forward formula of
+Section~\src{43151}{123} with the weaker baseline $1.693$ and this
+saving. When $R_*\ge4$ take $X=4,B=12.238$, and take
+$e=1,D=10.407444$ for both parities since
+$9.812913+2\cdot.088577030<10.407444$. For an even output
+at $2\le R_*<4$ take $X=2$, $e=0$, $D=9.812913$ and
+$B=12.509$. For this last choice the cited real recurrence at
+$(-1,1,1)$ gives $D_{\rm real}=1711534135$, hence
+$B_{\rm computed}<12.508075$.
+
+In the remaining cases use the reverse formula with $B=13.472$
+in the first argument of $K$ and with $T=-4.69704$ for even
+output or $-6.1122$ for odd output. In the latter case the
+estimate at $v_2(P)\ge8$ permits the same weaker constant.
+Here and in Section~\src{43151}{123} the function in the reverse formula is
+\[
+ K(B,T,10)=B+24(1-.638583277)+T+10\cdot.416524524\cdot2.3219281 .
+\]
+Direct substitution, with upward rounding of the final ceilings
+on $h=5\log_2 x$, gives
+\[
+\begin{array}{l|r|rr}
+   & X& k=17&k=19\\\hline
+ R_*\ge4 &4&118.236841&114.034397\\
+ J\text{ even},\ 2\le R_*<4 &2&117.510108&113.307664\\
+ J\text{ even},\ R_*<2&2&112.855915&112.855915\\
+ J\text{ odd},\ R_*<4&4&110.638267&110.638267
+\end{array}
+\]
+The first progression test excludes every squarefree $q$ in
+$[211,2^{17})$ since a primitive pair must produce a square and
+the last column is zero. Thus $q\ge2^{17}$, which permits $k=17$.
+Taking the largest ceiling across all four rows gives
+$h<120$ and $x<2^{24}$. The third part of Hypothesis~\ref{hyp:f} and Section~\ref{integrated:fifth} now exclude the pair.
+Indeed for this implication one can even omit the calculation
+of $B=12.509$. For even $J$ throughout $R_*\le4$ use the source manuscript,
+Corollary 106.4 directly to get $h<117.24$. The odd case
+and $R_*\ge4$ are unchanged.
+
+As a check, the second progression test now yields $k=19$,
+$h<114.04$ and $x<2^{23}$. Thus even the smaller direct test
+suffices. The two deductions share the original comparison inputs
+and the first progression calculation. This proves the fifth-power implication of Theorem~\ref{fronta} with the refinement of M,
+Section~115.
+
+\paragraph{An alternative using only the earlier reverse estimate.}
+The real bound $B=12.509$ also allows us to omit the dyadic
+refinement in the source manuscript, Section 115. After the first progression
+test, for $R_*\ge2$ take $k=17,X=2,e=1,D=10.407444$ in
+the forward estimate for both parities. This gives $h<119.867$.
+For $R_*\le2$ take $r=\min(A,C)/\max(A,C)$. Then
+$r^{-1}+r\le4R_*+2\le10$. For odd output the source manuscript, Corollary
+106.4 now gives
+\[
+ h<\tfrac12\left(\frac{28.915+1}{.126446215}+\log_2 10-2\right)
+ <118.953.
+\]
+For even output the bound $117.24$ still applies. This proves
+$h<120$ in every case. Only the first progression and the
+larger signed test are needed in this variant.
+
+\section{A dihedral comparison with two poles of order six}\label{dh:sec}
+
+When both high entries may have prime orders as low as six, a
+single pole of order twelve can cost a positive fraction of the
+height. Splitting this pole into two poles of order six removes
+that cost. The price is paid on the measured branches. The order
+of contact there is halved, and the estimate must therefore work
+with the parameter three. We use the dihedral parametrization
+underlying the cyclic frame of \cite{glob18:beal,w15:oai},
+the order profiles and row metric of
+\S\src{7090}{25} following \cite{Hotta9,prior17:delise},
+and the absolute height comparison of OpenAI
+\cite[Theorem 3.3]{ASH9}. The latter is an external input to this
+section. The ensuing bounds use its joint local volume, including
+the two successive measurements used in Lemma~\ref{hot19:pair}.
+
+\subsection{The fibre and its cost at infinity}
+
+For coprime positive integers $A,C$, let $Y=\pm A$,
+$y=Y/C$ and $J=|C-Y|>0$. Put
+\begin{equation}\label{dh:fibre}
+ T=U^6,\quad F(U)=C(T-1)^2+4YT,\quad
+ y=-\frac{(T-1)^2}{4T},\qquad 1-y=\frac{(T+1)^2}{4T}.
+\end{equation}
+The polynomial has twelve distinct nonzero roots. In fact the
+quadratic discriminant in $T$ is $16Y(Y-C)$ and the roots
+$T_1,T_2$ have product one. We use a primitive cube root $\zeta$ and the row
+$P_U=[1-U:\zeta-\zeta^2 U]$ and the six rational targets $P_\omega$
+for $\omega^6=1$ from \S\src{7090}{25}. None of the marks
+equals a target. If $P_U$ is rational, inversion of this fractional
+linear change gives $U\in\Q(\zeta)$. Conjugation sends $P_U$
+to $P_{1/\overline U}$, hence $|U|=1$ and
+$y=(2-T-T^{-1})/4\in[0,1]$. In particular, \emph{all} marks
+are nonrational when $A>C$, for either sign.
+
+
+The paired measurements on the related degree $24$ cover
+follow the earlier work of Hotta and DeLise cited above.
+For the unit-gap question, DeLise \cite{prior17:delise} and
+justin \cite{prior17:justin} give the conditional classification
+of a cube-full integer and a powerful neighbour, the latter using
+a different degree $48$ cover. The present estimate concerns a
+variable powerful output between two highly full inputs.
+
+\subsection{Metric, local scores and scalar cost}
+Fix a common finite Galois field containing the roots and $\zeta$.
+Denote the field by $E$. At $v\mid p$ use $\nu(p)=1$ and $n_v=[E_v:\mathbb Q_p]/[E:\mathbb Q]$.
+Use the metric with Gram matrix
+$2\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)/\sqrt3$
+of determinant one. Choose a real matrix of determinant one whose product with its transpose is this Gram matrix, for example its positive square root. The rows $(1,\zeta)$ and $(1,\zeta^2)$
+are orthogonal, of squared norm $\sqrt3$. At the six roots of unity
+$\omega^6=1$ the targets $P_\omega$ are rational, with three primitive
+rows of each height
+\[
+ S_0=\tfrac12\log2-\tfrac14\log3,\qquad S_1=S_0+\tfrac12\log3
+\]
+according as $\omega^3=1,-1$. The corresponding triples of rows, up to sign, are
+\[
+ (0,1),\ (1,-1),\ (1,0)\qquad\text{and}\qquad (2,-1),\ (1,1),\ (1,-2).
+\]
+Both heights are positive, so the charge cap in the cited theorem
+does not change them. The minimum of the two local valuations of
+the marked row is $\min(0,\nu U)+\delta_v(U)$, where
+$\delta_v(U)=\min(1/2,\nu(1-U))$ if $p=3$ and $U$ is integral
+and is zero otherwise. This follows by subtracting $\zeta^2$ times
+the first entry from the second.
+
+For $1<a<b<L<5$ take the measurement order
+$o(z)=\mathbf1_{[1,L)}(z)+\mathbf1_{[a,b)}(z)$ and put
+\[
+ R=1-1/L+1/a-1/b,\qquad \lambda=(1/a-1/b)/R.
+\]
+The measure is $dz/z^2$. At each place and mark choose a primitive
+rational target row, complete it to a unimodular basis and use
+a weight $w\log p$, $w\ge0$. We use only finitely many positive
+weights. Write $D_v^0$ for the joint pivot integral before
+subtracting scalar contacts, and put
+\[
+ H_v(U)=\delta_v(U)+\frac{D_v^0}{R\log p}-\frac{w S}{R},
+\]
+where $S$ is the target height. For order one or two and coordinate
+$t$ in this basis with $\nu(t)\ge c\ge0$ and $\nu(\partial t)\ge d$,
+$d\le c$, the isolated lower bounds in units of $\log p$ at $x=wz$ are
+\[
+ I_1(x;c,d)=\min(x/2,c-x/2),\qquad I_2(x;c,d)=\min(x,d,2c-x).
+\]
+These are the isolated-layer lemma in \cite[Section 2]{ASH9}.
+Integrating the corresponding bounds gives a lower bound on
+$D_v^0/\log p$, since imposing more kernels restricts the possible
+outputs. At zero weight this contributes at least $-\lambda(-d)_+$
+after division by $R$.
+
+Write $f(x)=x\log x$ with $f(0)=0$ and use the intervals in
+reciprocal frequency with their orders
+\[
+ (l,h,i)\in\{(1/L,1/b,1),(1/b,1/a,2),(1/a,1,1)\}.
+\]
+For a second interval use $(r,t,j)$. With
+$\Gamma=\gamma+\log(2\pi)$ the upper cost $2R\Phi$ equals
+\begin{align*}
+ &\sum \tfrac{i^2}{2}\big[f(h)-f(l)-f(h-l)-(h-l)\Gamma\big]\\
+ &-\sum_{h\le r}\tfrac{ij}{2}
+   \big[f(t-l)-f(r-l)-f(t-h)+f(r-h)\big]\\
+ &+\sum \tfrac{ij}{4}
+   \big[f(h+t)-f(h+r)-f(l+t)+f(l+r)\big]\\
+ &+\sum ij\sum_{p^e\le L,\ e\ge1}\log p\,
+      \big[\min(h,t/p^e)-\max(l,r/p^e)\big]_+ .
+\end{align*}
+The last two sums run over ordered pairs. These expressions follow
+from the scalar contact and archimedean formulas of
+\cite[Section 2.1]{ASH9} as in \cite[Section 8.3]{Hotta9}.
+In reciprocal frequency the two cross kernels integrate by
+$f''(x)=1/x$ at the difference and the sum. The difference term
+has the minus sign because the mark is constant. The contact
+integral measures the overlap with the rescaled second interval.
+All contacts remain charged when we improve a pivot below.
+
+At the primes two and three we retain the joint savings from M,
+Lemma~38.1. We give the mass calculation and use as local input the
+successive pivot rules in \src{7232}{Section 25}. The first
+coefficient $\partial$ here has the normalization of M, so a
+rational unit has integral coefficient and the logarithmic
+coefficient is additive modulo the valuation ring on products.
+This local operator is distinct from the arithmetic derivative
+of integers in Theorem~\ref{frontd}.
+For $1<a<b<L<5$ put
+\[
+ Q_2=\frac{1/2-1/L+1/(2a)-1/b}{R},\qquad
+ Q_3=\frac{1/3-1/(2b)-1/(2L)}{R}
+\]
+when
+\[
+ 1<L/4<a<b/2<2,\qquad 1<b/3<L/3<a .
+\]
+Outside these inequalities set $Q_2=Q_3=0$. Either
+saving can also be discarded. We retain all scalar contact charges.
+
+\begin{lem}\label{hot19:pair}
+Consider a zero-weight coordinate $t$ with
+$\nu(t)\ge c\ge0$ and $\nu(\partial t)\ge-D$.
+Assume the joint pivot rules in Hypothesis~\ref{hyp:d}. At two, if $D\ge1$, the normalized joint contribution apart from
+$\delta_v$ is at least $-\lambda D+Q_2$.
+At three, if $c,D\ge1/2$, it is at least $-\lambda D+Q_3$.
+\end{lem}
+\begin{proof}
+It suffices to consider profiles satisfying the two displayed
+inequalities. The only additional case beyond
+\src{7232}{Lemma 25.1} is the pattern $22$ at two with $D\ge1$.
+Here we recover the two-frequency gain in
+\cite[Section 12.2]{Hotta9}, derived there from OpenAI's pair
+comparison, by the following elementary reading argument.
+Write $d=(-\nu(\partial t))_+\le D$. Read the lower slot in full.
+Its second pivot saves at least $2(D-d)$ in upper units. In the
+common kernel the second input at the lower slot has valuation
+at least $d$. The first input has valuation at least $c+d$.
+Reduction modulo two gives valuation at least $\min(1,2d)$
+for each input at the upper slot. The first pivot there therefore
+saves $\min(1,2d)$. On its kernel the second output is integral
+plus a multiple of the second input by $\partial t$, so this pivot
+saves at least $D-(d-1)_+$. For $d\ge1$ the total is at least two.
+For $d\le1$ it is at least $3-2d+\min(1,2d)\ge2$.
+
+For $1\le u<2$ the orders at consecutive slots, separated at
+$L/4,a,b/2$, are $121,12,22,21$. The savings in last-slot units
+are at least $3,1,2,1$, respectively. Thus the gain before division
+by $R$ is at least
+\[
+ \tfrac34(1-4/L)+\tfrac12(4/L-1/a)
+       +(1/a-2/b)+\tfrac12(2/b-1/2)=R Q_2.
+\]
+For $1\le u<3$, the pairs $12,11$ occur on $[1,b/3),[b/3,L/3)$
+respectively. Their savings are at least $1,1/2$ in upper units.
+On the rest there is a single slot. The integrated gain is at least
+$(1-3/b)/3+(3/b-3/L)/6=R Q_3$.
+\end{proof}
+
+We now impose both displayed inequalities on the profile so that
+both savings are available. We always keep $L<5$.
+For nonrational marks the specialization of
+\cite[Theorem 3.3]{ASH9} in the rational frame of
+Corollary~\src{13985}{37.5} gives
+\begin{align}
+ \sum_{p,v\mid p}n_v\log p\sum_{F(U)=0}H_v(U)
+ &\le \mathcal A-\log\gcd(C,4)+3\log3+12\Phi,\label{dh:ash}\\
+ \mathcal A&=\log C+3\sum_{i=1}^2\log(1+|T_i|^{1/3}).\notag
+\end{align}
+Indeed each mark is treated separately, with the same determinant-one
+metric, primitive rational flags and finitely many positive weights
+as in (\src{7194}{25.1}). The flag charge is $S_i$ since
+$S_i>0$. The leading coefficient is $C$, the content is
+$\gcd(C,4Y)=\gcd(C,4)$, and every embedding permutes the roots.
+At infinity each of the six roots above $T_i$ contributes
+$\frac14\log3+\frac12\log(1+|T_i|^{1/3})$ to the log norm
+of the displayed row. The finite contents beyond the ordinary
+coordinates occur on the left in $H_v$. Equivalently one may
+factor the primitive polynomial and add the metric correction
+to the sum of ordinary heights. The upper bound for the
+reflection in \S\src{7090}{25} gives the same scalar
+cost $\Phi$ for each of the twelve marks.
+
+Write $M=\max(A,C)$. We have
+\begin{equation}\label{dh:infty}
+ \mathcal A\le\log M+6\log(21/10).
+\end{equation}
+To see this, put $u=\max_i|T_i|^{1/2}\ge1$. Then
+$\mathcal A=\log C+6\log(u^{1/3}+u^{-1/3})$.
+The roots are squares of sums of signed square roots of
+$1-y$ and $-y$, whence
+$u\le(\sqrt{C+A}+\sqrt A)/\sqrt C$.
+The function $u^{1/3}+u^{-1/3}$ is increasing for $u\ge1$.
+Since $(\sqrt{C+A}+\sqrt A)(\sqrt{C+A}-\sqrt A)=C$,
+we get
+\[
+ \exp(\mathcal A/6)\le
+ (\sqrt{C+A}+\sqrt A)^{1/3}
+ +(\sqrt{C+A}-\sqrt A)^{1/3}.
+\]
+Both terms increase with $C$. For fixed $C$ their product
+is constant and the larger increases with $A$, so the sum
+also increases. Taking $C=A=M$ bounds the right side by
+$M^{1/6}x$, where $x=(\sqrt2+1)^{1/3}+(\sqrt2-1)^{1/3}$.
+Now $x\ge2$, $x^3-3x=2\sqrt2$ and
+$((21/10)^3-3(21/10))^2>8$, proving \eqref{dh:infty}.
+
+\subsection{The price of the halved contacts}
+
+We give a version that retains the effect of fifth orders, so the
+role of each of the two high entries can be seen separately.
+Fix $h\ge5/2$ with $2h$ an integer. Require $A$ to be
+$2h$-full and $C$ to be five-full. For $w_0,w_1>0$ put
+\[
+ g_i=\frac{\int_1^L I_{o(t)}(w_i t;1,1-1/h)\,dt/t^2-S_i w_i}{R},
+ \qquad s=3(g_0+g_1),
+\]
+\[
+ D_6(C)=\sum_{\substack{p\ge5,\ n=v_p(C)>0\\p\nmid n}}
+             (6-n)_+\log p .
+\]
+Use $m=v_p(A),\,n=v_p(C)$ in each local formula. Set
+\begin{align*}
+ B_2&=
+ \begin{cases}
+ 12\lambda-12Q_2 &m=n=0,\\
+ 12\lambda(1+\one_{2\nmid m}-m/(2h))_+ &m>0,\\
+ (14+4\one_{n=5})\lambda-12Q_2-2 &n>0,
+ \end{cases}\\
+ B_3&=
+ \begin{cases}
+ (6+2\one_{n=5})\lambda-12Q_3 &m=0,\\
+ 9g_0+3g_1+12\lambda/h-3 &m>0 .
+ \end{cases}
+\end{align*}
+
+\begin{prop}[Dihedral estimate]\label{dh:prop}
+Suppose $J$ is powerful and all marks in \eqref{dh:fibre} are
+nonrational. Under Hypothesis~\ref{hyp:d}, using \eqref{dh:ash},
+\begin{equation}\label{dh:ineq}
+ s\log A
+ \le \mathcal A+3\log3+12\Phi+B_2\log2+B_3\log3
+            +2\lambda D_6(C).
+\end{equation}
+\end{prop}
+\begin{proof}
+We calculate in the normalization $\nu(p)=1$. The operator
+$\partial$ and its logarithmic version are those of
+\S\src{7090}{25}. Write $\mathcal L(t)=\partial t/t$
+for nonzero $t$ by multiplicative extension. For rational
+$t$ of nonzero order $b$ one has
+$\nu(\mathcal L(t))\ge-\one_{p\nmid b}$ by factoring out $p^b$.
+For a measured target of type $i$
+with contact $d>0$ use weight $dw_i$. At derivative bound
+$d-d/h$ the integrated isolated score beyond the row content
+is $dg_i$, by homogeneity. A bound $d-e$ instead costs at
+most $\lambda(e-d/h)_+$ because only the order-two minimum
+can decrease and its normalized mass is $\lambda$.
+
+\smallskip\noindent
+\emph{Primes $p\ge5$.}
+The six centres $U^6=1$ each have index two above $y=0$.
+The six centres $U^6=-1$ have index two above $y=1$.
+The poles at zero and infinity have index six.
+These are tame at $p$. At any of the centres write the
+parameter $y,1-y$ or $1/y$ as $t^e H(t)$ where $t$
+is a difference coordinate or $1/U$, $e=2$ or $6$, and
+$H$ is an unramified unit function. If the parameter has order
+$b>0$, each of the $e$ branches has depth $b/e$. In fact
+substitution of $p^{b/e}$ times a unit gives a simple-root
+equation after unramified enlargement. The logarithmic product
+rule gives
+\[
+ \mathcal L(t^eH(t))
+ \equiv (e+tH'(t)/H(t))\mathcal L(t)\pmod{\mathcal O_{\C_p}},
+\]
+whose multiplier is a unit. Thus
+$\nu(\partial t)\ge b/e-\one_{p\nmid b}$. An unramified
+integral change of coordinate preserving the centre has the
+form $t$ times a unit and retains this bound. Off the centres,
+the quadratic in $T$ and the sixth roots are simple modulo $p$,
+giving unramified coordinates.
+
+For $m>0$ the contact at each of the six targets is $m/2$ on
+two branches, since the determinant multiplier $\zeta-\zeta^2$
+is a unit. The sum of the scores is at least $sm$ because
+$m/2\ge h$. At $p\mid J$ each depth is at least one and
+zero weight loses nothing. At $n>0$ both poles contribute,
+each on six branches of depth $n/6$ with zero weight.
+The combined cost is at most
+$2\lambda(6-n)_+\one_{p\nmid n}$. This explains the factor
+two in \eqref{dh:ineq}.
+
+\smallskip\noindent
+\emph{Local coordinates at two and three.}
+Every root can be written
+\[
+ U^3=z+w,\qquad z^2=1-y,\quad w^2=-y,
+\]
+using appropriate signs. Indeed $z+w$ and $z-w$ have product one,
+and squaring gives the two quadratic roots. At a pole $n>0$ it
+is more convenient to put $W=U$ or $1/U$, choosing the integral
+one. In the equation $W^6=-C(W^6-1)^2/(4Y)$ the unknown $W^6$
+has a unique solution of positive valuation by simple lifting
+at zero. The other root is its inverse. Consequently
+\begin{equation}\label{dh:pole}
+ W^6\in\Q_p,\qquad \nu W=(n-v_p(4))/6,\qquad
+ \nu(\mathcal L(W))\ge -1-\one_{p\nmid(n-v_p(4))}.
+\end{equation}
+The last inequality uses the logarithmic product rule for the
+sixth power and $v_p(6)=1$. The rational-order rule used here
+holds also in $\Q_p$ for algebraic arguments: its unit factor
+is unramified. We use the local coefficient conventions of
+\S\src{7090}{25}.
+
+At two the row change is integral and invertible over an
+unramified extension. On a zero-weight branch with integral
+$W$ (take $W=U$ for units), a unit denominator in the row chart
+therefore gives derivative valuation at least
+$\min(0,\nu(\partial W))$. At three, if $W$ does not reduce
+to one, subtract one from the second-to-first ratio, using
+\[
+ t=\frac{\zeta-\zeta^2W}{1-W}-1\quad\text{or}\quad
+ t=\frac{\zeta W-\zeta^2}{W-1}-1
+\]
+as appropriate. Then
+$\nu t\ge 1/2$ and
+$\nu(\partial t)\ge\min(-1/2,1/2+\nu(\partial W))$,
+since the derivative multiplier has numerator
+$\pm(\zeta-\zeta^2)$ and the two coefficients
+$\zeta,\zeta^2$ are tame units with first coefficients of
+valuation at least $-1/2$.
+
+\smallskip\noindent
+\emph{The prime two, away from the measured targets.}
+For odd $A,C$ the order $j=v_2(J)$ is at least two by
+powerfulness. Thus $\nu z=j/2$, $\nu w=0$,
+$\nu(\partial z)\ge j/2-2\ge-1$ and
+$\nu(\partial w)\ge-1$. The latter follows from $w^2$
+being a rational unit. As $U$ is a unit, cubing costs
+nothing at two and we may take $D=1$ in
+Lemma~\ref{hot19:pair}. The total cost is
+$12\lambda-12Q_2$.
+At $n>0$ use \eqref{dh:pole}. The isolated loss parameter
+is at most $(1+\one_{2\nmid n}-(n-2)/6)_+$.
+We may round it up to $7/6$ for $n\ge6$ or $3/2$ for $n=5$.
+Lemma~\ref{hot19:pair} applies in both cases. Subtract
+two for the content in \eqref{dh:ash}. This gives the
+stated value of $B_2$ for even $C$.
+
+\smallskip\noindent
+\emph{The prime two, at the measured targets.}
+If $m>0$ then $m\ge5$, and the two square roots $z$ of
+$1-y$ lie in $\Q_2$ by lifting at one, since $m>2$.
+Choose $\delta\in\{1,-1\}$ with $\nu(z-\delta)=m-1$,
+using the product $(z-1)(z+1)=-y$. Write $d=m/2$ and
+$e=1+\one_{2\nmid m}$. Then
+\[
+ \nu(\partial(z-\delta))\ge m-2,\qquad
+ \nu w=d,\qquad \nu(\partial w)\ge d-e .
+\]
+Here the estimate for $w$ follows by dividing its logarithmic
+coefficient equation by two. In particular $d-e\ge0$.
+Since $\nu(z-\delta)>d$, one has
+\[
+ \nu(U^3-\delta)=d,\qquad \nu(\partial(U^3-\delta))\ge d-e .
+\]
+For the positive derivative bound, factor
+$U^3-\delta=w(1+(z-\delta)/w)$. The logarithmic rule
+bounds the derivative of $(z-\delta)/w$ below by
+$(m-1)-d-e$ in valuation. After adding one its derivative
+has valuation at least $\min(0,(m-1)-d-e)\ge-e$.
+This proves the assertion without discarding a positive
+order through the integral error in addition.
+
+There is a unique cube root $\omega$ of $\delta$ with the
+same reduction as $U$, since three is invertible at two.
+In $(U^3-\delta)=(U-\omega)(U^2+\omega U+\omega^2)$
+the cofactor is a unit with integral derivative. Indeed
+$\partial U$ is integral by differentiating $U^3=z+w$,
+and $\omega$ is unramified. Thus $U-\omega$ has the
+same depth and derivative bound as $U^3-\delta$ by the
+logarithmic product rule. The measured coordinate at
+$P_\omega$ is again this difference times a unit with
+integral derivative. Each target occurs twice, once for
+each choice of the sign of $w$ at the appropriate sign of
+$z$. The loss from $sm$ is at most $12\lambda(e-d/h)_+$.
+
+\smallskip\noindent
+\emph{The prime three, away from the measured targets.}
+For $m=n=0$ the square roots $z,w$ have integral
+derivatives. A unit square root is unramified, and a positive
+order of $1-y$ is at least two. Therefore $U^3$ is a unit
+with integral derivative, so $\nu(\partial U)\ge-1$.
+Also $U$ cannot reduce to one, by the formula for $y$.
+The translated chart gives $D=1/2$. At $n>0$,
+\eqref{dh:pole} gives $\nu(\partial W)\ge n/6-2$,
+so we may use $D=1/2$ for $n\ge6$ and $D=2/3$ for $n=5$.
+The chart depth is always at least $1/2$. Applying
+Lemma~\ref{hot19:pair} to all twelve branches gives the
+first value of $B_3$.
+
+\smallskip\noindent
+\emph{The prime three, at the measured targets.}
+Let $m>0$ and put $d=m/2$. Choose $\delta=\pm1$ with
+$\nu(z-\delta)=m$. Then $\nu(U^3-\delta)=d$.
+The extension generated locally by $z,w$ is tame, being
+a compositum of quadratic extensions. In it the equation
+$X^3=z+w$ has a root $V$ near $\delta$ by Hensel's lemma,
+since $d\ge5/2>2\nu(3\delta^2)$. The root satisfies
+$\nu(V-\delta)=d-1$ by the expansion of the cube at
+$\delta$. The other two roots are obtained by multiplying
+by the cube roots of unity, again a tame extension. Thus
+each target $\omega$ occurs on two branches at depth
+$\nu(U-\omega)=d-1$.
+
+The determinant has valuation $d-1+1/2$ before removing
+the two row contents. At the three short targets, where
+$\omega^3=1$, both rows have content $1/2$ in valuation,
+since $d-1>1/2$ and $\nu(1-\omega)\ge1/2$.
+At the three long targets the contents are zero.
+The respective contacts are $d-3/2$ and $d-1/2$.
+Their derivative valuations are at least contact minus one
+by tameness. Relative to $sm$ the linear deficits are
+$9g_0+3g_1$. As $d\ge h$, the total extra cost at order two
+is at most $6\lambda(3/(2h)+1/(2h))=12\lambda/h$.
+The six short marked rows contribute an additional three
+on the left via their finite contents. This proves the other
+value of $B_3$. Summing the local estimates, using
+$\sum_{v\mid p}n_v=1$, now gives \eqref{dh:ineq}.
+\end{proof}
+
+\subsection{A uniform bound for two six-full entries}
+
+For the symmetric application one comparison suffices. The
+choice of the larger entry as numerator ensures nonrationality
+and makes the inactive term in \eqref{dh:infty} harmless.
+
+\begin{thm}[Dihedral height bound at six]\label{dh:height}
+Let $A>C\ge1$ be coprime six-full integers. Under Hypothesis~\ref{hyp:d}, if $J=A+C$ or $J=A-C$ is
+powerful then $\log_2 A<66.06$. More precisely,
+the following are strict upper bounds.
+\[
+\begin{array}{c|r|r}
+ \text{condition}&\text{upper bound on }B_2&\log_2 A\\ \hline
+ v_2(A)=7 &10\lambda&66.06\\
+ v_2(A)=9 &6\lambda&57.21\\
+ v_2(A)=11 &2\lambda&48.36\\
+ v_2(A)>0\text{ even or }v_2(A)\ge13&0&43.94\\
+ A,C\text{ odd}&12\lambda-12Q_2&49.23\\
+ C\text{ even}&14\lambda-12Q_2-2&41.88
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+Use $h=3$ and
+\[
+ (L,a,b,w_0,w_1)=(4.22,1.41,3.999,.412,.294).
+\]
+The two inequalities on the profile hold strictly and
+$D_6(C)=0$. In the scalar cost formula following
+(\src{7194}{25.1}), let $\Phi^+$ denote the value obtained
+by using $2.41509$ for $\gamma+\log(2\pi)$. This increases
+the cost. Put $b_3=6\lambda-12Q_3$. The rational enclosures
+below imply $B_3\le b_3$, using
+$9g_0+3g_1+4\lambda-3<b_3$.
+\[
+\begin{array}{c|rr@{\qquad}c|rr}
+ &\text{lower}&\text{upper}&&\text{lower}&\text{upper}\\ \hline
+ g_0&.275381&.275382&g_1&.114575&.114576\\
+ s&1.169871&1.169872&\lambda&.375683&.375684\\
+ Q_3&.073489&.073490&\Phi^+&-.340148&-.340147\\
+ 12\lambda&4.508207&4.508208&b_3&1.372224&1.372225
+\end{array}
+\]
+By \eqref{dh:infty} and \eqref{dh:ineq}, with $s>1$,
+\begin{equation}\label{dh:budget}
+ \log_2 A\le
+ \frac{6\log(21/10)+12\Phi^++(3+b_3)\log3+B_2\log2}
+      {(s-1)\log2}.
+\end{equation}
+At $m=v_2(A)>0$ the dyadic penalty is
+$12\lambda(1+\one_{2\nmid m}-m/6)_+$.
+This gives the first four rows. The last two use the
+zero-weight savings in the local calculation. Direct
+substitution gives the last column. Even replacing every
+dyadic cost by $12\lambda$ gives an upper bound below
+$70.49$.
+
+We give details of the exact comparisons to specify the
+numerical part of the proof. In the integral defining $g_i$,
+split an order-one interval at $1/w_i$, and an order-two
+interval at $(1-1/h)/w_i,(1+1/h)/w_i$, clipping to the
+interval. Each piece is the integral of
+$(b_0+b_1t)\,dt/t^2$, hence equals
+$b_0(1/l-1/r)+b_1\log(r/l)$ on $[l,r]$.
+In the scalar cost only the prime powers $2,3,4$ occur.
+Reduce each logarithm to a multiple of $\log2$ and
+$\log x$ with $1\le x\le2$. For $t=(x-1)/(x+1)$ use
+\[
+ 0\le\log x-2\sum_{j=0}^{41}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{85}}{85(1-t^2)} .
+\]
+Enclose these rational endpoints outwards at grid $10^{-28}$
+before binary rescaling. A lower bound for $\gamma$ is
+$H_N-\log N-1/N$ with $N=300000$, by integral comparison.
+Round each harmonic summand down at grid $10^{-15}$.
+The alternating series in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with sixteen and five
+terms gives $2\pi>6.283185307$. These lower bounds give
+$\gamma+\log(2\pi)>2.41509$.
+The script \texttt{certify\_dihedral.py} uses rational interval
+operations after these enclosures and compares the unrounded
+interval endpoints, including all six applications of
+\eqref{dh:budget}. No optimizer is needed for verification.
+\end{proof}
+
+\subsection{Precedents and the choice of coordinates}
+With $z=\zeta_{24}U$, where $\zeta_{24}=\exp(2\pi i/24)$,
+the identity in \eqref{dh:fibre} becomes
+$z^6-z^{-6}=2i(1-2y)$, the form used in
+\cite[Section 15.2, equation (15.3)]{g18:emw}.
+The coordinate $r=(U^3-1)/(U^3+1)$ also gives
+$y=-4r^2/(1-r^2)^2$, relating the two steps to the cyclic
+parametrization in \cite[Section 3.1]{Beal9}.
+Pham \cite[Theorem 1.4 and Section 7.1]{front:pham} treats
+dihedral covers with a free fibre and gives a conditional height
+estimate at six. See also the formal height comparison for
+two six-full integers discussed in \S\src{19686}{51}.
+The issue here is whether the height bound can meet an exhaustive
+test with both signs. We use the six double targets together,
+including the joint readings at two and three, and give the
+finite test explicitly. No priority for the cover, the comparison
+principle or the classical perfect-power examples is asserted.
+For comparison, with $H=\max(A,C,J)$, Pham's table gives
+$H<10^{202.59}$ when the lower of the two high thresholds is
+six, under the alternatives stated there. In the ordinary
+six-full case Theorem~\ref{dh:height} gives $H<2^{67.06}$
+before the finite calculation. These routes use different
+spectral inputs. Neither numerical value alone is an exclusion.
+
+\section{Equal powers and the threshold at four}\label{fifth:large}
+\begin{proof}[Proof of Theorem~\ref{fronta}]
+For $m=5$ set $x=a$ and take $y=b$ or $y=-b$.
+The implication of Section~\ref{integrated:bridge} under
+Hypothesis~\ref{hyp:f} treats both choices.
+
+Let $m\ge6$. Each positive order in $A=a^m$ and $C=b^m$ is at
+least six. Both integers are positive, $A>C$, and coprimality
+of the bases gives $\gcd(A,C)=1$. Under Hypothesis~\ref{hyp:d},
+if either signed value were powerful, Theorem~\ref{dh:height}
+would give $A<2^{66.06}<2^{67}$. In this range $a\ge2$
+implies $6\le m\le66$. It is therefore enough to perform the
+following small finite verification, independent of the general
+full-integer tests used below.
+
+For each $m$ from $6$ through $66$, successively form $a^m$ by
+integer multiplication, stopping at the first $a$ with $a^m\ge
+2^{67}$. For each earlier $a$ take $1\le b<a$ with $\gcd(a,b)=1$.
+Test both positive values $a^m\pm b^m$. For each residual $R$
+of either value, remove the whole power of the next trial prime
+$p$ if $p^5\le R$, rejecting order one. When $p^5>R$, all remaining
+primes are at least $p$ so there are at most four factors counted
+with multiplicity. A powerful residual must be a square or a cube,
+including $1$, since the only nonempty multiplicity patterns are
+$(2),(3),(4),(2,2)$. Conversely a square or cube at this point
+certifies powerfulness. Exact integer checks after root estimation
+make this decision independent of floating-point rounding.
+All initial values are below $2^{68}$ and the prime list through
+$2^{20}$ more than suffices. The largest base at $m=6$ is
+$2298$. The function \texttt{higher} in the accompanying check
+gives
+\[
+ \#(m,a,b)=1\,830\,697,\qquad
+ \#\text{signed values}=3\,661\,394,\qquad
+ \#\text{powerful values}=0.
+\]
+Thus each sign has a simple prime divisor, proving Theorem~\ref{fronta}.
+\end{proof}
+
+If $a-b$ is powerful, a simple prime of $a^m-b^m$ cannot divide
+$a-b$, since that factor already divides $a^m-b^m$.
+It is still simple in the quotient. The same reasoning applies
+to $a+b$ for odd $m$.
+
+
+The two coprime examples below at exponent four come from \cite{eg,w15:simple}. Direct multiplication gives
+\begin{align*}
+1322049209^4+427511122^4&=17^3\cdot73993169^2\cdot338837713^2,\\
+10113607^4-4319999^4&=6\cdot41056761311940^2 .
+\end{align*}
+In the second identity $6$ divides the number being squared. Thus both signs can give powerful outputs at four.
+
+
+\section{The residual direction for mixed powers}\label{mixed}
+\begin{proof}[Proof of Corollary~\ref{frontb}]
+Set $A=a^r$ and $C=b^s$. Since $A$ is $r$-full and $C$ is
+$s$-full, either positive signed value, if powerful, realizes
+a primitive weak sum. If $A=C$, coprimality forces $A=C=1$ and
+the only positive output is $2$. We may therefore assume $A\ne C$.
+
+For $r=4$, $s\ge7$, Hypothesis~\ref{hyp:m}(1) excludes the
+resulting $(2,4,7)$ triple. For $r\ge5$, $s\ge6$, the other
+exclusion in the same hypothesis applies. If $r=s=5$, order
+the bases and apply Theorem~\ref{fronta} at five. Since $r+s\ge10$,
+the remaining possibility is $(4,6)$.
+
+Now put $A=a^4$, $C=b^6$. A powerful sum would require odd bases
+by Hypothesis~\ref{hyp:m}(2). Then $A+C\equiv2\pmod4$, impossible.
+A positive difference $C-A$ is excluded by the same hypothesis,
+since $A$ is a fourth power and $C$ a square. If $J=A-C>0$ is
+powerful, then the possible positive dyadic orders $5$ on $A$ and
+$7$ on $C$ are incompatible with
+\[
+ v_2(A)=4v_2(a),\qquad v_2(C)=6v_2(b).
+\]
+Thus $a,b$ are odd. Moreover $8\mid J$, by reduction modulo eight.
+By Hypothesis~\ref{hyp:m}(3), $A$ and $J$ cannot both be squares,
+and some odd prime occurs exactly twice in $J$. Hence $J$ is
+neither square nor cube-full. A power $z^t$ with $t=2$ is a
+square, and with $t\ge3$ is cube-full, including $z=1$.
+This proves Corollary~\ref{frontb}.
+\end{proof}
+
+The weaker exclusion of cube-full $J$ also follows from OpenAI
+\cite[Corollary~7.3]{Beal9}, with its own premises. A primitive
+sum of three cube-full integers must there have two entries with
+a prime at least five of order exactly three. Neither $a^4$ nor
+$b^6$ admits such an order. The use of M above supplies the
+additional location of an odd prime of order two.
+
+The surviving case has a further arithmetic constraint. Since
+$J$ is powerful and nonsquare, at least one of its orders is odd
+and at least three. Thus a prime of order exactly two and a
+distinct prime of odd order must both occur. Writing
+$J=(a^2-b^3)(a^2+b^3)$ does not dispose of the case. For the
+odd coprime bases just obtained the two factors have gcd two,
+so one may have order one at two even when $J$ is powerful.
+
+\paragraph{What exact powers leave undecided.}
+Under the same hypotheses, both inputs of a $(2,5,5)$ witness
+must have minimum order five, since raising either minimum to
+six would violate the $(2,5,6)$ exclusion. If either is an
+$e$th power, $e>1$, then $e$ divides five, forcing $e=5$.
+Both cannot be fifth powers by Theorem~\ref{fronta}. Hence at
+least one has an order five and another order at least six
+indivisible by five. Likewise a $(2,4,6)$ witness must have
+minima exactly four and six. Even with a different assignment
+of the three terms the two signatures cannot share a witness.
+Indeed two terms would have minima at least five, one of the
+three at least six, and every term at least two. Ordering the
+minima then gives the excluded $(2,5,6)$.
+
+\section{The exceptional orders below six}\label{extra:six}
+Theorem~\ref{fronta} used only exact powers in its last finite
+step. To allow arbitrary six-full integers and even some smaller
+orders, we now use the larger finite calculations of M,
+Section~56. Their reported outcomes are computational inputs.
+
+\subsection{An exhaustive test at the six-full boundary}\label{sub:r5box}
+This calculation isolates the part of the argument that concerns finite sets
+of integers. It uses no comparison theorem. In particular the bound in each
+row is on the two inputs. We also test sums above that bound.
+
+\begin{lem}[Finite boxes, computational]\label{lem:r5box}
+Assume the two-pass computation in M, Section~56. Let $A,C$ be coprime positive integers with $A$ $k$-full and $C$ $\ell$-full.
+For $A,C<2^b$ the following table gives the exact number $s$ of positive
+powerful values $J$ of the form $A+C$ or $|A-C|$, counted with their
+input pairs. When $k=\ell$ identify pairs under exchange.
+Here $n_k,n_\ell$ count the two input lists, including the unit.
+\[
+\begin{array}{ccc|rr|r}
+k&\ell&b&n_k&n_\ell&s\\\hline
+4&4&56&123936&123936&12\\
+4&6&62&367274&19195&0\\
+5&5&68&154837&154837&0\\
+5&6&72&280705&71198&0\\
+5&9&87&2532350&28311&0\\
+5&10&88&2928022&17049&0\\
+6&6&72&71198&71198&0\\
+6&6&80&199006&199006&0\\
+6&7&84&330702&104277&0
+\end{array}
+\]
+\end{lem}
+
+\begin{proof}
+For each list start with $1$. After choosing $x$, adjoin $xp^m<2^b$
+for all primes $p$ larger than the last prime of $x$ and every $m$ at
+least the prescribed threshold. A prime sieve up to $2^{\lceil b/k\rceil}$
+suffices for both lists. Unique factorization proves completeness and
+uniqueness. Equal entries can occur in a primitive pair only at $(1,1)$,
+giving $0$ and $2$, so they can be omitted.
+
+Write $N=|a-C|$ with $a=A$ or $-A$, so $0<N<2^{b+1}$. Let
+$\mathcal P_b=\{p\text{ prime}:7\le p,\ p^5<2^{b+1}\}$.
+If no member divides $N$, strip the factors at $2,3,5$. Otherwise
+choose the largest member $p$ dividing $N$ and strip all primes through
+$p$. Reject an order one during this removal. In both alternatives the
+remainder $D$ has at most four prime factors counted with multiplicity.
+Indeed five such factors would give $D\ge 2^{b+1}$. If all orders are at
+least two, the only nonempty partitions are $(2),(3),(4),(2,2)$. Thus a
+necessary and sufficient test on this remainder is that it be a square
+or a cube, including $1$. Conversely, at any cutoff, success of the same
+test after stripping with no order one certifies a powerful number.
+This permits the two passes to overlap and removes the need to check
+maximality of the chosen prime.
+
+\smallskip\noindent\emph{First pass.}
+If $N$ is powerful and the prescribed cutoff is five, $N=2^u3^v5^w z^e$ with $e\in\{2,3\}$.
+For each indicated exponent take all the moduli in its row.
+\[
+\begin{array}{c|l}
+ e& m\\ \hline
+ 2&241,409,601,769,1009,1129,1201\\
+ 3&643,997,1597,2287
+\end{array}
+\]
+For each pair $(e,m)$, forming $\{x^e\bmod m:0\le x<m\}$ verifies
+that $-1,2,3,5$ all belong. Closure under multiplication gives the test
+on $a-C$ with either sign. Take the intersection within each row and the
+union between rows. Also for each prime $q\le19$ reject a common factor
+or $a\equiv C\pmod q$ with $a\not\equiv C\pmod{q^2}$.
+For a block of at most $768$ successive columns, each modulus and
+each residue of $a$ therefore specify a bit vector of admissible columns.
+Bits beyond the last column are zero. The logical operations just
+described are applied to these vectors. For a symmetric box only
+columns strictly before the row index are tested. Each surviving bit
+leads to the stripping test at five.
+
+\smallskip\noindent\emph{Prime-indexed pass.}
+For each $p\in\mathcal P_b$ put $m=p^2$. A primitive match requires $p^2\mid N$,
+with $p$ dividing neither entry. To test both signs, store for $x=A,C$
+the representative $r_x$ in $[0,m)$ of $2^{-64}x\bmod m$.
+Omit zero residues and group the columns by $\min(r_C,m-r_C)$.
+Matching the corresponding key for $A$ gives exactly $r_A=r_C$ or
+$r_A+r_C=m$. The first tests the difference and the second the sum.
+The two cases are disjoint since $m$ is odd. A hash bucket stores the
+entire linked list of its columns, and each member is checked for the
+exact congruence. Strip through $p$ at every match.
+
+To compute $r_x$ put $u=-xm^{-1}\bmod 2^{64}$,
+$0\le u<2^{64}$. Then $(x+um)/2^{64}$ is an integer representing $r_x$
+and is reduced modulo $m$. For all rows, $x<2^{88}$ and $m<2^{36}$, so
+$x+um<2^{101}$. All unsigned products for the input lists fit as well,
+since each multiplication starts with an integer below $2^{88}$ and
+the prime sieve need not exceed $2^{18}$. Inverses modulo a power of
+two can be computed from an inverse modulo two by iterating
+$t\mapsto t(2-mt)$, since $1-mt(2-mt)=(1-mt)^2$.
+
+\smallskip\noindent\emph{Verification and counts.}
+A mask for the first $64$ primes discards shared factors. For an odd
+prime $q$, the word $y=xq^{-1}\bmod 2^{128}$ represents an exact
+quotient precisely when $y\le\lfloor(2^{128}-1)/q\rfloor$.
+In that case $qy$ and $x$ are congruent integers in the same word
+interval and hence equal. If $q\mid x$, the ordinary quotient is in
+the specified interval, proving the converse. The factor at two is
+removed by shifts. Before the exact root tests, require $D$ to be a
+power for the same exponent modulo $64\cdot9\cdot5\cdot7\cdot13$
+and $19\cdot31\cdot37\cdot7$, using full tables of local powers.
+The final checks use the integer square and cube predicates of GMP
+and Euclid's algorithm on $A,C$.
+
+For $(k,\ell,b)=(5,9,87)$, the implementation \texttt{parity.cpp}
+partitions the primitive pairs into $552203$ odd first entries
+against all $28311$ second entries, and $1980147$ even first entries
+against $4944$ odd second entries. At a fixed prime, it marks the
+occupied folded keys modulo $2^{19}$ before probing the linked lists.
+A true match has the same reduced key and is never skipped. In the
+computation of $(x+um)/2^{64}$ by words, the low words have sum
+$0$ or $2^{64}$, with the latter occurring exactly when the low
+word of $x$ is nonzero. This proves the carry rule used there.
+
+The following counts from \texttt{box.cpp} and \texttt{parity.cpp} give the size of
+$\mathcal P_b$, the number of bits retained in the first pass,
+the number of signed prime matches in the second pass, and the
+respective counts reaching exact root tests.
+\[
+\begin{array}{ccc|r|rr|rr}
+ k&\ell&b&\#\mathcal P_b&\text{bits}&\text{matches}&\text{roots I}&\text{roots II}\\\hline
+ 4&4&56&390&40936069&635255959&282990&693807\\
+ 4&6&62&804&33579082&598087725&228668&542571\\
+ 5&5&68&1672&53737284&963441566&228512&549334\\
+ 5&6&72&2742&84090590&1796920211&467898&1040538\\
+ 5&9&87&17875&265203291&2099704600&1217293&2725720\\
+ 5&10&88&20272&181816504&4385716838&903321&2107690\\
+ 6&6&72&2742&10163650&205289942&74590&158573\\
+ 6&6&80&7415&75961822&1573286142&569215&1173215\\
+ 6&7&84&12248&124988663&3998645795&730712&1618864
+\end{array}
+\]
+The first row has $12$ successful records in the first pass and $17$
+in the second. The second set contributes no further distinct triple.
+Every remaining row has zero successful records in each pass.
+
+For positive controls, \texttt{controls.py} uses least-prime-factor
+division on every input integer and every possible output, followed by
+direct traversal of input pairs. At $(k,\ell,b)=(2,2,18),(2,3,19),(3,3,19)$
+the two methods give identical sets of $1465,631,41$ solutions,
+respectively. Of these, $27,12,1$ are found only by the prime-indexed
+pass. Thus the test exercises both passes.
+
+For the six-full box at $72$ bits, \texttt{confirm.cpp} checks the
+calculation independently. It enumerates
+\[
+ x=d^6\prod_{i=7}^{11}b_i^i
+\]
+with squarefree pairwise coprime $b_i$ and arbitrary positive $d$.
+For a prime of order $6t+r$, $0<r<6$, put one copy in $b_{6+r}$ and
+$t-1$ in $d$. For order $6t$ put $t$ in $d$. This proves that the
+representation is unique and that $d$ may share factors with the $b_i$.
+The resulting list has $71198$ entries. After excluding a common prime
+through $31$, both signs are tested directly at cutoff five, giving
+$853229184$ signed trials. For each $p\in\mathcal P_{72}$ the
+second program stores ordinary residues modulo $p^2$, querying both
+signs separately before insertion. It obtains the same $205289942$
+prime matches. It uses ordinary division and integer bisection, with
+power-residue tests modulo $8\cdot9\cdot7\cdot13\cdot5$ and
+$19\cdot31\cdot37$. Both passes again give zero.
+\end{proof}
+
+\subsection{What the finite test finds at order four}
+At order four, the positive controls in Lemma~\ref{lem:r5box}
+also describe the low end of the spectrum of examples.
+Here are all the primitive pairs at $A,C<2^{56}$ with both entries
+four-full and a powerful output, represented with $A>C$.
+The sign column gives $J=A\pm C$. Each entry is factored enough
+to check its required multiplicities directly.
+\[
+\begin{array}{rcr|r}
+A&\pm&C&J\\\hline
+3^4&-&2^5&7^2\\
+2^7 3^4&+&7^4&113^2\\
+11^4&+&3^5&122^2\\
+3^6 11^4&-&47^4&2^3(23\cdot37)^2\\
+113^4&-&2^9 3^4 7^4&7967^2\\
+5^4 17^5&-&43^4&29732^2\\
+7^4 17^5&+&2^5 19^4&58423^2\\
+2^5 3^4 5^4 11^6&+&(7\cdot167)^4&2176561^2\\
+3^6(11\cdot47)^4&+&(2\cdot23\cdot37)^4&7776485^2\\
+5^5 401^4&-&(29\cdot79)^4&7297558^2\\
+(23\cdot313)^4&+&3^5(2\cdot11\cdot61)^4&58941127^2\\
+2^{11}(3\cdot7\cdot113)^4&+&(31\cdot257)^4&262621633^2
+\end{array}
+\]
+In particular exactly the first and third rows allow a five-full
+entry. They already establish existence for $(2,4,5)$ without any
+height hypothesis. These two classical identities are listed in \cite[Introduction]{front:ds}. The fourth row illustrates why a square test on
+the full output would be insufficient. No global classification at
+order four is implied by the table.
+
+\subsection{Exclusion with two six-full entries and two allowed short orders}
+The same dihedral comparison can absorb both short orders from
+Section~\src{15737}{42}, now on either side. The fifth order at five
+has zero logarithmic derivative loss. The fourth order at two has a
+positive but affordable loss in the measured position. We write
+$\mathcal D_6$ for the set of admissible integers, retaining $D_6(C)$
+for the numerical pole charge in Proposition~\ref{dh:prop}.
+
+\begin{thm}[Symmetric exclusion with exceptional orders]\label{r5:six}
+Assume Hypothesis~\ref{hyp:d} and the finite calculations in this section.
+Let $A,C$ be coprime positive integers. For each
+$p^m\parallel AC$ with $m>0$ suppose that
+\[
+ m\ge 6\qquad\text{or}\qquad(m\ge4\ \text{and}\ p\mid m).
+\]
+Then every positive member of $\{A+C,|A-C|\}$ has a prime divisor
+of order exactly one. In particular there is no weak sum of signature
+$(2,6,6)$, or of any signature dominating it up to permutation.
+\end{thm}
+
+\begin{proof}
+Equality of the inputs would give $A=C=1$, leaving only $2$ as a
+positive output. Exchange the inputs if needed to have $A>C$.
+Suppose a positive output $J$ is powerful. For two ordinary
+six-full entries, Theorem~\ref{dh:height} gives
+$C<A<2^{66.06}$. The row $(6,6,72)$ of Lemma~\ref{lem:r5box}
+already rules this out. We prove that the same height cutoff survives
+the exceptional orders and then enlarge the finite test.
+
+The only extra prime-order pairs $(p,m)$ are $(2,4)$ and $(5,5)$.
+Use $h=3$ and the profile of Theorem~\ref{dh:height}. All marks are
+nonrational by $A>C$. We apply the proof of
+Proposition~\ref{dh:prop} place by place, replacing its estimates
+at the following exceptional orders. At all other primes its local
+hypotheses remain valid, including the condition on $J$.
+
+\smallskip\noindent\emph{An order five at five.}
+If $v_5(A)=5$, then $\mathcal L(y)$ is integral by the factorization
+$y=5^5u$ with $u$ a rational unit at five. At a sixth root of unity
+$\omega$, take $t=U-\omega$. The identity $y=t^2 H(t)$ has
+$H(0)$ a unit since $5\nmid 6$. Its logarithmic multiplier
+$2+tH'(t)/H(t)$ is a unit. Thus $\mathcal L(t)$ is integral and
+$\nu(\partial t)\ge\nu t=5/2$. In the measured chart the
+coordinate is $t$ times an unramified unit function. Its logarithmic
+coefficient stays integral by the product rule since $\partial t$
+is integral. Hence at the contact $d=5/2$ we may use the derivative
+bound $d-d/3$. Two branches at each of the six targets contribute
+at least $2d(3g_0+3g_1)=5s$ in total.
+If $v_5(C)=5$, use $1/y$ instead. At each pole the corresponding
+parameter $W=U$ or $1/U$ satisfies
+\[
+ 1/y=-4W^6/(1-W^6)^2 .
+\]
+Its logarithmic multiplier reduces to six, a unit at five. Again
+$\mathcal L(W)$ is integral, even though $\nu W=5/6<1$.
+In a unit chart all zero-weight coefficients are integral and the
+pole charge vanishes. Thus $D_6(C)=0$ throughout the enlarged class.
+
+\smallskip\noindent\emph{An order four at two.}
+If $v_2(A)=4$, write $U^3=z+w$ as in Proposition~\ref{dh:prop},
+with $z^2=1-y$ and $w^2=-y$. Both choices of $z$ lie in $\Q_2$
+by Hensel lifting. Choose $\delta=\pm1$ with
+$\nu(z-\delta)=3$, using $(z-1)(z+1)=-y$ and the difference
+of the two factors. We have $\nu\mathcal L(z-\delta)\ge-1$,
+$\nu w=2$ and $\nu\mathcal L(w)\ge-1$. For the last bound,
+$2\mathcal L(w)$ is integral because the order of $-y$ is even.
+The quotient $b=(z-\delta)/w$ has valuation one and
+$\nu\mathcal L(b)\ge-1$, so $\partial b$ is integral.
+Consequently $U^3-\delta=w(1+b)$ has depth two with derivative
+valuation at least one. Cubing is unramified here, and $\partial U$
+is integral by the equation $U^3=z+w$. Factoring out the two unit
+factors in $U^3-\delta$ and passing to the target chart preserves
+the derivative bound as in Proposition~\ref{dh:prop}. Each target
+again occurs twice. The reference derivative bound at depth two is
+$2-2/3=4/3$, so the total loss is at most
+$12\lambda(4/3-1)=4\lambda$.
+If $v_2(C)=4$, equation~\eqref{dh:pole} gives
+$\nu W=1/3$ and $\nu\mathcal L(W)\ge-1$ since $4-2$ is even.
+The zero-weight loss parameter $2/3$ can be increased to $7/6$ to
+apply Lemma~\src{14567}{38.1}. The content saves two, giving the
+same bound $14\lambda-12Q_2-2$ as for an ordinary even denominator.
+
+These changes leave $B_3$ unchanged. The extra measured cost at two
+is less than $10\lambda$, the allowance for order seven in
+\eqref{dh:budget}. Thus the upper bound $66.06$ holds for
+$\log_2 A$ in every case.
+
+\smallskip\noindent\emph{The enlarged test.}
+Run \texttt{dbox.cpp} with arguments \texttt{6 6 72}.
+The only change to the two passes of Lemma~\ref{lem:r5box} is
+the input list. Adjoin $2^4$ or $2^m$ for $m\ge6$ at two,
+$5^m$ for $m\ge5$ at five, and $p^m$ for $m\ge6$ elsewhere,
+always using strictly increasing primes. Early termination at the
+first prime whose least allowed power exceeds the residual bound
+is valid since $2^4<3^6<5^5<7^6$. This gives the following counts
+below $2^{72}$.
+\[
+\begin{array}{l|r}
+\text{exceptional orders present}&\text{integers}\\\hline
+\text{neither}&71198\\
+\text{four at two only}&8913\\
+\text{five at five only}&9922\\
+\text{both}&1239\\\hline
+\text{total}&91272
+\end{array}
+\]
+For a separate count, strip $2^u5^v$ first. With
+$L=2^{72}-1$, sum over the allowed $u,v$ including zero with
+$2^u5^v\le L$. The number for a given pair is
+$N(\lfloor L/(2^u5^v)\rfloor,1)$ where $p_i$ lists primes other
+than two and five in increasing order and
+\[
+ N(B,i)=1+\sum_{j\ge i}\ \sum_{a\ge6,\ p_j^a\le B}
+ N(\lfloor B/p_j^a\rfloor,j+1).
+\]
+This partitions the remaining integers by their least prime and
+its order, with the unit counted separately. It is implemented
+in \texttt{dcount.py}.
+
+There are $2742$ primes in $\mathcal P_{72}$, the largest being
+$24821$. The first pass retains $14\,198\,374$ bits and reaches
+$101\,061$ exact root tests. The prime-indexed pass records
+$336\,277\,358$ signed matches and reaches $219\,116$ exact
+root tests. Both give zero coprime powerful outputs. The two passes
+need not be disjoint. Their coverage follows from
+Lemma~\ref{lem:r5box} since its proof of the output test uses
+only the size bound, both signs and coprimality. This contradicts
+the hypothetical output and proves the assertion. The statement
+for stronger signatures follows by inclusion.
+\end{proof}
+
+\subsection{Removing the lower cutoff on divisible orders}
+Two remaining local cases extend the symmetric conclusion to
+$\mathcal B_6$, the class used in Theorem~\src{16341}{42.3}.
+One occurs at the boundary of the strict Hensel condition for the
+cubic root. A change of scale gives a separable residue equation.
+
+\begin{thm}[Symmetric exclusion without a lower cutoff]\label{r5:bsix}
+Use the assumptions of Theorem~\ref{r5:six} and the enlarged finite test below. For coprime positive
+$A,C$ suppose that every order $p^m\parallel AC$ with $m>0$
+satisfies $m\ge6$ or $p\mid m$. Then every positive member of
+$\{A+C,|A-C|\}$ has a prime of multiplicity one.
+\end{thm}
+\begin{proof}
+Use the larger entry as $A$, excluding equality as before, and
+suppose $J$ is powerful. Relative to Theorem~\ref{r5:six} the
+two new possibilities are order two at two and order three at
+three. We verify both orientations.
+
+If $v_2(A)=2$, the expression $U^3=z+w$ in the proof of
+Proposition~\ref{dh:prop} has $z$ a unit and $\nu w=1$.
+Since $z^2$ is a rational unit and $w^2$ has even order,
+$\nu(\partial z)\ge-1$ and $\nu(\partial w)\ge0$.
+Hence $U$ is a unit with $\nu(\partial U)\ge-1$.
+Use zero weights and $D=1$ on all twelve branches.
+Including the forfeited active gain gives the cost
+$2s+12\lambda-12Q_2<10\lambda$ by the bounds of
+Theorem~\ref{dh:height} and $Q_2>.30075$ by substitution.
+If $v_2(C)=2$, the quadratic $(T-1)^2+4yT$ reduces to
+$T^2+T+1$ over $\mathbf F_2$. Its roots are unramified units,
+so $\nu(\partial U)\ge-1$ by taking sixth roots.
+The same zero weights cost $12\lambda-12Q_2-2$ including
+the polynomial content, again below $10\lambda$.
+
+If $v_3(C)=3$, equation~\eqref{dh:pole} gives
+$\nu W=1/2$ and $\nu\mathcal L(W)\ge-1$ because three divides
+the order of $W^6$. Thus the translated chart has depth at least
+$1/2$ and derivative valuation at least $-1/2$.
+The cost remains $b_3=6\lambda-12Q_3$.
+
+Finally let $v_3(A)=3$. Choose $\delta=\pm1$ with
+$\nu(z-\delta)=3$. For $V=z+w$ we have
+$\nu(V-\delta)=3/2$ since $\nu w=3/2$.
+Adjoin $z,w$ and $\pi=\sqrt{-3}$ to $\Q_3$, obtaining a tame
+field of ramification index two. Writing $U=\delta+\pi X$
+in $U^3=V$ gives
+\[
+ X^3+(3\delta/\pi)X^2-X-(V-\delta)/\pi^3=0 .
+\]
+The reduction has nonzero constant term and derivative $-1$.
+After unramified extension all three roots lift to units.
+Thus $\nu(U-\delta)=1/2$, and all computations are in a tame
+field of ramification index two. Each sign of $\delta$ occurs
+on six branches, from the two signs of $w$ and three cube roots.
+
+On the six branches with $\delta=1$ the marked row has content
+$1/2$. In a unit chart the integral coordinate has derivative
+valuation at least $-1/2$ by tameness. On the other six branches
+the content is zero. Use the target $P_{-1}$, also of content
+zero. The determinant has valuation
+$\nu(\zeta-\zeta^2)+\nu(U+1)=1$, so the chart coordinate has
+depth one and integral derivative. With zero weights throughout,
+the total cost relative to $3s$ is at most
+$3s+3\lambda-3$, the last subtraction coming from the six
+positive contents.
+
+Using these costs simultaneously in \eqref{dh:budget}, replacing
+$b_3$ by $\max(b_3,3s+3\lambda-3)$ when necessary, gives
+\[
+ \log_2 A <
+ 66.06+\frac{(3\cdot1.169872+3\cdot.375684-3-1.372224)
+                 \cdot1.585}{.169871}<68.53.
+\]
+Here $\log_2 3<1.585$ follows from $3^{200}<2^{317}$.
+The enlarged computation \texttt{bbox.cpp} with arguments
+\texttt{6 6 72} uses both passes of Lemma~\ref{lem:r5box}.
+Start the powers at two, three and five at exponents two, three
+and five respectively, and at six elsewhere. Keep each positive
+exponent precisely if it is at least six or divisible by its
+prime. The least powers increase since $2^2<3^3<5^5<7^6$.
+There are $126424$ inputs including one. The first pass retains
+$21\,177\,027$ bits and makes $142\,275$ exact root tests.
+The second pass gives $641\,624\,137$ signed matches and
+$307\,547$ exact root tests. Neither pass has a coprime hit.
+This covers both signs and proves the assertion.
+\end{proof}
+
+
+Theorem~\ref{r5:bsix} proves the first assertion of
+Theorem~\ref{frontd}. Indeed, the only exceptional orders below
+six are two and four at two, three at three and five at five.
+If $N\mid\partial N$, the rational number
+$\sum_{p\mid N}v_p(N)/p$ is integral. For each prime divisor
+$p$, all summands except the one at $p$ are $p$-integral.
+Thus $p\mid v_p(N)$. Applying this to both coprime inputs
+proves the last assertion of Theorem~\ref{frontd}.
+
+We next ask what remains at exponent six when we omit the
+height and computational premises. An independent argument gives
+congruence information on primes of odd multiplicity.
+\section{Two-isogeny descent}\label{six:sec}
+We give the local descent calculation needed for the cyclotomic factors. We use the isogeny formula in \cite{glob18:st}.
+\begin{lem}[Descent in square classes]\label{glob18:descent}
+Let $E(a,b)$ be $y^2=x(x^2+ax+b)$ with $a,b\in\Z$ and
+$b(a^2-4b)\ne0$. Write $a'=-2a$, $b'=a^2-4b$. Define
+$\alpha$ to be the square class of $x$ off $O,(0,0)$,
+setting $\alpha(O)=1$, $\alpha(0,0)=[b]$.
+Define $\alpha'$ in the same way for $E(a',b')$. Then
+\begin{equation}\label{glob18:index}
+  2^{\rk E(a,b)(\Q)+2}=|\operatorname{im}\alpha|\,
+                          |\operatorname{im}\alpha'|.
+\end{equation}
+Every class in the first image has a signed squarefree
+representative $b_1\mid b$ satisfying
+\begin{equation}\label{glob18:quartic}
+ N^2=b_1u^4+a u^2v^2+(b/b_1)v^4,\qquad
+ u,v,N\in\Z,\quad\gcd(u,v)=1 .
+\end{equation}
+The analogous condition holds for the second image.
+\end{lem}
+\begin{proof}
+For a nonvertical line $y=mx+n$ meeting the cubic away from
+$(0,0)$ the product of the three abscissas counted with
+multiplicity is $n^2$. When $n=0$ the other two have product $b$.
+Vertical lines pair opposite points. The chord and tangent law
+therefore gives a homomorphism.
+
+For completeness the two isogenies have affine expressions
+\[
+ \phi(x,y)=\big(y^2/x^2,\ y(1-b/x^2)\big),\qquad
+ \widehat\phi(X,Y)=
+ \big(Y^2/(4X^2),\ Y(1-b'/X^2)/8\big).
+\]
+Substitution gives the indicated target curves, and the maps
+extend at $O,(0,0)$ with value $O$. The usual group law for
+morphisms of pointed elliptic curves gives homomorphisms. Each
+kernel has order two. Their composite has the duplication
+abscissa $(x^2-b)^2/(4y^2)$ and so has image $2E(\Q)$.
+Here $E=E(a,b)$ and $E'=E(a',b')$.
+
+The image of $\widehat\phi$ lies in $\ker\alpha$. Conversely,
+if $x=s^2\ne0$ solve
+$X^2-(2a+4s^2)X+b'=0$. The discriminant is $16(y/s)^2$,
+and $b'\ne0$. Taking $Y=\pm2sX$ gives a preimage with
+the required sign. A preimage of $(0,0)$ exists precisely when
+$X^2-2aX+b'=0$ has a rational root, equivalently when $b$ is
+a square. This proves $\ker\alpha=\widehat\phi E'(\Q)$.
+Applying the same argument to $E'$ gives
+$\ker\alpha'=\phi E(\Q)$, since the twice transformed
+coefficients are $4a,16b$ and the change of coordinates is
+$(x,y)\mapsto(4x,8y)$.
+The map induced by $\widehat\phi$ from
+$E'(\Q)/\phi E(\Q)$ onto $\widehat\phi E'(\Q)/2E(\Q)$
+has kernel of size
+$2/|\phi(E(\Q)[2])|=4/|E(\Q)[2]|$.
+Multiplying indices and using the Mordell--Weil equality
+$|E(\Q)/2E(\Q)|=2^{\rk E(\Q)}|E(\Q)[2]|$
+gives \eqref{glob18:index}.
+
+At a prime of negative $x$-valuation the cubic term controls
+$y^2$, so the valuation of $x$ is even. At a prime of positive
+$x$-valuation outside $b$, the linear term gives the same
+conclusion. Thus $x=b_1u^2/v^2$ with the stated support.
+Substitution yields \eqref{glob18:quartic} with
+$N=yv^3/(b_1u)$, an integer since its square is integral.
+The exceptional classes $1,[b]$ use $v=0,u=0$ respectively.
+\end{proof}
+
+\subsection{A consequence for sixth powers with a full third entry}
+
+For an application with no support hypothesis on the bases, one
+can descend on a cyclotomic factor instead of the entire sum.
+The output below concerns odd multiplicity. This distinction
+matters for weak Campana conditions, which allow arbitrarily
+large odd multiplicities.
+
+\begin{prop}\label{glob18:six}
+For distinct coprime positive $u,v$, the sum $u^6+v^6$ has a
+prime $p\equiv1\pmod{12}$ to odd order. The absolute difference
+$|u^6-v^6|$ has a prime $p\equiv1\pmod3$ to odd order.
+Consequently, if the respective value is $h$-full with $h\ge2$,
+it contains such a prime to exponent at least
+$2\lfloor h/2\rfloor+1$.
+\end{prop}
+\begin{proof}
+Set $Q_\pm=u^4\pm u^2v^2+v^4$. We exclude
+$Q_\pm=z^2$ and $Q_+=3z^2$. An equality $Q_\pm=k z^2$
+would give
+\[
+ (X,Y)=(k u^2/v^2,k^2u z/v^3),\qquad
+ Y^2=X^3\pm k X^2+k^2X .
+\]
+For $k=1$ the first descent image is trivial by positivity and
+the second has at most four classes, supported on $-1,3$.
+Thus the rank is zero by Lemma~\ref{glob18:descent}.
+For $k=3$ with the plus sign, the first image has at most two
+classes, $1,[3]$. The second curve has coefficients $-6,-27$
+and contains the class $[-3]$. Exclude $b_1=-1$ in the second
+quartic. Reduction modulo three forces $u_1=3w$, $3\nmid v_1$
+for the coprime variables of that quartic. Its right side becomes
+$27(-3w^4-2w^2v_1^2+v_1^4)$, of valuation exactly three.
+Thus the second image has at most two classes, and the rank
+is again zero.
+
+The points are torsion. For coefficients $a,b$ of the displayed
+curve the coordinates $X'=9X+3a$, $Y'=27Y$ give a short integral
+Weierstrass equation, by expanding the translated cubic.
+The Nagell--Lutz theorem \cite{glob18:st} implies that $X'$
+is integral, so $v^2\mid9k$. Interchanging $u,v$ gives
+$u^2\mid9k$. The only distinct coprime possibilities have
+$\{u,v\}=\{1,3\}$. Then $Q_-=73,Q_+=91$, neither of the
+required forms.
+
+Both factors $Q_\pm$ are odd. The factor $Q_-$ is prime to
+three by reduction, so it has a prime $p>3$ to odd order.
+Modulo such a prime $(u/v)^2$ has order six, by
+$T^2-T+1=0$ and $p>3$. Hence $u/v$ has order twelve, and
+$p\nmid u^2+v^2$. This prime retains its valuation in
+$(u^2+v^2)Q_-$. For $Q_+$, excluding both a square and
+three times a square gives a prime $p>3$ to odd order.
+Here $(u/v)^2$ has order three, and $p\nmid u^2-v^2$.
+The factorization $(u^2-v^2)Q_+$ proves the difference claim.
+Finally the least odd integer at least $h$ is as stated.
+\end{proof}
+
+In particular both values have a cube divisor of the specified
+prime type whenever they are powerful. The assertion extends to
+any common multiple of six in the exponents by replacing $u,v$
+by powers. It does not assert a prime of multiplicity one.
+The argument uses classical elliptic descent and does not require
+a rank conjecture or a numerical evaluation of an
+$L$-function. We make no priority claim for the classical quartic
+exclusions used here.
+
+
+
+
+This completes Theorem~\ref{frontc}. For example, at $(u,v)=(2,1)$
+the prime $13$ divides $65$ once, while $7$ divides $63$ once.
+
+\subsection{Signed twists and the squarefree parts of cube pairs}
+The same descent can test the entire sum when the two inputs are cubes.
+We first record the point for a general primitive sum, since its
+denominator also constrains the mixed case in Section~\ref{mixed}.
+This is the Type~3 construction of Khadjavi and Scharaschkin,
+following Elkies, in the setting of $abc$ triples
+\cite{glob18:ks,glob18:hhpr}. We use the signed form
+of \src{12503}{Proposition 35.1}.
+
+\begin{prop}[Oriented torsion test]\label{glob18:torsion}
+Let $A,C,J$ be pairwise coprime positive integers satisfying
+$J=\epsilon A+\eta C$, $\epsilon,\eta\in\{1,-1\}$. Write
+\[
+ A=f S^3,\qquad C=j T^6,\qquad J=d R^2
+\]
+with $f,j,d$ respectively cube-free, sixth-power-free and squarefree,
+all factors positive. Put $B=\eta f^2j d^3$. The integral
+coefficient $B$ is sixth-power-free and the curve
+$E_B:\ y^2=x^3+B$ has the point
+\begin{equation}\label{glob18:point}
+ P=\left(\frac{\epsilon f S d}{T^2},
+         \frac{f d^2 R}{T^3}\right)
+\end{equation}
+with both fractions reduced. Its order is infinite except for
+\[
+ (A,C,J,\epsilon,\eta)=(4,1,3,+,-),\quad(8,1,9,+,+),
+\]
+where the orders are three and six respectively.
+\end{prop}
+\begin{proof}
+Multiplication of the sum by $A^2J^3$ gives
+$(AJ^2)^2=(\epsilon AJ)^3+\eta A^2CJ^3$. Divide by
+$(SRT)^6$ to obtain \eqref{glob18:point}. Pairwise coprimality
+gives the two denominator assertions, and no prime occurs in more
+than one of $f,j,d$. Also $x(P)^3/B=\epsilon A/(\eta C)$.
+
+We recall the torsion argument to avoid invoking a classification of
+twists. At a prime $p>3$ of good reduction with $p\equiv2\pmod3$
+the cube map is bijective, so each $y$ gives exactly one $x$ and
+$\#E_B(\mathbb F_p)=p+1$. Prime-to-$p$ torsion injects under good
+reduction \cite{glob18:st}. For a torsion point of order $n$ use
+Dirichlet's theorem to choose such primes avoiding $nB$, first with
+$p\equiv5\pmod{36}$. This bounds the $2$- and $3$-parts of $n$
+by two and three. For any prime $\ell>3$ dividing $n$, impose also
+$p\equiv1\pmod\ell$ by the Chinese remainder theorem. This would
+give $\ell\nmid p+1$. Hence $n\mid6$.
+
+The given point has $xy\ne0$. Duplication by the tangent gives
+\[
+ x(2P)=\frac{x(x^3-8B)}{4(x^3+B)}.
+\]
+For order three the equality $x(2P)=x(P)$ forces $x^3=-4B$
+as $x\ne0$. Thus $A=4,C=1$ by coprimality, and positivity of $J$
+fixes the signs. For order six the point $3P$ gives rational two-torsion,
+so $B$ is a rational cube. The point $2P$ has order three and
+cannot have abscissa cubing to $-4B$ since $4$ is not a cube.
+Hence $x(2P)=0$, so $x^3=8B$ and $A=8,C=1$ with positive signs.
+Conversely the first ratio gives $2P=-P$. The second gives
+$2P$ of order three by the same duplication formula, with $P$
+neither two- nor three-torsion.
+\end{proof}
+
+In the residual case of Corollary~\ref{frontb}, write
+$a^4=fS^3$ and $a^4-b^6=dR^2$. The curve
+\[
+ y^2=x^3-f^2d^3
+\]
+must have a point of infinite order with reduced abscissa
+$fSd/b^2$. Indeed $C=b^6$ gives $j=1$ and $T=b$, and neither
+exception in Proposition~\ref{glob18:torsion} has a fourth power
+as its first entry. Under Hypothesis~\ref{hyp:m}(1), $f=1$ would
+make $a^4$ a twelfth power, contradicting the $(2,5,6)$ exclusion.
+Thus $f>1$, and $-f^2d^3$ is not a cube. This explains why the
+following family alone leaves that case open.
+
+For related descent calculations on negative twists see
+Feng and Xiong \cite{glob18:fx}.
+
+\begin{thm}[A signed family of twists]\label{glob18:rankzero}
+Let $D$ be a nonzero signed squarefree integer. Suppose every
+prime $p>3$ dividing $D$ is $5\pmod{12}$. If $D$ is even, assume also that $D/2\equiv3\pmod4$.
+Then $y^2=x^3+D^3$ has rank zero over $\Q$.
+\end{thm}
+\begin{proof}
+Set $X=x+D$. The two coefficient pairs are
+$(-3D,3D^2)$ and $(6D,-3D^2)$. In either quartic, if
+$p>3$ divides both $b_1$ and $D$, the right side is divisible
+by $p$, so $p\mid N$. Divide by $p$ and reduce modulo $p$.
+The leading and constant coefficients are units, so neither
+$u$ nor $v$ is divisible by $p$. This is a quadratic in
+$(u/v)^2$ with discriminant $-3(D/p)^2$ or $48(D/p)^2$,
+respectively. Neither is a square for $p\equiv5\pmod{12}$
+by quadratic reciprocity.
+
+On the first curve the quadratic factor of the cubic is positive
+everywhere since its discriminant is $-3D^2$. This leaves positive
+classes only. If $D$ and $b_1$ are even, division of the quartic
+by two gives the odd residue $u^4+u^2v^2+v^4$ modulo two, impossible
+for $N^2/2$. The first image is therefore exactly $\{1,[3]\}$.
+
+On the second curve we may multiply by the known class $[-3]$
+to remove $3$ from $b_1$. A representative $b_1\equiv2\pmod3$
+forces $3\mid u$, $3\nmid v$ in \eqref{glob18:quartic}.
+The last term then has odd valuation $1+2v_3(D)$, strictly less
+than the other two, a contradiction. Here $v_3(D)\le1$, while the first two terms have
+valuations at least $4$ and $3+v_3(D)$ respectively.
+Thus only $1$ and possibly
+$-2$ remain, the latter only for $D=2d_0$ even.
+For $b_1=-2$ the second quartic is
+\[
+ N^2=2(-u^4+6d_0u^2v^2+3d_0^2v^4).
+\]
+Both $u,v$ must be odd or the valuation is one. The parentheses
+then have residue $2+6d_0\equiv4\pmod8$, again giving odd
+valuation. The second image is $\{1,[-3]\}$.
+Equation~\eqref{glob18:index} proves the theorem.
+\end{proof}
+
+\begin{cor}[Two tests for a cube pair]\label{glob18:cubes}
+Suppose $J=\epsilon U^3+\eta V^3>0$ with $U,V$ coprime
+positive integers. Let $a,c,d$ be the squarefree parts of
+$U,V,J$, respectively. Outside the unordered triple
+$\{1,8,9\}$, neither $D=\eta cd$ nor $D'=\epsilon ad$
+can satisfy the assumptions of Theorem~\ref{glob18:rankzero}.
+\end{cor}
+\begin{proof}
+For $A=U^3,C=V^3$, the coefficient in
+Proposition~\ref{glob18:torsion} is $\eta c^3d^3$.
+Interchanging the two powers gives $\epsilon a^3d^3$.
+Both twists are by squarefree integers by coprimality. The
+exception involving $4$ cannot have two cube entries.
+\end{proof}
+
+For example, let $a$ be even and $m\ge9$ an odd multiple of three.
+Each of $a^m+1$ and $a^m-1$ has a prime $p>3$ of odd multiplicity
+with $p\not\equiv5\pmod{12}$. Indeed, take $U=a^{m/3}$ and $V=1$.
+The exceptions are impossible, and the squarefree part $d$ of the
+output is odd. The first twist in Corollary~\ref{glob18:cubes}
+has $D=\pm d$, so the prime condition must fail. This applies in
+particular to $m=9$, beyond the reach of the sixth-power
+factorization. It gives no upper bound on the odd multiplicity.
+
+\section{Local defects of arithmetic derivatives and the cyclic estimate}
+\label{cb16:sec}
+
+The local test in \src{2866}{Section 9} loses one order of jet
+precision at every nonzero integral valuation. At two this loss
+matters even for large valuations. We determine when a labelled
+cut removes it, then use the resulting derivative bounds in
+the two-root argument. The global estimate still requires the
+cyclic spectral inequality of \cite{w15:oai} in the coordinates
+of \cite{w15:full}.
+
+\subsection{A profile measuring divisibility of the exponent}
+For $N\in\Q^\times$ put $e_p=v_p(N)$ and form the truncated
+power series
+\[
+ L_N(T)=\prod_{p\mid\operatorname{num}(N)\operatorname{den}(N)}
+                (1+T/p)^{e_p}\pmod {T^{b+1}},\qquad b\ge1.
+\]
+Here numerator and denominator are taken in lowest terms.
+Negative exponents are expanded at zero. Multiplication by
+$L_N$ on $\Q[T]/(T^{b+1})$ has a lower triangular matrix $V_b(N)$
+in increasing powers of $T$, with diagonal one. These matrices
+satisfy $V_b(NM)=V_b(N)V_b(M)$. The coefficient of $T$ is the
+logarithmic arithmetic derivative $\sum_p e_p/p$. For the
+classical arithmetic derivative see \cite{r16:bar}.
+The approximate derivations used for jets below have different
+axioms.
+
+Use the columns $v_i$ of $V_b(N)$ as marked points. We give
+the exterior description of their profile explicitly. Put $n=b+1$,
+take the maximum norm at $p$ and set
+\[
+ d_I=\frac{\|\bigwedge_{i\in I} v_i\|_p}{\prod_{i\in I}\|v_i\|_p}
+ \qquad(\varnothing\ne I\subseteq\{1,\ldots,n\}).
+\]
+Use all weights $z_I\ge0$ with $\sum_{I\ni i}z_I=1/n$ for each $i$.
+Then $u_j=\sum_{|I|\ge j}z_I$ is a probability vector, by summing
+the constraints. Define the column defect at the uniform mean by
+\[
+ \mathcal D_{p,b}(N)=\log n-\max_z
+ \left\{-\sum_{j=1}^n u_j\log u_j+\sum_I z_I\log d_I\right\}.
+\]
+All $d_I$ are positive since the matrix is invertible. Independent
+rescalings of the columns cancel. At first order the same divisibility
+test occurs in Proposition~\src{2352}{5.6} and the computation below.
+
+\begin{thm}[Divisibility read from a prescribed mean]\label{cb16:cut}
+For every rational $N\ne0$, every $b\ge1$ and every prime $p$,
+\[
+ \mathcal D_{p,b}(N)=0
+ \quad\Longleftrightarrow\quad
+ v_p(e_p)\ge \max_{1\le i\le b}\{i+v_p(i)\},
+ \qquad v_p(0)=+\infty.
+\]
+In particular, set $\rho_p(N)=\mathbf1_{\{\mathcal D_{p,1}(N)>0\}}$.
+Then
+\[
+ \rho_p(N)=\mathbf1_{\{p\nmid e_p\}},\qquad
+ \mathcal D_{p,1}(N)=\log 2-\log(1+p^{-\rho_p(N)}).
+\]
+\end{thm}
+\begin{proof}
+The full set of columns is independent. Giving this set mass
+$1/(b+1)$ realizes the maximum entropy $\log(b+1)$ in
+the defining maximum. It is the only way to do so.
+Indeed the entropy vector $u$ defined above must be
+uniform, and the differences $u_j-u_{j+1}$ are the masses
+on sets of size $j$. Each normalized exterior norm is at most
+one. Compactness of the feasible set now gives zero defect
+exactly when the normalized determinant of the full set has
+absolute value one. Its determinant is one and each column
+has norm at least one. Thus zero defect means precisely that
+$V_b(N)$ is integral at $p$. The first column lists all the
+coefficients, and the others are truncated shifts of it.
+
+All factors at primes $\ell\ne p$ and their inverses have
+integral coefficients at $p$ by the integral binomial expansion.
+It remains to test
+$v_p\binom{e_p}{i}\ge i$ for $1\le i\le b$. For $e_p=0$
+the result follows immediately. Write $h=v_p(e_p)<\infty$.
+For $1\le i\le p^h$ one has
+\[
+ v_p\binom{e_p}{i}=h-v_p(i)
+\]
+by extracting $e_p/i$ and using $v_p(e_p-j)=v_p(j)$ for
+$1\le j<i$. This works also for negative $e_p$. If $b\ge p^h$,
+the test fails at $p^h$, and the stated bound on $h$ fails
+there as well. If $b<p^h$, the formula proves the equivalence.
+
+At $b=1$ the normalized determinant has absolute value
+$p^{-\rho_p(N)}$ since the columns are $(1,\sum e_\ell/\ell)^t$
+and $(0,1)^t$. With mass $s$ on this pair, the mass on
+either singleton is $1/2-s$. Thus the normalized local profile
+is the maximum of
+\[
+ -(1-s)\log(1-s)-s\log s-s\rho_p(N)\log p,
+      \qquad 0\le s\le1/2 .
+\]
+Its maximizer $s=1/(1+p^{\rho_p(N)})$ gives the formula.
+\end{proof}
+
+This proves Proposition~\ref{fronte}. At $b=1$ the calculation also
+identifies the local quantity used in
+\href{https://github.com/sapinedamo/weak-campana-sums/blob/a2703f9e534b4ec6e1d1228a04b62e448d6cfd17/paper/series/I_Adelic.tex}{Paper~I}
+for a single normalized block $W_1(N)$. Its two Smith exponents are
+$0,\rho_p(N)$, so the defect there at scale one is precisely
+$\mathcal D_{p,1}(N)$. For a positive integer $N$ all these defects
+vanish exactly when $N\mid\partial N$, by the primewise test at
+the end of Section~\ref{extra:six}. This is the condition used in
+Theorem~\ref{frontf}.
+
+At greater depth we keep the marked columns and the prescribed
+mean in the definition above. For example, $v_2(N)=4$ and
+$v_2(N)=8$ both give zero defect at $b=1$. At $b=2$ the threshold
+is $3$, so only the second gives zero defect. The first-order
+estimates below use only the first profile.
+
+\subsection{The two-root normalization}\label{cyclic:frame}
+Hereafter a weak sum means pairwise coprime positive integers
+$A,J,C$, one equal to the sum of the other two.
+Choose signed integers $X,Y$ with $|X|=A$, $|Y|=J$ and
+$Y-X=C$. The three possibilities use $(A,J)$ if $J=A+C$,
+$(-A,-J)$ if $A=J+C$, and $(-A,J)$ if $C=A+J$.
+In an algebraic closure choose
+\[
+ x^2=X,\quad y^2=Y,\quad u^2=y+x,\quad v^2=y-x,\quad r=u/v.
+\]
+All denominators are nonzero since $C>0$. The two branches
+are $r,-r$. The other choices of signs of $x,y$ add at most
+their inverses. None is zero or $\pm1$ since $A>0$.
+Use the hexagonal frame of \texttt{TwinFrame.lean} with
+degree parameter three. For the absolute valuation
+$\nu=v_p$ with $\nu(p)=1$ set
+\[
+        w=v_p(2),\quad d_p=\tfrac12 v_p(3),\quad
+        b_p=\tfrac23\min(\nu(u),\nu(v)).
+\]
+In this formula $v_p$ is extended to the chosen algebraic
+closure at each embedding.
+
+We specify the input in a form allowing the verification of
+every hypothesis with the new weights. Write $E(z;a,b)$ if
+$\nu(z)=a$ and $\nu(Dz)\ge b$ for every approximate derivation
+$D$ in the sense of \cite{w15:oai}, and $B(z;a,b)$ if the
+first condition is weakened to $\nu(z)\ge a$. Such a map
+from the algebraic closure of $\Q_p$ to its completion satisfies
+\begin{align*}
+ \nu(D(z+t)-Dz-Dt)&\ge\min(\nu z,\nu t),\\
+ \nu(D(zt)-zDt-tDz)&\ge\nu z+\nu t .
+\end{align*}
+
+Under Hypothesis~\ref{hyp:c}, the local flag tests certify
+normalized lower bounds $g_p$ for the mean of the two local
+scores including $b_p$ and restoring $d_p+w$. For the cap
+$b_p\le w/3$ the global inequality used below reads
+\[
+ \sum_p g_p\log p\le
+ B(q)+\max\{\mathcal A,9-\tfrac23\log 2\},\qquad q>1,
+\]
+with $\mathcal A$ as below and
+\[
+ \begin{aligned}
+ B(q)&=\log12+\max(0,\log6+\operatorname{budget}(q)),\\
+ \operatorname{budget}(q)&=2(1+q/(q-1))\log q-2\log(q-1)-4.83 .
+ \end{aligned}
+\]
+It requires a single $q$, the same cap at all embeddings, and only
+finitely many nonzero gains. These conventions specify precisely the
+global input to the next calculation.
+\begin{lem}[From a cut to a radical]\label{cb16:jet}
+With the notation $E$ of Section~\ref{cyclic:frame}, for $n\ge1$
+and $z^n=N\in\Q^\times$ one has
+\[
+ E\left(z;\frac{e_p}{n},
+       \frac{e_p}{n}-\rho_p(N)-v_p(n)\right).
+\]
+\end{lem}
+\begin{proof}
+Write $N=p^e u$ with $u$ a rational $p$-unit. The integer
+and quotient rules give $v_p(Du)\ge0$ and $v_p(Dp)\ge0$.
+The product rule modulo its error yields
+\[
+ v_p\big(D(p^e)-e p^{e-1}D p\big)\ge e .
+\]
+For $e\ge1$ use induction, multiplying by $p$ and observing
+that the error of the new multiplication has valuation at
+least $e+1$ at the step from $e$ to $e+1$. At zero use
+$v_p(D1)\ge0$. For $e<0$ apply the product rule to
+$p^e p^{-e}=1$, then divide by $p^{-e}$. It follows that
+$D(N)$ agrees with $u e p^{e-1}Dp$ up to an error of valuation
+at least $e$. By Theorem~\ref{cb16:cut} its valuation is at least
+$e-\rho_p(N)$. Iterating the product rule on $z^n$ gives
+$v_p(DN-nz^{n-1}Dz)\ge e$, since at each step the previous
+error is multiplied by $z$. Division by $nz^{n-1}$ proves
+the bound. In particular at $p=2$, even $e$ gives
+$v_2(D\sqrt N)\ge e/2-1$ including the approximation error.
+\end{proof}
+
+\subsection{A local refinement for both orientations}
+
+Keep the notation $x,y,u,v,r,b_p$ of Section~\ref{cyclic:frame}.
+Write $a=v_p(A)$, $c=v_p(C)$ and $w_p=v_p(2)$.
+For $q>1$ and $s=+,-$ set
+\[
+ k_+=(4/3)^{-1/8},\quad k_-=12^{-1/8},\qquad
+ F_s(t)=\frac{2}{q-1}
+          \left(k_s\sqrt{q(t^2-1)}-t\right)\quad(t\ge1).
+\]
+These are the short and long scores at jet parameters $(t,t-1)$
+from \texttt{Cyclic/Local.lean} and \texttt{Cyclic/Cover.lean}
+of \cite{w15:oai}. For $m=a/2$, $a\ge5$, write
+\begin{align*}
+ g_q(a)&=\tfrac12(F_+(m)+F_-(m))=\tfrac a2 j(a,q),\\
+ D_{q,2}(a)&=1+\tfrac12(F_+(m-1)+F_-(m-1))-g_q(a),\\
+ D_{q,3}(a)&=1+\tfrac12(F_+(m-3/2)+F_-(m-1/2))-g_q(a).
+\end{align*}
+The unrounded rate is $j(a,q)=((k_++k_-)\sqrt{q(1-4/a^2)}-2)/(q-1)$.
+Define the active adjustment $U_p(a)$ for $a\ge5$ by
+\[
+ U_p(a)=
+ \begin{cases}
+  1,&p=2,\ \rho_2(A)=0,\\
+  D_{q,2}(a),&p=2,\ \rho_2(A)=1,\\
+  D_{q,3}(a),&p=3,\\
+  0,&p>3 .
+ \end{cases}
+\]
+For $c>0$ the inactive contribution is
+\[
+ V_p(c)=\min\{4w_p/3,\ c/6-\rho_p(C)\}.
+\]
+Set $\mathcal A=\log((|y+x|^{1/3}+|y-x|^{1/3})/2)$ at
+a complex embedding. Changing either square root only exchanges
+the summands. Write $B(q)=\log 12+\max(0,\log 6+\operatorname{budget}(q))$
+as in Section~\ref{cyclic:frame}.
+
+\begin{thm}[Cut corrections for the cyclic comparison]\label{cb16:local}
+Assume Hypothesis~\ref{hyp:c}. For a weak sum $(A,J,C)$ in any placement with $A$ $5$-full
+and arbitrary positive $J,C$, one has
+\begin{align}
+ &\sum_{p\mid A}\big(g_q(v_p(A))+U_p(v_p(A))\big)\log p
+   +\sum_{p\mid C}V_p(v_p(C))\log p
+   -\tfrac12\log\operatorname{sp}(J)\notag\\
+ &\hspace{28mm}\le B(q)+\max\{\mathcal A,9-\tfrac23\log2\}.
+ \label{cb16:ineq}
+\end{align}
+In particular every inactive contribution is nonnegative if $C$
+is $6$-full away from $2,3,5$ and at these three primes the
+additional positive orders $\{2,4\}$, $\{3\}$ and $\{5\}$,
+respectively, are allowed.
+\end{thm}
+\begin{proof}
+As in (\src{2971}{9.1}), normalize each local gain by adding
+$d_p+w_p$ after taking the mean over $r,-r$ and including
+$b_p$, where $d_p=v_p(3)/2$. We check the normalized gains.
+At $p\mid A$ the other two entries are units and $b_p=0$.
+By Lemma~\ref{cb16:jet}, $x$ and $y$ have respective pairs
+$(m,m-\rho_p(A)-w_p)$ and $(0,-w_p)$. Since $y-x$ is a
+unit, the quotient $2x/(y-x)=r^2-1$ has valuation $m+w_p$
+and derivative valuation at least $m-\rho_p(A)$.
+Indeed differentiation of $2x$ costs at most the smaller
+of the two lower bounds $m$ and $m-\rho_p(A)$, and the
+denominator contributes a bound $m+w_p-w_p=m$.
+Set $M_0=m+1$ if $p=2$ and $\rho_2(A)=0$, and $M_0=m$
+otherwise. We have $B(r^2-1;M_0,M_0-1)$.
+
+Of $r-1,r+1$ choose the factor of larger valuation. The other
+has valuation at most $w_p$ by their difference. The square
+peeling rule \texttt{JBound.peel\_one} in \cite{w15:oai}
+applied to $r$ or $-r$ gives
+$B(\pm r-1;M_0-w_p,M_0-w_p-1)$ for the chosen sign.
+The opposite branch has the same estimate at $-1$.
+The hypothesis $M_0>w_p$ follows from $a\ge5$. The two depths
+in \texttt{Shape.Local.active} are therefore
+\[
+     t_+=M_0-w_p-3d_p,\qquad t_-=M_0-w_p-d_p .
+\]
+Indeed the wild loss is $2d_p$ and the two flag contents
+are $d_p,0$. The required strict inequality
+$M_0-w_p>3d_p$ holds, and $t_\pm\ge1$. Insert
+$(t_s,t_s-1)$ for each branch. Its unnormalized gain is
+$2d_p+F_+(t_+)$ on the short branch and $F_-(t_-)$ on
+the long branch. Averaging and restoring $d_p+w_p$ gives
+precisely $g_q(a)+U_p(a)$.
+
+Now let $p\mid C$ with $c\ge2w_p$. The two factors $y\pm x$
+have pairs $(w_p,w_p-1)$ and $(c-w_p,c-w_p-1)$ in some
+order by \texttt{JExact.peel\_sq}, as in Section~\src{2866}{9}.
+At odd primes the smaller factor in valuation is a unit with
+derivative valuation at least zero, since both $x$ and $y$
+have pair $(0,0)$. At $2$ the factor of valuation one has
+derivative valuation at least zero by the peeling rule.
+Thus in all cases we can choose $f=y\pm x$ with pair
+$(w_p,0)$ and $b_p=w_p/3$. As $(uv)^2=C$, either $r$
+or $1/r$ equals $f/(uv)$. Lemma~\ref{cb16:jet} and the
+quotient rule, followed if necessary by inversion, give
+\[
+ E(r;s,s-\rho_p(C)-w_p),\qquad |s|=c/2-w_p.
+\]
+The same holds for $-r$. The inactive constructor in
+\texttt{Cyclic/Local.lean} allows the unnormalized gain
+$-d_p+\min(0,|s|/3-\rho_p(C)-w_p)$.
+Including the content and restoring $d_p+w_p$ gives $V_p(c)$.
+For $p=2,c=1$ the separate calculation in the proof of
+Theorem~\src{2896}{9.1} gives the required $-5/6$, with
+$b_p=1/6$.
+
+At every remaining prime the inactive test of
+Theorem~\src{2896}{9.1} supplies the normalized gain
+$-\mathbf1_{\{v_p(J)=1\}}/2$ and $b_p=0$.
+All these tests use the same global parameter $q$.
+The cap $w_p/3$ suffices at every embedding. Taking
+$\log 2+\max(\mathcal A,9-\tfrac23\log 2)$ as the
+archimedean input gives \eqref{cb16:ineq} by
+\texttt{cyclic\_global} exactly as in (\src{2971}{9.1}).
+The last assertion follows from the test $p\mid c$ of
+Theorem~\ref{cb16:cut} for the listed orders.
+\end{proof}
+
+One may also allow arbitrary $A$. Keep the displayed active
+terms at orders at least five, and add $a j(a,q)/2$ times
+$\log p$ at any selected orders $a=3,4$ with $(p,a)\ne(3,3)$.
+Subtract $\frac12\log\operatorname{sp}(A)$ on the left.
+Indeed the omitted places of the active support can be treated
+by the inactive test of Theorem~\src{3176}{10.1}, and the
+selected small orders by its active and light tests. These
+choices leave all the local estimates at $p\mid C$ unchanged.
+
+\begin{cor}[A further active correction at tame primes]\label{cb16:tame}
+For any $p>3$ dividing $A$ with $\mathcal D_{p,1}(A)=0$,
+the left hand side of \eqref{cb16:ineq} can be increased by
+\[
+ \frac{(k_++k_-)\sqrt q}{q-1}
+       \big(m-\sqrt{m^2-1}\big)\log p,\qquad m=v_p(A)/2 .
+\]
+All such increases may be made simultaneously.
+\end{cor}
+\begin{proof}
+We give the extra local verification since this improvement uses
+the flag criterion underlying the cyclic inequality. The active
+constructor itself only permits derivative parameter at most
+the depth minus one. In the notation of \cite{w15:oai}, the
+criterion is \texttt{Shape.Witness} in
+\texttt{Cyclic/LocalWitness.lean}. We recall why the criterion
+suffices for the same global bound. In
+\texttt{Cyclic/BridgeBounds.lean}, the step
+\texttt{choose\_flags} applies \texttt{LocalBridge} at each
+finite place to obtain exactly this witness at a chosen root
+$z$ with $z^3=t$ for branch $t$. Its conclusions are the
+upper bound on the row correction, a fitted flag, the
+\texttt{Credible} inequalities, nonzero cross for positive
+weight and the vanishing condition at ordinary places away
+from the targets. Supplying these witnesses directly for all
+choices of $z$ and of the primitive cube root $\omega$ gives
+the same flags. The remaining steps of \texttt{single\_bound}
+use the conclusions of \texttt{choose\_flags}, the cap,
+the frame and the archimedean input. The combination in
+\texttt{field\_bound} takes weighted sums of these inequalities,
+and \texttt{global\_of\_spectral} in \texttt{Cyclic/Bridge.lean}
+chooses a finite Galois field containing the roots. Thus these
+steps continue to apply. Only finitely many places are modified.
+
+At the indicated prime Lemma~\ref{cb16:jet} gives $E(x;m,m)$
+and $E(y;0,0)$. Consequently $E(r^2-1;m,m)$ holds. Both
+$r,-r$ are units with derivative valuation at least zero by
+the square-root rule since $p>3$. For the branch $t$ close
+to $\epsilon\in\{1,-1\}$, the factor $t+\epsilon$ is a unit
+with derivative valuation at least zero. Division gives
+$E(t-\epsilon;m,m)$. The two branches use opposite signs.
+
+Let $z^3=t$. The three roots $\alpha$ of $\alpha^3=\epsilon$
+are units with distinct residues and derivative valuation at
+least zero, as is $z$ by the power rule with $3$ a unit.
+Exactly one $\alpha$ has the residue of $z$. Dividing
+$t-\epsilon$ by the two other unit factors $z-\alpha'$ yields
+$E(z-\alpha;m,m)$. For $\omega^2+\omega+1=0$ take the
+hexagonal row
+\[
+ R(z)=(1-z,\omega+(\omega+1)z).
+\]
+Use the target flags constructed in the file
+\texttt{Cyclic/Directions.lean} of \cite{w15:oai}.
+At $\alpha=1,-1$ take respectively
+\[
+ H_{1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ H_{-1}=\begin{pmatrix}2&-1\\1&0\end{pmatrix}.
+\]
+To rotate the target by $\omega^2$ multiply the flag on
+the right by $\left(\begin{smallmatrix}-1&1\\-1&0\end{smallmatrix}\right)$.
+All three matrices have determinant $+1$, and the rotation
+preserves the norm $a^2+ab+b^2$ of a row $(a,b)$.
+Denote by $F$ the resulting flag.
+At the target we have $R(\alpha)=M F_{1,*}$ with $M$ a
+unit. Indeed $M=2\omega+1$ or $1$ at the two initial
+targets and is multiplied by $\omega$ on rotation. Write
+$P$ for the coefficient of the first row and $Q$ for that
+of the second in the expansion of $R(z)$ in this flag.
+Then $P(\alpha)=M$ and
+\[
+ M Q(z)=(2\omega+1)(z-\alpha).
+\]
+Both $M$ and $2\omega+1$ have derivative valuation at least
+zero, since $\omega^3=1$ and $3$ is a unit.
+Thus $E(P(z);0,0)$ by reduction and the integral expression
+for $P$, and $E(Q(z)/P(z);m,m)$ by division. The cross
+$Q(z)$ is nonzero since $t\ne\epsilon$. The row has norm
+one, so the row correction is zero.
+
+The flag penalty of \texttt{Cyclic/LocalBridge.lean} is
+$-2\log k_s$ for the corresponding short or long sign $s$.
+The lemma \texttt{Witness.mark} now applies with parameters
+$(m,m)$, nonnegative penalty, unit pivot, nonzero cross and
+$|z^3-\epsilon|_p<1$. Its score is
+$2(k_s\sqrt q-1)m/(q-1)$. The difference between the mean
+of these two scores and $g_q(a)$ is the coefficient claimed.
+The proof supplies witnesses within the cited spectral comparison.
+Proposition~\src{8496}{28.2} shows how to use these flags together
+with ordinary ones. The local derivative estimates above are
+proved here on paper.
+\end{proof}
+
+
+For a quantitative comparison with the preceding estimates put
+$s_0=uv$, so $s_0^2=C$, $r=(y+x)/s_0$.
+For the marked flag on the branch with sign $\epsilon$, use the
+witness score of \cite{glob18:beal}
+\[
+ S_\epsilon(c,d)=
+ \frac{2}{q-1}\left(k_\epsilon\sqrt{q d(2c-d)}-c\right),
+ \qquad 0\le d\le c .
+\]
+The raw contribution is $2e_v/\log p+S_\epsilon(c,d)$, with
+$e_v/\log p$ the row content, $d_p$ on the short branch and zero
+on the long branch. The parameters must be lower bounds for the
+slope valuation and its derivative valuation, respectively.
+\subsection{The derivative left after extracting a wild root}
+
+There is a second reason to keep the individual flags. At a wild
+prime, the first derivative after division by the pivot can be
+better than the bound obtained by subtracting one from the ordinary
+depth. We compute the residue that decides this improvement. All
+the following estimates are uniform over the approximate
+derivations $D$ of \cite{glob18:beal}. Their additive and product
+errors have valuations at least the minimum and the sum,
+respectively, of the two input valuations.
+
+For a nonzero element $b$ write $\Lambda b=Db/b$ modulo the
+valuation ring $\mathcal O$ of the completed algebraic closure.
+The product rule makes $\Lambda$ additive on products. In particular
+$\Lambda(b^n)=n\Lambda b$, also for negative integers. For a rational
+$b$ of order $e$,
+$\Lambda b\equiv e\,Dp/p\pmod{\mathcal O}$ by
+Lemma~\ref{cb16:jet} and its proof. Division of this congruence
+by an integer divisible by $p$ need not be valid. We perform the
+dyadic division separately.
+
+\begin{prop}[Refined active flags at two and three]\label{glob18:wild}
+Let $a=v_p(A)\ge5$, $m=a/2$, for $p=2,3$. Use $\epsilon=+,-$ to
+denote the short and long directions of the two branches. Set
+\[
+ t_+=m-3d_p,\qquad t_-=m-d_p.
+\]
+The slope at the target flag has valuation $t_\epsilon$ and its
+derivative has valuation at least $t_\epsilon-\lambda_\epsilon$.
+At $p=3$ the losses are
+\[
+ \lambda_+=\one_{3\nmid a},\qquad
+ \lambda_-=\one_{3\nmid(a-1)} .
+\]
+At $p=2$ both losses are the same. For even $a$ let
+$U=X/(2^a C)$ as a dyadic unit. Then
+\begin{equation}\label{glob18:dyad}
+ \lambda_+=\lambda_-=
+ \begin{cases}
+  2,&a\text{ odd},\\
+  0,&a\text{ even},\ U\equiv1\pmod4,\ m\text{ even},\\
+  1/2,&a\text{ even},\ U\equiv3\pmod4,\ m\text{ odd},\\
+  1,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here the two branches have the same ordinary depths at $2$ even
+when the loss is two.
+\end{prop}
+\begin{proof}
+Write $b=x/s_0$ and $y/s_0=\epsilon_0+h_0$ with
+$\epsilon_0\in\{1,-1\}$ chosen to maximize $\nu(h_0)$. The identity
+\[
+ h_0(2\epsilon_0+h_0)=b^2=X/C
+\]
+gives $\nu(h_0)=2m-v_p(2)$. Indeed the smaller valuation of
+the two factors is at most $v_p(2)$, and once the larger is
+greater than $v_p(2)$ the smaller equals $v_p(2)$.
+Differentiating the expanded left side modulo errors of valuation
+at least $2m$ gives
+\[
+ 2(h_0+\epsilon_0)Dh_0+h_0 D(2\epsilon_0)
+       \equiv D(X/C)\pmod{\{z:\nu(z)\ge2m\}}.
+\]
+Thus $\nu(Dh_0)\ge2m-1-v_p(2)\ge m$. For $t=\pm r$ and the
+corresponding sign $\epsilon$ we have
+$t-\epsilon=\pm(b+h_0)$ of valuation $m$. The additive error on
+$b+h_0$ is at least $m$. The change in the logarithmic derivative
+from replacing $b$ in the denominator by $b+h_0$ costs a term of
+valuation at least
+$\nu(Db)-m+(m-v_p(2))$. This is nonnegative for $p=3$ or for
+even $a$ at $p=2$, by Lemma~\ref{cb16:jet}. In these cases
+$\Lambda(t-\epsilon)=\Lambda b$ modulo $\mathcal O$.
+For odd $a$ at $2$, the direct bound
+$\nu(D(t-\epsilon))\ge m-2$ suffices.
+
+At $2$ and even $a$, put $b=2^m w$, $w^2=U$ and $j=w-1$.
+If $U\equiv1\pmod4$, then $\nu(j)\ge1$ by $j(j+2)=U-1$.
+Applying $D$ to $j^2+2j$ yields $\nu(2wDj)\ge1$, so $Dw$ is
+integral and $\Lambda b\equiv m D2/2$. This also covers $U=1$
+directly. If $U\equiv3\pmod4$, then $\nu(j)=1/2$, and now
+\[
+ 2wDw\equiv ((U-1)/2-j)D2
+       \pmod{2\mathcal O}.
+\]
+In fact the error on $j^2$ has valuation at least one, the error
+on $2j$ at least $3/2$, and $Dj-Dw$ is integral. Hence
+\[
+ \Lambda b\equiv
+ \left(m+\frac{(U-1)/2-j}{U}\right)\frac{D2}{2}
+ \pmod{\mathcal O}.
+\]
+When $m$ is odd the rational terms in parentheses sum to an even
+dyadic integer and the remaining term has valuation $1/2$.
+When $m$ is even a loss of one suffices. This proves the dyadic
+bounds for $t-\epsilon$.
+
+We pass to $z^3=t$. At $2$, the derivative of $t$ is integral
+since $m-2\ge0$ and $D\epsilon$ is integral. The power rule gives
+integral $Dz$. The three targets $\alpha^3=\epsilon$ have distinct
+residues and integral derivatives. Dividing by the other two unit
+factors as in Corollary~\ref{cb16:tame} gives the same valuation
+and derivative bounds for the closest difference $z-\alpha$.
+Both the pivot and the constant multiplying $z-\alpha$ in the
+cross are units of integral derivative. This proves
+\eqref{glob18:dyad} for the slope.
+
+At $3$ the congruence for $b^2$ can be divided by two. We obtain
+$\Lambda(t-\epsilon)\equiv m D3/3$. There is a unique closest target
+$\alpha$ since the sum of the three difference valuations is
+$m>3/2$ and the target differences have valuation $1/2$. Put
+$z=\alpha(1+h)$, $n=\nu(h)=m-1\ge3/2$. Then
+\[
+ (t-\epsilon)/\epsilon=h(3+3h+h^2).
+\]
+The peeling rule \texttt{JBound.peel\_one} of
+\cite{glob18:beal} gives $\nu(Dh)\ge n-1$, applied to
+$(z/\alpha)^3-1$ with exponent three and root depth $m-1$.
+For $B=3+3h+h^2$, $\nu(B-3)\ge1+n$ and
+$\nu(D(B-3))\ge\min(n,2n-1)\ge1$. The error on adding $3$
+has valuation at least one. Consequently
+$\Lambda B\equiv D3/3$ and
+$\Lambda h\equiv(m-1)D3/3$.
+
+It remains to differentiate the pivot. We can rotate the target to
+$\epsilon$ by the integral matrices of Corollary~\ref{cb16:tame}.
+Indeed $y_{\omega^2 z}=\omega y_z
+\left(\begin{smallmatrix}-1&1\\-1&0\end{smallmatrix}\right)$,
+so the ratio of the two coefficients is unchanged if we rotate
+the flag with the row. Put $W=2\omega+1$. Then $W^2=-3$ and
+$\Lambda W\equiv\tfrac12D3/3$. For $\epsilon=+$ the slope is
+$h/(W+(\omega+1)h)$, and for $\epsilon=-$ it is
+$-Wh/(1+(\omega+1)h)$. In the first denominator the perturbation
+has valuation at least $n$ and derivative valuation at least
+$n-1\ge1/2$, using $\nu(D\omega)\ge-1$.
+Replacing that denominator by $W$ preserves the logarithmic
+derivative modulo $\mathcal O$, since
+$\nu(DW)\ge-1/2$ and $n\ge3/2$. The second denominator is a
+unit with integral derivative. The two logarithmic derivatives
+are therefore $(m-3/2)D3/3$ and $(m-1/2)D3/3$ modulo
+$\mathcal O$. Reading the residues proves the stated losses.
+\end{proof}
+
+\begin{cor}[Choice of parameters]\label{glob18:opt}
+Under Hypothesis~\ref{hyp:c}, in \eqref{cb16:ineq} the normalized active coefficient of
+$\log p$, for $p=2,3$, can be taken to be
+\[
+ 1+\tfrac12\sum_{\epsilon=\pm}S_\epsilon(c_\epsilon,d_\epsilon),
+ \qquad d_\epsilon=t_\epsilon-\lambda_\epsilon,\qquad
+ c_\epsilon=\min\{t_\epsilon,(1+q k_\epsilon^2)d_\epsilon/2\}
+\]
+when $q k_\epsilon^2\ge1$ for both signs. For any sign with
+$q k_\epsilon^2<1$ use $c_\epsilon=d_\epsilon=0$ instead.
+These choices maximize each score within the rectangle of bounds
+from Proposition~\ref{glob18:wild} subject to $0\le d\le c$.
+They dominate the earlier active scores.
+\end{cor}
+\begin{proof}
+For fixed $c$ the expression $d(2c-d)$ increases up to $d=c$.
+Thus below the derivative limit one uses $d=c$, giving a linear
+score in $c$. Above that limit $d$ is fixed. For $d>0$ the
+derivative in $c$ has the sign of
+$k_\epsilon\sqrt{qd/(2c-d)}-1$. This proves the optimization,
+including the case $d=0$ by direct evaluation. The earlier
+parameter pairs are feasible, including $(m-1,m-2)$ at $2$ for
+odd $a$. The correction $2e_v/\log p$ contributes one on the
+short branch at $3$ and zero otherwise. Averaging and restoring
+$d_p+v_p(2)$ contributes the displayed constant one. The direct
+flag criterion gives the result at all these places simultaneously.
+\end{proof}
+
+
+For instance, when $a=7$ the old and new normalized active
+coefficients at $3$ are approximately $1.80183$ and $1.89594$
+at $q=7/2$. At $a=8$ and the same frequency the improvement
+at $3$ is zero. Figure~\ref{glob18:chart} gives the changes in
+the weighted sums, so each difference of coefficients has
+already been multiplied by $\log p$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.925cm,y=.66cm,font=\sffamily\scriptsize]
+\node[anchor=east] at (0,0) {Order $a$};
+\foreach \a in {5,...,16} \node at (\a-4.47,0) {\a};
+\node[anchor=east] at (0,-1) {$2,\ U\equiv1$};
+\node[fill=TealBlue!36,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (0.5300000000000002,-1) {.065};
+\node[fill=TealBlue!3,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (1.5300000000000002,-1) {.001};
+\node[fill=TealBlue!20,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (2.5300000000000002,-1) {.021};
+\node[fill=TealBlue!47,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (3.5300000000000002,-1) {.112};
+\node[fill=TealBlue!35,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (4.53,-1) {.062};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (5.53,-1) {0};
+\node[fill=TealBlue!44,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (6.53,-1) {.098};
+\node[fill=TealBlue!38,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (7.53,-1) {.074};
+\node[fill=TealBlue!50,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (8.530000000000001,-1) {.129};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (9.530000000000001,-1) {0};
+\node[fill=TealBlue!55,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (10.530000000000001,-1) {.155};
+\node[fill=TealBlue!33,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (11.530000000000001,-1) {.055};
+\node[anchor=east] at (0,-2) {$2,\ U\equiv3$};
+\node[fill=TealBlue!36,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (0.5300000000000002,-2) {.065};
+\node[fill=TealBlue!47,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (1.5300000000000002,-2) {.114};
+\node[fill=TealBlue!20,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (2.5300000000000002,-2) {.021};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (3.5300000000000002,-2) {0};
+\node[fill=TealBlue!35,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (4.53,-2) {.062};
+\node[fill=TealBlue!36,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (5.53,-2) {.067};
+\node[fill=TealBlue!44,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (6.53,-2) {.098};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (7.53,-2) {0};
+\node[fill=TealBlue!50,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (8.530000000000001,-2) {.129};
+\node[fill=TealBlue!31,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (9.530000000000001,-2) {.047};
+\node[fill=TealBlue!55,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (10.530000000000001,-2) {.155};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (11.530000000000001,-2) {0};
+\node[anchor=east] at (0,-3) {$3$};
+\node[fill=TealBlue!96,text=white,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (0.5300000000000002,-3) {.468};
+\node[fill=TealBlue!78,text=white,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (1.5300000000000002,-3) {.311};
+\node[fill=TealBlue!45,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (2.5300000000000002,-3) {.103};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (3.5300000000000002,-3) {0};
+\node[fill=TealBlue!52,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (4.53,-3) {.136};
+\node[fill=TealBlue!36,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (5.53,-3) {.068};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (6.53,-3) {0};
+\node[fill=TealBlue!42,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (7.53,-3) {.089};
+\node[fill=TealBlue!31,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (8.530000000000001,-3) {.051};
+\node[fill=TealBlue!0,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (9.530000000000001,-3) {0};
+\node[fill=TealBlue!36,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (10.530000000000001,-3) {.067};
+\node[fill=TealBlue!28,text=black,minimum width=.90cm,minimum height=.60cm,inner sep=.5pt] at (11.530000000000001,-3) {.040};
+\end{tikzpicture}
+\caption{Additional active gain from Corollary~\ref{glob18:opt}
+relative to \eqref{cb16:ineq} at $q=7/2$, by prime and order.
+The first two rows give $U=X/(2^aC)$ modulo four. For odd $a$ their
+values coincide. Areas have equal size and the tint is proportional
+to the square root of the gain. Entries are rounded to three decimals.
+The figure reproduces the local comparison of M, Section~28.}
+\label{glob18:chart}
+\end{figure}
+\subsection{The gain at an even highly full entry}
+
+For the explicit bounds we will use only Theorem~\ref{cb16:local}.
+Thus the additional witness construction of
+Corollary~\ref{cb16:tame} can be omitted from the numerical
+application.
+
+\begin{lem}[Uniform local savings]\label{cb16:table}
+For $a\ge a_0$ the entries in the last two columns are strict
+lower bounds for $D_{q,2}(a)$ and $D_{q,3}(a)$ respectively.
+\[
+\begin{array}{c|r|r|r}
+ q&a_0&D_{q,2}&D_{q,3}\\\hline
+ 3.50&8&.472&.373\\
+ 3.50&9&.487&.392\\
+ 3.60&7&.452&.346\\
+ 3.82&6&.419&.292
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+The function $\sqrt{t^2-1}$ is concave on $[1,\infty)$
+since its second derivative is $-(t^2-1)^{-3/2}$ on the
+interior. Hence $F_s(t-h)-F_s(t)$ is nondecreasing on
+$t\ge1+h$ for each $h\ge0$. This proves monotonicity for
+both displayed differences. For explicit rational checks of
+the four initial values write
+\[
+ R_s(m,h)= k_s
+   \left(\sqrt{q(m^2-1)}-\sqrt{q((m-h)^2-1)}\right).
+\]
+Each difference is $1+(2-R_+(m,h_+)-R_-(m,h_-))/(q-1)$,
+with $(h_+,h_-)=(1,1)$ or $(3/2,1/2)$. For either
+square root of $z$ use the endpoints $i/10^8,(i+1)/10^8$
+where $i=\lfloor\sqrt{\lfloor10^{16}z\rfloor}\rfloor$.
+Subtract the lower endpoint for the smaller root from the
+upper one for the larger root. Use the upper bounds $.964679$ and $.732998$ on $k_+,k_-$,
+checked by eighth powers. The resulting upper bounds for
+$R_++R_-$ in the two columns, rounded outwards, are respectively
+\[
+ (3.3177,3.5662),\quad(3.2822,3.5193),\quad
+ (3.4235,3.7002),\quad(3.6380,3.9945).
+\]
+Substitution proves the table.
+\end{proof}
+
+\begin{cor}[The even part of the search]\label{cb16:even}
+Assume Hypothesis~\ref{hyp:c}. Suppose $A>C\ge1$ are coprime $8$-full integers,
+$J\in\{A-C,A+C\}$ is $2$-full and $AC$ is even. Then
+\[
+ A<2^{99},\qquad M=\max(A,J,C)<2^{100}.
+\]
+If $v_2(A)>0$ is even the first bound improves to $2^{89}$.
+If $v_2(C)>0$ is even it improves to $2^{82}$.
+\end{cor}
+\begin{proof}
+Use $q=3.5$, $j_0=.43008$, $B_0=3.6274$ as in
+Proposition~\src{3319}{10.3}. The left hand side of \eqref{cb16:ineq} is at least
+$.21504\log A+L\log 2$. We give the relevant choices of $L$.
+For $2\mid A$ with even order take $L=1$.
+If its order $a$ is odd, it is at least nine. Since
+$j(9,3.5)>.43865$ by direct squaring or the certificate
+of \cite{w15:full}, we can take
+\[
+ L=.525< .487+\tfrac92(.43865-.43008).
+\]
+For $2\mid C$ with even order take $L=4/3$ and with odd
+order take $L=1/2$ as $c\ge9$. All other adjustments are
+nonnegative by the table and $6$-fullness at the inactive odd
+primes. The same lower estimate holds on interchanging $A,C$
+with the corresponding choices of $L$ for the new orientation.
+
+Set $d=.21504-1/6>0$. If the floor in \eqref{cb16:ineq}
+is used, then $.21504\log A\le B_0+9-(2/3+L)\log2$.
+For $L\ge1/2$ this gives $\log_2 A<80$. Otherwise the
+archimedean calculation of Proposition~\src{3319}{10.3}
+gives
+\[
+ \log_2 A\le\frac{B_0+.04255-L\log2}{d\log2}.
+\]
+At $L=1,4/3,.525,1/2$ the right side is respectively
+below $88.781,81.890,98.601,99.117$. This proves the two
+stronger assertions and already gives $A<2^{100}$,
+$M<2^{101}$ for the entire even part.
+
+For the sharper uniform bound it remains to consider
+$v_2(C)$ odd. If $J=A-C$, the term $.04255$ can be
+replaced by zero and the bound is below $98$.
+If $J=A+C$ and $t=C/A\le19/20$, the increasing expression
+of Proposition~\src{3319}{10.3} at $t=19/20$ is
+below $.0358$. This gives $\log_2 A<98.916$.
+If $19/20<t<1$, make $C$ active, hence use $L=.525$.
+The archimedean term in this orientation is
+\[
+ \frac{\log A}{6}
+ +\log\frac{(\sqrt{1+t}+\sqrt t)^{1/3}
+                 +(\sqrt{1+t}-\sqrt t)^{1/3}}{2}.
+\]
+The two bases in the numerator have product one.
+The half-sum is $(z+1/z)/2$ with increasing
+$z=(\sqrt{1+t}+\sqrt t)^{1/3}\ge1$, hence the logarithm is
+below $.04255$. Since $\log C>\log A-.0513$, the floor
+would give $\log_2 A<81$. The other term gives
+\[
+ \log_2 A\le
+ \frac{B_0+.04255+.21504\cdot.0513-.525\log2}{d\log2}
+ <98.930 .
+\]
+All these comparisons use $.693147<\log2<.693148$,
+$\log(20/19)<.0513$ and the same rational root bounds and
+logarithm series as in Proposition~\src{3319}{10.3}.
+Finally $M\le A+C<2A$.
+\end{proof}
+
+We can quantify the effect of using the profiles while keeping
+the same archimedean envelope and the larger entry active.
+In the less precise test with $\rho_p=1$ at every positive
+order, the uniform dyadic adjustment for $AC$ even is $1/3$,
+by the table and $V_2(8)=1/3$ in that test. Substitution gives
+$\log_2 A<102.563$. The first profile gives the uniform
+adjustment $1/2$ and $\log_2 A<99.117$ before the change of
+orientation. These are comparisons of explicit upper bounds.
+
+The effect of the profile can be isolated at order eight.
+For an active dyadic order eight, using only the two depths
+decreased by one gives $D_{3.5,2}(8)$ between $.472$ and
+$.474$. The zero defect restores a full unit in the
+normalization, so the additional saving exceeds $.526\log2$.
+For inactive dyadic order eight, replacing $\rho_2(C)$
+by the constant one would give $1/3$ in $V_2(8)$,
+whereas the profile gives $4/3$. These comparisons keep the
+global spectral inequality and its parameter fixed. In this
+application the profile test is also computable directly by
+the divisibility $p\mid v_p(N)$ and the elementary product
+rule. The savings quantify the improvement over the specified
+uniform jet estimate. They establish no separation from all
+methods using the original spectral inequality.
+
+\section{Simple divisors and the arithmetic derivative}
+\label{cb16:extra}
+
+The zero-defect condition of Theorem~\ref{cb16:cut} gives a
+family in which even very small orders can be admitted. For a
+positive integer $N$ write $\partial N=N\sum_{p\mid N}v_p(N)/p$.
+The familiar prime-power criterion for $\gcd(N,\partial N)$
+is recorded, for example, in
+\cite{r16:oeis}. Directly, at a
+prime $p$ every term in the logarithmic derivative except
+$v_p(N)/p$ is integral. Consequently
+\[
+ N\mid\partial N
+ \quad\Longleftrightarrow\quad
+ p\mid v_p(N)\quad\text{for all }p\mid N
+ \quad\Longleftrightarrow\quad
+ \mathcal D_{p,1}(N)=0\quad\text{for all }p.
+\]
+Such integers form the multiplicative monoid generated by the
+$p^p$ for primes $p$, including the empty product $1$.
+
+\begin{thm}[An exclusion for integral logarithmic derivatives]
+\label{cb16:derivative}
+Assume Hypothesis~\ref{hyp:c}. Let $A>C\ge1$ be coprime with $A\mid\partial A$.
+Each of $A+C$ and $A-C$ has a simple prime divisor in either
+of the following cases.
+\begin{enumerate}
+\item $C\mid\partial C$.
+\item $\gcd(A,6)=1$ and $C$ is $6$-full with the exceptional
+orders $2,4$ at $2$, $3$ at $3$, and $5$ at $5$ also allowed.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Suppose one of the two values $J$ is powerful. The inactive
+terms $V_p$ are all nonnegative in both cases. Use $q=3.2$ and
+put
+\[
+ j_\infty=\frac{(k_++k_-)\sqrt q-2}{q-1}.
+\]
+For $p>3$ in the active support, $a=v_p(A)$ is a positive
+multiple of $p$, so $a\ge5$. Corollary~\ref{cb16:tame} gives
+the full coefficient $a j_\infty/2$ at each such prime. We
+check the two small primes separately, keeping $m=a/2$.
+
+If $p=2$ divides $A$, the order $a$ is even.
+The argument of Theorem~\ref{cb16:local} at $M_0=m+1$
+works down to $m=1$, since $M_0>1$ and both depths equal
+$m\ge1$. At $m=1$ the two light tests give normalized
+weight one, hence at least $j_\infty$. For $m\ge2$ the
+normalized weight exceeds or equals $m j_\infty$ because
+\[
+ 1-\frac{(k_++k_-)\sqrt q}{q-1}
+            (m-\sqrt{m^2-1})>0 .
+\]
+Indeed the parenthesis decreases and at $m=2$ the subtracted
+quantity is less than $.39$.
+
+If $p=3$ divides $A$, the order $a$ is a multiple of three.
+At $a=3$ take the zero normalized weight of the inactive test
+in Theorem~\src{3176}{10.1}. At $a\ge6$ the weight is
+$1+(F_+(m-3/2)+F_-(m-1/2))/2$. Its difference from
+$m j_\infty$ is nondecreasing in $m\ge3$, since
+$(\sqrt{t^2-1})'\ge1$ for $t>1$. At $m=3$ this weight
+is greater than $1.424$ while $3j_\infty<1.415$.
+This proves the required bound at the remaining places.
+
+Write $e=3$ when $v_3(A)=3$ and $e=0$ otherwise. The
+cyclic comparison now reads
+\[
+ \frac{.4713}{2}(\log A-e\log 3)
+ \le 3.58+\max\{(\log A)/6+.04255,9-(2/3)\log 2\}.
+\]
+Here $j_\infty>.4713$, $B(3.2)<3.58$ and $A\ge3^e$.
+The real term uses Proposition~\src{3319}{10.3}.
+For the numerical comparisons one can take
+$.964678<k_+<.964679$, $.732997<k_-<.732998$ and the
+root and logarithm bounds of Lemma~\ref{cb16:table} and
+Proposition~\src{3319}{10.3}. Solving the two linear
+inequalities separately gives
+\[
+\begin{array}{c|r|r|r}
+ e &\text{first term, bits}&\text{floor, bits}&
+           \text{resulting bound}\\\hline
+ 0&75.762&74.189&A<2^{76}\\
+ 3&92.005&78.944&A<2^{93}
+\end{array}
+\]
+where each entry in the two middle columns is an upper bound
+on $\log_2 A$ on that branch.
+
+The remaining verification uses the integer code
+\texttt{derivative.cpp}. To reproduce it, generate the monoid
+products below $2^{93}$, appending powers of each $p^p$ to
+the list already obtained at smaller primes. The last possible
+prime is $19$ since $23^{23}>2^{93}$. Unique factorization
+proves completeness and uniqueness. In the first case filter
+the active list by $A<2^{76}$ or $v_3(A)=3$.
+In the second keep just $A<2^{76}$ coprime to six.
+For the second inactive list start from one, append primes in
+strictly increasing order and at each chosen prime allow all
+positive exponents starting at six together with the indicated
+exceptions. Omit products at least $2^{76}$. The least positive
+allowed prime powers increase with the prime, so one may stop
+the loop at the first prime whose least allowed power would
+exceed the remaining budget. Every integer is recorded once
+at the last prime in its support.
+
+For each pair with $A>C$ and $\gcd(A,C)=1$ test both signs.
+Starting with the positive residual $R=J$, visit primes $p$ in
+increasing order while $p^5\le R$. At a divisor reject order
+one, otherwise remove the whole prime power. At termination
+all remaining prime divisors are at least the next prime,
+so $R$ has at most four prime factors counted with multiplicity.
+The possible nonempty powerful patterns are $(2),(3),(4)$ and
+$(2,2)$. Thus the final test accepts exactly a square or a cube,
+including one. It suffices to generate primes below $2^{19}$
+as $J<2^{94}$ and $(2^{19})^5>2^{94}$. If the list is
+exhausted the same conclusion holds. The power tests use
+integer bisection with upper endpoints $2^{47}$ and $2^{32}$.
+The array of fifth powers, the squarings and cubings and the
+initial sixth powers of the trial primes all fit within
+$128$ bits. In the inactive enumeration a prime power is
+advanced only after a successful size check, so the new power
+is less than $2^{76}\cdot2^{19}$. The monoid enumerator tests
+by division before multiplying.
+
+The counts below are per case and may overlap. The signs
+column counts after the order and coprimality tests.
+\[
+\begin{array}{c|r|r|r|r}
+ \text{case}&\#A&\#C&\text{signs}&\text{powerful values}\\\hline
+ 1&2098&3905&113208&0\\
+ 2&29&211120&1129980&0
+\end{array}
+\]
+This contradicts the assumed powerful value in either case.
+\end{proof}
+
+For instance, $A=5^5$ and $C=3^3$ already exhibit orders
+below eight within the first assertion. The result applies to
+coprime products of the generators with arbitrary multiplicities.
+Its proof uses the stronger witness estimate in
+Corollary~\ref{cb16:tame}. That step has a separate status from
+the numerical application in Corollary~\ref{cb16:even}.
+
+
+The explicit exceptions in Theorem~\ref{cb16:derivative} list
+exactly the pairs $p\mid e$ with $0<e<6$. This proves
+Theorem~\ref{frontf}.
+\section{Scope and open questions}
+The fifth-power and dihedral arguments use different height
+estimates. Neither requires the averaged reflection assumption S
+used for mixed powers. Two questions remain open here. Can
+$a^4-b^6>0$ be powerful for odd coprime bases? Can both inputs
+of a primitive weak sum be five-full when at least one fails
+to be a fifth power? The local test in Proposition~\ref{fronte}
+identifies the primes where an additional estimate is needed.
+It supplies no height bound at those primes.
+
+\section{Code and reproducibility}
+For the full signed sieve we ran \path{fifth.py} in
+\path{paper/series/v6/Reproduction/gpu/} with Python 3.14,
+NumPy and CUDA on a GeForce RTX 3050 Laptop GPU.
+The log is \path{fifth.log}. A public entry point
+\path{public.py} supplies the independently checked prime list
+without requiring the original PrimeLabCUDA installation.
+The other CPU computations use
+\href{https://github.com/sapinedamo/weak-campana-sums/blob/a2703f9e534b4ec6e1d1228a04b62e448d6cfd17/paper/series/Reproduction/V/check_powers.cpp}{\nolinkurl{paper/series/Reproduction/V/check_powers.cpp}}.
+The reference output is
+\href{https://github.com/sapinedamo/weak-campana-sums/blob/a2703f9e534b4ec6e1d1228a04b62e448d6cfd17/paper/series/Reproduction/V/replay.log}{\nolinkurl{paper/series/Reproduction/V/replay.log}}.
+From that directory, use a compiler with signed and unsigned
+$128$-bit integers and leave assertions enabled.
+\begin{verbatim}
+g++ -O3 -std=c++17 check_powers.cpp -o check
+./check | diff -u replay.log -
+\end{verbatim}
+The program rebuilds the prime supports. The function
+\texttt{linear} counts signed positions at $B=7,8,23,24,27$ and
+tests fifth powers directly at $B=7,8$. The function \texttt{crt}
+checks both prime-cube searches in Section~\ref{integrated:bridge},
+including nonprimitive squares as controls. The function
+\texttt{higher} tests both signs on all $1\,830\,697$ triples
+with $m\ge6$ and $a^m<2^{67}$. The functions \texttt{full}
+and \texttt{derivative} regenerate the three input lists below
+$2^{72}$ and check the two derivative cases in
+Section~\ref{cb16:extra}. Integer comparisons correct the root
+estimates in both directions. The diagrams and
+Figure~\ref{glob18:chart} are drawn in the \LaTeX{} source.
+
+The historical program names refer to the calculations reported
+in M. These include \texttt{cyclo.py} and \texttt{wide.py} for
+the signed sieve, \texttt{certify\_dihedral.py} for the interval
+bounds, and \texttt{box.cpp}, \texttt{parity.cpp},
+\texttt{controls.py}, \texttt{confirm.cpp}, \texttt{dbox.cpp},
+\texttt{dcount.py} and \texttt{bbox.cpp} for the full-integer
+tests and controls. The original \texttt{derivative.cpp} computation
+is checked here by \texttt{derivative}. The new execution tests the signed sieve at the full endpoint.
+The two-pass pair searches of \cite[Section~56]{project}
+remain separate computational inputs. The replay also leaves the analytic
+estimates and their interval certificates to the cited arguments.
+
+\section*{Provenance}
+The spectral comparisons and their local constructions are credited
+at the points of use. The computational rechecks described above
+used a CPU and, for the signed fifth powers, a GPU. ChatGPT and Codex assisted with the
+mathematical synthesis, proof review, programming and typesetting.
+This manuscript awaits independent specialist review. It makes no
+claim to formal verification of the comparisons or to absolute
+priority.
+
+\begin{thebibliography}{99}
+\bibitem{eg} N. D. Elkies and G. Goel, \href{https://doi.org/10.1007/s40993-022-00415-9}{On powerful integers expressible as sums of two coprime fourth powers}, Res. Number Theory \textbf{9} (2023).
+
+\bibitem{w15:simple} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.03045v2}{Simple prime divisors of power sums, binary recurrences and consecutive products},
+Hexagon 2612.03045v2, 2026, Theorems~B(b) and V.
+
+\bibitem{ercan} E.~Ercan, \href{https://hexagonmath.org/pdf/2612.05401v1}{Powerful Fibonacci, Lucas and Pell numbers, non-Wieferich primes and arithmetic counting}, Hexagon 2612.05401v1, December 21, 2026.
+
+\bibitem{project} S. Pineda Montoya, \href{https://github.com/sapinedamo/weak-campana-sums/blob/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc/paper/Weak_Campana_Sums_R18_1.tex}{Weak Campana sums and powerful neighbours}, cumulative exploratory manuscript, December 2026. \href{https://github.com/sapinedamo/weak-campana-sums/tree/6d09ecc6be2cd8f7e31a5519e29ad70a4b81c2dc}{Source and computation archive, snapshot 6d09ecc}.
+
+\bibitem{ASH9} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2}.
+
+\bibitem{w15:oai} OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}{Cyclic local estimates and spectral bounds},
+Lean source files \texttt{Cyclic/LocalEstimate.lean}
+and \texttt{SpectralBound/Inequality.lean}, revision
+\texttt{d8a83e95f278}, 2026.
+
+\bibitem{w15:full} S. Pineda Montoya,
+\href{https://github.com/sapinedamo/fermat-powerful-lean/tree/c5134e25f55f7126758e1202abe565fbb38c3ac3}{Simple prime divisors of power sums and Fermat numbers},
+Lean project, revision \texttt{c5134e25f55f}, 2026.
+The relevant rate estimates and the two-root formalism appear
+in \texttt{FullPairsPlus.lean}.
+
+\bibitem{glob18:st} J. H. Silverman and J. T. Tate,
+\href{https://www.math.brown.edu/johsilve/RPECHome.html}{Rational Points on Elliptic Curves},
+2nd ed., Springer, 2015.
+
+\bibitem{glob18:beal} OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Beal}{Cyclic and spectral comparison, Lean sources},
+revision \texttt{25d68c071b48}, 2026.
+See the files \texttt{Global}, \texttt{Local}, \texttt{LocalBridge},
+\texttt{LocalWitness}, \texttt{BridgeCyclicFrame},
+\texttt{BridgeStability} and \texttt{BridgeBounds}
+under \texttt{Cyclic}, and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/385.md}{scope guide}.
+
+\bibitem{Hotta9} K.~Zen-U Hotta,
+\href{https://hexagonmath.org/2612.02415v1}{Beal's conjecture,
+Pillai's equation and the strong Fermat--Catalan conjecture},
+HexagonMath 2612.02415v1, December 2026.
+
+\bibitem{prior17:delise} T.~DeLise,
+\href{https://hexagonmath.org/2612.03010v1}{A conditional negative answer to Erd\H{o}s problem 366},
+Hexagon 2612.03010v1 (2026). See also the
+\href{https://github.com/jefferythewind/erdos-problems/blob/0ec43b0e436143d741d8ef05740eee43591cfd76/papers/powerful-neighbours/PowerfulNeighbours.tex}{source manuscript}, Sections 3--8.
+
+\bibitem{prior17:justin} justin (contributor),
+\href{https://hexagonmath.org/pdf/2612.02830v1}{Explicit gaps between cube-full and powerful integers},
+Hexagon 2612.02830v1, 16 December 2026, Theorem~1,
+Corollary~2, Sections~3--7 and Appendix~A.
+
+\bibitem{g18:emw} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2},
+Theorem~1.2 and Sections~15.2--15.4.
+
+\bibitem{Beal9} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal's conjecture and primes of order three},
+OpenAI Math Release, 14 December 2026, revision \texttt{d8a83e95f2}.
+
+\bibitem{front:pham} M. K. Pham,
+\href{https://hexagonmath.org/2612.03212v2}{Free Fibres: Dihedral and Platonic Covers in the Spectral Height Method},
+Hexagon 2612.03212v2, December 2026.
+
+\bibitem{front:ds} S. R. Dahmen and S. Siksek,
+\href{https://doi.org/10.4064/aa164-1-5}{Perfect powers expressible as sums of two fifth or seventh powers},
+\emph{Acta Arith.} \textbf{164} (2014), 65--100.
+
+\bibitem{glob18:ks} L. Khadjavi,
+\href{https://wiki.sagemath.org/preliminary\%20reading\%20kl?action=AttachFile\&do=get\&target=Sage+Days+50+slides.pdf}{The ABC conjecture and elliptic curves},
+Sage Days for Women, July 2013. Joint results with V. Scharaschkin.
+
+\bibitem{glob18:hhpr} Y.-H. He, Z. Hu, M. Probst and J. Read,
+Yang--Mills theory and the ABC conjecture, \ax{1602.01780},
+version 2, 2017. See the Type 3 map.
+
+\bibitem{glob18:fx} K. Feng and M. Xiong,
+\href{https://www.math.hkust.edu.hk/~mamsxiong/fx2.pdf}{On Selmer groups and Tate--Shafarevich groups for elliptic curves $y^2=x^3-n^3$},
+especially the descent calculations for twists.
+
+\bibitem{r16:bar} E. J. Barbeau,
+\href{https://doi.org/10.4153/CMB-1961-013-0}{Remarks on an arithmetic derivative},
+\emph{Canad. Math. Bull.} \textbf{4} (1961), 117--122.
+
+\bibitem{r16:oeis} OEIS Foundation,
+\href{https://oeis.org/A085731}{A085731},
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\end{thebibliography}
+\end{document}

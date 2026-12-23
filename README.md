@@ -1,5 +1,33 @@
 # Weak Campana sums and powerful neighbours
 
+**22 December 2026 · Sixth edition of the six papers.** The two minimal signatures in Paper II remain open. The new searches improve the two even differences at (2,4,6) and reduce the exceptional factors at (2,5,5). Paper IV covers every positive step through 24 for centres below 2⁶⁴. Its all-height assertion requires the relative comparison and local rules stated there.
+
+[Six complete papers and LaTeX sources](paper/series/v6/) · [Paper II](paper/series/v6/II_Reflection.pdf) · [Paper IV](paper/series/v6/IV_Progressions.pdf) · [Programs and transcripts](paper/series/v6/Reproduction/)
+
+### Paper II
+
+The table uses h = log₂ A with A > C. It assumes the orientation restrictions, the indicated comparisons, the local estimates and the finite tests in the paper. The number of possible C is an upper bound on distinct smaller inputs. A retained input need not have a partner.
+
+| Signature and output | Even input | Necessary interval for h | log₂ C below | At most this many C | Mixed rule S for these bounds |
+| --- | --- | --- | --- | --- | --- |
+| (2,4,6) sum | Neither | [83, 126.75) | 117.134 | 590,086 | Yes |
+| (2,4,6) difference | Neither | [83, 144.290) | 137.852 | 6,020,313 | No |
+| (2,4,6) difference | v₂(A) = 5 | [83, 109) | 106.978 | 213,535 | No |
+| (2,4,6) difference | v₂(C) = 7 | [83, 117.80) | 111.091 | 188,439 | No |
+| (2,5,5) either sign | See below | [87, 148.75) | — | — | Yes |
+
+**Correction to the fifth edition.** The old exceptional character test used C − A in place of A − C. The replacement in `four/exception.cpp` covers the affected ranges and checks the signed residues against direct integer tests on 2,952,821 samples. The new CPU and GPU searches cover 11,157,593,000 and 285,838,725,292 positions respectively, with zero primitive hits. The old exceptional transcript is superseded.
+
+For (2,5,5) at h ≥ 144.06, the output is a square with squarefree root prime to 30, v₂(AC) = 5 and v₃(A) is zero or five. In A = Xu⁵ and C = Yv⁵, retain in X and Y every full prime power of order above five and any order five at the prime five. Four further searches test 214,703,514,272,456 signed positions for 585 disjoint choices of even side, X and Y. Of the previous 2,365 choices at most 1,780 remain. When X and Y both exceed one, at most 677 choices remain, with X a prime sixth power of base at most 479 and Y a power of 3, 5 or 7. The additional ternary conditions are separate. The [residual list](paper/series/v6/Reproduction/search/residual.csv) records necessary conditions only.
+
+The counted Witt comparison gives separate bounds T₃(51.973987) and T₃(51.962751), with T₃(51.954778) for the indicated large-output subcase at five. These bounds use the counted input and the two-column argument. They do not require the spectral comparisons. The arithmetic script checks the parameters. There is no new Lean verification.
+
+### Paper IV
+
+For a progression of positive powerful integers x − d, x, x + d with x < 2⁶⁴ and 1 ≤ d ≤ 24, the only example in the finite computation is (1,25,49). The same classification at all heights is conditional on the specified profile, including the local first-coefficient rules. Neither this computational result nor the conditional classification settles either signature of Paper II.
+
+## Earlier editions
+
 **22 December 2026 · Paper II, fifth edition.** Both minimal signatures remain open. Under the reductions of the paper, the previous exclusion with C greater than A at (2,4,6) leaves four orientations. The new version shortens all four intervals and sharpens the coprime-output case at (2,5,5).
 
 [Six papers in English](paper/series/v5/README.md) · [Paper II](paper/series/v5/II_Reflection.pdf) · [LaTeX](paper/series/v5/II_Reflection.tex) · [Reproduction](paper/series/v5/Reproduction/) · [Previous edition](paper/series/v4/)
