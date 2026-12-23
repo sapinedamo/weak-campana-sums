@@ -1,0 +1,36 @@
+Paper	Label	Result	Page	Uses paper	Uses label	Uses result	Uses page	Role	Scope
+II	extra:five	2.1	7	V	fronta	A	2	used	Apply only the equal-exponent theorem with m = 5, including Liu and the finite tests.
+II	g10:pair	E.4	165	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	165	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	165	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:pair	E.4	165	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	215	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	215	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	215	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	g10:ratio	H.4	215	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	216	V	pw:nonrat	6.1	16	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	216	V	sq10:two	6.4	20	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	216	V	pw:rev2	6.5	22	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	f18:height	H.5	216	V	sq10:five	6.6	24	local input	Section 6 supplies the Gaussian coordinates and local estimates. The choice of mark and its exceptional cases must be checked for each application.
+II	frontb	B	3	II	r6:eight	8.2	39	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	gpu16:main	9.1	40	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	lp17:diff	11.3	47	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	r6f:forward	13.5	55	used	Use the indicated component of B for the corresponding threshold and sign.
+II	frontb	B	3	II	r6:six	14.7	61	used	Use the indicated component of B for the corresponding threshold and sign.
+II	fronta	A	3	II	sg15:rule	5.3	19	used	Filtered volume and local rules with the specified common metric.
+II	frontk	K	5	II	ind:theorem	5.10	25	used	Independent orders require a mass test or an explicit correction.
+II	frontk	K	5	II	ind:any	5.11	27	used	Independent orders require a mass test or an explicit correction.
+II	frontk	K	5	II	ind:metric	5.12	28	used	Independent orders require a mass test or an explicit correction.
+II	gpu16:main	9.1	40	II	seven:floor	F.16	185	used	Orientation precedes the unsigned lists. For sums, orientation itself uses reflection.
+II	gpu16:main	9.1	40	II	sv16:project	F.14	182	used	Orientation precedes the unsigned lists. For sums, orientation itself uses reflection.
+II	seven:floor	F.16	185	II	orient:parity	G.13	202	used	At seven use the analytical part and order nine, with the appropriate sign. The sum uses reflection.
+II	orient:parity	G.13	202	II	sg15:apply	5.4	21	sum only	For the sum only, both the orientation and the even cases use this correction.
+II	gpu16:main	9.1	40	II	v8:recip	5.5	21	sum only	Only the reflected column uses this saving.
+II	lp17:diff	11.3	47	II	lp17:cover	11.1	45	used	Use the unsigned row, the endpoint cover and both character tests.
+II	lp17:diff	11.3	47	II	lp17:rough	11.2	47	used	Use the unsigned row, the endpoint cover and both character tests.
+II	r6:eight	8.2	39	III	short:fourthfull	7.3	40	context	A separate route for the neighbour application with C = 1. It is not required by 8.2.
+II	frontc	C	3	II	prod10:lemma	15.1	62	used	The spacing result needs no prior exclusion of powerful outputs.
+II	frontc	C	3	II	gap:finite	15.4	69	used	The spacing result needs no prior exclusion of powerful outputs.
+II	domains	E.1	161	II	g10:pair	E.4	165	ratio only	Only the additional short difference, never the two initial lower endpoints.
+II	domains	E.1	161	II	sg15:apply	5.4	21	ratio only	Only the additional short difference, never the two initial lower endpoints.
+II	hyp:extra	2.2	7	II	ex13:even	G.14	210	alternative	Independent exact-power calculation in the three even orders.

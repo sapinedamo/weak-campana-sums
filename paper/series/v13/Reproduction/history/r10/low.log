@@ -1,0 +1,10 @@
+job=0 k=4 l=5 b=33 #A=1669 #C=635 pmax=109 high_primes=26
+match 81 - 32 J=49 cutoff=5
+match 14641 + 243 J=14884 cutoff=5
+low=6489 low_roots=35 low_hits=2 secs=0.0138535
+job=1 k=4 l=6 b=82 #A=3867565 #C=256663 pmax=99317 high_primes=9530
+low=4365337771 low_roots=32952400 low_hits=0 secs=130.935
+job=2 k=4 l=6 b=82 #A=9115436 #C=57657 pmax=99317 high_primes=9530
+low=2291725234 low_roots=15648745 low_hits=0 secs=66.0536
+job=3 k=5 l=5 b=86 #A=2189757 #C=2189757 pmax=172933 high_primes=15745
+low=2515872484 low_roots=10184522 low_hits=0 secs=59.3917

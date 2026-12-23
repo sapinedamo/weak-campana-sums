@@ -1,0 +1,43 @@
+4 6 4 lambda 1.2391965916 E 1.1861012653
+ ordinary 4 1.0260424943
+ ordinary 6 1.1410768265
+ ternary 5 margin 0.4353512145
+ ternary 6 margin 0.3143423173
+ ternary 7 margin 0.6714319934
+ ternary 8 margin 0.8898474862
+ dyadic 6 -1.9213384297
+ dyadic 7 -1.9260930746
+ dyadic 8 -1.5447934892
+ dyadic 9 -1.5821929998
+ dyadic 10 -1.5833811879
+ dyadic 11 -1.4967074926
+ dyadic 12 -1.4134422905
+ short-order charge 7.5687948874
+ short-order charge 8.6040961656
+ short-order charge 7.2407863664
+ short-order charge 8.8147948874
+ short-order charge 0.57515
+ short-order charge 1.53
+ endpoint 109 2.006254
+5 5 4 lambda 1.1485800245 E 1.2267431015
+ ordinary 5 1.0972407594
+ ternary 5 margin 0.0052324602
+ ternary 6 margin 0.452233371
+ ternary 7 margin 0.8296422225
+ ternary 8 margin 1.0803341405
+ dyadic 7 -1.6231469349
+ dyadic 8 -1.8505919401
+ dyadic 9 -1.91952907
+ dyadic 10 -1.54697584
+ short-order charge 7.4328700368
+ short-order charge 8.4358151445
+ short-order charge 6.8783200981
+ short-order charge 8.6788700368
+ short-order charge 0.57515
+ short-order charge 1.53
+ endpoint 91 2.01929
+All interval comparisons passed.
+Real and output bounds passed.
+ exact thresholds 50 94
+ exact thresholds 40 114
+All pivot, cost and spacing threshold checks passed.

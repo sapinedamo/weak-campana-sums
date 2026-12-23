@@ -1,0 +1,4 @@
+job=8 k=4 l=6 b=89 #A=10967398 #C=20452 pmax=262139 high_primes=22997
+low=1936491909 low_roots=11015522 low_hits=0 secs=50.4323
+job=7 k=4 l=6 b=85 #A=5435677 #C=9909 pmax=150559 high_primes=13894
+low=499334456 low_roots=2813165 low_hits=0 secs=14.2759

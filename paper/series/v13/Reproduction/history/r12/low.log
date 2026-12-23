@@ -1,0 +1,10 @@
+job=1 k=5 l=5 b=97 #A=487826 #C=555287 pmax=691799 high_primes=55932
+low=887979806 low_roots=3233784 low_hits=0 secs=22.3282
+job=3 k=4 l=6 b=90 #A=5435677 #C=54733 pmax=262139 high_primes=22997
+low=1770590491 low_roots=12301144 low_hits=0 secs=33.4368
+job=4 k=5 l=5 b=93 #A=352478 #C=720081 pmax=397303 high_primes=33644
+low=1420545658 low_roots=5425262 low_hits=0 secs=24.2471
+job=5 k=4 l=6 b=92 #A=7722177 #C=39221 pmax=345889 high_primes=29647
+low=1795431565 low_roots=13361891 low_hits=0 secs=33.0763
+job=6 k=4 l=6 b=94 #A=10967398 #C=50078 pmax=456409 high_primes=38188
+low=3245966332 low_roots=24178136 low_hits=0 secs=60.7558

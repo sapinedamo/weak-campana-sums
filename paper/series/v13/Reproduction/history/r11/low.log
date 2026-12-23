@@ -1,0 +1,22 @@
+job=0 k=4 l=5 b=33 #A=1669 #C=635 pmax=109 high_primes=26
+match 81 - 32 J=49 cutoff=5
+match 14641 + 243 J=14884 cutoff=5
+low=6489 low_roots=35 low_hits=2 secs=0.0101614
+job=2 k=5 l=5 b=88 #A=738265 #C=1425191 pmax=228203 high_primes=20272
+low=1215018191 low_roots=4703670 low_hits=0 secs=50.6763
+job=1 k=4 l=6 b=84 #A=18482644 #C=14696 pmax=131071 high_primes=12248
+low=2340681435 low_roots=17492253 low_hits=0 secs=57.5792
+job=3 k=5 l=5 b=90 #A=984548 #C=1901322 pmax=301123 high_primes=26087
+low=2150894016 low_roots=8302572 low_hits=0 secs=87.3245
+job=7 k=5 l=5 b=87 #A=342593 #C=2532350 pmax=198659 high_primes=17875
+low=3353417807 low_roots=13540191 low_hits=0 secs=112.481
+job=5 k=4 l=6 b=83 #A=2508539 #C=291354 pmax=114089 high_primes=10796
+low=3018404182 low_roots=23115280 low_hits=0 secs=114.221
+job=6 k=4 l=6 b=83 #A=15491540 #C=27801 pmax=114089 high_primes=10796
+low=1146607214 low_roots=7235187 low_hits=0 secs=71.5796
+job=8 k=4 l=6 b=86 #A=26300167 #C=18783 pmax=172933 high_primes=15745
+low=4238979849 low_roots=31638804 low_hits=0 secs=145.881
+job=10 k=4 l=6 b=88 #A=19821179 #C=2683 pmax=228203 high_primes=20272
+low=836191526 low_roots=18031237 low_hits=0 secs=51.1915
+job=11 k=4 l=6 b=86 #A=2654187 #C=10122 pmax=172933 high_primes=15745
+low=320727092 low_roots=3122237 low_hits=0 secs=14.1592

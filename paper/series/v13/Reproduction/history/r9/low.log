@@ -1,0 +1,8 @@
+k=4 l=5 b=33 #A=1669 #C=635 pmax=109 high_primes=26
+match 81 - 32 J=49 cutoff=5
+match 14641 + 243 J=14884 cutoff=5
+low=6489 low_roots=35 low_hits=2 secs=0.0064287
+k=4 l=6 b=80 #A=9115436 #C=199006 pmax=75277 high_primes=7415
+low=8058748107 low_roots=58277792 low_hits=0 secs=182.118
+k=5 l=5 b=85 #A=1893246 #C=1893246 pmax=150559 high_primes=13894
+low=7539502063 low_roots=30807396 low_hits=0 secs=212.873
