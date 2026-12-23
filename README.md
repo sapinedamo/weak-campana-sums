@@ -1,5 +1,11 @@
 # Weak Campana sums and powerful neighbours
 
+**23 December 2026 · Seventh edition.** [Six research manuscripts](paper/series/v7/) · [Statement index](paper/series/v7/Audit.tsv) · [Finite computations](paper/series/v7/Reproduction/)
+
+The [local price rules](paper/series/v7/I_Adelic.pdf) hold for cuts and follow from the simultaneous adelic comparison for planar configurations. An obstruction rules out arbitrary monotone widths. [Averaged reflection](paper/series/v7/II_Reflection.pdf) includes the local arguments and lists the arithmetic inputs still required. Both (2,4,6) and (2,5,5) remain open. [Spectral gaps](paper/series/v7/III_Gaps.pdf) distinguishes the global theorem from the degree-48 specialization. The [cyclic and dihedral checks](paper/series/v7/Reproduction/cyclic/) include a separate integer search and rational enclosures.
+
+## Earlier editions
+
 **22 December 2026 · Sixth edition of the six papers.** The two minimal signatures in Paper II remain open. The new searches improve the two even differences at (2,4,6) and reduce the exceptional factors at (2,5,5). Paper IV covers every positive step through 24 for centres below 2⁶⁴. Its all-height assertion requires the relative comparison and local rules stated there.
 
 [Six complete papers and LaTeX sources](paper/series/v6/) · [Paper II](paper/series/v6/II_Reflection.pdf) · [Paper IV](paper/series/v6/IV_Progressions.pdf) · [Programs and transcripts](paper/series/v6/Reproduction/)

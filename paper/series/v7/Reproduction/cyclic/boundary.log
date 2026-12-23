@@ -1,0 +1,52 @@
+rules 0 0 bits 72 inputs 126424 126424 primes_from_7 2742
+first_tested 33943996 hits 0
+second_matches 641624137 second_tested 67633175 hits 0
+distinct 0
+rules 4 4 bits 56 inputs 123936 123936 primes_from_7 390
+first_tested 73464583 hits 12
+second_matches 635255959 second_tested 153762411 hits 17
+distinct 12
+81 -1 32
+10368 1 2401
+14641 1 243
+10673289 -1 4879681
+163047361 -1 99574272
+887410625 -1 3418801
+3409076657 1 4170272
+2869928820000 1 1867488966721
+52082245540809 1 8391473414416
+80803005003125 -1 27548652239761
+2685892919011201 1 788163533018928
+64941289092384768 1 4028833027201921
+rules 4 6 bits 62 inputs 367274 19195 primes_from_7 804
+first_tested 58907342 hits 0
+second_matches 582672839 second_tested 121716341 hits 0
+distinct 0
+rules 5 10 bits 88 inputs 2928022 17049 primes_from_7 20272
+first_tested 303813078 hits 0
+second_matches 4040111432 second_tested 604142172 hits 0
+distinct 0
+rules 5 5 bits 68 inputs 154837 154837 primes_from_7 1672
+first_tested 92336727 hits 0
+second_matches 963441566 second_tested 186243466 hits 0
+distinct 0
+rules 5 6 bits 72 inputs 280705 71198 primes_from_7 2742
+first_tested 142821791 hits 0
+second_matches 1601776608 second_tested 285537900 hits 0
+distinct 0
+rules 5 9 bits 87 inputs 2532350 28311 primes_from_7 17875
+first_tested 442166998 hits 0
+second_matches 5740846489 second_tested 874593998 hits 0
+distinct 0
+rules 6 6 bits 72 inputs 71198 71198 primes_from_7 2742
+first_tested 17183680 hits 0
+second_matches 205289942 second_tested 34817473 hits 0
+distinct 0
+rules 6 6 bits 80 inputs 199006 199006 primes_from_7 7415
+first_tested 126832023 hits 0
+second_matches 1573286142 second_tested 253127263 hits 0
+distinct 0
+rules 6 7 bits 84 inputs 330702 104277 primes_from_7 12248
+first_tested 206973636 hits 0
+second_matches 2721579808 second_tested 406276358 hits 0
+distinct 0
