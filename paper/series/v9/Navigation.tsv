@@ -1,0 +1,13 @@
+Paper	From	To	Reason
+I	newdf:identity	fronta	Names the conclusion just proved
+I	newco:finite	frontb	Names the conclusion just proved
+I	record:obstruction	frontd	Names the conclusion just proved
+II	ind:orbit	fronta	Comparison with common profile
+II	r6:eight	frontb	Names the conclusion just proved
+II	lp17:both	frontb	Names the conclusion just proved
+II	r6:six	frontb	Names the conclusion just proved
+II	prod10:spacing	frontc	Names the conclusion just proved
+IV	h18:ap	front0	Names the conclusion just proved
+IV	thm:equality24	front24	Names the conclusion just proved
+VI	r8:field	frontb	Names the conclusion just proved
+VI	r8:imaginary	fronta	Names the conclusion just proved

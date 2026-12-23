@@ -1,5 +1,11 @@
 # Weak Campana sums and powerful neighbours
 
+**23 December 2026 · Ninth edition.** [Six manuscripts](paper/series/v9/) · [Main results](paper/series/v9/Main.tsv) · [Assumptions](paper/series/v9/DEPENDENCIES.md) · [Reproduction](paper/series/v9/Reproduction/)
+
+[Theorem K](paper/series/v9/II_Reflection.pdf) gives a rank-two signed comparison for independent orders under the cited volume and local results. It identifies exactly when the original heights work for every compatible metric. A single excess line controls the correction otherwise. Proposition 5.15 compares this form with the optimum over invariant envelopes for separate lines. [Theorem I on gaps](paper/series/v9/III_Gaps.pdf) retains the earlier envelope and uses a separate argument.
+
+The two minimal signatures (2,4,6) and (2,5,5) remain open. No arithmetic cutoff has been improved in this edition. The computational checks of the profile construction are independent of the old arithmetic searches.
+
 **23 December 2026 · Eighth edition.** [Six manuscripts](paper/series/v8/) · [Dependencies and open cases](paper/series/v8/DEPENDENCIES.md) · [Statement index](paper/series/v8/Audit.tsv) · [Computations](paper/series/v8/Reproduction/)
 
 The new arguments derive averaged reflection for rational flags with a common profile, the relative gap comparison including H48(1), and the two profiles for powerful progressions. They rely on the cited spectral theorems of OpenAI. The minimum step 24 and its equality case also use finite searches. A separate counted Witt argument gives a quantitative lower bound for distinct orders of non-Wieferich primes. Two traversals verify the odd part of x^4 + 1 for 2 ≤ x < 2^27. **Both (2,4,6) and (2,5,5) remain open.**

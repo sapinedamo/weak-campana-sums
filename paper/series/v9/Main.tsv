@@ -1,0 +1,37 @@
+Paper	Number	Page	Label	Heading	Scope	Selected steps and inputs	Finding
+I	A	2	fronta	Adelic defect identity	Internal	3.1 newdf:identity	Pressure, Smith minors and product formula. A proper face uses the one-sided derivative.
+I	B	3	frontb	Integral labels at all scales	Internal	4.1 newco:projection | 5.1 newco:joint | 5.2 newco:finite	The extra root at one supplies the Rolle count. The constant-polynomial case is vacuous.
+I	C	3	frontc	Order of the first loss	Internal	7.1 newco:jet | 5.2 newco:finite	Local quadratic loss. The expansion uses positive rank proportions.
+I	D	3	frontd	Realizations of the local rules	Mixed	9.2 record:cut | 9.3 record:planar | 9.4 record:obstruction	Cuts and the obstruction are internal. Planar sites use OpenAI's simultaneous construction. General sites still need the price axioms.
+II	A	3	fronta	Averaged reflection	External	4.3 lo15:majorant | 4.4 v8:trace | 4.5 lo15:cyclo | A.8 gr14:exact | 5.1 sg15:finite | 5.2 sg15:vanishing | 5.3 sg15:rule	ASH 8.4, local results and Davenport. The arithmetic uses the common profile.
+II	B	3	frontb	Three exclusion criteria	Conditional	8.2 r6:eight | 9.1 gpu16:main | 11.3 lp17:diff | 14.7 r6:six | 11.4 lp17:both	Separate signed comparisons, local assertions, coverage and finite outcomes. The difference at (4,7) does not use the reflected sum.
+II	C	3	frontc	Spacing with common factors	Conditional	15.1 prod10:lemma | 15.3 prod10:both | 15.4 gap:finite | 15.5 prod10:spacing	Unrestricted product comparison, common factor costs and finite spacing test.
+II	D	4	frontd	The two open signatures	Conditional	B frontb | 2.1 hyp:extra	Monotonicity. Only the last clause uses the signed fifth-power input.
+II	E	4	fronte	Mixed powers and generalized Fermat equations	Conditional	B frontb | 2.1 hyp:extra | 17.1 v8:exactpowers	Separate fifth-power and orientation assumptions. The exact fourth and sixth powers do not decide the open cell.
+II	F	4	frontf	Effective height without reflection	External	18.1 prop:signed-witt	Counted Witt comparison and separate numerical certificate. No spectral estimate.
+II	G	4	frontg	The larger six-full term	Conditional	20.1 rev:withoutS | 20.2 rev:done | 20.3 rev:no-relative | 20.4 rev:simple | E.3 domains6	The difference uses a separate square exclusion and finite checks. The sum requires the mixed comparison.
+II	H	4	fronth	Two five-full terms	Conditional	H.1 hyp:fiveceil | H.2 lg17:main | H.3 lg17:tail | 21.4 prop:pole255 | H.8 f18:tail | 23.2 thm:v5upper	The ceilings and initial covering lists are premises. Both parities must be counted.
+II	I	5	fronti	Differences with one even input	Conditional	G.3 sx17:list | G.4 sx17:upper | G.5 dr18:cut | 22.9 v9:pure | 24.3 thm:even6 | 11.3 lp17:diff	Only the two indicated inputs. The count columns use the (4,7) difference to obtain an odd prime of order six.
+II	J	5	frontj	Two exceptional factors	Conditional	H fronth | 24.9 thm:residual6	Exceptional factors in the stated high interval only.
+II	K	5	frontk	Independent orders and the metric criterion	External and internal	5.9 ind:offset | 5.10 ind:theorem | 5.11 ind:any | 5.12 ind:metric | 5.13 ind:orbit | 5.14 ind:arbitraryfield	Sufficiency uses ASH 8.4 and local/change-of-field lemmas. Necessity is Chen's metric test. Optimal envelope computation is internal, with its own support restriction.
+III	A	3	fronta	Gap at prescribed multiplicity	External	5.1 g18:input | 5.8 g18:bad | 5.9 g18:main | 5.12 h18:orders	ASH 10.2 and 10.3. Reduction by a common divisor charges lost orders.
+III	B	3	frontb	Two cutoffs at distance one	External	6.1 ug:q | 4.1 d18:cut | 5.10 g18:unit | 5.11 r18:prime | A fronta	Two routes. The rational route uses ASH 3.3, the relative route uses the degree-48 estimate.
+III	C	3	frontc	Computational and global classification	External and finite	6.3 ug:finite | B frontb | 6.4 ug:main	The finite classification has its own domain. Extending it needs the corresponding height cut and search.
+III	D	3	frontd	Products and exact powers	Implication	C frontc	Requires U(T) only within the specified range. Product and exact powers use different deductions.
+III	E	3	fronte	Fermat sequences	Implication	C frontc | 8.1 nw:lift	Assumes U(T). Lifting is independent of the classification.
+III	F	4	frontf	All bases	External and finite	5.12 h18:orders | 8.2 prop:prod | 8.3 lem:fourth | 8.1 nw:lift	The fourth-power test and the relative estimate do not use the full unit-gap enumeration.
+III	G	4	frontg	Relative comparison at one embedding	External	5.2 g18:transfer | 5.3 g18:match	ASH 10.2 and 10.3. The unstable case uses stable auxiliary data.
+III	H	4	fronth	Counting distinct orders	External	8.4 w:orders	Counted Witt estimate, independently of the spectral theorem.
+III	I	4	fronti	Independent orders and flag weights	External	5.4 ind:general	ASH 10.2 retains its permitted classes and envelope. The cap treats overweight unmarked flags. No use of II K.
+IV	A	2	front0	Prime support of the common difference	External	8.1 hyp:step24 | 3.1 g18:input | 4.1 h18:ap	The gap estimate is proved separately from the progression argument. ASH 10.2 and 10.3.
+IV	B	2	fronta	Additional finite intervals	Finite	Finite intervals in the indicated sections	Additional intervals only. Their coverage depends on the generators and finite checks.
+IV	C	3	frontb	Exclusion through twelve	External and finite	3.1 g18:input | 5.1 h18:steps | B fronta	The special treatment at five and the indicated searches through twelve are needed.
+IV	D	3	front24	Minimum and equality	External and finite	8.1 hyp:step24 | 8.5 thm:step24height | 9.2 thm:step24finite | 9.3 thm:step24 | 9.4 thm:equality24 | C frontb	Separate the finite box from all heights. The equality case follows after the smaller steps are excluded.
+V	A	2	fronta	Equal powers	Mixed	2.2 hyp:d | 6.3 dh:height | 9.1 lem:r5box | 2.1 hyp:f	Exponents at least six use ASH and a finite computation. Five requires two independent estimates and a signed search.
+V	B	2	frontb	Mixed powers	Conditional	A fronta | 2.3 hyp:m	Mixed exclusions and orientation are inputs. No return from the mixed result to the equal-power estimate.
+V	C	3	frontc	Odd valuations at six	Internal	10.1 glob18:descent | 10.2 glob18:six	Cyclotomic descent proves odd order. It need not be one.
+V	D	3	frontd	Orders divisible by their primes	External and finite	2.2 hyp:d | 9.2 r5:common | 9.3 r5:six | 9.4 r5:bsix	Two variants share an independent finite lemma.
+V	E	3	fronte	A local test at every depth	Internal	11.1 cb16:cut	Local entropy and binomial valuations. Does not need general tensor pricing.
+V	F	3	frontf	A cyclic alternative	External and finite	D frontd | 2.4 hyp:c | 11.2 cb16:jet | 11.3 cb16:local | 12.1 cb16:derivative	One route from D. A separate cyclic comparison uses the cited external local results.
+VI	A	2	fronta	Split markings	External	3.1 prop:gauss | 3.5 r8:leaves | 3.6 r8:dessin | 5.2 r8:imaginary	ASH 3.3 and local readings, plus the dessin correspondence. Exceptional rational parameters are separated first.
+VI	B	2	frontb	The cost of opposite archimedean orientations	External	3.3 r8:bad | 3.4 r8:propagate | 5.1 r8:field	A bound with an orientation cost. The moving-place norm test works for algebraic parameters. A positive margin remains necessary for this deduction.
