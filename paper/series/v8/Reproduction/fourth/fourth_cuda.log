@@ -1,0 +1,8 @@
+cuda b'NVIDIA GeForce RTX 3050 6GB Laptop GPU' 13000 5404360704 fallback=false e5432cb5d92ef0422f9f68552dc7f04f16759416bb4c1af8eab03b2b9f104db3 0.135
+primes 295947 {'backend': 'cuda', 'version': '2.0.0', 'fallback': False, 'method': 'wheel', 'engine': None, 'batches': 1, 'profile': None, 'lo': 1, 'hi': 4194304} 1.667
+primes 73897
+b''
+mask 81d3441cbd1381791f4ae3ff26200a4fa7fbada8749668dec0a0d152cf2c39cf 6.787
+parity 0 tested 67108863 retained 13553561 stripped 317720 hits 0
+parity 1 tested 67108863 retained 13556610 stripped 317881 hits 0
+complete 126.831
