@@ -1,5 +1,9 @@
 # Weak Campana sums and powerful neighbours
 
+**23 December 2026 · Edition 14 (reproducibility documentation).** [Six complete manuscripts](paper/series/v14/) · [PDF and LaTeX index](paper/series/v14/README.md) · [Computational revision](https://github.com/sapinedamo/weak-campana-sums/tree/fa1e76192e718d47ae4d81727c3103efd4c4241d)
+
+Manuscripts II–VI now cite the public repository and identify the specific programs, computation domains, execution modes and comparison records used. Manuscript I is unchanged because its proofs do not require a computational input. All mathematical statements, hypotheses, cutoffs and open signatures are unchanged from editions 12–13.
+
 **23 December 2026 · Ninth edition.** [Six manuscripts](paper/series/v9/) · [Main results](paper/series/v9/Main.tsv) · [Assumptions](paper/series/v9/DEPENDENCIES.md) · [Reproduction](paper/series/v9/Reproduction/)
 
 [Theorem K](paper/series/v9/II_Reflection.pdf) gives a rank-two signed comparison for independent orders under the cited volume and local results. It identifies exactly when the original heights work for every compatible metric. A single excess line controls the correction otherwise. Proposition 5.15 compares this form with the optimum over invariant envelopes for separate lines. [Theorem I on gaps](paper/series/v9/III_Gaps.pdf) retains the earlier envelope and uses a separate argument.
